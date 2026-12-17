@@ -1,0 +1,27 @@
+--- a/drivers/i2c/busses/i2c-qcom-cci.c
++++ b/drivers/i2c/busses/i2c-qcom-cci.c
+@@ -304,8 +304,9 @@
+ 					 CCI_TIMEOUT)) {
+ 		dev_err(cci->dev, "master %d queue %d timeout\n",
+ 			master, queue);
+-		cci_reset(cci);
+-		cci_init(cci);
++		/* A timed-out write may already have reached the sensor. */
++		if (!cci_reset(cci))
++			cci_init(cci);
+ 		return -ETIMEDOUT;
+ 	}
+ 
+@@ -490,6 +491,12 @@
+ 	if (ret)
+ 		return ret;
+ 
++	ret = cci_reset(cci);
++	if (ret) {
++		cci_disable_clocks(cci);
++		return ret;
++	}
++
+ 	cci_init(cci);
+ 	return 0;
+ }

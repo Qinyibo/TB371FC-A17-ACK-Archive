@@ -1,0 +1,22 @@
+start_ms,duration_ms,tid,thread,label
+0.585,3.361,15810,surfaceflinger,composite 506237
+1.664,3.293,16438,RenderThread,DrawFrames 506246
+0.686,2.615,15810,surfaceflinger,present
+1.752,2.031,16438,RenderThread,dequeueBuffer
+1.755,2.002,16438,RenderThread,waitForBufferRelease
+-0.005,1.792,16363,droid.launcher3,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+0.004,1.78,16363,droid.launcher3,Choreographer#doFrame 506246
+-0.757,1.324,15810,surfaceflinger,commit 506237
+4.007,0.948,16438,RenderThread,Drawing  0.00  0.00 1840.00 2944.00
+1.616,0.835,15810,surfaceflinger,finishFrame
+2.456,0.818,15810,surfaceflinger,presentFrameAndReleaseLayers for Primary display (0)
+0.877,0.735,15810,surfaceflinger,prepareFrame
+0.892,0.694,15810,surfaceflinger,NextFrameInterval 144_Hz
+2.463,0.649,15810,surfaceflinger,presentAndGetReleaseFences
+0.965,0.552,15810,surfaceflinger,binder transaction
+2.509,0.509,15810,surfaceflinger,binder transaction
+1.803,0.448,15823,RenderEngine,REThreaded::drawLayers
+1.807,0.442,15823,RenderEngine,drawLayersInternal for Primary display (0)
+4.298,0.406,16438,RenderThread,flush commands
+0.026,0.355,15926,android.anim,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+0.034,0.343,15926,android.anim,Choreographer#doFrame 506239

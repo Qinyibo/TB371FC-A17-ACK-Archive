@@ -1,0 +1,26 @@
+﻿$ getprop sys.boot_completed
+1
+
+$ getprop ro.boot.slot_suffix
+_a
+
+$ getprop ro.zygote
+zygote64
+
+$ ps -AZ | grep mediaserver64
+u:r:mediaserver:s0             media          695     1   11626188  50516 0                   0 S mediaserver64
+
+$ ls -lZ /system/bin/mediaserver /system/bin/mediaserver32 /system/bin/mediaserver64 /system/xbin/su /system/etc/init/mediaserver.rc /system/etc/init/mediaserver_dynamic.rc 2>&1
+ls: /system/bin/mediaserver: No such file or directory
+ls: /system/etc/init/mediaserver.rc: No such file or directory
+-rwxr-xr-x 1 root shell u:object_r:mediaserver_exec:s0  19496 2026-12-15 19:16 /system/bin/mediaserver32
+-rwxr-xr-x 1 root shell u:object_r:mediaserver_exec:s0  52072 2026-12-15 19:16 /system/bin/mediaserver64
+-rw-r--r-- 1 root root  u:object_r:system_file:s0         133 2026-12-15 19:16 /system/etc/init/mediaserver_dynamic.rc
+-rwsr-x--- 1 root shell u:object_r:su_exec:s0           51304 2026-12-09 03:52 /system/xbin/su
+
+$ pidof mediaserver64
+695
+
+$ ls /data/tombstones | wc -l
+64
+

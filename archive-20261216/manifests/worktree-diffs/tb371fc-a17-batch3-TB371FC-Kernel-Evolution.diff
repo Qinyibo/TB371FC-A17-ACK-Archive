@@ -1,0 +1,101 @@
+worktree: <HOST-HOME>\.codex\worktrees\tb371fc-a17-batch3\TB371FC-Kernel-Evolution
+status_rc=0
+ M aosp17/device/lenovo/tb371fc/device.mk
+ M aosp17/device/lenovo/tb371fc/rootdir/fstab.tb371fc
+ M aosp17/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
+ M aosp17/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te
+
+---diff---
+diff --git a/aosp17/device/lenovo/tb371fc/device.mk b/aosp17/device/lenovo/tb371fc/device.mk
+index f0e095450..10be4d8ca 100644
+--- a/aosp17/device/lenovo/tb371fc/device.mk
++++ b/aosp17/device/lenovo/tb371fc/device.mk
+@@ -42,6 +42,7 @@ PRODUCT_VENDOR_PROPERTIES += \
+ # Retain the C++ software KeyMint backend for the existing FBE keys.
+ PRODUCT_PACKAGES += \
+     android.hardware.health-service.tb371fc \
++    charger_res_images_vendor \
+     android.hardware.security.keymint-service \
+     android.hardware.gatekeeper-service.tb371fc \
+     android.hardware.bluetooth-service.default \
+diff --git a/aosp17/device/lenovo/tb371fc/rootdir/fstab.tb371fc b/aosp17/device/lenovo/tb371fc/rootdir/fstab.tb371fc
+index 925186746..c7a448c4f 100644
+--- a/aosp17/device/lenovo/tb371fc/rootdir/fstab.tb371fc
++++ b/aosp17/device/lenovo/tb371fc/rootdir/fstab.tb371fc
+@@ -1,6 +1,6 @@
+ /dev/block/by-name/misc /misc emmc defaults defaults
+ /dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev wait,first_stage_mount
+-/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard latemount,wait,fileencryption=aes-256-xts:aes-256-cts:v2,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/tb371fc/metadata_encryption
++/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard latemount,wait,check,fileencryption=aes-256-xts:aes-256-cts:v2,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/tb371fc/metadata_encryption
+ /devices/platform/soc@0/8804000.mmc/mmc_host/* auto auto defaults voldmanaged=sdcard1:auto,encryptable=userdata
+ /devices/platform/soc@0/a6f8800.usb* auto auto defaults voldmanaged=usbotg:auto
+ /dev/block/by-name/modem /vendor/firmware_mnt vfat ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:vendor_tb_modem_fw:s0 wait,slotselect
+diff --git a/aosp17/device/lenovo/tb371fc/sepolicy/vendor/file_contexts b/aosp17/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
+index e7bab426b..dff8620b9 100644
+--- a/aosp17/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
++++ b/aosp17/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
+@@ -25,6 +25,11 @@
+ /dev/block/by-name/super u:object_r:super_block_device:s0
+ /dev/block/by-name/boot_a u:object_r:boot_block_device:s0
+ /dev/block/by-name/boot_b u:object_r:boot_block_device:s0
++/dev/block/sdb u:object_r:vendor_tb_boot_lun_device:s0
++/dev/block/sdb1 u:object_r:vendor_tb_boot_lun_device:s0
++/dev/block/sde u:object_r:vendor_tb_boot_lun_device:s0
++/dev/block/sdc1 u:object_r:vendor_tb_bootloader_device:s0
++/dev/block/sde8 u:object_r:vendor_tb_bootloader_device:s0
+ /vendor/firmware_mnt u:object_r:vendor_firmware_file:s0
+ /vendor/dsp u:object_r:vendor_firmware_file:s0
+ /vendor/bin/hw/android\.hardware\.graphics\.allocator-service\.minigbm u:object_r:hal_graphics_allocator_default_exec:s0
+diff --git a/aosp17/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te b/aosp17/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te
+index c1fe47f52..d396d54d2 100644
+--- a/aosp17/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te
++++ b/aosp17/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te
+@@ -2,6 +2,7 @@
+ allow hal_bluetooth_default mnt_vendor_file:dir search;
+ allow hal_bluetooth_default mnt_vendor_file:file { getattr open read };
+ allow hal_light_default vendor_tb_brightness:file { getattr open write };
++allow hal_graphics_composer_default vendor_tb_brightness:file rw_file_perms;
+ allow hal_power_default { vendor_tb_cpu_floor vendor_tb_gpu_floor }:file { getattr open read write };
+ allow hal_power_default vendor_tb_power_config:file { getattr open read map };
+ 
+@@ -24,6 +25,7 @@ allow kernel vendor_tb_ath11k_firmware:system firmware_load;
+ allow init vendor_firmware_file:dir mounton;
+ allow init mnt_vendor_file:dir mounton;
+ allow init { vendor_tb_bt_fw vendor_tb_modem_fw }:filesystem { mount relabelfrom associate };
++allow { vendor_tb_bt_fw vendor_tb_modem_fw } self:filesystem associate;
+ # The QS amplifier requests this container in vendor_init context.
+ allow vendor_init vendor_tb_tfa_firmware:system firmware_load;
+ allow kernel vendor_tb_tfa_firmware:file { getattr open read };
+@@ -49,6 +51,11 @@ allow vendor_tb_qseecomd device:dir r_dir_perms;
+ allow vendor_tb_qseecomd self:capability2 block_suspend;
+ allow vendor_tb_qseecomd sysfs_wake_lock:file { append open };
+ 
++# Existing persist records carry this context in their inode xattrs.
++type vendor_persist_data_file, file_type;
++allow vendor_tb_qseecomd vendor_persist_data_file:dir r_dir_perms;
++allow vendor_tb_qseecomd vendor_persist_data_file:file r_file_perms;
++
+ allow { hal_fingerprint_default hal_gatekeeper_default } tee_device:chr_file rw_file_perms;
+ allow hal_fingerprint_default self:netlink_socket create_socket_perms_no_ioctl;
+ allow hal_fingerprint_default uhid_device:chr_file { ioctl open write };
+@@ -92,3 +99,17 @@ allow system_server ion_device:chr_file getattr;
+ allow surfaceflinger { appdomain_tmpfs tmpfs system_server_tmpfs }:file { map read write };
+ allow mediaswcodec { appdomain_tmpfs tmpfs system_server_tmpfs }:file { map read write };
+ allow mediaswcodec ion_device:chr_file getattr;
++
++# Let init/ueventd relabel the typed block-device symlinks created for
++# userdata, metadata, super and boot.
++allow init { boot_block_device userdata_block_device metadata_block_device super_block_device }:lnk_file relabelto;
++
++# The boot control HAL queries the boot slot from the boot partition.
++allow hal_bootctl_default boot_block_device:blk_file { getattr open read ioctl };
++
++# BootControlTB371FC reads/writes the GPT and slot bootloader message on the
++# whole boot LUNs. Use a vendor block type instead of generic block_device.
++type vendor_tb_boot_lun_device, dev_type;
++type vendor_tb_bootloader_device, dev_type;
++allow hal_bootctl_default vendor_tb_boot_lun_device:blk_file { getattr open read write ioctl };
++allow hal_bootctl_default vendor_tb_bootloader_device:blk_file { getattr open read };
+warning: in the working copy of 'aosp17/device/lenovo/tb371fc/rootdir/fstab.tb371fc', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'aosp17/device/lenovo/tb371fc/sepolicy/vendor/file_contexts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'aosp17/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te', LF will be replaced by CRLF the next time Git touches it

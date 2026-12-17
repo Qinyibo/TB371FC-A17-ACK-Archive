@@ -1,0 +1,109 @@
+
+/var/tmp/tb371fc-power-1212a/music02/rotpack/stage/vendor/lib64/libboot_control_qti.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000000c000 <.text>:
+    c280:      	movi	v0.2d, #0000000000000000
+    c284:      	stur	x8, [x29, #-0x8]
+    c288:      	stur	q0, [sp, #0x4c]
+    c28c:      	stp	q0, q0, [sp, #0x30]
+    c290:      	stp	q0, q0, [sp, #0x10]
+    c294:      	str	q0, [sp]
+    c298:      	bl	0x1fed0 <_Z16get_number_slotsv@plt>
+    c29c:      	cmp	w0, #0x2
+    c2a0:      	b.lo	0xc344 <.text+0x344>
+    c2a4:      	adrp	x19, 0x7000
+    c2a8:      	adrp	x0, 0x8000
+    c2ac:      	add	x19, x19, #0xa59
+    c2b0:      	add	x0, x0, #0x176
+    c2b4:      	mov	x1, sp
+    c2b8:      	mov	x2, x19
+    c2bc:      	bl	0x1fe20 <property_get@plt>
+    c2c0:      	mov	w1, #0x4                // =4
+    c2c4:      	mov	x0, x19
+    c2c8:      	bl	0x1fe30 <__strlen_chk@plt>
+    c2cc:      	mov	x2, x0
+    c2d0:      	mov	x0, sp
+    c2d4:      	mov	x1, x19
+    c2d8:      	bl	0x1fe40 <strncmp@plt>
+    c2dc:      	cbz	w0, 0xc324 <.text+0x324>
+    c2e0:      	adrp	x22, 0x21000
+    c2e4:      	ldr	x22, [x22, #0x4f0]
+    c2e8:      	ldr	x20, [x22]
+    c2ec:      	cbz	x20, 0xc344 <.text+0x344>
+    c2f0:      	mov	w19, wzr
+    c2f4:      	mov	x1, #-0x1               // =-1
+    c2f8:      	mov	x0, x20
+    c2fc:      	bl	0x1fe30 <__strlen_chk@plt>
+    c300:      	mov	x2, x0
+    c304:      	mov	x0, sp
+    c308:      	mov	x1, x20
+    c30c:      	bl	0x1fe40 <strncmp@plt>
+    c310:      	cbz	w0, 0xc348 <.text+0x348>
+    c314:      	add	w19, w19, #0x1
+    c318:      	ldr	x20, [x22, w19, uxtw #3]
+    c31c:      	cbnz	x20, 0xc2f4 <.text+0x2f4>
+    c320:      	b	0xc344 <.text+0x344>
+    c324:      	adrp	x1, 0x7000
+    c328:      	adrp	x2, 0x7000
+    c32c:      	adrp	x3, 0x8000
+    c330:      	add	x1, x1, #0x69f
+    c334:      	add	x2, x2, #0x7e1
+    c338:      	add	x3, x3, #0x394
+    c33c:      	mov	w0, #0x6                // =6
+    c340:      	bl	0x1fec0 <__android_log_print@plt>
+    c344:      	mov	w19, wzr
+    c348:      	ldr	x8, [x21, #0x28]
+    c34c:      	ldur	x9, [x29, #-0x8]
+    c350:      	cmp	x8, x9
+    c354:      	b.ne	0xc370 <.text+0x370>
+    c358:      	mov	w0, w19
+    c35c:      	ldp	x20, x19, [sp, #0x90]
+    c360:      	ldp	x22, x21, [sp, #0x80]
+    c364:      	ldp	x29, x30, [sp, #0x70]
+    c368:      	add	sp, sp, #0xa0
+    c36c:      	ret
+    c370:      	bl	0x1fe60 <__stack_chk_fail@plt>
+    c374:      	stp	x29, x30, [sp, #-0x40]!
+    c378:      	str	x28, [sp, #0x10]
+    c37c:      	stp	x22, x21, [sp, #0x20]
+    c380:      	stp	x20, x19, [sp, #0x30]
+    c384:      	mov	x29, sp
+    c388:      	sub	sp, sp, #0x1, lsl #12   // =0x1000
+    c38c:      	sub	sp, sp, #0x40
+    c390:      	mrs	x20, TPIDR_EL0
+    c394:      	ldr	x8, [x20, #0x28]
+    c398:      	stur	x8, [x29, #-0x8]
+    c39c:      	bl	0x1fee0 <_Z16get_current_slotv@plt>
+    c3a0:      	adrp	x8, 0x21000
+    c3a4:      	ldr	x8, [x8, #0x4e8]
+    c3a8:      	mov	w19, w0
+    c3ac:      	ldrb	w8, [x8]
+    c3b0:      	cbz	w8, 0xc428 <.text+0x428>
+    c3b4:      	add	x8, sp, #0x838
+    c3b8:      	add	x0, sp, #0x20
+    c3bc:      	stp	xzr, xzr, [sp, #0x20]
+    c3c0:      	str	xzr, [sp, #0x30]
+    c3c4:      	stp	xzr, xzr, [sp]
+    c3c8:      	str	xzr, [sp, #0x10]
+    c3cc:      	str	xzr, [sp, #0x840]
+    c3d0:      	str	xzr, [sp, #0x838]
+    c3d4:      	str	xzr, [sp, #0x848]
+    c3d8:      	bl	0x1fef0 <_Z19get_misc_blk_devicePNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE@plt>
+    c3dc:      	ldrb	w8, [sp, #0x838]
+    c3e0:      	ldr	x9, [sp, #0x840]
+    c3e4:      	lsr	x10, x8, #1
+    c3e8:      	tst	w8, #0x1
+    c3ec:      	csel	x9, x10, x9, eq
+    c3f0:      	cbz	x9, 0xc46c <.text+0x46c>
+    c3f4:      	add	x0, sp, #0x838
+    c3f8:      	add	x1, sp, #0x20
+    c3fc:      	bl	0x125a8 <_ZNSt3__113__vector_baseIN7android6fs_mgr10FstabEntryENS_9allocatorIS3_EEED2Ev+0x4c8>
+    c400:      	tbz	w0, #0x0, 0xc468 <.text+0x468>
+    c404:      	add	x8, sp, #0x739
+    c408:      	ldur	q0, [x8, #0xff]
+    c40c:      	ldr	x8, [sp, #0x848]
+    c410:      	str	xzr, [sp, #0x848]
+    c414:      	str	xzr, [sp, #0x838]
+    c418:      	str	q0, [sp]

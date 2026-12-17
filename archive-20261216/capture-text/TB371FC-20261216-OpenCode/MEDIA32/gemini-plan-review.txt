@@ -1,0 +1,70 @@
+
+最终结论：可构建验证（批准按方案 A 修改 BoardConfig.mk 并构建 systemimage；构建完成后须先通过下方静态核对与 AVB/动态分区确认，再进入刷入复核）。
+
+1. 方案 A vs B 判定与遗漏点审查
+方案 A 明显更正确、更安全。 当前设备已明确是纯 64 位应用栈（ro.zygote=zygote64、abilist32 为空）且 vendor 侧 Mesa/minigbm 为纯 arm64；用 AOSP 原生开关 TARGET_DYNAMIC_64_32_MEDIASERVER := true 将 mediaserver 切到 64 位，改动面最小且完全符合架构边界。方案 B 强行在 vendor 补齐 32 位 mapper.minigbm.so 及其底层依赖，会反向污染 vendor 并引入不必要的 32 位 ABI 维护负担。
+
+增量构建与运行态需防 4 个真实遗漏点：
+
+增量构建残留旧文件（最高风险）：
+
+在现有构建树增量编 systemimage 时，$OUT/system/etc/init/ 下可能残留旧的 mediaserver.rc，$OUT/system/bin/ 下可能残留旧的 32 位 mediaserver。
+
+如果新镜像里同时存在 mediaserver.rc 和 mediaserver_dynamic.rc，init 会因重复定义 service media 报错或拉错进程。构建前建议清理 $OUT/system/bin/mediaserver* 与 $OUT/system/etc/init/*mediaserver*（或确认镜像解包后旧文件已消失）。
+
+mediaserver64 的 SELinux 标签：
+
+确认新镜像内 file_contexts 对 /system/bin/mediaserver64 的匹配规则与原 mediaserver 一致（通常为 /system/bin/mediaserver(32|64)? u:object_r:mediaserver_exec:s0），避免因标签回落到 system_file 导致 init 无法域转换而拉起失败。
+
+64 位依赖与 init 导入路径核对：
+
+mediaserver_dynamic.rc 依赖 import /system/etc/init/hw/mediaserver.${ro.zygote}.rc，需确认 mediaserver.zygote64.rc 确实落在 /system/etc/init/hw/（而非 /system/etc/init/ 根目录）且指向 /system/bin/mediaserver64。
+
+核对 mediaserver64 的动态链接库（NEEDED）在 /system/lib64 齐备；64 位 mediaserver 与保留的 32 位系统库共存无冲突。
+
+单刷 system_a 的 AVB / dm-verity 约束：
+
+若当前 vbmeta_a 开启了校验（未 disable-verity），单独重编并刷入 system_a 会因 system 的 hashtree 哈希变化触发 dm-verity 校验失败而卡启动。刷前必须先只读确认当前设备是否已关闭 verity（如 avbctl / ro.boot.veritymode 状态）。
+
+2. 构建后必须追加的静态验收与真机判据
+构建后静态核对（带回做刷前终审）：
+
+新 system.img 挂载/解包确认：
+
+/system/bin/mediaserver64 存在且为 ELFCLASS64；
+
+旧 /system/bin/mediaserver 已移除，/system/etc/init/mediaserver.rc 不再残留；
+
+/system/etc/init/mediaserver_dynamic.rc 与 /system/etc/init/hw/mediaserver.zygote64.rc 均存在且路径匹配；
+
+mediaserver64 的 SELinux context 为 mediaserver_exec。
+
+核对当前 system_a 逻辑分区大小与新 system.img 大小，确认 super 分区空间足够。
+
+真机运行态验收判据（刷入后）：
+
+通过：ps -AZ | grep media 显示 /system/bin/mediaserver64 以 u:r:mediaserver:s0 运行；logcat 与 /data/tombstones 无 gralloc-mapper is missing 及 mediaserver SIGABRT；静默无隐私回归（SurfaceFlinger/allocator、相机预览、无声视频解码/录屏）正常。
+
+失败立即回退：开机卡动画、media 服务反复重启、或 dmesg/logcat 报 init 找不到 mediaserver.zygote64.rc / mediaserver64 缺库或 SELinux 拒绝执行。
+
+3. system_a 单分区刷入与回滚建议
+必须在 fastbootd 下刷入：TB371FC 使用动态分区（super），传统 bootloader 模式无法直接刷逻辑分区 system_a，需通过 adb reboot fastboot（或 fastboot reboot fastboot）进入 fastbootd 执行 fastboot flash system_a system.img。
+
+回滚基线留存：优先确认当前机内 system_a 与本地旧 system.img 哈希一致；若不一致，在 TWRP 或 root 环境下先备份当前 system_a 镜像并记录 SHA-256，确保异常时可在 fastbootd 一条 fastboot flash system_a <backup.img> 秒级回退。
+
+完成 systemimage 构建和静态核对后，下一步可以直接发给我做终审：
+
+提交新 system.img 静态核对
+
+排查增量构建残留或报错
+
+确认当前 verity/动态分区状态
+
+
+
+
+
+
+Gemini 是一款 AI 工具，其回答未必正确无误。
+
+Resolving architectural media server crashes via configuration adjustment

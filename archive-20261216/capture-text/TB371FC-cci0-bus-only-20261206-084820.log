@@ -1,0 +1,149 @@
+**********************
+PowerShell transcript start
+Start time: 20261206084820
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop'
+$p='D:\capture\TB371FC-camcc-single-test.ps1'; $q='D:\capture\TB371FC-cci0-bus-only-test.ps1'
+$s=[IO.File]::ReadAllText($p).Replace('TB371FC-CAMCC-PROBE-OFFLINE.img','TB371FC-CCI0-BUS-ONLY-DIAG.img').Replace('8d9327d9c1b8aa71d9aa83450794d3389b53d9afbd1931a5ee5d0a310e4d6fe8','fc69bf348403f13bec57266b12ecc151597a8e98aa92cc2fca946ca4327ae040').Replace('TB371FC-camcc-single-','TB371FC-cci0-bus-only-').Replace('for node in camss@ac6a000 cci@ac4f000 cci@ac50000; do','test "$(tr -d ''\000'' < "$b/cci@ac4f000/status")" = okay'+[char]10+'for node in camss@ac6a000 cci@ac50000; do')
+$extra=@'
+ $cciKo='D:\capture\TB371FC-CCI0-BUS-PROBE.ko'
+ $cciSha='317b0d60ad8d93b758ebc258d9141aa28bbccbec9ed5d8721bff6051a874d4b5'
+ if((Get-FileHash -LiteralPath $cciKo).Hash -ne $cciSha){throw 'CCI module validation failed'}
+ $cciDest='/data/local/tmp/tb371fc-camera-cci-bus-only.ko'
+ $z=Run $a @('-s',$s,'push',$cciKo,$cciDest)
+ if($z.rc -or (Ad "sha256sum $cciDest") -notmatch $cciSha){throw 'CCI module transfer failed'}
+ 'CCI0_MANUAL_PROBE_BEGIN'
+ Ad "insmod $cciDest" 12000
+ $l=Ad 'readlink /sys/bus/platform/devices/ac4f000.cci/driver'
+ $l
+ if($l -notmatch 'cci'){throw 'CCI0 driver not bound'}
+ Ad 'for d in /sys/bus/i2c/devices/i2c-*; do n=$(cat "$d/name"); case "$n" in *CCI*|*cci*) printf "%s %s\n" "$d" "$n";; esac; done; dmesg | grep -Ei "ac4f000|qcom-cci|camera.*error" | tail -15; getprop sys.boot_completed'
+ 'CCI0_BOUND_AND_ALIVE_WITHOUT_SENSORS'
+'@
+$s=$s.Replace(" 'CAMCC_SINGLE_BOUND_AND_ALIVE'"," 'CAMCC_SINGLE_BOUND_AND_ALIVE'"+[char]10+$extra)
+[IO.File]::WriteAllText($q,$s)
+$tokens=$null;$errors=$null
+[System.Management.Automation.Language.Parser]::ParseFile($q,[ref]$tokens,[ref]$errors)|Out-Null
+if($errors){$errors|Format-List;exit 1}
+& $q
+Process ID: 8060
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.512s]
+Writing 'boot_a'                                   OKAY [  0.348s]
+Finished. Total time: 2.886s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+CAMCC_TRIAL_BOOT_OK
+488
+lrwxrwxrwx 1 root root 0 2026-01-08 20:55 /sys/bus/platform/devices/ad00000.clock-controller -> ../../../devices/platform/soc@0/ad00000.clock-controller
+30
+[    0.000000] Kernel command line: rdinit=/init log_buf_len=4M clk_ignore_unused panic=10 console=ttyGS0 lsm=landlock,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive loglevel=8 cpuidle.off=1 cpufreq.off=1 androidboot.boot_devices=soc@0/1d84000.ufshc androidboot.verifiedbootstate=orange androidboot.tb371fc_usb_adb=1 firmware_class.path=/vendor/firmware androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=TB371FC-UNIT-A androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc \
+[    0.087379] TB371FC_KDIAG: rpmh registered name=apps_rsc num_tcs=8
+[    0.636830] qcom_wdt 17c10000.watchdog: TB371FC_WDT_PROBE irq=134 request_nmi_rc=-22 fallback=IRQ pretimeout=8
+[    0.647928] watchdog: NMI not fully supported
+[    0.647933] watchdog: Hard watchdog permanently disabled
+[    6.616377] watchdogd: watchdogd started (interval 10, margin 20)!
+[   14.052536] qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to ad00000.clock-controller
+[   14.052547] qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to 8804000.mmc
+[   18.217029] TB371FC_DIAG WDT up=16.12 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.616559] fail=[]
+[   22.564316] TB371FC_DIAG WDT up=21.99 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.616559] fail=[]
+[   26.779174] TB371FC_DIAG WDT up=26.09 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.616746] fail=[]
+[   30.918894] TB371FC_DIAG WDT up=30.33 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.616746] fail=[]
+[   35.243167] TB371FC_DIAG WDT up=34.52 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.616746] fail=[]
+CAMCC_MANUAL_PROBE_BEGIN
+
+../../../../bus/platform/drivers/cam_cc-sm8250
+[    0.000000] Kernel command line: rdinit=/init log_buf_len=4M clk_ignore_unused panic=10 console=ttyGS0 lsm=landlock,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive loglevel=8 cpuidle.off=1 cpufreq.off=1 androidboot.boot_devices=soc@0/1d84000.ufshc androidboot.verifiedbootstate=orange androidboot.tb371fc_usb_adb=1 firmware_class.path=/vendor/firmware androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=TB371FC-UNIT-A androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc \
+[    0.636830] qcom_wdt 17c10000.watchdog: TB371FC_WDT_PROBE irq=134 request_nmi_rc=-22 fallback=IRQ pretimeout=8
+[    0.647928] watchdog: NMI not fully supported
+[    0.647933] watchdog: Hard watchdog permanently disabled
+[    6.616377] watchdogd: watchdogd started (interval 10, margin 20)!
+[   17.989198] servicemanager: Caller(pid=1099,uid=1047,sid=u:r:cameraserver:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
+[   17.989914] servicemanager: Caller(pid=1099,uid=1047,sid=u:r:cameraserver:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
+[   18.217029] TB371FC_DIAG WDT up=16.12 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.616559] fail=[]
+[   22.564316] TB371FC_DIAG WDT up=21.99 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.616559] fail=[]
+[   26.779174] TB371FC_DIAG WDT up=26.09 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.616746] fail=[]
+[   30.918894] TB371FC_DIAG WDT up=30.33 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.616746] fail=[]
+[   35.243167] TB371FC_DIAG WDT up=34.52 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.616746] fail=[]
+37.37 141.29
+1
+39.43 149.20
+CAMCC_SINGLE_BOUND_AND_ALIVE
+CCI0_MANUAL_PROBE_BEGIN
+
+../../../../bus/platform/drivers/i2c-qcom-cci
+/sys/bus/i2c/devices/i2c-20 Qualcomm-CCI
+/sys/bus/i2c/devices/i2c-21 Qualcomm-CCI
+1
+CCI0_BOUND_AND_ALIVE_WITHOUT_SENSORS
+
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.519s]
+Writing 'boot_a'                                   OKAY [  0.273s]
+Finished. Total time: 2.820s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+BASE_BOOT_READBACK_OK
+PS>TerminatingError(): "cat: /sys/module/snd_soc_tfa98xx/parameters/qs_group: No such file or directory"
+
+
+
+
+
+
+
+
+QS_AUDIO_ROUTE_RESTORED_NO_PLAYBACK
+CAMCC_TEST_ROLLBACK_COMPLETE
+**********************
+PowerShell transcript end
+End time: 20261206085037
+**********************

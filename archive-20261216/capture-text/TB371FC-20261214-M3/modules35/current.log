@@ -1,0 +1,31 @@
+57dfca7f-236c-40be-b12c-a6f62e87762f
+17562.66 137597.24
+772
+1
+Permissive
+Off
+up
+Charging
+55
+-328000
+3943000
+178
+	beacon loss:	1
+	connected time:	6144 seconds
+[    5.286108] type=1400 audit(3737719.667:101): avc:  denied  { sys_module } for  comm="init" capability=16  scontext=u:r:vendor_init:s0 tcontext=u:r:vendor_init:s0 tclass=capability permissive=1
+[    5.583940] type=1400 audit(3737719.983:154): avc:  denied  { module_load } for  comm="init" path="/vendor/lib/modules/snd-soc-tfa98xx.ko" dev="dm-4" ino=2435927 scontext=u:r:vendor_init:s0 tcontext=u:object_r:vendor_file:s0 tclass=system permissive=1
+[    5.637767] type=1400 audit(3737720.039:159): avc:  denied  { read } for  comm="kworker/u32:6" name="tfa98xx_QS.cnt" dev="dm-4" ino=1996099 scontext=u:r:kernel:s0 tcontext=u:object_r:vendor_tb_tfa_firmware:s0 tclass=file permissive=1
+[    5.637807] type=1400 audit(3737720.039:160): avc:  denied  { open } for  comm="kworker/u32:6" path="/vendor/firmware/tfa98xx_QS.cnt" dev="dm-4" ino=1996099 scontext=u:r:kernel:s0 tcontext=u:object_r:vendor_tb_tfa_firmware:s0 tclass=file permissive=1
+[    5.637829] type=1400 audit(3737720.039:161): avc:  denied  { firmware_load } for  comm="kworker/u32:6" path="/vendor/firmware/tfa98xx_QS.cnt" dev="dm-4" ino=1996099 scontext=u:r:kernel:s0 tcontext=u:object_r:vendor_tb_tfa_firmware:s0 tclass=system permissive=1
+[    8.005898] type=1400 audit(3737722.407:197): avc:  denied  { sys_module } for  comm="init" capability=16  scontext=u:r:vendor_init:s0 tcontext=u:r:vendor_init:s0 tclass=capability permissive=1
+[    8.005945] type=1400 audit(3737722.407:198): avc:  denied  { module_load } for  comm="init" path="/vendor/lib/modules/tb371fc_smb1396_pps.ko" dev="dm-4" ino=2435946 scontext=u:r:vendor_init:s0 tcontext=u:object_r:vendor_file:s0 tclass=system permissive=1
+[    8.011219] type=1400 audit(3737722.411:206): avc:  denied  { sys_module } for  comm="init" capability=16  scontext=u:r:vendor_init:s0 tcontext=u:r:vendor_init:s0 tclass=capability permissive=1
+u:object_r:vendor_toolbox_exec:s0 /vendor/bin/modprobe
+u:object_r:vendor_file:s0         /vendor/lib/modules/fuse.ko
+0
+0
+0
+0
+[341ms · external]
+
+[341ms · 1 jobs · 1 external]

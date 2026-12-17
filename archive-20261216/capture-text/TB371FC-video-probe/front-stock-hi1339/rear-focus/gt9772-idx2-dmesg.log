@@ -1,0 +1,389 @@
+[    0.000000] Kernel command line: rdinit=/init log_buf_len=4M clk_ignore_unused panic=10 console=ttyGS0 lsm=landlock,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive loglevel=8 cpuidle.off=1 cpufreq.off=1 androidboot.boot_devices=soc@0/1d84000.ufshc androidboot.verifiedbootstate=orange androidboot.tb371fc_usb_adb=1 firmware_class.path=/vendor/firmware androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=TB371FC-UNIT-A androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc \
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.132310] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.132319] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.652786] qcom_wdt 17c10000.watchdog: TB371FC_WDT_PROBE irq=134 request_nmi_rc=-22 fallback=IRQ pretimeout=8
+[    0.668580] watchdog: NMI not fully supported
+[    0.668585] watchdog: Hard watchdog permanently disabled
+[    0.671818] Call trace:
+[    0.672230] Call trace:
+[    3.653316] [drm:dpu_kms_hw_init:1238] TB371FC_MK:dpu_kms_hw_init enter
+[    3.653350] [drm:dpu_kms_hw_init:1268] dpu hardware revision:0x60000000
+[    5.086904] init: init first stage started!
+[    5.087003] init: Unable to open /lib/modules, skipping module loading.
+[    5.087192] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    5.087278] init: [libfstab] ReadFstabFromDt(): failed to read fstab from dt
+[    5.127481] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/by-name/metadata
+[    5.127542] init: [libfs_mgr] Filesystem on /dev/block/by-name/metadata was not cleanly shutdown; state flags: 0x1, incompat feature flags: 0x46
+[    5.135997] init: [libfs_mgr] check_fs(): mount(/dev/block/by-name/metadata,/metadata,ext4)=0: Success
+[    5.137003] init: [libfs_mgr] umount_retry(): unmount(/metadata) succeeded
+[    5.137066] init: [libfs_mgr] Not running /system/bin/e2fsck on /dev/block/sda11 (executable not in system image)
+[    5.138085] init: [libfs_mgr] __mount(source=/dev/block/by-name/metadata,target=/metadata,type=ext4)=0: Success
+[    5.167844] printk: init: 22 output lines suppressed due to ratelimiting
+[    5.222386] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    5.223780] init: Opening SELinux policy
+[    5.229604] init: Loading SELinux policy
+[    5.323011] init: init second stage started!
+[    5.386305] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    5.386996] init: Init cannot set 'ro.boot.verifiedbootstate' to 'orange': Read-only property was already set
+[    5.387057] init: Init cannot set 'ro.boot.fstab_suffix' to 'default': Read-only property was already set
+[    5.387088] init: Init cannot set 'ro.boot.boot_devices' to 'soc/1d84000.ufshc': Read-only property was already set
+[    5.390355] audit: type=1107 audit(5.379:7): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=ro.adb.secure pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:build_prop:s0 tclass=property_service permissive=1'
+[    5.390879] audit: type=1107 audit(5.379:8): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=ro.secure pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=property_service permissive=1'
+[    5.391016] audit: type=1107 audit(5.383:9): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=service.adb.root pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:shell_prop:s0 tclass=property_service permissive=1'
+[    5.392611] audit: type=1107 audit(5.383:10): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=persist.backup.ntpServer pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:default_prop:s0 tclass=property_service permissive=1'
+[    5.394378] audit: type=1107 audit(5.383:11): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=wifi.supplicant_scan_interval pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:wifi_prop:s0 tclass=property_service permissive=1'
+[    6.759304] watchdogd: watchdogd started (interval 10, margin 20)!
+[   11.749301] init: wait for '/mnt/vendor/spunvm' timed out and took 5004ms
+[   11.749449] init: Command 'wait /mnt/vendor/spunvm' action=post-fs (/vendor/etc/init/init.spdaemon_wait_spunvm.rc:2) took 5005ms and failed: wait_for_file() failed
+[   11.750043] init: starting service 'vendor.spdaemon'...
+[   11.757700] init: ... started service 'vendor.spdaemon' has pid 489
+[   11.757932] init: processing action (late-fs) from (/system/etc/init/hw/init.rc:666)
+[   11.758179] init: starting service 'system_suspend'...
+[   11.761574] init: ... started service 'system_suspend' has pid 490
+[   11.761754] init: starting service 'keystore2'...
+[   11.766519] init: ... started service 'keystore2' has pid 491
+[   11.767275] init: starting service 'vendor.atrace-hal-1-0'...
+[   11.771938] init: ... started service 'vendor.atrace-hal-1-0' has pid 492
+[   16.755073] init: ... started service 'exec 24 (/vendor/bin/modprobe -a -d /vendor/lib/modules/5.4-gki rmnet_core)' has pid 940
+[   16.755104] init: SVC_EXEC service 'exec 24 (/vendor/bin/modprobe -a -d /vendor/lib/modules/5.4-gki rmnet_core)' pid 940 (uid 0 gid 0+0 context u:r:vendor_modprobe:s0) started; waiting...
+[   16.772299] init: Service 'exec 24 (/vendor/bin/modprobe -a -d /vendor/lib/modules/5.4-gki rmnet_core)' (pid 940) exited with status 1 waiting took 0.019000 seconds
+[   16.772329] init: Sending signal 9 to service 'exec 24 (/vendor/bin/modprobe -a -d /vendor/lib/modules/5.4-gki rmnet_core)' (pid 940) process group...
+[   16.772851] init: processing action (boot) from (/vendor/etc/init/port-bridge.rc:6)
+[   16.773795] init: processing action (boot) from (/vendor/etc/init/qmipriod.debug.rc:5)
+[   16.774920] init: processing action (boot) from (/vendor/etc/init/qvrd_vndr.rc:19)
+[   16.775119] init: processing action (boot) from (/vendor/etc/init/shsusrd.rc:6)
+[   16.775965] init: processing action (boot) from (/vendor/etc/init/tb371fc-autoconfig.rc:17)
+[   18.791012] TB371FC_DIAG WDT up=16.49 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.759493] fail=[]
+[   21.869727] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 437 (/system/bin/servicemanager)
+[   22.870475] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 437 (/system/bin/servicemanager)
+[   23.044993] TB371FC_DIAG WDT up=22.50 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.759493] fail=[]
+[   23.113452] init: starting service 'wfdhdcphalservice'...
+[   23.148149] init: ... started service 'wfdhdcphalservice' has pid 1538
+[   23.148455] init: starting service 'vendor.ims_rtp_daemon'...
+[   23.155162] init: ... started service 'vendor.ims_rtp_daemon' has pid 1543
+[   23.182088] init: starting service 'time_daemon'...
+[   23.191684] init: ... started service 'time_daemon' has pid 1544
+[   23.222310] init: Service 'time_daemon' (pid 1544) exited with status 234
+[   23.222359] init: Sending signal 9 to service 'time_daemon' (pid 1544) process group...
+[   26.991515] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   27.330952] TB371FC_DIAG WDT up=26.69 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.759589] fail=[]
+[   27.991661] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   28.118495] init: starting service 'wfdhdcphalservice'...
+[   28.139320] init: ... started service 'wfdhdcphalservice' has pid 2425
+[   28.152488] init: starting service 'vendor.ims_rtp_daemon'...
+[   28.163682] init: ... started service 'vendor.ims_rtp_daemon' has pid 2430
+[   28.189842] init: starting service 'time_daemon'...
+[   28.199740] init: ... started service 'time_daemon' has pid 2442
+[   28.241883] init: Service 'time_daemon' (pid 2442) exited with status 234
+[   28.241944] init: Sending signal 9 to service 'time_daemon' (pid 2442) process group...
+[   31.467281] TB371FC_DIAG WDT up=30.91 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.759589] fail=[]
+[   31.995602] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   32.083012] init: Control message: Could not find 'android.hardware.bluetooth@1.0::IBluetoothHci/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   32.475007] init: Untracked pid 2740 exited with status 0
+[   32.475035] init: Untracked pid 2740 did not have an associated service entry and will not be reaped
+[   32.483969] init: Untracked pid 2746 exited with status 0
+[   32.484006] init: Untracked pid 2746 did not have an associated service entry and will not be reaped
+[   32.996747] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   33.128709] init: starting service 'wfdhdcphalservice'...
+[   33.152459] init: ... started service 'wfdhdcphalservice' has pid 2825
+[   33.157329] init: starting service 'vendor.ims_rtp_daemon'...
+[   35.874553] TB371FC_DIAG WDT up=35.09 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.759589] fail=[]
+[   37.007981] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   38.006376] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   38.029194] init: Control message: Could not find 'android.hardware.bluetooth@1.0::IBluetoothHci/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   38.030156] init: Control message: Could not find 'android.hardware.bluetooth@1.0::IBluetoothHci/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   38.134228] init: starting service 'wfdhdcphalservice'...
+[   38.142672] init: ... started service 'wfdhdcphalservice' has pid 3785
+[   38.161776] init: starting service 'vendor.ims_rtp_daemon'...
+[   38.171800] init: ... started service 'vendor.ims_rtp_daemon' has pid 3792
+[   38.200594] init: starting service 'time_daemon'...
+[   38.206662] init: ... started service 'time_daemon' has pid 3799
+[   41.118104] TB371FC_DIAG WDT up=40.56 watchdog0=active/30/? trace=on pings_ok=[watchdog0@36.759693] fail=[]
+[   42.066913] init: Service 'vendor.camera-provider-2-4' (pid 4352) received signal 13
+[   42.066945] init: Sending signal 9 to service 'vendor.camera-provider-2-4' (pid 4352) process group...
+[   42.067620] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times in 4 minutes
+[   42.069084] init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+[   42.069486] init: starting service 'exec 55 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[   42.091311] init: ... started service 'exec 55 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 4500
+[   42.091384] init: SVC_EXEC service 'exec 55 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 4500 (uid 1000 gid 1000+0 context default) started; waiting...
+[   42.126110] init: Service 'exec 55 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 4500) exited with status 0 waiting took 0.052000 seconds
+[   42.126160] init: Sending signal 9 to service 'exec 55 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 4500) process group...
+[   44.944214] TB371FC_DIAG WDT up=44.43 watchdog0=active/30/? trace=on pings_ok=[watchdog0@36.759693] fail=[]
+[   48.013832] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   48.144704] init: starting service 'wfdhdcphalservice'...
+[   48.167941] init: ... started service 'wfdhdcphalservice' has pid 5069
+[   48.171029] init: starting service 'vendor.ims_rtp_daemon'...
+[   48.179592] init: ... started service 'vendor.ims_rtp_daemon' has pid 5071
+[   48.208514] init: starting service 'time_daemon'...
+[   48.216082] init: ... started service 'time_daemon' has pid 5074
+[   48.244777] init: Service 'time_daemon' (pid 5074) exited with status 234
+[   48.244847] init: Sending signal 9 to service 'time_daemon' (pid 5074) process group...
+[   48.773927] TB371FC_DIAG WDT up=48.26 watchdog0=active/30/? trace=on pings_ok=[watchdog0@46.759793] fail=[]
+[   52.468846] type=1400 audit(1796535281.564:566622): avc:  denied  { search } for  comm="grep" name="tb371fc-watchdog" dev="tracefs" ino=1585 scontext=u:r:shell:s0 tcontext=u:object_r:debugfs_tracing_instances:s0 tclass=dir permissive=1
+[   52.468949] type=1400 audit(1796535281.564:566623): avc:  denied  { open } for  comm="grep" path="/sys/kernel/tracing/instances/tb371fc-watchdog/trace" dev="tracefs" ino=1594 scontext=u:r:shell:s0 tcontext=u:object_r:debugfs_tracing_instances:s0 tclass=file permissive=1
+[   52.469173] type=1400 audit(1796535281.564:566625): avc:  denied  { getattr } for  comm="grep" path="/sys/kernel/tracing/instances/tb371fc-watchdog/trace" dev="tracefs" ino=1594 scontext=u:r:shell:s0 tcontext=u:object_r:debugfs_tracing_instances:s0 tclass=file permissive=1
+[   52.574370] TB371FC_DIAG WDT up=52.08 watchdog0=active/30/? trace=on pings_ok=[watchdog0@46.759793] fail=[]
+[   53.018198] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   53.148846] init: starting service 'wfdhdcphalservice'...
+[   53.180037] init: ... started service 'wfdhdcphalservice' has pid 5573
+[   53.180371] init: starting service 'vendor.ims_rtp_daemon'...
+[   53.186919] init: ... started service 'vendor.ims_rtp_daemon' has pid 5576
+[   53.212892] init: starting service 'time_daemon'...
+[   53.221105] init: ... started service 'time_daemon' has pid 5580
+[   53.249413] init: Service 'time_daemon' (pid 5580) exited with status 234
+[   53.249450] init: Sending signal 9 to service 'time_daemon' (pid 5580) process group...
+[   53.425501] TB371FC_BOOT_MEDIA DEADLINE_RELEASED_HARDWARE_WATCHDOG_ACTIVE
+[   56.352310] TB371FC_DIAG WDT up=55.87 watchdog0=active/30/? trace=on pings_ok=[watchdog0@46.759793] fail=[]
+[   58.021294] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   58.152947] init: starting service 'wfdhdcphalservice'...
+[   58.175855] init: ... started service 'wfdhdcphalservice' has pid 5853
+[   58.184372] init: starting service 'vendor.ims_rtp_daemon'...
+[   58.188672] init: ... started service 'vendor.ims_rtp_daemon' has pid 5854
+[   58.218155] init: starting service 'time_daemon'...
+[   58.222770] init: ... started service 'time_daemon' has pid 5857
+[   58.251036] init: Service 'time_daemon' (pid 5857) exited with status 234
+[   58.251078] init: Sending signal 9 to service 'time_daemon' (pid 5857) process group...
+[   60.586912] TB371FC_DIAG WDT up=60.14 watchdog0=active/30/? trace=on pings_ok=[watchdog0@56.759898] fail=[]
+[   63.024156] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   63.155940] init: starting service 'wfdhdcphalservice'...
+[   63.187853] init: ... started service 'wfdhdcphalservice' has pid 6052
+[   63.188090] init: starting service 'vendor.ims_rtp_daemon'...
+[   63.194242] init: ... started service 'vendor.ims_rtp_daemon' has pid 6053
+[   63.221148] init: starting service 'time_daemon'...
+[   63.228878] init: ... started service 'time_daemon' has pid 6055
+[   63.251194] init: Service 'time_daemon' (pid 6055) exited with status 234
+[   63.251232] init: Sending signal 9 to service 'time_daemon' (pid 6055) process group...
+[   64.395310] TB371FC_DIAG WDT up=63.86 watchdog0=active/30/? trace=on pings_ok=[watchdog0@56.759898] fail=[]
+[   68.027510] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   68.161332] init: starting service 'wfdhdcphalservice'...
+[   68.166565] TB371FC_DIAG WDT up=67.65 watchdog0=active/30/? trace=on pings_ok=[watchdog0@66.759989] fail=[]
+[   68.191932] init: ... started service 'wfdhdcphalservice' has pid 6284
+[   68.192186] init: starting service 'vendor.ims_rtp_daemon'...
+[   68.196854] init: ... started service 'vendor.ims_rtp_daemon' has pid 6288
+[   68.225563] init: starting service 'time_daemon'...
+[   68.230629] init: ... started service 'time_daemon' has pid 6290
+[   68.260809] init: Service 'time_daemon' (pid 6290) exited with status 234
+[   68.260844] init: Sending signal 9 to service 'time_daemon' (pid 6290) process group...
+[   72.171660] TB371FC_DIAG WDT up=71.68 watchdog0=active/30/? trace=on pings_ok=[watchdog0@66.759989] fail=[]
+[   73.166530] init: starting service 'wfdhdcphalservice'...
+[   73.187982] init: ... started service 'wfdhdcphalservice' has pid 6544
+[   73.195512] init: starting service 'vendor.ims_rtp_daemon'...
+[   73.200472] init: ... started service 'vendor.ims_rtp_daemon' has pid 6547
+[   73.229194] init: starting service 'time_daemon'...
+[   73.235348] init: ... started service 'time_daemon' has pid 6551
+[   73.264461] init: Service 'time_daemon' (pid 6551) exited with status 234
+[   73.264500] init: Sending signal 9 to service 'time_daemon' (pid 6551) process group...
+[   73.264978] init: process with updatable components 'time_daemon' exited 4 times in 4 minutes
+[   75.989775] TB371FC_DIAG WDT up=75.56 watchdog0=active/30/? trace=on pings_ok=[watchdog0@66.759989] fail=[]
+[   79.015952] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   79.033795] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   80.016506] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   80.034573] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   80.178810] TB371FC_DIAG WDT up=79.70 watchdog0=active/30/? trace=on pings_ok=[watchdog0@76.760080] fail=[]
+[   81.017191] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   81.035050] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   82.017626] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   82.035387] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   83.018158] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   83.035848] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   83.862722] TB371FC_DIAG WDT up=83.41 watchdog0=active/30/? trace=on pings_ok=[watchdog0@76.760080] fail=[]
+[   84.036504] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   85.019360] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   85.036835] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   86.020068] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   86.037256] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   87.020567] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   87.037771] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   87.453849] TB371FC_DIAG WDT up=87.03 watchdog0=active/30/? trace=on pings_ok=[watchdog0@86.760175] fail=[]
+[   88.021174] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   88.038310] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   89.021704] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   90.022141] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   90.039176] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   90.940331] type=1400 audit(1796535320.036:602709): avc:  denied  { search } for  comm="grep" name="tb371fc-watchdog" dev="tracefs" ino=1585 scontext=u:r:shell:s0 tcontext=u:object_r:debugfs_tracing_instances:s0 tclass=dir permissive=1
+[   91.022700] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   91.039796] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   91.061128] TB371FC_DIAG WDT up=90.59 watchdog0=active/30/? trace=on pings_ok=[watchdog0@86.760175] fail=[]
+[   92.023526] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   92.040428] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   93.024188] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   93.040705] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   94.024806] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   94.041090] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   94.637712] TB371FC_DIAG WDT up=94.24 watchdog0=active/30/? trace=on pings_ok=[watchdog0@86.760175] fail=[]
+[   95.025403] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   95.041722] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   96.026039] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   96.042220] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   97.026619] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   97.042678] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   98.027458] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   98.043184] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   98.525200] TB371FC_DIAG WDT up=98.10 watchdog0=active/30/? trace=on pings_ok=[watchdog0@96.760267] fail=[]
+[   99.028146] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[   99.043867] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  100.028757] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  100.044263] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  101.029327] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  101.044751] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  101.998699] TB371FC_DIAG WDT up=101.57 watchdog0=active/30/? trace=on pings_ok=[watchdog0@96.760267] fail=[]
+[  102.030048] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  102.045444] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  103.030670] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  103.045979] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  104.031372] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  104.046231] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  105.031781] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  105.046707] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  105.527602] TB371FC_DIAG WDT up=105.12 watchdog0=active/30/? trace=on pings_ok=[watchdog0@96.760267] fail=[]
+[  106.032225] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  106.047322] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  107.032837] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  107.047646] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  108.033277] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  108.048047] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  109.033869] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  109.048704] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  110.049006] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  110.208844] init: Untracked pid 7867 received signal 9
+[  110.208882] init: Untracked pid 7867 did not have an associated service entry and will not be reaped
+[  110.221690] TB371FC_DIAG WDT up=108.82 watchdog0=active/30/? trace=on pings_ok=[watchdog0@106.760355] fail=[]
+[  111.034982] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  111.049369] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  111.567977] init: Untracked pid 7897 received signal 9
+[  111.568010] init: Untracked pid 7897 did not have an associated service entry and will not be reaped
+[  112.035504] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  112.049800] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  112.849626] init: Untracked pid 7924 received signal 9
+[  115.051260] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  116.037976] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  116.051803] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  117.038555] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  117.052263] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  117.316021] init: Untracked pid 7974 received signal 9
+[  117.316046] init: Untracked pid 7974 did not have an associated service entry and will not be reaped
+[  118.039223] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  118.052643] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  118.375172] init: Service 'fps_hal.oplus.compat' (pid 1157) exited with status 0 oneshot service took 100.097000 seconds in background
+[  118.607547] TB371FC_DIAG WDT up=116.25 watchdog0=active/30/? trace=on pings_ok=[watchdog0@116.760443] fail=[]
+[  121.041069] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  121.054031] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  121.263913] init: Untracked pid 8060 received signal 9
+[  121.263939] init: Untracked pid 8060 did not have an associated service entry and will not be reaped
+[  122.041609] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  122.054491] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  122.555469] init: Untracked pid 8087 received signal 9
+[  122.555495] init: Untracked pid 8087 did not have an associated service entry and will not be reaped
+[  123.042194] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  123.055002] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  126.043972] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  126.056528] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  127.044677] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  127.057099] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  127.182077] init: Untracked pid 8149 received signal 9
+[  127.182102] init: Untracked pid 8149 did not have an associated service entry and will not be reaped
+[  128.045140] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  128.057578] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  128.449386] init: Untracked pid 8176 received signal 9
+[  128.449413] init: Untracked pid 8176 did not have an associated service entry and will not be reaped
+[  128.462920] TB371FC_DIAG WDT up=126.10 watchdog0=active/30/? trace=on pings_ok=[watchdog0@126.760530] fail=[]
+[  131.047021] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  131.059108] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  131.138749] init: Untracked pid 8235 received signal 9
+[  131.138773] init: Untracked pid 8235 did not have an associated service entry and will not be reaped
+[  132.047665] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  132.059625] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  132.410843] init: Untracked pid 8262 received signal 9
+[  132.410889] init: Untracked pid 8262 did not have an associated service entry and will not be reaped
+[  133.048302] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  133.060058] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  136.061574] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  136.852973] init: Untracked pid 8310 received signal 9
+[  136.853005] init: Untracked pid 8310 did not have an associated service entry and will not be reaped
+[  136.869217] TB371FC_DIAG WDT up=134.52 watchdog0=active/30/? trace=on pings_ok=[watchdog0@126.760530] fail=[]
+[  137.051059] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  137.062217] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  138.051588] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  138.062532] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  138.220259] init: Untracked pid 8342 received signal 9
+[  138.220287] init: Untracked pid 8342 did not have an associated service entry and will not be reaped
+[  139.052040] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  141.063650] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  142.053695] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  142.064069] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  143.054268] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  143.064429] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  144.004108] init: Untracked pid 8417 received signal 9
+[  144.004142] init: Untracked pid 8417 did not have an associated service entry and will not be reaped
+[  144.054828] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  144.064993] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  145.055385] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  145.303112] TB371FC_DIAG WDT up=142.94 watchdog0=active/30/? trace=on pings_ok=[watchdog0@136.760622] fail=[]
+[  146.671052] init: Untracked pid 8476 received signal 9
+[  146.671085] init: Untracked pid 8476 did not have an associated service entry and will not be reaped
+[  147.056642] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  147.066102] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  147.974228] init: Untracked pid 8503 received signal 9
+[  147.974269] init: Untracked pid 8503 did not have an associated service entry and will not be reaped
+[  148.057205] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  148.066671] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  149.057815] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  149.066974] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  152.059754] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  152.068146] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  152.501964] init: Untracked pid 8553 received signal 9
+[  152.501992] init: Untracked pid 8553 did not have an associated service entry and will not be reaped
+[  153.060323] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  153.068585] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  153.792373] init: Untracked pid 8580 received signal 9
+[  153.792400] init: Untracked pid 8580 did not have an associated service entry and will not be reaped
+[  153.815058] TB371FC_DIAG WDT up=151.43 watchdog0=active/30/? trace=on pings_ok=[watchdog0@146.760714] fail=[]
+[  154.060883] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  154.069146] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  157.070290] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  157.769871] init: Untracked pid 8666 received signal 9
+[  157.769898] init: Untracked pid 8666 did not have an associated service entry and will not be reaped
+[  158.063496] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  158.070769] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  159.064154] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  159.071170] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  160.064774] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  160.071531] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  160.986298] init: Untracked pid 8687 received signal 9
+[  162.072420] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  162.265941] init: Untracked pid 8716 received signal 9
+[  162.265972] init: Untracked pid 8716 did not have an associated service entry and will not be reaped
+[  162.282155] TB371FC_DIAG WDT up=159.90 watchdog0=active/30/? trace=on pings_ok=[watchdog0@156.760806] fail=[]
+[  163.066796] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  163.072897] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  163.619614] init: Untracked pid 8746 received signal 9
+[  163.619648] init: Untracked pid 8746 did not have an associated service entry and will not be reaped
+[  164.067439] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  164.073348] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  164.891474] init: Untracked pid 8773 received signal 9
+[  167.602171] init: Untracked pid 8836 received signal 9
+[  167.602201] init: Untracked pid 8836 did not have an associated service entry and will not be reaped
+[  168.070050] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  168.075178] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  168.726731] init: Untracked pid 8848 received signal 9
+[  168.726762] init: Untracked pid 8848 did not have an associated service entry and will not be reaped
+[  169.070596] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  169.075646] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  170.071276] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  170.076067] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  173.073166] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  173.077512] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  173.326497] init: Untracked pid 8903 received signal 9
+[  173.326522] init: Untracked pid 8903 did not have an associated service entry and will not be reaped
+[  173.349797] TB371FC_DIAG WDT up=170.91 watchdog0=active/30/? trace=on pings_ok=[watchdog0@166.760899] fail=[]
+[  174.073595] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  174.077934] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  174.737620] init: Untracked pid 8933 received signal 9
+[  174.737654] init: Untracked pid 8933 did not have an associated service entry and will not be reaped
+[  175.074279] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  175.078488] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 438 (/system/system_ext/bin/hwservicemanager)
+[  176.834772] tb371fc_rear_vaf: Setting 2800000-2800000uV
+[  176.835207] tb371fc-rear-gt9772 20-000c: GT9772 probing original rear bus
+[  176.835378] tb371fc-rear-gt9772 20-000c: GT9772 VAF enable entering

@@ -1,0 +1,24 @@
+44.19 222.08
+3d32c6c1-420b-4542-8885-1c63311289a2
+2
+orange
+Permissive
+overlay_marker=entry-2
+completed=1
+bootanim=stopped
+/dev/block/loop7 /metadata ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/dm-4 /vendor erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+overlay /vendor overlay ro,seclabel,noatime,lowerdir=/postinstall:/vendor,redirect_dir=nofollow,userxattr 0 0
+/dev/block/dm-49 /data f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,nogc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,barrier,extent_cache,mode=adaptive,active_logs=6,alloc_mode=reuse,checkpoint_merge,fsync_mode=posix,memory=normal,errors=continue,lookup_mode=perf 0 0
+1322
+      topResumedActivity=ActivityRecord{208168136 u0 org.lineageos.setupwizard/.BluetoothSetupActivity t6}
+  ResumedActivity: ActivityRecord{208168136 u0 org.lineageos.setupwizard/.BluetoothSetupActivity t6}
+total 0
+crw-rw-rw- 1 root graphics 226,   0 1970-01-01 00:00 card0
+crw-rw-rw- 1 root graphics 226, 128 1970-01-01 00:00 renderD128
+connected
+2944x1840
+2944x1840
+running
+
+Failed to write while dumping service activity: Broken pipe

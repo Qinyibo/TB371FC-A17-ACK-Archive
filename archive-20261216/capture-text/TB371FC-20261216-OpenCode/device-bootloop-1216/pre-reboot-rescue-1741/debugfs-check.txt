@@ -1,0 +1,63 @@
+﻿debugfs on /sys/kernel/debug type debugfs (rw,seclabel,relatime)
+tracefs on /sys/kernel/debug/tracing type tracefs (rw,seclabel,relatime)
+status
+
+=====[ partition info(dm-46). #0, RW, CP: Error]=====
+[SB: 1] [CP: 2] [SIT: 4] [NAT: 116] [SSA: 105] [MAIN: 53258(OverProv:240 Resv:234)]
+
+Current Time Sec: 10351 / Mounted Time Sec: 5
+
+Policy:
+  - IPU: [ FSYNC ]
+
+Utilization: 16% (4418812 valid blocks, 22809793 discard blocks)
+  - Node: 44097 (Inode: 40135, Other: 3962)
+  - Data: 4374715
+  - Inline_xattr Inode: 5123
+  - Inline_data Inode: 8
+  - Inline_dentry Inode: 1988
+  - Compressed Inode: 0, Blocks: 0
+  - Swapfile Inode: 0
+  - Donate Inode: 0
+  - Orphan/Append/Update Inode: 2, 0, 0
+
+Main area: 53258 segs, 53258 secs 53258 zones
+    TYPE           blkoff    segno    secno   zoneno  dirty_seg   full_seg  valid_blk
+  - COLD   data:      157    50319    50319    50319        248       5958    3165597
+  - WARM   data:      112    15466    15466    15466        131       2102    1126445
+  - HOT    data:      359       46       46       46         42        133      79738
+  - Dir   dnode:      369       44       44       44         23          0       8675
+  - File  dnode:      132       16       16       16        102          3      35323
+  - Indir nodes:      461     4452     4452     4452          1          0         99
+  - Pinned file:        0       -1       -1       -1
+  - ATGC   data:        0       -1       -1       -1
+
+  - Valid: 8202
+  - Dirty: 541
+  - Prefree: 0
+  - Free: 44515 (44515)
+
+CP calls: 474 (BG: 484)
+CP count: 115
+  - cp blocks : 564
+  - sit blocks : 388
+  - nat blocks : 962
+  - ssa blocks : 45
+CP merge:
+  - Queued :    0
+  - Issued :  474
+  - Total :  474
+  - Cur time :    0(ms)
+  - Peak time :   15(ms)
+GC calls: 99 (gc_thread: 99)
+  - data segments : 59 (BG: 59)
+  - node segments : 22 (BG: 22)
+  - Reclaimed segs :
+    - Normal : 81
+    - Idle CB : 0
+    - Idle Greedy : 0
+    - Idle AT : 0
+    - Urgent High : 0
+    - Urgent Mid : 0
+    - Urgent Low : 0
+Try to move 17738 blocks (BG: 17738)

@@ -1,0 +1,19 @@
+[    0.000000] Kernel command line: rdinit=/init log_buf_len=4M clk_ignore_unused panic=20 console=ttyGS0 lsm=landlock,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive loglevel=8 androidboot.boot_devices=soc@0/1d84000.ufshc androidboot.verifiedbootstate=orange androidboot.tb371fc_usb_adb=1 firmware_class.path=/vendor/firmware androidboot.init_fatal_panic=true printk.devkmsg=on androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=TB371FC-UNIT-A androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 \
+[    0.000000] Kernel command line: androidboot.pcbaidinfo=Prc androidboot.pcbaverinfo=SOVP androidboot.hwboardid=SOVP_Prc androidboot.secureboot=1
+[    0.596089] qcom_wdt 17c10000.watchdog: TB371FC_WDT_PROBE irq=134 request_nmi_rc=-22 fallback=IRQ pretimeout=8
+[    0.607951] watchdog: NMI not fully supported
+[    0.607955] watchdog: Hard watchdog permanently disabled
+[    6.580145] init: Parsing file /system/etc/init/update_verifier.rc...
+[    6.582403] init: Parsing file /vendor/etc/init/bootctrl.rc...
+[   32.459249] init: [libfs_mgr] Skipping '/dev/block/bootdevice/by-name/persist' during mount_all
+[   52.500213] init: [libfs_mgr] Skipping '/dev/block/bootdevice/by-name/modem_a' during mount_all
+[   72.541915] init: [libfs_mgr] Skipping '/dev/block/bootdevice/by-name/dsp_a' during mount_all
+[   92.588886] init: [libfs_mgr] Skipping '/dev/block/bootdevice/by-name/bluetooth_a' during mount_all
+[   92.977702] type=1400 audit(92.967:114): avc:  denied  { unlink } for  comm="init" name="bootdevice" dev="tmpfs" ino=1763 scontext=u:r:vendor_init:s0 tcontext=u:object_r:block_device:s0 tclass=lnk_file permissive=1
+[   93.034954] init: starting service 'vendor.boot-tb371fc'...
+[   93.039629] init: ... started service 'vendor.boot-tb371fc' has pid 1017
+[   93.077784] servicemanager: Caller(pid=1017,uid=0,sid=u:r:hal_bootctl_default:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
+[   93.109149] servicemanager: Caller(pid=987,uid=0,sid=u:r:vold:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
+[   93.438078] selinux: SELinux: Skipping restorecon on directory(/data/system/shutdown-checkpoints)
+[   93.606645] libbinder.AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
+[   96.388659] servicemanager: Caller(pid=1480,uid=0,sid=u:r:update_engine:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.

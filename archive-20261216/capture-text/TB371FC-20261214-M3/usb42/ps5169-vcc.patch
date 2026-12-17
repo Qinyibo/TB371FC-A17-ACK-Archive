@@ -1,0 +1,139 @@
+Subject: [PATCH] usb: typec: ps5169: manage VCC only when supplied by firmware
+
+The TB371FC DT has no software-controlled VCC supply for the redriver.
+Avoid requesting a dummy regulator when there is no vcc-supply property.
+A described supply must resolve and enable before accessing the chip.
+Use the managed optional lookup so a missing provider cannot silently
+become a dummy. Preserve the chip ID check and all probe errors.
+
+---
+diff --git a/drivers/usb/typec/mux/ps5169.c b/drivers/usb/typec/mux/ps5169.c
+--- a/drivers/usb/typec/mux/ps5169.c
++++ b/drivers/usb/typec/mux/ps5169.c
+@@ -175,7 +175,6 @@
+ };
+ 
+ struct redriver {
+-	struct regulator *vcc;
+ 	struct gpio_desc *reset_gpio;
+ 
+ 	struct regmap *regmap;
+@@ -439,10 +438,6 @@
+ 
+ 	mutex_init(&ps5169->lock);
+ 
+-	ps5169->vcc = devm_regulator_get(dev, "vcc");
+-	if (IS_ERR(ps5169->vcc))
+-		return dev_err_probe(dev, PTR_ERR(ps5169->vcc), "Failed to get vcc-supply\n");
+-
+ 	ps5169->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
+ 	if (IS_ERR(ps5169->reset_gpio))
+ 		return dev_err_probe(dev, PTR_ERR(ps5169->reset_gpio),
+@@ -463,10 +458,13 @@
+ 		goto switch_put;
+ 	}
+ 
+-	ret = regulator_enable(ps5169->vcc);
+-	if (ret) {
+-		dev_err(dev, "Failed to enable vcc-supply\n");
+-		goto mux_put;
++	/* Request VCC only when firmware describes a managed supply. */
++	if (device_property_present(dev, "vcc-supply")) {
++		ret = devm_regulator_get_enable_optional(dev, "vcc");
++		if (ret) {
++			dev_err_probe(dev, ret, "Failed to enable vcc-supply\n");
++			goto mux_put;
++		}
+ 	}
+ 
+ 	/* Reset the retimer if reset-gpios is provided */
+@@ -480,14 +478,14 @@
+ 	ret = regmap_raw_read(ps5169->regmap, PS5169_CHIP_ID_REG, &chip_id, sizeof(chip_id));
+ 	if (ret) {
+ 		dev_err(dev, "Failed to read chip ID\n");
+-		goto vcc_disable;
++		goto mux_put;
+ 	}
+ 
+ 	/* Compare chip IDs */
+ 	if (chip_id != PS5169_CHIP_ID_VAL) {
+ 		dev_err(dev, "Unexpected chip ID 0x%04x\n", chip_id);
+ 		ret = -EINVAL;
+-		goto vcc_disable;
++		goto mux_put;
+ 	}
+ 
+ 	/* Read chip revision */
+@@ -495,24 +493,24 @@
+ 			      sizeof(chip_revision));
+ 	if (ret) {
+ 		dev_err(dev, "Failed to read chip revision\n");
+-		goto vcc_disable;
++		goto mux_put;
+ 	}
+ 	dev_info(dev, "Found PS5169 with chip revision 0x%04x\n", chip_revision);
+ 
+ 	/* DP equalization */
+ 	ret = ps5169_eq_from_dt(dev, &ps5169_dp_eq_data, &(ps5169->dp_eq_level));
+ 	if (ret)
+-		goto vcc_disable;
++		goto mux_put;
+ 
+ 	/* USB RX equalization */
+ 	ret = ps5169_eq_from_dt(dev, &ps5169_usb_rx_eq_data, &(ps5169->usb_rx_eq_level));
+ 	if (ret)
+-		goto vcc_disable;
++		goto mux_put;
+ 
+ 	/* USB TX equalization */
+ 	ret = ps5169_eq_from_dt(dev, &ps5169_usb_tx_eq_data, &(ps5169->usb_tx_eq_level));
+ 	if (ret)
+-		goto vcc_disable;
++		goto mux_put;
+ 
+ 	/* Read properties from DT */
+ 	ps5169->tune_lfps = device_property_read_bool(dev, "parade,fine-tune-lfps-swing");
+@@ -524,13 +522,13 @@
+ 	ret = ps5169_init(ps5169);
+ 	if (ret) {
+ 		dev_err_probe(dev, ret, "Failed to program equalization and gain\n");
+-		goto vcc_disable;
++		goto mux_put;
+ 	}
+ 
+ 	ret = drm_aux_bridge_register(dev);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to register aux_bridge\n");
+-		goto vcc_disable;
++		goto mux_put;
+ 	}
+ 
+ 	ps5169->mode = TYPEC_STATE_SAFE;
+@@ -544,7 +542,7 @@
+ 	ps5169->sw = typec_switch_register(dev, &switch_desc);
+ 	if (IS_ERR(ps5169->sw)) {
+ 		ret = dev_err_probe(dev, PTR_ERR(ps5169->sw), "Failed to register switch\n");
+-		goto vcc_disable;
++		goto mux_put;
+ 	}
+ 
+ 	/* retimer-switch */
+@@ -565,9 +563,6 @@
+ switch_unregister:
+ 	typec_switch_unregister(ps5169->sw);
+ 
+-vcc_disable:
+-	regulator_disable(ps5169->vcc);
+-
+ mux_put:
+ 	typec_mux_put(ps5169->typec_mux);
+ switch_put:
+@@ -583,8 +578,6 @@
+ 	typec_retimer_unregister(ps5169->retimer);
+ 	typec_switch_unregister(ps5169->sw);
+ 
+-	regulator_disable(ps5169->vcc);
+-
+ 	typec_mux_put(ps5169->typec_mux);
+ 	typec_switch_put(ps5169->typec_switch);
+ }

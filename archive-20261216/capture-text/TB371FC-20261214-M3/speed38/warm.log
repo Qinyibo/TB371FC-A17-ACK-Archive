@@ -1,0 +1,29 @@
+Mon Dec 14 05:49:14 CST 2026
+Ninja elapsed 5.725 seconds
+ninja: canonicalize str                    	2195975	0.2     	343.8
+ninja: canonicalize path                   	2195975	0.1     	182.4
+ninja: .ninja load : link edge outputs     	1     	105279.0	105.3
+ninja: .ninja load : link edge inputs      	1     	347956.0	348.0
+ninja: .ninja load : default targets       	1     	9.0     	0.0
+ninja: .ninja load : build edge table      	1     	53024.0 	53.0
+ninja: .ninja load : unload files          	1     	154785.0	154.8
+ninja: .ninja_log load                     	1     	7151.0  	7.2
+ninja: ConcurrentHashMap rehash            	1     	250.0   	0.2
+ninja: .ninja_deps load                    	1     	19238.0 	19.2
+ninja: dep scan                            	1     	269842.0	269.8
+ninja: dep scan : collect nodes+edges      	1     	16813.0 	16.8
+ninja: dep scan : pre-stat nodes           	1     	65735.0 	65.7
+ninja: eval command                        	46971 	3.1     	144.0
+ninja: node stat                           	128984	1.8     	233.5
+ninja: hash command                        	46971 	0.8     	36.7
+ninja: node lstat                          	56298 	9.9     	556.0
+ninja: dep scan : precompute edge info     	1     	676.0   	0.7
+ninja: dep scan : main pass                	1     	184103.0	184.1
+ninja: dep scan : clear pre-stat           	1     	1132.0  	1.1
+ninja: StartEdge                           	11    	0.4     	0.0
+ninja: FinishCommand                       	1     	18.0    	0.0
+ninja: 
+ninja: path->node hash load 0.42 (5791863 entries / 13900473 buckets), 4466929 edges
+ninja: 2 maj faults, 3505367 min faults, 26230 MiB maxrss, 12718 MiB rss
+Mon Dec 14 05:49:20 CST 2026
+Done verification

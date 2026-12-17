@@ -1,0 +1,271 @@
+972.97 7439.72
+[    0.000000] OF: reserved mem: 0x000000009e400000..0x000000009e4fffff (1024 KiB) map non-reusable ramoops@9e400000
+[    0.103666] printk: legacy console [ramoops-1] enabled
+[    0.104050] pstore: Registered ramoops as persistent store backend
+[    0.104055] ramoops: using 0x100000@0x9e400000, ecc: 0
+[    0.121560] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    0.122413] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    0.123420] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    0.123458] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.123499] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.123542] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.143840] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    0.149503] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    0.151568] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+[    0.151614] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.151687] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.151737] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000
+[    0.156953] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.754644] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+[    0.861992] qcom_wdt 17c10000.watchdog: TB371FC_WDT_PROBE irq=134 request_nmi_rc=-22 fallback=IRQ pretimeout=8
+[    0.881457] watchdog: NMI not fully supported
+[    0.881465] watchdog: Hard watchdog permanently disabled
+[    0.884590] WARNING: CPU: 4 PID: 1 at fs/debugfs/file.c:1078 debugfs_create_str+0x58/0x60
+[    0.884650] pc : debugfs_create_str+0x58/0x60
+[    0.884660] lr : debugfs_create_str+0x58/0x60
+[    0.884793] Call trace:
+[    0.884798] debugfs_create_str+0x58/0x60 (P)
+[    0.884808] icc_debugfs_client_init+0xa4/0x1b8
+[    0.884823] icc_init+0xa0/0xb4
+[    0.884835] do_one_initcall+0xc4/0x2c4
+[    0.884846] do_initcall_level+0x94/0x124
+[    0.884860] do_initcalls+0x54/0x94
+[    0.884873] do_basic_setup+0x1c/0x28
+[    0.884885] kernel_init_freeable+0xd8/0x178
+[    0.884898] kernel_init+0x20/0x12c
+[    0.884911] ret_from_fork+0x10/0x20
+[    0.884958] WARNING: CPU: 4 PID: 1 at fs/debugfs/file.c:1078 debugfs_create_str+0x58/0x60
+[    0.885007] pc : debugfs_create_str+0x58/0x60
+[    0.885015] lr : debugfs_create_str+0x58/0x60
+[    0.885137] Call trace:
+[    0.885141] debugfs_create_str+0x58/0x60 (P)
+[    0.885150] icc_debugfs_client_init+0xc0/0x1b8
+[    0.885162] icc_init+0xa0/0xb4
+[    0.885170] do_one_initcall+0xc4/0x2c4
+[    0.885179] do_initcall_level+0x94/0x124
+[    0.885192] do_initcalls+0x54/0x94
+[    0.885204] do_basic_setup+0x1c/0x28
+[    0.885216] kernel_init_freeable+0xd8/0x178
+[    0.885228] kernel_init+0x20/0x12c
+[    0.885238] ret_from_fork+0x10/0x20
+[    1.044495] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    1.046683] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/displayport-controller@ae90000
+[    1.046805] /soc@0/display-subsystem@ae00000/displayport-controller@ae90000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    1.054868] msm_dsi ae96000.dsi: [drm:dsi_dev_probe] *ERROR* dsi_get_phy: phy driver is not ready
+[    3.441556] init: Loading module /lib/modules/phy-qcom-qmp-combo.ko with args ''
+[    3.446557] init: Loaded kernel module /lib/modules/phy-qcom-qmp-combo.ko
+[    3.446871] init: Loading module /lib/modules/ps5169.ko with args ''
+[    3.448126] ps5169 9-0028: supply vcc not found, using dummy regulator
+[    3.449731] ps5169 9-0028: Found PS5169 with chip revision 0x000a
+[    3.449751] ps5169 9-0028: Missing parade,dp-eq-db property
+[    3.449767] ps5169 9-0028: Missing parade,usb-rx-eq-db property
+[    3.449782] ps5169 9-0028: Missing parade,usb-tx-eq-db property
+[    3.450987] init: Loaded kernel module /lib/modules/ps5169.ko
+[    3.451369] init: Loading module /lib/modules/fsa4480.ko with args ''
+[    3.454587] init: Loaded kernel module /lib/modules/fsa4480.ko
+[    3.454967] init: Loading module /lib/modules/typec_displayport.ko with args ''
+[    3.456211] init: Loaded kernel module /lib/modules/typec_displayport.ko
+[    3.468119] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/spmi@c440000/pmic@4/compatible
+[    3.468146] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/spmi@c440000/pmic@4/reg
+[    3.514218] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=500mA
+[    3.514435] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[    3.520390] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=500mA
+[    3.520655] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[    3.554288] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[    3.554308] msm_dpu ae01000.display-controller: bound ae96000.dsi (ops dsi_ops)
+[    3.555804] msm_dpu ae01000.display-controller: bound ae90000.displayport-controller (ops msm_dp_display_comp_ops)
+[    3.580427] msm_dpu ae01000.display-controller: bound 3d00000.gpu (ops a3xx_ops)
+[    3.585600] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a650_sqe.fw from new location
+[    3.585688] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a650_gmu.bin from new location
+[    4.003256] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[    4.353319] init: /system/bin/secilc: WARNING: linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+[    5.019788] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[    5.335285] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[    5.986103] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[    6.021787] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 APSD result=0x01 floor=500mA
+[    6.021859] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[    6.301834] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[    6.939224] WARNING: Unprivileged eBPF is enabled, data leaks possible via Spectre v2 BHB attacks!
+[    6.953642] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[    7.454993] healthd: Discovered new charger device pm8150b-usb-observed
+[  607.701081] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=0mA
+[  607.701231] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[  611.868318] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=1500mA target=1500mA cfg=1500mA aicl=0mA
+[  611.945970] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=500mA
+[  612.251566] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=1580mA target=1580mA cfg=1550mA aicl=500mA
+[  612.661725] dwc3 a600000.usb: request 00000000e29b3512 was not queued to ep0out
+[  612.695173] qcom-qmp-combo-phy 88e8000.phy: phy initialization timed-out
+[  612.774609] xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+[  612.774623] xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 1
+[  612.774772] xhci-hcd xhci-hcd.2.auto: hcc params 0x0230ffe5 hci version 0x110 quirks 0x0000808000000010
+[  612.774785] xhci-hcd xhci-hcd.2.auto: irq 250, io mem 0x0a600000
+[  612.774883] xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+[  612.774886] xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 2
+[  612.774890] xhci-hcd xhci-hcd.2.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[  614.917805] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 APSD result=0x10 floor=1600mA
+[  614.917894] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=1580mA target=1580mA cfg=1550mA aicl=1550mA
+[  735.066674] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=0mA
+[  735.066844] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[  735.071743] xhci-hcd xhci-hcd.2.auto: remove, state 4
+[  735.071751] usb usb2: USB disconnect, device number 1
+[  735.072352] WARNING: CPU: 7 PID: 192 at drivers/clk/clk.c:1191 clk_core_disable+0x90/0x1a8
+[  735.072361] Modules linked in: qcom_camss videobuf2_dma_sg tb371fc_gt9772(O) hi1339_raw(O) s5k4h7(O) i2c_qcom_cci camcc_sm8250 tb371fc_ctn730(O) tb371fc_smb1396_pps(O) tb371fc_firstcard_listen(O) snd_soc_tfa98xx(O) qc
+[  735.072469] pc : clk_core_disable+0x90/0x1a8
+[  735.072472] lr : clk_core_disable+0x90/0x1a8
+[  735.072515] Call trace:
+[  735.072516] clk_core_disable+0x90/0x1a8 (P)
+[  735.072520] clk_disable+0x30/0x94
+[  735.072523] qmp_combo_typec_mux_set+0xcc/0x2a8 [phy_qcom_qmp_combo]
+[  735.072531] typec_mux_set+0x5c/0x84 [typec]
+[  735.072549] ps5169_retimer_set+0xd8/0x10c [ps5169]
+[  735.072552] typec_retimer_set+0x2c/0x38 [typec]
+[  735.072566] typec_set_mode+0x4c/0x88 [typec]
+[  735.072579] tcpm_reset_port+0x258/0x2dc [tcpm]
+[  735.072584] tcpm_snk_detach+0x68/0xa0 [tcpm]
+[  735.072588] run_state_machine+0xe34/0x1eb0 [tcpm]
+[  735.072593] tcpm_state_machine_work+0x80/0xc8 [tcpm]
+[  735.072596] kthread_worker_fn+0xe4/0x23c
+[  735.072601] kthread+0x1b4/0x214
+[  735.072603] ret_from_fork+0x10/0x20
+[  735.072635] WARNING: CPU: 7 PID: 192 at drivers/clk/clk.c:1051 clk_core_unprepare+0xc0/0x1d8
+[  735.072639] Modules linked in: qcom_camss videobuf2_dma_sg tb371fc_gt9772(O) hi1339_raw(O) s5k4h7(O) i2c_qcom_cci camcc_sm8250 tb371fc_ctn730(O) tb371fc_smb1396_pps(O) tb371fc_firstcard_listen(O) snd_soc_tfa98xx(O) qc
+[  735.072702] pc : clk_core_unprepare+0xc0/0x1d8
+[  735.072705] lr : clk_core_unprepare+0xc0/0x1d8
+[  735.072737] Call trace:
+[  735.072738] clk_core_unprepare+0xc0/0x1d8 (P)
+[  735.072741] clk_core_unprepare_lock+0x74/0xf0
+[  735.072744] clk_unprepare+0x20/0x2c
+[  735.072747] qmp_combo_typec_mux_set+0xd4/0x2a8 [phy_qcom_qmp_combo]
+[  735.072752] typec_mux_set+0x5c/0x84 [typec]
+[  735.072765] ps5169_retimer_set+0xd8/0x10c [ps5169]
+[  735.072768] typec_retimer_set+0x2c/0x38 [typec]
+[  735.072780] typec_set_mode+0x4c/0x88 [typec]
+[  735.072793] tcpm_reset_port+0x258/0x2dc [tcpm]
+[  735.072797] tcpm_snk_detach+0x68/0xa0 [tcpm]
+[  735.072801] run_state_machine+0xe34/0x1eb0 [tcpm]
+[  735.072805] tcpm_state_machine_work+0x80/0xc8 [tcpm]
+[  735.072809] kthread_worker_fn+0xe4/0x23c
+[  735.072812] kthread+0x1b4/0x214
+[  735.072814] ret_from_fork+0x10/0x20
+[  735.073857] xhci-hcd xhci-hcd.2.auto: USB bus 2 deregistered
+[  735.073896] xhci-hcd xhci-hcd.2.auto: remove, state 1
+[  735.073914] usb usb1: USB disconnect, device number 1
+[  735.088256] xhci-hcd xhci-hcd.2.auto: USB bus 1 deregistered
+[  745.035068] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[  745.350543] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[  746.001400] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[  746.317037] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[  746.968763] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[  747.077825] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 APSD result=0x10 floor=1600mA
+[  747.077916] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=1600mA cfg=1600mA aicl=500mA
+[  821.329643] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=0mA
+[  821.329868] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[  825.109406] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=1500mA target=1500mA cfg=1500mA aicl=0mA
+[  825.197725] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=500mA
+[  825.502342] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=1580mA target=1580mA cfg=1550mA aicl=500mA
+[  825.913279] dwc3 a600000.usb: request 000000008db8d616 was not queued to ep0out
+[  825.924511] qcom-qmp-combo-phy 88e8000.phy: phy initialization timed-out
+[  825.942631] WARNING: CPU: 7 PID: 2928 at drivers/clk/clk.c:1191 clk_core_disable+0x90/0x1a8
+[  825.942641] Modules linked in: qcom_camss videobuf2_dma_sg tb371fc_gt9772(O) hi1339_raw(O) s5k4h7(O) i2c_qcom_cci camcc_sm8250 tb371fc_ctn730(O) tb371fc_smb1396_pps(O) tb371fc_firstcard_listen(O) snd_soc_tfa98xx(O) qc
+[  825.942749] Workqueue: events dp_altmode_work [typec_displayport]
+[  825.942759] pc : clk_core_disable+0x90/0x1a8
+[  825.942763] lr : clk_core_disable+0x90/0x1a8
+[  825.942799] Call trace:
+[  825.942801] clk_core_disable+0x90/0x1a8 (P)
+[  825.942805] clk_disable+0x30/0x94
+[  825.942808] qmp_combo_typec_mux_set+0xcc/0x2a8 [phy_qcom_qmp_combo]
+[  825.942815] typec_mux_set+0x5c/0x84 [typec]
+[  825.942833] ps5169_retimer_set+0xd8/0x10c [ps5169]
+[  825.942836] typec_retimer_set+0x2c/0x38 [typec]
+[  825.942851] typec_altmode_enter+0xd8/0x118 [typec]
+[  825.942865] dp_altmode_work+0x168/0x264 [typec_displayport]
+[  825.942868] process_scheduled_works+0x188/0x3e0
+[  825.942873] worker_thread+0x270/0x3e8
+[  825.942876] kthread+0x1b4/0x214
+[  825.942879] ret_from_fork+0x10/0x20
+[  825.943019] WARNING: CPU: 7 PID: 2928 at drivers/clk/clk.c:1051 clk_core_unprepare+0xc0/0x1d8
+[  825.943025] Modules linked in: qcom_camss videobuf2_dma_sg tb371fc_gt9772(O) hi1339_raw(O) s5k4h7(O) i2c_qcom_cci camcc_sm8250 tb371fc_ctn730(O) tb371fc_smb1396_pps(O) tb371fc_firstcard_listen(O) snd_soc_tfa98xx(O) qc
+[  825.943103] Workqueue: events dp_altmode_work [typec_displayport]
+[  825.943109] pc : clk_core_unprepare+0xc0/0x1d8
+[  825.943112] lr : clk_core_unprepare+0xc0/0x1d8
+[  825.943145] Call trace:
+[  825.943146] clk_core_unprepare+0xc0/0x1d8 (P)
+[  825.943150] clk_core_unprepare_lock+0x74/0xf0
+[  825.943153] clk_unprepare+0x20/0x2c
+[  825.943155] qmp_combo_typec_mux_set+0xd4/0x2a8 [phy_qcom_qmp_combo]
+[  825.943160] typec_mux_set+0x5c/0x84 [typec]
+[  825.943174] ps5169_retimer_set+0xd8/0x10c [ps5169]
+[  825.943177] typec_retimer_set+0x2c/0x38 [typec]
+[  825.943191] typec_altmode_enter+0xd8/0x118 [typec]
+[  825.943205] dp_altmode_work+0x168/0x264 [typec_displayport]
+[  825.943208] process_scheduled_works+0x188/0x3e0
+[  825.943211] worker_thread+0x270/0x3e8
+[  825.943214] kthread+0x1b4/0x214
+[  825.943216] ret_from_fork+0x10/0x20
+[  825.953607] qcom-qmp-combo-phy 88e8000.phy: phy initialization timed-out
+[  826.018553] xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+[  826.018576] xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 1
+[  826.018751] xhci-hcd xhci-hcd.2.auto: hcc params 0x0230ffe5 hci version 0x110 quirks 0x0000808000000010
+[  826.018775] xhci-hcd xhci-hcd.2.auto: irq 250, io mem 0x0a600000
+[  826.019047] xhci-hcd xhci-hcd.2.auto: xHCI Host Controller
+[  826.019053] xhci-hcd xhci-hcd.2.auto: new USB bus registered, assigned bus number 2
+[  826.019057] xhci-hcd xhci-hcd.2.auto: Host supports USB 3.1 Enhanced SuperSpeed
+[  828.165851] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 APSD result=0x10 floor=1600mA
+[  828.165938] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=1580mA target=1580mA cfg=1550mA aicl=1550mA
+[  989.699118] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=0mA
+[  989.699286] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[  989.704019] xhci-hcd xhci-hcd.2.auto: remove, state 4
+[  989.704056] usb usb2: USB disconnect, device number 1
+[  989.706108] xhci-hcd xhci-hcd.2.auto: USB bus 2 deregistered
+[  989.706122] xhci-hcd xhci-hcd.2.auto: remove, state 1
+[  989.706126] usb usb1: USB disconnect, device number 1
+[  989.735055] xhci-hcd xhci-hcd.2.auto: USB bus 1 deregistered
+[  989.958379] dwc3 a600000.usb: failed to enable ep0out
+[  995.322880] WARNING: CPU: 7 PID: 192 at drivers/clk/clk.c:1191 clk_core_disable+0x90/0x1a8
+[  995.322890] Modules linked in: qcom_camss videobuf2_dma_sg tb371fc_gt9772(O) hi1339_raw(O) s5k4h7(O) i2c_qcom_cci camcc_sm8250 tb371fc_ctn730(O) tb371fc_smb1396_pps(O) tb371fc_firstcard_listen(O) snd_soc_tfa98xx(O) qc
+[  995.322998] pc : clk_core_disable+0x90/0x1a8
+[  995.323001] lr : clk_core_disable+0x90/0x1a8
+[  995.323033] Call trace:
+[  995.323034] clk_core_disable+0x90/0x1a8 (P)
+[  995.323038] clk_disable+0x30/0x94
+[  995.323040] qmp_combo_typec_mux_set+0xcc/0x2a8 [phy_qcom_qmp_combo]
+[  995.323049] typec_mux_set+0x5c/0x84 [typec]
+[  995.323065] ps5169_retimer_set+0xd8/0x10c [ps5169]
+[  995.323068] typec_retimer_set+0x2c/0x38 [typec]
+[  995.323081] typec_set_mode+0x4c/0x88 [typec]
+[  995.323094] tcpm_set_roles+0xd4/0x148 [tcpm]
+[  995.323100] tcpm_snk_attach+0xc4/0xf4 [tcpm]
+[  995.323104] run_state_machine+0x6c4/0x1eb0 [tcpm]
+[  995.323108] tcpm_state_machine_work+0x80/0xc8 [tcpm]
+[  995.323111] kthread_worker_fn+0xe4/0x23c
+[  995.323115] kthread+0x1b4/0x214
+[  995.323117] ret_from_fork+0x10/0x20
+[  995.323136] WARNING: CPU: 7 PID: 192 at drivers/clk/clk.c:1051 clk_core_unprepare+0xc0/0x1d8
+[  995.323140] Modules linked in: qcom_camss videobuf2_dma_sg tb371fc_gt9772(O) hi1339_raw(O) s5k4h7(O) i2c_qcom_cci camcc_sm8250 tb371fc_ctn730(O) tb371fc_smb1396_pps(O) tb371fc_firstcard_listen(O) snd_soc_tfa98xx(O) qc
+[  995.323199] pc : clk_core_unprepare+0xc0/0x1d8
+[  995.323202] lr : clk_core_unprepare+0xc0/0x1d8
+[  995.323231] Call trace:
+[  995.323233] clk_core_unprepare+0xc0/0x1d8 (P)
+[  995.323236] clk_core_unprepare_lock+0x74/0xf0
+[  995.323238] clk_unprepare+0x20/0x2c
+[  995.323241] qmp_combo_typec_mux_set+0xd4/0x2a8 [phy_qcom_qmp_combo]
+[  995.323245] typec_mux_set+0x5c/0x84 [typec]
+[  995.323257] ps5169_retimer_set+0xd8/0x10c [ps5169]
+[  995.323260] typec_retimer_set+0x2c/0x38 [typec]
+[  995.323272] typec_set_mode+0x4c/0x88 [typec]
+[  995.323285] tcpm_set_roles+0xd4/0x148 [tcpm]
+[  995.323289] tcpm_snk_attach+0xc4/0xf4 [tcpm]
+[  995.323293] run_state_machine+0x6c4/0x1eb0 [tcpm]
+[  995.323297] tcpm_state_machine_work+0x80/0xc8 [tcpm]
+[  995.323300] kthread_worker_fn+0xe4/0x23c
+[  995.323303] kthread+0x1b4/0x214
+[  995.323305] ret_from_fork+0x10/0x20
+[  995.326087] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[  995.641595] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[  996.292637] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[  996.361754] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 APSD result=0x01 floor=500mA
+[  996.361811] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[  996.608353] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[  997.259267] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[ 1067.341982] dwc3 a600000.usb: request 0000000015ab3d3f was not queued to ep0out
+[ 1067.407160] dwc3 a600000.usb: request 000000008d0a940f was not queued to ep0out

@@ -1,0 +1,10 @@
+{
+  "rev": 58,
+  "time": "2026-12-16T15:34:31+08:00",
+  "id": "03",
+  "action": "note",
+  "status": "active",
+  "result": "离线根因核对完成：现场 failed to enable ep0out 发生在 __dwc3_gadget_start 首次 ep0out __dwc3_gadget_ep_enable(INIT)；无 config/无资源/软复位失败日志，符合 SETEPCONFIG/SETTRANSFRESOURCE DEPCMD 超时(-110)，旧日志缺 ret 与子步骤不可再细分；后续 SETUP 超时/ep0 transfer -110/not queued 可由旧 soft_connect 忽略 start 失败继续 run_stop 解释（旧补丁已修）",
+  "next": "新隔离诊断补丁 dwc3-ep0-diagnostic.patch 已 Werror 编译通过：保留 soft_connect 修复并补全 set_ep_config/set_xfer_resource/start 失败返回码日志；待下次现场或专项授权后使用",
+  "git": null
+}

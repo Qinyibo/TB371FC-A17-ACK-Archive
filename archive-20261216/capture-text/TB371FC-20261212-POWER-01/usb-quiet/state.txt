@@ -1,0 +1,49 @@
+stopped
+stopped
+running
+DEVTYPE=power_supply
+OF_NAME=fuel-gauge
+OF_FULLNAME=/soc@0/geniqup@9c0000/i2c@98c000/fuel-gauge@55
+OF_COMPATIBLE_0=mitsumi,mm8013
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=mm8013
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_HEALTH=Good
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_CYCLE_COUNT=137
+POWER_SUPPLY_VOLTAGE_NOW=3816000
+POWER_SUPPLY_CURRENT_MAX=3444000
+POWER_SUPPLY_CURRENT_NOW=-187000
+POWER_SUPPLY_CHARGE_FULL_DESIGN=10000000
+POWER_SUPPLY_CHARGE_FULL=9012000
+POWER_SUPPLY_CHARGE_NOW=2409000
+POWER_SUPPLY_CAPACITY=27
+POWER_SUPPLY_TEMP=196
+POWER_SUPPLY_TYPE=Battery
+[sink]
+default
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 0
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +1m38s269ms
+  Max charging voltage: 0
+  Charge counter: 0
+  status: 2
+  health: 2
+  present: true
+  level: 27
+  scale: 100
+  voltage: 3815
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +25m6s913ms
+ The last voltage value sent via the battery changed broadcast: 3816
+  temperature: 198
+  technology: 
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+      mLevel=27
+      mCharging=true

@@ -1,0 +1,28 @@
+
+service wpa_supplicant /vendor/bin/hw/wpa_supplicant \
+    -O/data/vendor/wifi/wpa/sockets -dd \
+    -g@android:wpa_wlan0
+    interface aidl android.hardware.wifi.supplicant.ISupplicant/default
+    class main
+    setenv LD_LIBRARY_PATH /vendor/lib64/a17-hals
+    disabled
+    oneshot
+service vendor.wifi_hal_legacy /vendor/bin/hw/android.hardware.wifi@1.0-service
+    interface aidl android.hardware.wifi.IWifi/default
+    setenv LD_LIBRARY_PATH /vendor/lib64/a17-hals
+   # Override default value.
+        <name>android.hardware.wifi.supplicant</name>
+        <fqname>ISupplicant/default</fqname>
+12-09 21:59:27.890  1539  3037 I wm_create_activity: [0,29675317,11,com.android.launcher3/.uioverrides.QuickstepLauncher,android.intent.action.MAIN,NULL,NULL,268435712]
+12-09 21:59:27.891  1539  3037 I wm_restart_activity: [0,29675317,11,com.android.launcher3/.uioverrides.QuickstepLauncher]
+12-09 21:59:27.892  1539  3037 I wm_set_resumed_activity: [0,com.android.launcher3/.uioverrides.QuickstepLauncher,realStartActivityLocked - onActivityStateChanged]
+12-09 21:59:28.238  1539  2034 I wm_set_requested_orientation: [-1,com.android.launcher3/.uioverrides.QuickstepLauncher]
+12-09 21:59:28.247  3719  3719 I wm_on_create_called: [29675317,com.android.launcher3.uioverrides.QuickstepLauncher,performCreate,314]
+12-09 21:59:28.249  3719  3719 I wm_on_start_called: [29675317,com.android.launcher3.uioverrides.QuickstepLauncher,handleStartActivity,0]
+12-09 21:59:28.257  3719  3719 I wm_on_resume_called: [29675317,com.android.launcher3.uioverrides.QuickstepLauncher,RESUME_ACTIVITY,6]
+12-09 21:59:28.268  3719  3719 I wm_on_top_resumed_gained_called: [29675317,com.android.launcher3.uioverrides.QuickstepLauncher,topStateChangedWhenResumed]
+12-09 21:59:28.450  1539  1574 I sysui_multi_action: [319,579,322,572,325,102,757,761,758,8,759,2,806,com.android.launcher3,871,com.android.launcher3.uioverrides.QuickstepLauncher,905,0,1320,12,1321,1]
+12-09 21:59:28.450  1539  1574 I wm_activity_launch_time: [0,29675317,com.android.launcher3/.uioverrides.QuickstepLauncher,572]
+12-09 21:59:50.588     0     0 I init    : Service 'tb371fc_boot_media' (pid 5183) exited with status 1 oneshot service took 22.419001 seconds in background
+12-09 22:00:55.175  1399  1399 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:find /vendor/etc/init /odm/etc/init /system/etc/init -iname "*wifi*" -o -iname "*supplicant*"; ls -lZ /vendor/bin/hw/wpa_supplicant /vendor/bin/wpa_supplicant /vendor/etc/wifi /vendor/etc/init; getprop | grep -E "supplicant|wifi_hal|wifi.interface"; ps -AZ | grep -E "wifi|wpa"; mount | grep -E " /vendor |/postinstall"; logcat -d -s WifiHAL WifiVendorHal WifiNative wpa_supplicant linker libc | grep -Ei "WifiHAL|WifiVendorHal|WifiNative|libwifi|supplicant" | head -n 100'
+

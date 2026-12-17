@@ -1,0 +1,93 @@
+﻿=== REGULATORS ===
+/sys/class/regulator/regulator.2 name=vreg_l11c_3p3 state=unknown uV=3104000
+/sys/class/regulator/regulator.8 name=vreg_bob state=enabled uV=3032000
+=== DISPLAY 144HZ CHECK ===
+2944x1840
+2944x1840
+  mDefaultDisplayDefaultColorMode=0
+  mMinimumBrightnessCurve=[(0.0, 0.0), (2000.0, 50.0), (4000.0, 90.0)]
+  DisplayDeviceInfo{"内置屏幕": uniqueId="local:0", 1840 x 2944, modeId 2, renderFrameRate 144.00002, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [60.0, 144.00002], defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, width=1840, height=2944, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, width=1840, height=2944, fps=144.00002, vsync=144.00002, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, allmSupported false, gameContentTypeSupported false, density 340, 272.91095 x 272.91095 dpi, appVsyncOff 1000000, presDeadline 10944444, touch INTERNAL, rotation 0, type INTERNAL, address {port=0}, deviceProductInfo null, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 3, displayShape DisplayShape{ spec=-1975526061 displayWidth=1840 displayHeight=2944 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+    mActiveModeId=2
+    mBrightnessState=1.0
+    mStaticDisplayInfo=StaticDisplayInfo{isInternal=true, density=2.125, secure=true, deviceProductInfo=null, installOrientation=3}
+    mSupportedModes=
+    mBacklight=null, mNits=null, mRawBacklight=null, mRawNits=null, mInterpolationType=0mBrightness=null
+    mBrightnessToBacklightSpline=MonotoneCubicSpline{[(0.0, 0.0: 1.0), (1.0, 1.0: 1.0)]}, mBacklightToBrightnessSpline=MonotoneCubicSpline{[(0.0, 0.0: 1.0), (1.0, 1.0: 1.0)]}, mNitsToBacklightSpline=null, mBacklightMinimum=0.035433073, mBacklightMaximum=1.0, mBrightnessDefault=0.39763778, mBrightnessDim=0.05, mQuirks=null
+    mBrightnessRampFastDecrease=0.70472443, mBrightnessRampFastIncrease=0.70472443, mBrightnessRampSlowDecrease=0.23228346, mBrightnessRampSlowIncrease=0.23228346, mBrightnessRampSlowDecreaseIdle=NaN, mBrightnessRampSlowIncreaseIdle=NaN, mBrightnessRampDecreaseMaxMillis=0, mBrightnessRampIncreaseMaxMillis=0, mBrightnessRampDecreaseMaxIdleMillis=0, mBrightnessRampIncreaseMaxIdleMillis=0
+    mAmbientLightSensor=SensorData{type= android.sensor.light, name= , refreshRateRange: [0.0, Infinity], supportedModes=[]}, mScreenOffBrightnessSensor=null, mProximitySensor=SensorData{type= null, name= null, refreshRateRange: [0.0, Infinity], supportedModes=[]}, mTempSensor=SensorData{type= SKIN, name= null, refreshRateRange: [0.0, Infinity], supportedModes=[]}, mRefreshRateLimitations= [], mDensityMapping= null, mAutoBrightnessBrighteningLightDebounce= -1, mAutoBrightnessDarkeningLightDebounce= -1, mAutoBrightnessBrighteningLightDebounceIdle= -1, mAutoBrightnessDarkeningLightDebounceIdle= -1, mDisplayBrightnessMapping= mBrightnessLevelsNits= [], mBrightnessLevelsLuxMap= {default_normal=[0.0]}, mBrightnessLevelsMap= {default_normal=[]}, mDdcAutoBrightnessAvailable= true, mAutoBrightnessAvailable= false, mIdleStylusTimeoutMillis= 0
+    mDefaultLowBlockingZoneRefreshRate= 0, mDefaultHighBlockingZoneRefreshRate= 0, mRefreshRateData= RefreshRateData {defaultRefreshRate: 60, defaultPeakRefreshRate: 0, defaultRefreshRateInHbmHdr: 0, defaultRefreshRateInHbmSunlight: 0, lowPowerSupportedModes=[], lowLightBlockingZoneSupportedModes=[]} , mRefreshRateZoneProfiles= {}, mRefreshRateThrottlingMap= {}, mLowBlockingZoneThermalMapId= null, mHighBlockingZoneThermalMapId= null
+    mBrightnessCapForWearBedtimeMode= 0.07480315
+    mBaseDisplayInfo=DisplayInfo{"内置屏幕", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1840 x 2944, largest app 1840 x 2944, smallest app 1840 x 2944, appVsyncOff 1000000, presDeadline 10944444, mode 2, renderFrameRate 144.00002, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [60.0, 144.00002], defaultMode 1, userPreferredModeId -1, supportedModes [{id=1, width=1840, height=2944, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, width=1840, height=2944, fps=144.00002, vsync=144.00002, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes [{id=1, width=1840, height=2944, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, width=1840, height=2944, fps=144.00002, vsync=144.00002, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:0", app 1840 x 2944, density 340 (272.91095 x 272.91095) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0}, deviceProductInfo null, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, installOrientation ROTATION_270, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default, canHostTasks true}
+    mOverrideDisplayInfo=DisplayInfo{"内置屏幕", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1840 x 2944, largest app 2944 x 2944, smallest app 1840 x 1840, appVsyncOff 1000000, presDeadline 10944444, mode 2, renderFrameRate 144.00002, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [60.0, 144.00002], defaultMode 1, userPreferredModeId -1, supportedModes [{id=1, width=1840, height=2944, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, width=1840, height=2944, fps=144.00002, vsync=144.00002, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes [{id=1, width=1840, height=2944, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, width=1840, height=2944, fps=144.00002, vsync=144.00002, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:0", app 1840 x 2944, density 340 (272.91095 x 272.91095) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0}, deviceProductInfo null, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, installOrientation ROTATION_270, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default, canHostTasks true}
+  mBrightnessNitsForDefaultDisplay=-1.0
+  mBrightnessBucketsInDozeConfig=false
+  mBrightnessReason=manual
+  mBrightnessToFollow:NaN
+  mBrightnessToFollowSlowChange:false
+  mBrightnessCap:1.0
+  mBrightnessCap: 0.07480315
+  mBrightness=0.0
+  mBrightnessMin=0.0
+  mBrightnessMax=1.0
+  mSupportedModesByDisplay:
+  mAppSupportedModesByDisplay:
+    mBrightness: 1.0
+    mDefaultDisplayState: 2
+=== INPUT DEVICES ===
+=== KEY DMESG ===
+[    2.472366] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[    2.472376] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[    2.478151] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[    2.669627] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <197223 us>
+[    2.669814] [NVT-ts-spi] nvt_get_fw_info 684: fw_ver = 0x1A, fw_type = 0x01, x_num=60, y_num=40, abs_x=18400, abs_y=29440
+[    2.670020] [NVT-ts-spi] nvt_read_pid 620: PID=6068
+[    2.680259] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[    2.719063] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, ENABLE pen input device
+[    2.719082] [NVT-ts-spi] disable_pen_input_device 1280: --
+[    2.719116] [NVT-ts-spi] nvt_ts_resume 1831: end
+[    2.719126] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[   14.144126] [NVT-ts-spi] nvt_panel_disabling 1885: panel_disabling: suspending touch before display disable
+[   14.144185] [NVT-ts-spi] nvt_ts_suspend 1714: suspend start
+[   14.144204] [NVT-ts-spi] nvt_ts_suspend 1717: if enable pen,will close it
+[   14.144212] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[   14.187269] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, DISABLE pen input device
+[   14.187298] [NVT-ts-spi] disable_pen_input_device 1280: --
+[   14.242945] [NVT-ts-spi] nvt_ts_suspend 1766: end
+[   14.775416] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[   14.775436] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[   14.775452] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[   14.775470] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[   14.775482] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[   14.775495] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[   14.781793] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[   14.966381] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <190848 us>
+[   14.966575] [NVT-ts-spi] nvt_get_fw_info 684: fw_ver = 0x1A, fw_type = 0x01, x_num=60, y_num=40, abs_x=18400, abs_y=29440
+[   14.966772] [NVT-ts-spi] nvt_read_pid 620: PID=6068
+[   14.991027] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[   15.031170] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, ENABLE pen input device
+[   15.031202] [NVT-ts-spi] disable_pen_input_device 1280: --
+[   15.031224] [NVT-ts-spi] nvt_ts_resume 1831: end
+[   15.031237] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[   22.553918] [NVT-ts-spi] nvt_panel_disabling 1885: panel_disabling: suspending touch before display disable
+[   22.553959] [NVT-ts-spi] nvt_ts_suspend 1714: suspend start
+[   22.553973] [NVT-ts-spi] nvt_ts_suspend 1717: if enable pen,will close it
+[   22.553978] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[   22.591232] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, DISABLE pen input device
+[   22.591263] [NVT-ts-spi] disable_pen_input_device 1280: --
+[   22.646948] [NVT-ts-spi] nvt_ts_suspend 1766: end
+[   23.182358] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[   23.182374] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[   23.182388] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[   23.182401] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[   23.182411] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[   23.182421] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[   23.189611] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[   23.372766] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <189686 us>
+[   23.372966] [NVT-ts-spi] nvt_get_fw_info 684: fw_ver = 0x1A, fw_type = 0x01, x_num=60, y_num=40, abs_x=18400, abs_y=29440
+[   23.373176] [NVT-ts-spi] nvt_read_pid 620: PID=6068
+[   23.397223] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[   23.435058] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, ENABLE pen input device
+[   23.435082] [NVT-ts-spi] disable_pen_input_device 1280: --
+[   23.435100] [NVT-ts-spi] nvt_ts_resume 1831: end
+[   23.435109] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+

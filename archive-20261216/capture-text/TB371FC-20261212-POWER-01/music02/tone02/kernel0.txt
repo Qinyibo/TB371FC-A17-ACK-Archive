@@ -1,0 +1,57 @@
+[  509.967892] tfa98xx 15-0034: TB371FC: factory music profile=0 rate=48000 width=16
+[  509.967901] tfa98xx 15-0035: TB371FC: factory music profile=0 rate=48000 width=16
+[  509.967905] tfa98xx 15-0036: TB371FC: factory music profile=0 rate=48000 width=16
+[  509.967909] tfa98xx 15-0037: TB371FC: factory music profile=0 rate=48000 width=16
+[  509.970037] type=1400 audit(1797087690.331:1848): avc:  denied  { write } for  comm="android.hardwar" name="memfd:MessageQueue" dev="tmpfs" ino=3273 scontext=u:r:hal_audio_default:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+[  509.970130] type=1400 audit(1797087690.331:1849): avc:  denied  { map } for  comm="android.hardwar" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=3273 scontext=u:r:hal_audio_default:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+[  509.970255] type=1400 audit(1797087690.331:1850): avc:  denied  { read } for  comm="android.hardwar" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=3273 scontext=u:r:hal_audio_default:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+[  509.970422] type=1400 audit(1797087690.331:1851): avc:  denied  { read write } for  comm="android.hardwar" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=3273 scontext=u:r:audioserver:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+[  509.970563] type=1400 audit(1797087690.331:1852): avc:  denied  { map } for  comm="audioserver" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=3273 scontext=u:r:audioserver:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+[  509.973350] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=0 direction=0
+[  509.973366] tfa98xx 15-0035: TB371FC_TRACE: mute_stream=0 direction=0
+[  509.973371] tfa98xx 15-0034: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[  509.973377] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=0 direction=0
+[  509.973381] tfa98xx 15-0035: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[  509.973388] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=0 direction=0
+[  509.973390] tfa98xx 15-0036: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[  509.973405] tfa98xx 15-0037: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[  509.975299] tfa98xx 15-0034: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6593
+[  509.975308] tfa98xx 15-0034: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[  509.986647] tfa98xx 15-0034: TB371FC_TRACE: DSP start returned 0
+[  509.990816] tfa98xx 15-0035: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=7028
+[  509.990822] tfa98xx 15-0035: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[  510.002681] tfa98xx 15-0035: TB371FC_TRACE: DSP start returned 0
+[  510.008213] tfa98xx 15-0036: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6815
+[  510.008238] tfa98xx 15-0036: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[  510.023136] tfa98xx 15-0036: TB371FC_TRACE: DSP start returned 0
+[  510.027408] tfa98xx 15-0037: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6955
+[  510.027429] tfa98xx 15-0037: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[  510.046025] tfa98xx 15-0037: TB371FC_TRACE: DSP start returned 0
+[  510.059479] tfa98xx 15-0034: TB371FC_GROUP: UNMUTE rc=0
+[  510.061660] tfa98xx 15-0035: TB371FC_GROUP: UNMUTE rc=0
+[  510.063763] tfa98xx 15-0036: TB371FC_GROUP: UNMUTE rc=0
+[  510.066075] tfa98xx 15-0037: TB371FC_GROUP: UNMUTE rc=0
+[  510.080111] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=0 direction=0
+[  510.080136] tfa98xx 15-0034: TB371FC_TRACE: init_work fw=3 init=4 pending=0 stream=1
+[  510.080148] tfa98xx 15-0035: TB371FC_TRACE: mute_stream=0 direction=0
+[  510.080161] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=0 direction=0
+[  510.080170] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=0 direction=0
+[  510.080191] tfa98xx 15-0035: TB371FC_TRACE: init_work fw=3 init=4 pending=0 stream=1
+[  510.080214] tfa98xx 15-0037: TB371FC_TRACE: init_work fw=3 init=4 pending=0 stream=1
+[  510.080217] tfa98xx 15-0036: TB371FC_TRACE: init_work fw=3 init=4 pending=0 stream=1
+[  510.152210] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=0 direction=0
+[  510.152228] tfa98xx 15-0035: TB371FC_TRACE: mute_stream=0 direction=0
+[  510.152233] tfa98xx 15-0034: TB371FC_TRACE: init_work fw=3 init=4 pending=0 stream=1
+[  510.152242] tfa98xx 15-0035: TB371FC_TRACE: init_work fw=3 init=4 pending=0 stream=1
+[  510.152242] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=0 direction=0
+[  510.152265] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=0 direction=0
+[  510.152269] tfa98xx 15-0036: TB371FC_TRACE: init_work fw=3 init=4 pending=0 stream=1
+[  510.152279] tfa98xx 15-0037: TB371FC_TRACE: init_work fw=3 init=4 pending=0 stream=1
+[  512.994898] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=1 direction=0
+[  513.000194] tfa98xx 15-0034: TB371FC: supervised stream stopped; mute requested
+[  513.000204] tfa98xx 15-0035: TB371FC_TRACE: mute_stream=1 direction=0
+[  513.005574] tfa98xx 15-0035: TB371FC: supervised stream stopped; mute requested
+[  513.005587] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=1 direction=0
+[  513.010904] tfa98xx 15-0036: TB371FC: supervised stream stopped; mute requested
+[  513.010919] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=1 direction=0
+[  513.016205] tfa98xx 15-0037: TB371FC: supervised stream stopped; mute requested

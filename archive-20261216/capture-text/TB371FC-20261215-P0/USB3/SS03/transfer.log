@@ -1,0 +1,28 @@
+0 connected to tablet
+123.23 882.38
+configured
+high-speed
+0
+scratch /dev/tbtransfer.xQ9saL8A
+start 109772800
+228.65 1713.58
+total 18496
+-rw-rw-rw- 1 shell shell 18939904 2026-12-14 23:12 input.bin
+configured
+688
+767
+Traceback (most recent call last):
+  File "D:\capture\TB371FC-20261215-P0\System-USB-ANR\ss03_transfer.py", line 68, in <module>
+    test(Path('../vendor-usb01.img'))
+  File "D:\capture\TB371FC-20261215-P0\System-USB-ANR\ss03_transfer.py", line 39, in test
+    r=sp.run(usb+['push','-Z',str(src),dest],capture_output=True,text=True,timeout=105)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOST-HOME>\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOST-HOME>\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<HOST-HOME>\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 1630, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['D:/TB371FC/platform-tools/adb.exe', '-s', 'TB371FC-UNIT-A', 'push', '-Z', '..\\vendor-usb01.img', '/dev/tbtransfer.xQ9saL8A/input.bin']' timed out after 105 seconds

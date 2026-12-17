@@ -1,0 +1,10 @@
+{
+  "rev": 47,
+  "time": "2026-12-16T14:55:42+08:00",
+  "id": "MEDIA32",
+  "action": "leave",
+  "status": "verified",
+  "result": "已修复并真机验证：BoardConfig 启用 TARGET_DYNAMIC_64_32_MEDIASERVER（提交 06eacc849），最小 EROFS 手术写入 system_a（回读 c1861cbf...）；启动后 mediaserver64 以 u:r:mediaserver:s0 稳定运行，静默 H.264/NuPlayer 解码 35 帧通过、无 gralloc-mapper SIGABRT/新 tombstone；双路 ADB 同启动恢复；回退 RC9 raw/sparse 保留",
+  "next": "后续按题号继续 #47/#04/#03/#43 等；#04 仍需带坞安全条件复测，#47 需授权编译上机，#43/#APEX 缺跨重启日志条件",
+  "git": null
+}

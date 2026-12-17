@@ -1,0 +1,18 @@
+15:const std::string V4L2ComponentName::kH264Encoder = "c2.v4l2.avc.encoder";
+16:const std::string V4L2ComponentName::kHEVCEncoder = "c2.v4l2.hevc.encoder";
+17:const std::string V4L2ComponentName::kVP8Encoder = "c2.v4l2.vp8.encoder";
+18:const std::string V4L2ComponentName::kVP9Encoder = "c2.v4l2.vp9.encoder";
+23:const std::string V4L2ComponentName::kHEVCDecoder = "c2.v4l2.hevc.decoder";
+27:const std::string V4L2ComponentName::kHEVCSecureDecoder = "c2.v4l2.hevc.decoder.secure";
+31:    return name == kH264Encoder || name == kHEVCEncoder || name == kVP8Encoder ||
+32:           name == kVP9Encoder ||
+34:           name == kHEVCDecoder || name == kH264SecureDecoder || name == kVP8SecureDecoder ||
+35:           name == kVP9SecureDecoder || name == kHEVCSecureDecoder;
+39:bool V4L2ComponentName::isEncoder(const std::string& name) {
+42:    return name == kH264Encoder || name == kHEVCEncoder || name == kVP8Encoder ||
+43:           name == kVP9Encoder;
+51:            kVP9Decoder,  kVP9SecureDecoder,  kHEVCDecoder, kHEVCSecureDecoder,
+62:            {kH264Encoder, VideoCodec::H264}, {kHEVCEncoder, VideoCodec::HEVC},
+65:            {kVP8Encoder, VideoCodec::VP8},
+68:            {kVP9Encoder, VideoCodec::VP9},
+70:            {kHEVCDecoder, VideoCodec::HEVC}, {kHEVCSecureDecoder, VideoCodec::HEVC},

@@ -1,0 +1,24 @@
+2178.49 13129.06
+down
+/sys/bus/pci/drivers/ath11k_pci
+0x17cb
+0x1101
+active
+--w------- 1 root root 4096 2026-12-15 03:06 /sys/bus/pci/drivers/ath11k_pci/bind
+--w------- 1 root root 4096 2026-12-15 03:06 /sys/bus/pci/drivers/ath11k_pci/unbind
+bluetooth 548864 4 hci_uart,btqca,btbcm, Live 0x0000000000000000
+ecdh_generic 20480 1 bluetooth, Live 0x0000000000000000
+ath11k_pci 28672 0 - Live 0x0000000000000000
+ath11k 409600 1 ath11k_pci, Live 0x0000000000000000
+qmi_helpers 28672 5 qcom_pd_mapper,pdr_interface,qcom_pdr_msg,qcom_sysmon,ath11k, Live 0x0000000000000000
+mac80211 1019904 1 ath11k, Live 0x0000000000000000
+cfg80211 1019904 2 ath11k,mac80211, Live 0x0000000000000000
+rfkill 36864 2 bluetooth,cfg80211, Live 0x0000000000000000
+qrtr_mhi 16384 0 - Live 0x0000000000000000
+qrtr 49152 20 qrtr_smd,qrtr_mhi, Live 0x0000000000000000
+mhi 102400 2 ath11k_pci,qrtr_mhi, Live 0x0000000000000000
+0
+  set-scan-always-available enabled|disabled
+    Trigger Wi-Fi subsystem restart.
+7213
+2178.73 13130.61

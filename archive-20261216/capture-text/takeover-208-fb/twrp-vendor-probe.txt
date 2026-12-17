@@ -1,0 +1,95 @@
+
+########## ls -l /dev/block/mapper/ ##########
+total 0
+drwxr-xr-x 2 root root 140 1970-02-02 22:22 by-uuid
+lrwxrwxrwx 1 root root  15 1970-02-02 22:22 odm_a -> /dev/block/dm-0
+lrwxrwxrwx 1 root root  27 2026-12-03 08:01 product -> /dev/block/mapper/product_a
+lrwxrwxrwx 1 root root  15 1970-02-02 22:22 product_a -> /dev/block/dm-1
+lrwxrwxrwx 1 root root  26 2026-12-03 08:01 system -> /dev/block/mapper/system_a
+lrwxrwxrwx 1 root root  15 1970-02-02 22:22 system_a -> /dev/block/dm-2
+lrwxrwxrwx 1 root root  30 2026-12-03 08:01 system_ext -> /dev/block/mapper/system_ext_a
+lrwxrwxrwx 1 root root  15 1970-02-02 22:22 system_ext_a -> /dev/block/dm-3
+lrwxrwxrwx 1 root root  26 2026-12-03 08:01 vendor -> /dev/block/mapper/vendor_a
+lrwxrwxrwx 1 root root  15 1970-02-02 22:22 vendor_a -> /dev/block/dm-4
+
+
+########## ls /mnt/system | head -5; echo '--- product:'; ls /mnt/product | head -5; echo '--- user:'; ls /mnt/user | head ##########
+--- product:
+--- user:
+
+
+########## cat /etc/fstab ##########
+/dev/block/dm-2 /system_root erofs ro 0 0
+/dev/block/dm-3 /system_ext ext4 ro 0 0
+/dev/block/dm-1 /product ext4 ro 0 0
+/dev/block/dm-4 /vendor erofs ro 0 0
+/dev/block/dm-0 /odm ext4 ro 0 0
+/dev/block/sda11 /metadata ext4 rw 0 0
+/dev/block/sda15 /data f2fs rw 0 0
+/dev/block/mmcblk0p1 /external_sd vfat rw 0 0
+ /usb_otg vfat rw 0 0
+/dev/block/sda2 /persist ext4 rw 0 0
+
+
+########## cat /etc/recovery.fstab 2>/dev/null ##########
+# Copyright (c) 2018-2019 The Linux Foundation. All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted (subject to the limitations in the
+# disclaimer below) provided that the following conditions are met:
+#
+#    * Redistributions of source code must retain the above copyright
+#      notice, this list of conditions and the following disclaimer.
+#
+#    * Redistributions in binary form must reproduce the above
+#      copyright notice, this list of conditions and the following
+#      disclaimer in the documentation and/or other materials provided
+#      with the distribution.
+#
+#    * Neither the name of The Linux Foundation nor the names of its
+#      contributors may be used to endorse or promote products derived
+#      from this software without specific prior written permission.
+#
+# NO EXPRESS OR IMPLIED LICENSES TO ANY PARTY'S PATENT RIGHTS ARE
+# GRANTED BY THIS LICENSE. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT
+# HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+# IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+# ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
+# GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
+# IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+# OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+# IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+# Android fstab file.
+# The filesystem that contains the filesystem checker binary (typically /system) cannot
+# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+
+#<src>                                                 <mnt_point>            <type>  <mnt_flags and options>                            <fs_mgr_flags>
+system                                                  /system                ext4    ro,barrier=1                                wait,slotselect,logical
+system_ext                                              /system_ext            ext4    ro,barrier=1                                 wait,slotselect,logical
+product                                                 /product               ext4    ro,barrier=1                                wait,slotselect,logical
+vendor                                                  /vendor                ext4    ro,barrier=1                                wait,slotselect,logical
+odm                                                     /odm                   ext4    ro,barrier=1                                 wait,slotselect,logical
+/dev/block/by-name/metadata                             /metadata              ext4    noatime,nosuid,nodev,discard                         wait,check,formattable
+/dev/block/bootdevice/by-name/userdata                  /data                  f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt   wait,check,formattable,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized+wrappedkey_v0,metadata_encryption=aes-256-xts:wrappedkey_v0,keydirectory=/metadata/vold/metadata_encryption,quota
+/dev/block/mmcblk0p1                       /external_sd    vfat    nosuid,nodev                                                    defaults
+/dev/block/sdg1                            /usb_otg        vfat    nosuid,nodev                                                    defaults
+/dev/block/bootdevice/by-name/boot         /boot           emmc    defaults                                                        defaults
+/dev/block/bootdevice/by-name/recovery     /recovery       emmc    defaults                                                        defaults
+/dev/block/bootdevice/by-name/misc                      /misc                  emmc    defaults                                             defaults
+
+
+
+########## mount -o ro /dev/block/mapper/vendor_a /mnt/vendor 2>&1; ls /mnt/vendor | head -5; cat /mnt/vendor/etc/fstab.qcom 2>/dev/null ##########
+mount: '/dev/block/mapper/vendor_a'->'/mnt/vendor': I/O error
+
+
+########## ls /mnt/system/etc/init/ 2>/dev/null | grep -i tb371fc; cat /mnt/system/etc/init/init.tb371fc-native.rc 2>/dev/null ##########
+
+
+########## ls /mnt/system/etc/init/hw/init.rc 2>/dev/null && sed -n '600,700p' /mnt/system/etc/init/hw/init.rc ##########
+

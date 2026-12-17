@@ -1,0 +1,61 @@
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 0
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +1m38s415ms
+  Max charging voltage: 0
+  Charge counter: 0
+  status: 3
+  health: 2
+  present: true
+  level: 27
+  scale: 100
+  voltage: 3686
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +1m38s415ms
+ The last voltage value sent via the battery changed broadcast: 3698
+  temperature: 187
+  technology: 
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+[    4.853689] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=500mA
+[    4.853821] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[    4.854109] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=500mA
+[    4.854244] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[    6.103114] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[    6.419184] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[    6.502993] init: /system/bin/secilc: linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+[    6.503044] init: /system/bin/secilc: WARNING: linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+[    6.682080] init: Parsing file /vendor/etc/init/android.hardware.health@2.1-service.rc...
+[    7.070342] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[    7.385173] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[    8.035857] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[   95.638713] healthd: Failed to lookup glob /sys/devices/platform/*gcdd/system_dev_stat: -3
+[   95.639046] healthd: Discovered new charger device pm8150b-usb-observed
+[   95.639081] healthd: Discovered new charger device tcpm-source-psy-c440000.spmi:pmic@2:typec@1500
+[   95.639086] healthd: BatteryTechnologyPath not found
+[   95.639091] healthd: batteryCapacityLevelPath not found
+[   95.639094] healthd: batteryChargeTimeToFullNowPath. not found
+[   95.639097] healthd: batteryStateOfHealthPath not found
+[   95.639100] healthd: batteryHealthStatusPath not found
+[   95.639103] healthd: batteryManufacturingDatePath not found
+[   95.639106] healthd: batteryFirstUsageDatePath not found
+[   95.639109] healthd: chargingStatePath not found
+[   95.639112] healthd: chargingPolicyPath not found
+[   95.639115] healthd: batterySerialPath not found
+[   95.639118] healthd: batteryManufacturerPath not found
+[   95.639121] healthd: batteryModelNamePath not found
+[   95.639123] healthd: batteryVoltageMinDesignPath not found
+[   95.642961] type=1400 audit(95.631:142): avc:  denied  { read } for  comm="health@2.1-serv" name="u:object_r:bpf_progs_loaded_prop:s0" dev="tmpfs" ino=100 scontext=u:r:hal_health_default:s0 tcontext=u:object_r:bpf_progs_loaded_prop:s0 tclass=file permissive=1
+[   95.643132] type=1400 audit(95.631:143): avc:  denied  { open } for  comm="health@2.1-serv" path="/dev/__properties__/u:object_r:bpf_progs_loaded_prop:s0" dev="tmpfs" ino=100 scontext=u:r:hal_health_default:s0 tcontext=u:object_r:bpf_progs_loaded_prop:s0 tclass=file permissive=1
+[   95.643214] type=1400 audit(95.631:144): avc:  denied  { getattr } for  comm="health@2.1-serv" path="/dev/__properties__/u:object_r:bpf_progs_loaded_prop:s0" dev="tmpfs" ino=100 scontext=u:r:hal_health_default:s0 tcontext=u:object_r:bpf_progs_loaded_prop:s0 tclass=file permissive=1
+[   95.643295] type=1400 audit(95.631:145): avc:  denied  { map } for  comm="health@2.1-serv" path="/dev/__properties__/u:object_r:bpf_progs_loaded_prop:s0" dev="tmpfs" ino=100 scontext=u:r:hal_health_default:s0 tcontext=u:object_r:bpf_progs_loaded_prop:s0 tclass=file permissive=1
+[   95.643375] type=1400 audit(95.631:146): avc:  denied  { search } for  comm="health@2.1-serv" name="/" dev="bpf" ino=1 scontext=u:r:hal_health_default:s0 tcontext=u:object_r:fs_bpf:s0 tclass=dir permissive=1
+[   95.659681] healthd: battery l=27 v=3717 t=18.7 h=2 st=3 c=848000 fc=9012000 cc=137 chg=u
+[   96.043389] healthd: battery l=27 v=3717 t=18.7 h=2 st=3 c=848000 fc=9012000 cc=137 chg=u
+[   96.256892] healthd: battery l=27 v=3717 t=18.7 h=2 st=3 c=848000 fc=9012000 cc=137 chg=u
+[   98.431066] healthd: battery l=27 v=3698 t=18.7 h=2 st=3 c=1167000 fc=9012000 cc=137 chg=u
+[   99.319963] type=1400 audit(1796893164.655:422): avc:  denied  { open } for  comm="binder:1007_4" path="/sys/devices/platform/soc@0/9c0000.geniqup/98c000.i2c/i2c-3/3-0055/power_supply/mm8013/wakeup4/name" dev="sysfs" ino=45433 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[  106.494776] healthd: battery l=27 v=3686 t=18.7 h=2 st=3 c=1320000 fc=9012000 cc=137 chg=u

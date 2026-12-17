@@ -1,0 +1,36 @@
+display-color-hal-1-0 36
+   325.106  3552  3552 E HidlServiceManagement: Service vendor.display.color@1.5::IDisplayColor/default must be in VINTF manifest in order to register/get.
+   325.106  3552  3552 E vendor.display.color@1.0-service: Cannot register DisplayColor HAL service
+feature_enabler_client 36
+   325.805  3588  3588 E SmcInvoke_TZCom: TZCom_getRootEnvObject ret=1
+   325.805  3588  3588 E FEATURE_ENABLER_CLIENT: : TZCom_getClientEnvObject failed ret -1
+   325.805  3588  3588 D FEATURE_ENABLER_CLIENT: : Unable to open PFM object
+   325.805  3588  3588 E FEATURE_ENABLER_CLIENT: : Failed opening PFM object
+   325.805  3588  3588 D FEATURE_ENABLER_CLIENT: : ShutdownTrustedApp: start
+   325.805  3588  3588 D QSEECOMAPI: QSEECom_dealloc_memory 
+   325.805  3588  3588 D QSEECOMAPI: QSEECom_shutdown_app, app_id = 69
+   325.806  3588  3588 D FEATURE_ENABLER_CLIENT: : shutdown app: pass
+hqkitservice 36
+   325.169  3561  3561 I auditd  : type=1400 audit(0.0:1661): avc:  denied  { getattr } for  comm="vendor.stc.hard" path="/dev/__properties__/u:object_r:hwservicemanager_prop:s0" dev="tmpfs" ino=239 scontext=u:r:hal_hqkitservice_default:s0 tcontext=u
+   325.169  3561  3561 I vendor.stc.hard: type=1400 audit(0.0:1661): avc:  denied  { getattr } for  path="/dev/__properties__/u:object_r:hwservicemanager_prop:s0" dev="tmpfs" ino=239 scontext=u:r:hal_hqkitservice_default:s0 tcontext=u:object_r:hwserv
+   325.169  3561  3561 I auditd  : type=1400 audit(0.0:1662): avc:  denied  { map } for  comm="vendor.stc.hard" path="/dev/__properties__/u:object_r:hwservicemanager_prop:s0" dev="tmpfs" ino=239 scontext=u:r:hal_hqkitservice_default:s0 tcontext=u:obj
+   325.169  3561  3561 I vendor.stc.hard: type=1400 audit(0.0:1662): avc:  denied  { map } for  path="/dev/__properties__/u:object_r:hwservicemanager_prop:s0" dev="tmpfs" ino=239 scontext=u:r:hal_hqkitservice_default:s0 tcontext=u:object_r:hwservicem
+   325.169  3561  3561 I auditd  : type=1400 audit(0.0:1663): avc:  denied  { call } for  comm="vendor.stc.hard" scontext=u:r:hal_hqkitservice_default:s0 tcontext=u:r:hwservicemanager:s0 tclass=binder permissive=1
+   325.169  3561  3561 I vendor.stc.hard: type=1400 audit(0.0:1663): avc:  denied  { call } for  scontext=u:r:hal_hqkitservice_default:s0 tcontext=u:r:hwservicemanager:s0 tclass=binder permissive=1
+   325.176  3561  3561 E HidlServiceManagement: Service vendor.stc.hardware.hqkitservice@1.0::IHQKitService/default must be in VINTF manifest in order to register/get.
+   325.176  3561  3561 E LegacySupport: Could not register service vendor.stc.hardware.hqkitservice@1.0::IHQKitService/default (-2147483648).
+hwdiag 36
+   325.174  3563  3563 E Diag_Lib: diag:failed to connect to diag socket
+   325.174  3563  3563 E Diag_Lib:  Diag_LSM_Init: Failed to open handle to diag driver, error = 111
+qteeconnector-hal-1-0 36
+   325.152  3560  3560 E vndksupport: Could not load /vendor/lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so from default namespace: dlopen failed: library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+   325.152  3560  3560 E HidlServiceManagement: Failed to dlopen vendor.qti.hardware.qteeconnector@1.0-impl.so: unknown error
+   325.152  3560  3560 E vendor.qti.hardware.qteeconnector@1.0-service: getService() failed
+vendor.per_mgr 36
+   325.185  3565  3565 E libmdmdetect: Failed to open SSR root dir: No such file or directory
+   325.185  3565  3565 E PerMgrSrv: Failed to get system information
+vendor.per_proxy 50
+   325.353  3578  3578 E PerMgrProxy: Starting pm-proxy service
+   325.353  3578  3578 E libmdmdetect: Failed to open SSR root dir: No such file or directory
+   325.353  3578  3578 E PerMgrProxy: Failed to get device configuration
+vendor.qrtr-ns 36

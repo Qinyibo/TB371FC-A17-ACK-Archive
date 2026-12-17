@@ -1,0 +1,17 @@
+on late-fs
+    mount_all /fstab.tb371fc --late
+
+on property:sys.boot_completed=1
+    write /dev/kmsg "TB371FC_QEMU_SYS_BOOT_COMPLETED=1"
+
+on early-init
+    mount none /system/etc/tb371fc-qemu/manifest.xml /vendor/etc/vintf/manifest.xml bind
+
+service tb371fc-qemu-keymint /system/etc/tb371fc-qemu/keymint-service
+    class early_hal
+    user nobody
+    setenv LD_LIBRARY_PATH /system/etc/tb371fc-qemu/lib64
+
+on property:apexd.status=activated
+    setprop service.adb.tcp.port 5555
+    start adbd

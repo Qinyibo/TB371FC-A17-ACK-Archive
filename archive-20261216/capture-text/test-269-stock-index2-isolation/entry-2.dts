@@ -1,0 +1,11 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target-path = "/chosen";
+        __overlay__ {
+            tb371fc,dtbo-control = "entry-2";
+        };
+    };
+};

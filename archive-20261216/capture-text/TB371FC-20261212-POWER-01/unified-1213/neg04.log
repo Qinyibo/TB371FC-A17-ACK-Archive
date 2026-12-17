@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/<HOSTUSER>/.codex/worktrees/tb371fc-a17-batch3/TB371FC-Kernel-Evolution/aosp17/kernel/config-audit/modules.py", line 131, in <module>
+    main()
+  File "/mnt/c/Users/<HOSTUSER>/.codex/worktrees/tb371fc-a17-batch3/TB371FC-Kernel-Evolution/aosp17/kernel/config-audit/modules.py", line 65, in main
+    raise ValueError(("conflicting exports", path, diff))
+ValueError: ('conflicting exports', PosixPath('/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib/modules/led-class-flash.ko'), ['devm_led_classdev_flash_register_ext', 'devm_led_classdev_flash_unregister', 'led_classdev_flash_register_ext', 'led_classdev_flash_unregister', 'led_get_flash_fault', 'led_set_flash_brightness', 'led_set_flash_duration', 'led_set_flash_timeout', 'led_update_flash_brightness'])

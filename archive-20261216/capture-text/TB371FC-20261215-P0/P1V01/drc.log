@@ -1,0 +1,15 @@
+[1/12] //external/v4l2_codec2/v4l2:libv4l2_codec2_v4l2 clang++ V4L2ComponentFactory.cpp
+[2/12] //external/v4l2_codec2/v4l2:libv4l2_codec2_v4l2 clang++ V4L2DecodeComponent.cpp
+[3/12] //external/v4l2_codec2/components:libv4l2_codec2_components clang++ DecodeComponent.cpp
+[4/12] //external/v4l2_codec2/components:libv4l2_codec2_components link libv4l2_codec2_components.so
+[5/12] //external/v4l2_codec2/components:libv4l2_codec2_components strip libv4l2_codec2_components.so
+[6/12] //external/v4l2_codec2/components:libv4l2_codec2_components copy libv4l2_codec2_components.so
+[7/12] Install: out/target/product/tb371fc/vendor/lib64/libv4l2_codec2_components.so
+[8/12] //external/v4l2_codec2/components:libv4l2_codec2_components generate toc libv4l2_codec2_components.so
+[9/12] //external/v4l2_codec2/v4l2:libv4l2_codec2_v4l2 link libv4l2_codec2_v4l2.so
+[10/12] //external/v4l2_codec2/v4l2:libv4l2_codec2_v4l2 strip libv4l2_codec2_v4l2.so
+[11/12] //external/v4l2_codec2/v4l2:libv4l2_codec2_v4l2 copy libv4l2_codec2_v4l2.so
+[12/12] Install: out/target/product/tb371fc/vendor/lib64/libv4l2_codec2_v4l2.so
+f04a75103ab90e7e6ee68c0d93288d62bcd269cc61f5635bfbd9e78be82517f3  drc-out/libv4l2_codec2_common.so
+c09f7c062dfb8caa7ecaf454b6074c300beb4ed52ceb57f61c930079c334a947  drc-out/libv4l2_codec2_components.so
+c25f52da8eda492d0f453f404aecb74411bc9b68bccd241b454073ec0bb1a41c  drc-out/libv4l2_codec2_v4l2.so

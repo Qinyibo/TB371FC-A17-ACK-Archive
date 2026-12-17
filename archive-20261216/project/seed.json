@@ -1,0 +1,488 @@
+{
+  "repo": "<HOST-HOME>/.codex/worktrees/tb371fc-a17-batch3/TB371FC-Kernel-Evolution",
+  "reference": "D:/capture/TB371FC-20261215-P0/TB371FC-A17-LONG-RUN-V3.8-UNATTENDED-20261216.md",
+  "topics": "D:/capture/TB371FC-20261216-Gemini-Review/00-INDEX.md",
+  "device": {
+    "target": "TB371FC-UNIT-A",
+    "product": "spinel",
+    "slot": "a",
+    "mode": "historical",
+    "observed": "2026-12-16 07:20 +08:00 交接记录，开工重读",
+    "usb": "unknown",
+    "wireless": "unknown",
+    "dock": "unknown",
+    "evidence": "D:/capture/TB371FC-20261215-P0/Night-1216-0237/Recheck/OVERNIGHT-ADDENDUM-20261216.md",
+    "boot_a": {
+      "tag": "KB01",
+      "path": "D:/capture/TB371FC-20261215-P0/Night-1216-0237/Recheck/Kbd/boot-kb01.img",
+      "size": 31657984,
+      "sha256": "12738a6650a52f4bfed2372624ce18945de3102bd649a99b3de47a13682147bd"
+    },
+    "vendor_a": {
+      "tag": "PNO01",
+      "path": "D:/capture/TB371FC-20261215-P0/Night-1216-0237/Recheck/PNO/vendor-pno01.img",
+      "size": 110534656,
+      "sha256": "a3e011a718688dafda9c812d358dd755025c1e47d4e49ed14d1d16550572874c"
+    }
+  },
+  "order": [
+    "04",
+    "43",
+    "36",
+    "05",
+    "HALL",
+    "APEX",
+    "47",
+    "MEDIA32",
+    "01",
+    "03",
+    "02",
+    "06",
+    "07",
+    "09",
+    "10",
+    "08",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "20",
+    "19",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "37",
+    "39",
+    "40",
+    "41",
+    "44",
+    "38",
+    "42",
+    "45",
+    "46"
+  ],
+  "tasks": {
+    "10": {
+      "title": "充电兼容、错误限流与 PPS 保护",
+      "result": "保护逻辑部分验证，泵保持 enable=0",
+      "priority": "P0",
+      "group": "D",
+      "next": "仅离线查本机电芯与独立硬件保护，不启泵提压",
+      "phase": "open"
+    },
+    "11": {
+      "title": "最近任务中部横滑晚呈现",
+      "result": "复现",
+      "priority": "P1",
+      "group": "F",
+      "phase": "open",
+      "next": "按 V3.8 #11 核对最新证据，只推进未验部分"
+    },
+    "12": {
+      "title": "最近任务左右到头回弹无法接管",
+      "result": "主观复现",
+      "priority": "P1",
+      "group": "F",
+      "phase": "open",
+      "next": "按 V3.8 #12 核对最新证据，只推进未验部分"
+    },
+    "13": {
+      "title": "应用启动动画顿挫和疑似位置跳变",
+      "result": "复现线索",
+      "priority": "P1",
+      "group": "F",
+      "phase": "open",
+      "next": "按 V3.8 #13 核对最新证据，只推进未验部分"
+    },
+    "14": {
+      "title": "游戏和大型应用持续性能",
+      "result": "待验",
+      "priority": "P1",
+      "group": "F",
+      "phase": "open",
+      "next": "按 V3.8 #14 核对最新证据，只推进未验部分"
+    },
+    "15": {
+      "title": "显示侧 SMMU 成组错误",
+      "result": "历史复现",
+      "priority": "P1",
+      "group": "F",
+      "phase": "open",
+      "next": "按 V3.8 #15 核对最新证据，只推进未验部分"
+    },
+    "16": {
+      "title": "高刷设置入口和应用切换策略",
+      "result": "局部通过",
+      "priority": "P1",
+      "group": "F",
+      "phase": "open",
+      "next": "按 V3.8 #16 核对最新证据，只推进未验部分"
+    },
+    "17": {
+      "title": "OpenGL ES 与 Vulkan 能力边界",
+      "result": "局部通过",
+      "priority": "P1",
+      "group": "F",
+      "phase": "open",
+      "next": "按 V3.8 #17 核对最新证据，只推进未验部分"
+    },
+    "18": {
+      "title": "内存与休眠调度",
+      "result": "待验",
+      "priority": "P1",
+      "group": "F",
+      "phase": "open",
+      "next": "按 V3.8 #18 核对最新证据，只推进未验部分"
+    },
+    "19": {
+      "title": "HEVC 硬编码没有进入正式服务",
+      "result": "能力缺口",
+      "priority": "P1",
+      "group": "G",
+      "phase": "open",
+      "next": "按 V3.8 #19 核对最新证据，只推进未验部分"
+    },
+    "20": {
+      "title": "Venus 首次固件 fatal 与恢复",
+      "result": "局部通过",
+      "priority": "P0",
+      "group": "G",
+      "phase": "open",
+      "next": "按 V3.8 #20 核对最新证据，只推进未验部分"
+    },
+    "21": {
+      "title": "4K 高帧率真实播放上限",
+      "result": "局部通过",
+      "priority": "P1",
+      "group": "G",
+      "phase": "open",
+      "next": "按 V3.8 #21 核对最新证据，只推进未验部分"
+    },
+    "22": {
+      "title": "第三方播放器和跑分视频卡顿",
+      "result": "复现线索",
+      "priority": "P1",
+      "group": "G",
+      "phase": "open",
+      "next": "按 V3.8 #22 核对最新证据，只推进未验部分"
+    },
+    "23": {
+      "title": "内屏仍为 SDR",
+      "result": "能力缺口",
+      "priority": "P1",
+      "group": "G",
+      "phase": "open",
+      "next": "按 V3.8 #23 核对最新证据，只推进未验部分"
+    },
+    "24": {
+      "title": "HDR10+ 和加密内容",
+      "result": "待验",
+      "priority": "P2",
+      "group": "G",
+      "phase": "open",
+      "next": "按 V3.8 #24 核对最新证据，只推进未验部分"
+    },
+    "25": {
+      "title": "前后摄完整体验",
+      "result": "局部通过",
+      "priority": "P1",
+      "group": "H",
+      "phase": "open",
+      "next": "按 V3.8 #25 核对最新证据，只推进未验部分"
+    },
+    "26": {
+      "title": "闪光灯模块类型读取失败",
+      "result": "复现",
+      "priority": "P1",
+      "group": "H",
+      "phase": "open",
+      "next": "按 V3.8 #26 核对最新证据，只推进未验部分"
+    },
+    "27": {
+      "title": "A17 人脸识别",
+      "result": "能力缺口",
+      "priority": "P2",
+      "group": "H",
+      "phase": "open",
+      "next": "按 V3.8 #27 核对最新证据，只推进未验部分"
+    },
+    "28": {
+      "title": "USB-C 音频",
+      "result": "待验",
+      "priority": "P2",
+      "group": "H",
+      "phase": "open",
+      "next": "按 V3.8 #28 核对最新证据，只推进未验部分"
+    },
+    "29": {
+      "title": "蓝牙 A2DP、HID 与长稳",
+      "result": "局部通过",
+      "priority": "P1",
+      "group": "H",
+      "phase": "open",
+      "next": "按 V3.8 #29 核对最新证据，只推进未验部分"
+    },
+    "30": {
+      "title": "microSD、exFAT 和恢复",
+      "result": "局部通过",
+      "priority": "P2",
+      "group": "H",
+      "phase": "open",
+      "next": "按 V3.8 #30 核对最新证据，只推进未验部分"
+    },
+    "31": {
+      "title": "手写笔",
+      "result": "待验",
+      "priority": "P2",
+      "group": "H",
+      "phase": "open",
+      "next": "按 V3.8 #31 核对最新证据，只推进未验部分"
+    },
+    "32": {
+      "title": "POGO 键盘",
+      "result": "KB01 键盘打字和触控板恢复，提交 224daabf4",
+      "priority": "P2",
+      "group": "H",
+      "next": "仅防回归，合盖见 HALL",
+      "phase": "verified"
+    },
+    "33": {
+      "title": "直连电脑仍未协商 SuperSpeed",
+      "result": "待验",
+      "priority": "P1",
+      "group": "B",
+      "phase": "open",
+      "next": "按 V3.8 #33 核对最新证据，只推进未验部分"
+    },
+    "34": {
+      "title": "MTP 与 PTP 的实际文件交换",
+      "result": "局部通过",
+      "priority": "P1",
+      "group": "B",
+      "phase": "open",
+      "next": "按 V3.8 #34 核对最新证据，只推进未验部分"
+    },
+    "35": {
+      "title": "USB 网络共享",
+      "result": "能力缺口",
+      "priority": "P2",
+      "group": "B",
+      "phase": "open",
+      "next": "按 V3.8 #35 核对最新证据，只推进未验部分"
+    },
+    "36": {
+      "title": "HDMI 完整能力和持续热插拔",
+      "result": "带电坞两面实显 2560×1440 60 Hz，休眠恢复另有故障",
+      "priority": "P1",
+      "group": "C",
+      "next": "与 04 合看，禁止带坞息屏、合盖或自动重训",
+      "phase": "open"
+    },
+    "37": {
+      "title": "当前内核、模块和镜像运行时配套",
+      "result": "局部通过",
+      "priority": "P1",
+      "group": "I",
+      "phase": "open",
+      "next": "按 V3.8 #37 核对最新证据，只推进未验部分"
+    },
+    "38": {
+      "title": "同源全量构建",
+      "result": "待核",
+      "priority": "P2",
+      "group": "补充",
+      "phase": "deferred",
+      "next": "按 V3.8 #38 核对最新证据，只推进未验部分"
+    },
+    "39": {
+      "title": "未裁定的内核配置和模块",
+      "result": "待判",
+      "priority": "P1",
+      "group": "I",
+      "phase": "open",
+      "next": "按 V3.8 #39 核对最新证据，只推进未验部分"
+    },
+    "40": {
+      "title": "Vendor 原生服务与旧路径残留",
+      "result": "待验",
+      "priority": "P1",
+      "group": "I",
+      "phase": "open",
+      "next": "按 V3.8 #40 核对最新证据，只推进未验部分"
+    },
+    "41": {
+      "title": "4 KiB 在机与 16 KiB 兼容边界",
+      "result": "已知限制",
+      "priority": "P2",
+      "group": "I",
+      "phase": "open",
+      "next": "按 V3.8 #41 核对最新证据，只推进未验部分"
+    },
+    "42": {
+      "title": "SELinux 正式收口",
+      "result": "待核",
+      "priority": "P2",
+      "group": "补充",
+      "phase": "deferred",
+      "next": "按 V3.8 #42 核对最新证据，只推进未验部分"
+    },
+    "43": {
+      "title": "异常重启后没有上一次的末期记录",
+      "result": "pstore 仍空，RP01 试验已回退",
+      "priority": "P0",
+      "group": "D",
+      "next": "核对跨启动留证链，区分 05 和 APEX，无日志不盲重启",
+      "phase": "open"
+    },
+    "44": {
+      "title": "长期稳定性与待机",
+      "result": "待验",
+      "priority": "P1",
+      "group": "I",
+      "phase": "open",
+      "next": "按 V3.8 #44 核对最新证据，只推进未验部分"
+    },
+    "45": {
+      "title": "A/B 更新、成功标记与回滚",
+      "result": "待验",
+      "priority": "P2",
+      "group": "I",
+      "phase": "deferred",
+      "next": "按 V3.8 #45 核对最新证据，只推进未验部分"
+    },
+    "46": {
+      "title": "跨开发者复刻",
+      "result": "待核",
+      "priority": "P2",
+      "group": "补充",
+      "phase": "deferred",
+      "next": "按 V3.8 #46 核对最新证据，只推进未验部分"
+    },
+    "47": {
+      "title": "横屏左右两边都不能下拉",
+      "result": "横屏下拉失效，双前台、陈旧 cursor 与弹窗需区分",
+      "priority": "P0",
+      "group": "A",
+      "next": "核对 R/Shade 的事件分发与设备移除时序，不以重启恢复判通过",
+      "phase": "open"
+    },
+    "01": {
+      "title": "电脑向平板传大文件时停传",
+      "result": "复现",
+      "priority": "P0",
+      "group": "B",
+      "phase": "open",
+      "next": "按 V3.8 #01 核对最新证据，只推进未验部分"
+    },
+    "02": {
+      "title": "视频与坞内 USB Hub 共存",
+      "result": "复现",
+      "priority": "P0",
+      "group": "C",
+      "phase": "open",
+      "next": "按 V3.8 #02 核对最新证据，只推进未验部分"
+    },
+    "03": {
+      "title": "拔坞后有线 ADB 偶发不能自动恢复",
+      "result": "拔坞后 ep0out 异常，EP01 基于旧 DP",
+      "priority": "P0",
+      "group": "B",
+      "next": "核回连首错与 KB01 差异，禁止直接刷 EP01",
+      "phase": "open"
+    },
+    "04": {
+      "title": "QMP 初始化超时和 PIPE 时钟重复关闭",
+      "result": "带坞息屏恢复花屏，QMP 时钟重复关闭",
+      "priority": "P0",
+      "group": "C",
+      "next": "离线比对 R/Garble、DockLive 和 QMP 出错路径的时钟所有权，区分首错和清理告警",
+      "phase": "open"
+    },
+    "05": {
+      "title": "拔坞或接回电脑附近异常重启",
+      "result": "复现一次",
+      "priority": "P0",
+      "group": "C",
+      "phase": "open",
+      "next": "按 V3.8 #05 核对最新证据，只推进未验部分"
+    },
+    "06": {
+      "title": "电脑直连能传数据，偶发供电离线",
+      "result": "复现",
+      "priority": "P0",
+      "group": "D",
+      "phase": "open",
+      "next": "按 V3.8 #06 核对最新证据，只推进未验部分"
+    },
+    "07": {
+      "title": "电源键偶发无法唤醒",
+      "result": "间歇待定位",
+      "priority": "P0",
+      "group": "D",
+      "phase": "open",
+      "next": "按 V3.8 #07 核对最新证据，只推进未验部分"
+    },
+    "08": {
+      "title": "无线网络间歇失联与自动找回",
+      "result": "PNO01 已装，开关为 true 条件下熄屏找回 4/4",
+      "priority": "P0",
+      "group": "E",
+      "next": "分查自然失联和全新默认值，保留扫描与重连成果",
+      "phase": "open"
+    },
+    "09": {
+      "title": "正常关机、闪烁光标与离线充电 UI",
+      "result": "历史复现",
+      "priority": "P0",
+      "group": "D",
+      "phase": "open",
+      "next": "按 V3.8 #09 核对最新证据，只推进未验部分"
+    },
+    "MEDIA32": {
+      "title": "32 位 mediaserver 崩溃",
+      "result": "机主清单报告 mapper.minigbm.so 加载失败后 SIGABRT，待复核",
+      "priority": "P0",
+      "group": "补充",
+      "next": "先查同版 tombstone、进程 ABI、sphal 依赖，不写 system_a",
+      "phase": "open"
+    },
+    "HALL": {
+      "title": "键盘合盖与输入注册",
+      "result": "合盖未验",
+      "priority": "P0",
+      "group": "补充",
+      "next": "离线核 R/Hall 和输入注册，禁止启用旧服务及带坞合盖",
+      "phase": "open"
+    },
+    "APEX": {
+      "title": "bootstrap-apexd-failed 启动异常",
+      "result": "06:06 记录 bootstrap-apexd-failed，触发者未定",
+      "priority": "P0",
+      "group": "补充",
+      "next": "对照 R/Boot 启动证据，不与拔坞重启混为一项",
+      "phase": "open"
+    }
+  },
+  "decisions": [
+    "默认无人静默，明确到场仅当次有效。USB ADB 一上线就恢复已配对无线，同机双路实测。",
+    "原生修根因，可复现，不绕过保护。所有写入按 V3.8 第五节。带坞或状态不明只留证，不主动触发睡眠或热插拔。",
+    "机主确认破音、指纹已修复。保留音乐、旋转、HDMI 两面实显与键盘成果，不凭旧报告重开。",
+    "38、42、46 单列发布目标。45 OTA 另案。现阶段不写 system_a，不清用户数据，不推远端。"
+  ]
+}

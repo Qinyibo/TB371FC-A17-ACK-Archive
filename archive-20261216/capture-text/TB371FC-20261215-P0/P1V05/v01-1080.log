@@ -1,0 +1,40 @@
+driver=qcom-venus card=Qualcomm Venus video encoder flags=4204000
+capture H264
+capture VP80
+capture HEVC
+type=9 fmt=HEVC 1920x1088 stride=0 size=1568768
+type=10 fmt=NV12 1920x1088 stride=1920 size=3133440
+buffers type=10 count=4
+buffers type=9 count=4
+seq=0 bytes=4969 pts=1000000 flags=4009
+seq=1 bytes=2569 pts=1033333 flags=4011
+seq=2 bytes=2498 pts=1066666 flags=4011
+seq=3 bytes=2492 pts=1100000 flags=4011
+seq=4 bytes=2413 pts=1133333 flags=4011
+seq=5 bytes=2516 pts=1166666 flags=4011
+seq=6 bytes=2557 pts=1200000 flags=4011
+seq=7 bytes=2566 pts=1233333 flags=4011
+seq=8 bytes=2549 pts=1266666 flags=4011
+seq=9 bytes=2606 pts=1300000 flags=4011
+seq=10 bytes=2564 pts=1333333 flags=4011
+seq=11 bytes=2588 pts=1366666 flags=4011
+seq=12 bytes=2548 pts=1400000 flags=4011
+seq=13 bytes=2617 pts=1433333 flags=4011
+seq=14 bytes=2608 pts=1466666 flags=4011
+seq=15 bytes=6301 pts=1500000 flags=4009
+seq=16 bytes=2637 pts=1533333 flags=4011
+seq=17 bytes=2737 pts=1566666 flags=4011
+seq=18 bytes=2697 pts=1600000 flags=4011
+seq=19 bytes=2690 pts=1633333 flags=4011
+seq=20 bytes=2765 pts=1666666 flags=4011
+seq=21 bytes=2842 pts=1700000 flags=4011
+seq=22 bytes=2783 pts=1733333 flags=4011
+seq=23 bytes=2833 pts=1766666 flags=4011
+seq=24 bytes=3080 pts=1800000 flags=4011
+seq=25 bytes=3133 pts=1833333 flags=4011
+seq=26 bytes=3124 pts=1866666 flags=4011
+seq=27 bytes=3147 pts=1900000 flags=4011
+seq=28 bytes=3172 pts=1933333 flags=4011
+seq=29 bytes=3305 pts=1966666 flags=4011
+seq=30 bytes=0 pts=0 flags=104001
+EOS input=30 returned=30 output=30 visible=1920x1080 ms=100

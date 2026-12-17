@@ -1,0 +1,10 @@
+{
+  "rev": 29,
+  "time": "2026-12-16T12:37:44+08:00",
+  "id": "47",
+  "action": "note",
+  "status": "active",
+  "result": "离线整理 InputDispatcher 两处最小修复候选：findTouchedForegroundWindow 按窗口 token 去重避免同一 StatusBar 在 TouchState 与 CursorState 被计成两个前台窗口；notifyInputDevicesChanged 对已消失输入设备调用 mTouchStates.removeAllPointersForDevice 清除旧 DeviceId hover/touch 残留（复用现有接口，不清无关手指触控）。补丁 dry-run/副本应用逐字节校验通过；未改正式树、未编译、未上机。",
+  "next": "需 framework/system 专项授权后隔离编译 inputflinger 并跑单测（同窗口去重、双不同窗口隔离、旧设备移除、键盘分离重连、多 display/弹窗策略），再评估 system 镜像与真机验证；不自动重启/不操作弹窗",
+  "git": null
+}

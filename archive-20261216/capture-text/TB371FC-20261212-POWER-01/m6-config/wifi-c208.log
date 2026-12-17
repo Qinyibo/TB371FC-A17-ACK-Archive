@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\capture\TB371FC-20261212-POWER-01\m6-config\check-wifi-cycles.py", line 102, in <module>
+    main()
+  File "D:\capture\TB371FC-20261212-POWER-01\m6-config\check-wifi-cycles.py", line 93, in main
+    net = wait_for(connected, 40, "no validated IPv4 Wi-Fi")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\capture\TB371FC-20261212-POWER-01\m6-config\check-wifi-cycles.py", line 72, in wait_for
+    raise TimeoutError(reason)
+TimeoutError: no validated IPv4 Wi-Fi

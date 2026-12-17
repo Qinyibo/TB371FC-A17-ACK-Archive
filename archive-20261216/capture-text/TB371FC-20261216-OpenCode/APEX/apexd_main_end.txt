@@ -1,0 +1,54 @@
+  bool booting = lifecycle.IsBooting();
+
+  auto image_manager = android::apex::ApexImageManager::Create(
+      android::apex::kMetadataImagesDir, android::apex::kDataImagesDir);
+  android::apex::InitializeImageManager(image_manager.get());
+
+  auto session_manager = android::apex::ApexSessionManager::Create(
+      android::apex::GetSessionsDir());
+  android::apex::InitializeSessionManager(session_manager.get());
+
+  if (has_subcommand) {
+    return HandleSubcommand(argc, argv);
+  }
+
+  android::base::Result<android::apex::VoldCheckpointInterface>
+      vold_service_st = android::apex::VoldCheckpointInterface::Create();
+  android::apex::VoldCheckpointInterface* vold_service = nullptr;
+  if (!vold_service_st.has_value()) {
+    LOG(ERROR) << "Could not retrieve vold service: "
+               << vold_service_st.error();
+  } else {
+    vold_service = &*vold_service_st;
+  }
+  android::apex::Initialize(vold_service);
+  android::apex::InitMetrics(std::make_unique<android::apex::StatsLog>());
+
+  if (booting) {
+    android::apex::OnStart();
+  }
+  // start apexservice before ApexdLifecycle::WaitForBootStatus which waits for
+  // IApexService::markBootComplete().
+  android::apex::binder::CreateAndRegisterService();
+  android::apex::binder::StartThreadPool();
+
+  if (booting) {
+    // Notify other components (e.g. init) that all APEXs are correctly mounted
+    // and activated (but are not yet ready to be used). Configuration based on
+    // activated APEXs may be performed at this point, but use of APEXs
+    // themselves should wait for the ready status instead, which is set when
+    // the "--snapshotde" subcommand is received and snapshot/restore is
+    // complete.
+    android::apex::OnAllPackagesActivated();
+    lifecycle.WaitForBootStatus(session_manager->HasActiveSession());
+    // Run cleanup routine on boot complete.
+    // This should run before AllowServiceShutdown() to prevent
+    // service_manager killing apexd in the middle of the cleanup.
+    android::apex::BootCompletedCleanup();
+  }
+
+  android::apex::binder::AllowServiceShutdown();
+
+  android::apex::binder::JoinThreadPool();
+  return 1;
+}

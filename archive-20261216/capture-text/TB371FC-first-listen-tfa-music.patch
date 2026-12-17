@@ -1,0 +1,47 @@
+--- a/sound/soc/codecs/tfa98xx-downstream/tfa98xx.c
++++ b/sound/soc/codecs/tfa98xx-downstream/tfa98xx.c
+@@ -1698,10 +1698,41 @@
+ 	/* pr_debug("%s: Requested width: %d\n", __func__,
+ 			params_width(params)); */
+ 	if ((tfa98xx->tfa->dynamicTDMmode == 3) &&
+-	    tfa_dev_set_tdm_bitwidth(tfa98xx->tfa, tfa98xx->tfa->bitwidth))
++	    tfa_dev_set_tdm_bitwidth(tfa98xx->tfa, tfa98xx->tfa->bitwidth)) {
++		dev_err(codec->dev, "TB371FC: codec TDM width rejected: %d\n",
++			tfa98xx->tfa->bitwidth);
+ 		return -EINVAL;
+-	/* check if samplerate is supported for this mixer profile */
+-	prof_idx = get_profile_id_for_sr(tfa98xx_mixer_profile, rate);
++	}
++	if (tb371fc_audio_board()) {
++		int i, n = tfa_cnt_get_dev_nprof(tfa98xx->tfa);
++
++		if (tb371fc_output_locked() ||
++		    tfa98xx->i2c->addr != 0x34 ||
++		    substream->stream != SNDRV_PCM_STREAM_PLAYBACK ||
++		    tfa98xx->dsp_fw_state != TFA98XX_DSP_FW_OK || rate != 48000 ||
++		    params_channels(params) != 4 ||
++		    params_format(params) != SNDRV_PCM_FORMAT_S32_LE)
++			return -EPERM;
++		/* No writable mixer/calibration controls in the diagnostic. */
++		prof_idx = -ENOENT;
++		for (i = 0; i < n; i++) {
++			const char *name = tfa_cont_profile_name(tfa98xx, i);
++
++			if (!name || strcmp(name, "music") ||
++			    tfa98xx_get_profile_sr(tfa98xx->tfa, i) != rate)
++				continue;
++			if (prof_idx >= 0)
++				return -EINVAL;
++			prof_idx = i;
++		}
++		if (prof_idx < 0)
++			return dev_err_probe(codec->dev, prof_idx,
++					     "TB371FC: factory music profile missing at %u Hz\n", rate);
++		dev_info(codec->dev, "TB371FC: factory music profile=%d rate=%u width=%d\n",
++			 prof_idx, rate, tfa98xx->tfa->bitwidth);
++	} else {
++		prof_idx = get_profile_id_for_sr(tfa98xx_mixer_profile, rate);
++	}
+ 	if (prof_idx < 0) {
+ 		pr_err("tfa98xx: invalid sample rate %d.\n", rate);
+ 		return -EINVAL;

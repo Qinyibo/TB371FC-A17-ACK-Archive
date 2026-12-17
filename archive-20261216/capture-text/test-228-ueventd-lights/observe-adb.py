@@ -1,0 +1,112 @@
+import datetime
+import json
+from pathlib import Path
+import subprocess
+import time
+
+root = Path(__file__).resolve().parent
+adb = ["D:/TB371FC/platform-tools/adb.exe", "-P", "5037"]
+serial = "TB371FC-LINUX618-DIAG"
+target = adb + ["-s", serial]
+end = time.monotonic() + 118
+last_state = None
+boot_id = None
+collectors = []
+recovery_sent = False
+probe = (
+    "uname -r; cat /proc/sys/kernel/random/boot_id; getprop ro.build.version.sdk; "
+    "getprop ro.adb.secure; getprop ro.boot.slot_suffix; cat /proc/uptime; "
+    "getprop sys.boot_completed; pidof system_server surfaceflinger"
+)
+release = r"""
+set -eu
+expected="$1"
+read -r current < /proc/sys/kernel/random/boot_id
+[ "$current" = "$expected" ]
+count=0
+for attr in /sys/class/block/sd*/ro; do
+    read -r ro < "$attr"
+    [ "$ro" = 1 ]
+    count=$((count + 1))
+done
+[ "$count" = 97 ]
+for path in /proc/[0-9]*; do
+    [ -r "$path/comm" ] && read -r name < "$path/comm" || continue
+    [ "$name" = tb371fc-android ] || continue
+    wchan=$(cat "$path/wchan") || continue
+    [ "$wchan" = drm_atomic_helper_swap_state ] || continue
+    stack=$(cat "$path/stack") || continue
+    match=yes
+    for symbol in drm_atomic_helper_swap_state drm_atomic_helper_shutdown msm_kms_shutdown device_shutdown kernel_restart __arm64_sys_reboot; do
+        case "$stack" in *"$symbol+"*) ;; *) match=no ;; esac
+    done
+    [ "$match" = yes ] || continue
+    printf 'RECOVERY_READY boot=%s proc=%s nodes=%s\n%s\n' "$current" "$path" "$count" "$stack"
+    kill -TERM "${path##*/}"
+    exit 0
+done
+exit 3
+"""
+
+def invoke(command, timeout=3, input_text=None):
+    try:
+        result = subprocess.run(command, input=input_text, capture_output=True, timeout=timeout,
+                                text=True, encoding="utf-8", errors="replace")
+        return result.returncode, result.stdout, result.stderr
+    except subprocess.TimeoutExpired:
+        return 124, "", "timeout"
+
+def launch(name, args):
+    stream = (root / name).open("x", encoding="utf-8")
+    try:
+        process = subprocess.Popen(target + args, stdout=stream, stderr=subprocess.STDOUT)
+    finally:
+        stream.close()
+    collectors.append(process)
+
+with (root / "adb-live.jsonl").open("x", encoding="utf-8", buffering=1) as out:
+    def record(event, **details):
+        out.write(json.dumps({"utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                              "monotonic_s": time.monotonic(), "event": event, **details}) + "\n")
+    try:
+        while time.monotonic() < end:
+            status, listing, error = invoke(adb + ["devices", "-l"])
+            current = (status, listing, error)
+            if current != last_state:
+                record("usb-adb", code=status, listing=listing, error=error)
+                last_state = current
+            if not any(row.split()[:2] == [serial, "device"] for row in listing.splitlines()):
+                time.sleep(0.5)
+                continue
+            status, sample, error = invoke(target + ["shell", probe])
+            details = sample.splitlines()
+            if status != 0 or len(details) < 6:
+                record("sample-error", code=status, sample=sample, error=error)
+                time.sleep(0.7)
+                continue
+            if details[0] != "6.18.65-tb371fc-android16-firststage" or details[2:5] != ["36", "1", "_a"]:
+                record("device-mismatch", sample=sample)
+                break
+            if boot_id is None:
+                boot_id = details[1]
+                lights_result = invoke(target + ["shell", "sh", "-s"], timeout=5, input_text=(root / "lights-probe.sh").read_text())
+                (root / "lights-snapshot.txt").write_text(lights_result[1] + lights_result[2], encoding="utf-8")
+                launch("crash.log", ["logcat", "-b", "crash", "-v", "threadtime"])
+                launch("framework.log", ["logcat", "-b", "all", "-v", "threadtime", "-s",
+                                         "AndroidRuntime", "SystemServer", "SystemServiceManager",
+                                         "SystemServerTiming", "Watchdog", "ActivityManager", "PersistentDataBlockService"])
+            if boot_id != details[1]:
+                record("boot-changed", sample=sample)
+                break
+            record("authenticated-sample", sample=sample)
+            uptime = float(details[5].split()[0])
+            if uptime >= 73 and not recovery_sent:
+                status, report, error = invoke(target + ["shell", "sh", "-s", "--", boot_id], timeout=6, input_text=release)
+                recovery_sent = "RECOVERY_READY" in report
+                record("shutdown-recovery", eligible=recovery_sent, code=status, report=report, error=error)
+            time.sleep(2)
+    finally:
+        for process in collectors:
+            if process.poll() is None:
+                process.terminate()
+            process.wait(timeout=5)

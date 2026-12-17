@@ -1,0 +1,52 @@
+**********************
+PowerShell transcript start
+Start time: 20261211185743
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1209-1414-0_26.1209.1414.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$d='D:/capture/TB371FC-20261211-CODEX-A17-WIFI'
+Get-Content -LiteralPath "$d/SHA256SUMS"
+$tokens=$null
+$errors=$null
+$null=[System.Management.Automation.Language.Parser]::ParseFile("$d/run-linkfix.ps1",[ref]$tokens,[ref]$errors)
+if($errors.Count){$errors;throw 'Host script syntax failed'}
+& "$d/run-linkfix.ps1"
+Process ID: 49140
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is D:\capture\TB371FC-20261211-CODEX-A17-WIFI/flash-attempt.log
+
+2026-12-11T18:57:52.2943316+08:00 Mode fastboot
+product: spinel
+Finished. Total time: 0.002s
+serialno: TB371FC-UNIT-A
+Finished. Total time: 0.002s
+current-slot: a
+Finished. Total time: 0.002s
+unlocked: yes
+Finished. Total time: 0.002s
+battery-soc-ok: yes
+Finished. Total time: 0.002s
+
+2026-12-11T18:58:16.5073549+08:00 Mode recovery
+0
+TB371FC-UNIT-A
+_a
+
+3.7.1_12-0
+Filesystem     1K-blocks Used Available Use% Mounted on
+tmpfs            3931736 4388   3927348   1% /tmp/vendor/lib/modules/4.19-gki
+**********************
+PowerShell transcript end
+End time: 20261211185816
+**********************

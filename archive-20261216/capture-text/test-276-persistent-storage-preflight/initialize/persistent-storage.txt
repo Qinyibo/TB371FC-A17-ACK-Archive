@@ -1,0 +1,26 @@
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0
+encrypted
+file
+true
+true
+/dev/block/sda11 /metadata ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/dm-49 /data f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,nogc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,barrier,extent_cache,mode=adaptive,active_logs=6,alloc_mode=default,checkpoint_merge,fsync_mode=posix,memory=normal,errors=continue,lookup_mode=perf 0 0
+lrwxrwxrwx 1 root root 16 1970-01-01 00:00 /dev/block/by-name/metadata -> /dev/block/sda11
+lrwxrwxrwx 1 root root 16 1970-01-01 00:00 /dev/block/by-name/userdata -> /dev/block/sda15
+/sys/class/block/sda/ro
+/sys/class/block/sda11/ro
+/sys/class/block/sda15/ro
+total 0
+lrwxrwxrwx 1 root root 0 1970-01-01 00:00 sda15 -> ../../../../platform/soc@0/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/sda15
+Filesystem       1K-blocks    Used Available Use% Mounted on
+/dev/block/dm-49 109539148 1318300 108220848   2% /data_mirror/data_ce/null/0
+/dev/block/sda11     11760    1092     10668  10% /metadata
+Unknown command: is-user-unlocked
+[    0.679852] Key type .fscrypt registered
+[    0.679856] Key type fscrypt-provisioning registered
+[    3.959160] TB371FC_ANDROID_STORAGE_PERSISTENT disks=6 block_nodes=97 ro=94 metadata=sda11 userdata=sda15
+[   16.374935] init: Calling: /system/bin/vdc cryptfs encryptFstab /dev/block/by-name/userdata /data true f2fs false 0  
+[   16.980882] F2FS-fs (dm-49): f2fs_recover_fsync_data: recovery fsync data, check_only: 0
+[   16.981223] F2FS-fs (dm-49): Mounted with checkpoint version = 1b93747d
+[   17.060675] fscrypt: AES-256-CBC-CTS using implementation "cts-cbc-aes-ce"
+[   17.096570] fscrypt: AES-256-XTS using implementation "xts-aes-ce"

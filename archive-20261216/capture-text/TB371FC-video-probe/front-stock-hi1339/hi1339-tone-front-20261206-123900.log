@@ -1,0 +1,59 @@
+**********************
+PowerShell transcript start
+Start time: 20261206123900
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop';$a='E:\android-sdk\platform-tools\adb.exe';$s='TB371FC-LINUX618-DIAG';$d='D:\capture\TB371FC-video-probe\front-stock-hi1339';$p=Join-Path $d 'camera-dual-test.qcom.so';$h='80d3466b76b2b1157f19e02f3f1df880260754be15a3c7aa70086c7cc2eea413';$bh='65766887e5e039043a8df2b1872450d970788d6d844d4ba7c2898ebc2002aa5a';$log=Join-Path $d ('hi1339-tone-front-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log');Start-Transcript -LiteralPath $log|Out-Null
+function A($q){& $a -s $s shell $q};function M($q){A $q;if($LASTEXITCODE -ne 0){throw "Device command failed $LASTEXITCODE"}}
+function Snap{A 'timeout 5 dumpsys media.camera | grep -E "Camera ID: [01], Cost:|TB371FC_FRAME_COUNTS" | head -10'}
+$mount=$false;$pause=$false;$keep=$false
+try{
+ $v=A 'getprop ro.boot.serialno; getprop sys.boot_completed; nsenter -t 1 -m -- sha256sum /vendor/lib64/hw/camera.qcom.so'
+ if($v[0] -ne 'TB371FC-UNIT-A' -or $v[1] -ne '1' -or $v[2] -notmatch "^$bh\s"){throw 'Unexpected baseline'}
+ if((Get-FileHash -LiteralPath $p).Hash -ne $h){throw 'Host hash mismatch'}
+ & $a -s $s push $p '/dev/camera-dual-front-tone.so';if($LASTEXITCODE -ne 0 -or (A 'sha256sum /dev/camera-dual-front-tone.so') -notmatch "^$h\s"){throw 'Device hash mismatch'}
+ M 'chmod 0644 /dev/camera-dual-front-tone.so && chcon u:object_r:vendor_file:s0 /dev/camera-dual-front-tone.so'
+ M 'am force-stop org.lineageos.aperture; stop vendor.camera-provider-2-4';$pause=$true;Start-Sleep 1
+ if((A 'getprop init.svc.vendor.camera-provider-2-4') -ne 'stopped'){throw 'Provider did not stop'}
+ M 'nsenter -t 1 -m -- mount --bind /dev/camera-dual-front-tone.so /vendor/lib64/hw/camera.qcom.so';$mount=$true
+ M 'start vendor.camera-provider-2-4';$end=(Get-Date).AddSeconds(20)
+ do{Start-Sleep 1;$du=A 'timeout 4 dumpsys media.camera | grep "Number of camera devices"';if($du -match 'devices: 2'){break}}while((Get-Date)-lt $end)
+ if($du -notmatch 'devices: 2'){throw 'Dual registration failed'}
+ M 'am start -S -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n org.lineageos.aperture/.CameraLauncher'
+ Start-Sleep 4;$r=Snap;$r;Start-Sleep 3;$t=Snap;$t
+ $f1=[regex]::Match(($r -join ' '),'preview=(\d+).*?buffer_errors=(\d+)');$f2=[regex]::Match(($t -join ' '),'preview=(\d+).*?buffer_errors=(\d+)')
+ if(($t -join ' ') -notmatch 'Camera ID: 1,.*org.lineageos.aperture' -or !$f1.Success -or !$f2.Success -or [int]$f2.Groups[1].Value -le [int]$f1.Groups[1].Value -or [int]$f2.Groups[2].Value -ne 0){throw 'Tuned front preview not verified'}
+ $keep=$true
+ 'FRONT_TUNED_PREVIEW_PASS'
+}finally{
+ if(!$keep -and $pause){A 'am force-stop org.lineageos.aperture; stop vendor.camera-provider-2-4';if($mount){A 'nsenter -t 1 -m -- umount /vendor/lib64/hw/camera.qcom.so'};A 'start vendor.camera-provider-2-4'}
+ Stop-Transcript|Out-Null;"LOG=$log"
+}
+Process ID: 21268
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+
+
+
+
+(Camera ID: 1, Cost: 100, PID: 3841, Score: 0, State: 2User Id: 0, Client Package Name: org.lineageos.aperture, Conflicting Client Devices: {})
+TB371FC_FRAME_COUNTS preview=19 jpeg=0 buffer_errors=0
+(Camera ID: 1, Cost: 100, PID: 3841, Score: 0, State: 2User Id: 0, Client Package Name: org.lineageos.aperture, Conflicting Client Devices: {})
+TB371FC_FRAME_COUNTS preview=56 jpeg=0 buffer_errors=0
+FRONT_TUNED_PREVIEW_PASS
+**********************
+PowerShell transcript end
+End time: 20261206123911
+**********************

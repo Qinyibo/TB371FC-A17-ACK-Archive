@@ -1,0 +1,10 @@
+{
+  "rev": 35,
+  "time": "2026-12-16T13:00:47+08:00",
+  "id": "MEDIA32",
+  "action": "claim",
+  "status": "active",
+  "result": "机主已授予一切权限并要求持续执行；优先在现有 AOSP 构建树验证 Product 配置 TARGET_DYNAMIC_64_32_MEDIASERVER := true，使 zygote64 产品使用 64 位 mediaserver 修复 32 位进程 sphal 缺 mapper.minigbm 崩溃",
+  "next": "先送 Gemini 复核方案；隔离/增量构建 systemimage 并校验，批准后单变量刷 system_a 并做静默媒体回归",
+  "git": null
+}

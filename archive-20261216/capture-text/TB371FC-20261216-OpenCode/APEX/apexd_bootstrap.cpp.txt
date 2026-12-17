@@ -1,0 +1,86 @@
+  bool fallback_on_error = false;
+  bool revert_on_error = false;
+
+  if (IsMountBeforeDataEnabled()) {
+    // Data APEX is mapped as a dm-linear device on top of the block device
+    // backing /data (e.g. /dev/block/by-name/userdata). Hence, we need to make
+    // sure the block device is ready.
+    if (auto st = GetImageManager()->WaitForDataBlockDevice();
+        !st.has_value()) {
+      LOG(ERROR) << st.error();
+      return 1;
+    }
+
+    // Process sessions before scanning "active" data apexes because sessions
+    // can change the list of active data apexes:
+    // - if there's a pending revert, then reverts all active sessions.
+    // - if there's staged sessions, then activate them first.
+    ProcessSessions(ctx);
+    auto data_apexes = ScanDataApexFiles(GetImageManager());
+    instance.AddDataApexFiles(std::move(data_apexes));
+    activation_list = instance.SelectApexForActivation();
+
+    // When APEX activation fails with staged sessions, the device should abort
+    // the staged sessions by marking the sessions as failed and rebooting the
+    // device.
+    revert_on_error = true;
+    // When the revert fails, there's nothing much we can do. Hence, we fallback
+    // to activating the preinstalled APEXes so that the device can still
+    // boot. This is a last resort, and should be used only when the revert
+    // fails. This is not a common case, but can happen if the device is
+    // corrupted or the revert is not implemented correctly.
+    fallback_on_error = true;
+  } else {
+    const auto& pre_installed_apexes = instance.GetPreInstalledApexFiles();
+    size_t loop_device_cnt = pre_installed_apexes.size();
+    std::vector<std::string> apex_names;
+    apex_names.reserve(loop_device_cnt);
+    // Find all bootstrap apexes
+    for (const auto& apex : pre_installed_apexes) {
+      apex_names.push_back(apex.get().GetManifest().name());
+      if (IsBootstrapApex(apex.get())) {
+        LOG(INFO) << "Found bootstrap APEX " << apex.get().GetPath();
+        activation_list.push_back(apex);
+        loop_device_cnt++;
+      }
+    }
+    PrepareResources(loop_device_cnt, apex_names);
+  }
+
+  auto result =
+      ActivateApexPackages(ctx, activation_list, ActivationMode::kBootstrapMode,
+                           revert_on_error, fallback_on_error);
+  if (!result.ok()) {
+    LOG(ERROR) << "Failed to activate apexes: " << result.error_message;
+    return 1;
+  }
+  EmitApexInfoList(result.activated, /*is_bootstrap=*/true);
+  if (IsMountBeforeDataEnabled()) {
+    SaveChangedActiveApexes(ctx.changed_active_apexes);
+  }
+
+  auto time_elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+                          boot_clock::now() - time_started)
+                          .count();
+  LOG(INFO) << "OnBootstrap done, duration=" << time_elapsed;
+  return 0;
+}
+
+void InitializeVold(CheckpointInterface* checkpoint_service) {
+  if (checkpoint_service == nullptr) {
+    // For tests to reset global states because tests that change global states
+    // may affect other tests.
+    gVoldService = nullptr;
+    gSupportsFsCheckpoints = false;
+    gInFsCheckpointMode = false;
+    return;
+  }
+  gVoldService = checkpoint_service;
+  Result<bool> supports_fs_checkpoints = gVoldService->SupportsFsCheckpoints();
+  if (supports_fs_checkpoints.has_value()) {
+    gSupportsFsCheckpoints = *supports_fs_checkpoints;
+  } else {
+    LOG(ERROR) << "Failed to check if filesystem checkpoints are supported: "
+               << supports_fs_checkpoints.error();
+  }
+  if (gSupportsFsCheckpoints) {

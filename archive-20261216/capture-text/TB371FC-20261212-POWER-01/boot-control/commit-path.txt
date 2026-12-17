@@ -1,0 +1,117 @@
+                            }
+                        }
+                    }
+                }
+            }
+        }, pkgFilter);
+
+        // Inform checkpointing systems of success
+        try {
+            // This line is needed to CTS test for the correct exception handling
+            // See b/138952436#comment36 for context
+            Slog.i(TAG, "About to commit checkpoint");
+            IStorageManager storageManager = InstallLocationUtils.getStorageManager();
+            storageManager.commitChanges();
+        } catch (Exception e) {
+            PowerManager pm = (PowerManager)
+                     mInjector.getContext().getSystemService(Context.POWER_SERVICE);
+            pm.reboot("Checkpoint commit failed");
+        }
+
+        // Let system services know.
+        mSystemServiceManager.startBootPhase(t, SystemService.PHASE_BOOT_COMPLETED);
+
+        synchronized (mGlobalLock) {
+            // Ensure that any processes we had put on hold are now started
+            // up.
+            final int NP = mProcessesOnHold.size();
+            if (NP > 0) {
+                ArrayList<ProcessRecord> procs = new ArrayList<ProcessRecord>(mProcessesOnHold);
+                for (int ip = 0; ip < NP; ip++) {
+                    if (DEBUG_PROCESSES) {
+                        Slog.v(TAG_PROCESSES, "Starting process on hold: " + procs.get(ip));
+                    }
+                    mProcessList.startProcessLocked(procs.get(ip),
+                            new HostingRecord(HostingRecord.HOSTING_TYPE_ON_HOLD),
+                            ZYGOTE_POLICY_FLAG_BATCH_LAUNCH);
+                }
+            }
+588-    c914: 321e0108     	orr	w8, w8, #0x4
+589-    c918: 3900db68     	strb	w8, [x27, #0x36]
+590-    c91c: 3900d808     	strb	w8, [x0, #0x36]
+591-    c920: aa1a03e0     	mov	x0, x26
+592-    c924: 94004d9b     	bl	0x1ff90 <gpt_disk_update_crc@plt>
+593-    c928: 912e03fb     	add	x27, sp, #0xb80
+594-    c92c: 350007c0     	cbnz	w0, 0xca24 <.text+0xa24>
+595-    c930: aa1a03e0     	mov	x0, x26
+596:    c934: 94004d9b     	bl	0x1ffa0 <gpt_disk_commit@plt>
+597-    c938: 34fff3c0     	cbz	w0, 0xc7b0 <.text+0x7b0>
+598-    c93c: f0ffffc1     	adrp	x1, 0x7000
+599-    c940: 90ffffe2     	adrp	x2, 0x8000
+600-    c944: 911a7c21     	add	x1, x1, #0x69f
+601-    c948: 91163842     	add	x2, x2, #0x58e
+602-    c94c: 1400003a     	b	0xca34 <.text+0xa34>
+603-    c950: f0ffffc1     	adrp	x1, 0x7000
+604-    c954: 90ffffe2     	adrp	x2, 0x8000
+605-    c958: 911a7c21     	add	x1, x1, #0x69f
+606-    c95c: 911e2842     	add	x2, x2, #0x78a
+607-    c960: 14000005     	b	0xc974 <.text+0x974>
+--
+1335-    d4c0: 36000068     	tbz	w8, #0x0, 0xd4cc <.text+0x14cc>
+1336-    d4c4: f94047e0     	ldr	x0, [sp, #0x88]
+on fs
+    mkdir /mnt/vendor 0755 root root
+    mkdir /mnt/vendor/persist 0771 root system
+    wait /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist 5
+    mount ext4 /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist /mnt/vendor/persist ro noatime nosuid nodev
+    mkdir /dev/sns_reg_rw 0775 root system
+    mkdir /dev/sns_reg_rw/registry 0775 root system
+    exec u:r:su:s0 root root -- /vendor/bin/sh -c 'if [ -x /vendor/bin/toybox_vendor ]; then /vendor/bin/toybox_vendor cp -a /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/; else /system/bin/cp -a /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/; fi'
+    start vendor.tb371fc_pd_mapper
+    wait /dev/fastrpc-sdsp 5
+    start vendor.tb371fc_hexagonrpcd_sdsp
+
+on post-fs-data
+    copy /vendor/bin/tb371fc-hall-lid /data/misc/tb371fc-hall-lid
+    chmod 0755 /data/misc/tb371fc-hall-lid
+
+on boot
+    start vendor.sensors.qti
+    start vendor.sensors-hal-2-0-multihal
+
+on property:sys.boot_completed=1
+    start vendor.tb371fc_hall_lid
+
+service vendor.tb371fc_pd_mapper /vendor/bin/pd-mapper
+    user root
+    group root system
+    disabled
+
+service vendor.tb371fc_hexagonrpcd_sdsp /vendor/bin/hexagonrpcd -f /dev/fastrpc-sdsp -d sdsp -s -R /vendor/etc/hexagonrpcd-root
+    user root
+    group root system
+    disabled
+
+service vendor.tb371fc_hall_lid /data/misc/tb371fc-hall-lid
+    class main
+    user root
+    group root system input
+    setenv TB371FC_HALL_INVERT 1
+    disabled
+/var/tmp/tb371fc-power-1212a/music02/rotpack/stage/vendor/etc/init/init.tb371fc.adsp.rc:4:    wait /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist 5
+/var/tmp/tb371fc-power-1212a/music02/rotpack/stage/vendor/etc/init/init.tb371fc.adsp.rc:5:    mount ext4 /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist /mnt/vendor/persist ro noatime nosuid nodev
+/var/tmp/tb371fc-power-1212a/music02/rotpack/stage/vendor/etc/init/init.tb371fc.memfd.rc:14:    symlink /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+/var/tmp/tb371fc-power-1212a/music02/rotpack/stage/vendor/etc/init/init.tb371fc.memfd.rc:17:    mount vfat /dev/block/by-name/modem_a /vendor/firmware_mnt
+/var/tmp/tb371fc-power-1212a/music02/rotpack/stage/vendor/etc/init/hw/init.target.rc:75:    symlink /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+157:/bin/tb371fc-android-guard prepare-persistent > /dev/kmsg 2>&1 || abort_transfer 'physical data guard refused the layout'
+171:scratch_misc=/tb371fc-test-misc.img
+172:misc_loop=/sys/class/block/loop3
+173:[ -r "$misc_loop/dev" ] || stop 'scratch misc loop unavailable'
+174:[ ! -e "$misc_loop/loop/backing_file" ] || stop 'scratch misc loop busy'
+175:IFS=: read -r misc_major misc_minor < "$misc_loop/dev" || stop 'scratch misc dev number unavailable'
+177:"$bb" mknod -m 0600 /dev/tb371fc-misc-loop b "$misc_major" "$misc_minor" || stop 'scratch misc mknod failed'
+178:"$bb" losetup /dev/tb371fc-misc-loop "$scratch_misc" || stop 'scratch misc attach failed'
+179:read -r misc_backing < "$misc_loop/loop/backing_file" || stop 'scratch misc backing unavailable'
+180:read -r misc_ro < "$misc_loop/ro" || stop 'scratch misc mode unavailable'
+181:read -r misc_sectors < "$misc_loop/size" || stop 'scratch misc capacity unavailable'
+182:[ "$misc_backing" = "$scratch_misc" ] && [ "$misc_ro" = 0 ] && [ "$misc_sectors" = 128 ] || stop 'scratch misc identity mismatch'

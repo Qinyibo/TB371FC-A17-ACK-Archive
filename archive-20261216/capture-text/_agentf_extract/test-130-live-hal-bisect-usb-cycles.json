@@ -1,0 +1,140 @@
+{
+    "tag":  "test-130-live-hal-bisect",
+    "usb_exists":  true,
+    "intervals":  {
+                      "n":  2670,
+                      "min":  171,
+                      "p50":  203,
+                      "p95":  234,
+                      "max":  297
+                  },
+    "cycles":  [
+                   {
+                       "last_diag_change_utc":  "2026-12-01T14:15:39.103+00:00",
+                       "last_diag_change_mono":  86074078000000,
+                       "last_diag_change_line":  808,
+                       "first_gone_utc":  "2026-12-01T14:19:05.056+00:00",
+                       "first_gone_mono":  86280031000000,
+                       "first_gone_line":  1798,
+                       "first_gone_coms":  "COM8",
+                       "fully_absent_utc":  null,
+                       "fully_absent_mono":  null,
+                       "first_s1_utc":  "2026-12-01T14:19:22.946+00:00",
+                       "first_s1_mono":  86297921000000,
+                       "first_s1_line":  1883,
+                       "dt_change_to_s1_s":  223.843,
+                       "dt_gone_to_s1_s":  17.89,
+                       "dt_fullabs_to_s1_s":  null
+                   }
+               ],
+    "changes":  [
+                    {
+                        "line":  1,
+                        "utc":  "2026-12-01T14:12:51.040+00:00",
+                        "mono":  85906015000000,
+                        "kind":  "fastboot",
+                        "ifaces":  "USB\\VID_18D1\u0026PID_D00D\\TB371FC-UNIT-A",
+                        "classKeys":  "fastboot",
+                        "coms":  ""
+                    },
+                    {
+                        "line":  32,
+                        "utc":  "2026-12-01T14:12:57.525+00:00",
+                        "mono":  85912500000000,
+                        "kind":  "absent",
+                        "ifaces":  "",
+                        "classKeys":  "",
+                        "coms":  ""
+                    },
+                    {
+                        "line":  120,
+                        "utc":  "2026-12-01T14:13:15.696+00:00",
+                        "mono":  85930671000000,
+                        "kind":  "stage1",
+                        "ifaces":  "USB\\VID_1D6B\u0026PID_0104\\TB371FC-R108-STAGE1",
+                        "classKeys":  "r108_stage1",
+                        "coms":  "COM3"
+                    },
+                    {
+                        "line":  301,
+                        "utc":  "2026-12-01T14:13:53.337+00:00",
+                        "mono":  85968312000000,
+                        "kind":  "absent",
+                        "ifaces":  "",
+                        "classKeys":  "",
+                        "coms":  "COM3"
+                    },
+                    {
+                        "line":  303,
+                        "utc":  "2026-12-01T14:13:53.728+00:00",
+                        "mono":  85968703000000,
+                        "kind":  "diag",
+                        "ifaces":  "USB\\VID_1D6B\u0026PID_0104\\TB371FC-LINUX618-DIAG",
+                        "classKeys":  "android_usb",
+                        "coms":  "COM7"
+                    },
+                    {
+                        "line":  807,
+                        "utc":  "2026-12-01T14:15:38.884+00:00",
+                        "mono":  86073859000000,
+                        "kind":  "absent",
+                        "ifaces":  "",
+                        "classKeys":  "",
+                        "coms":  "COM7"
+                    },
+                    {
+                        "line":  808,
+                        "utc":  "2026-12-01T14:15:39.103+00:00",
+                        "mono":  86074078000000,
+                        "kind":  "diag",
+                        "ifaces":  "USB\\VID_1D6B\u0026PID_0106\\TB371FC-LINUX618-DIAG",
+                        "classKeys":  "android_usb",
+                        "coms":  "COM7"
+                    },
+                    {
+                        "line":  1798,
+                        "utc":  "2026-12-01T14:19:05.056+00:00",
+                        "mono":  86280031000000,
+                        "kind":  "absent",
+                        "ifaces":  "",
+                        "classKeys":  "",
+                        "coms":  "COM8"
+                    },
+                    {
+                        "line":  1883,
+                        "utc":  "2026-12-01T14:19:22.946+00:00",
+                        "mono":  86297921000000,
+                        "kind":  "stage1",
+                        "ifaces":  "USB\\VID_1D6B\u0026PID_0104\\TB371FC-R108-STAGE1",
+                        "classKeys":  "r108_stage1",
+                        "coms":  "COM3"
+                    },
+                    {
+                        "line":  2240,
+                        "utc":  "2026-12-01T14:20:37.228+00:00",
+                        "mono":  86372203000000,
+                        "kind":  "absent",
+                        "ifaces":  "",
+                        "classKeys":  "",
+                        "coms":  "COM3"
+                    },
+                    {
+                        "line":  2258,
+                        "utc":  "2026-12-01T14:20:41.025+00:00",
+                        "mono":  86376000000000,
+                        "kind":  "fastboot",
+                        "ifaces":  "USB\\VID_18D1\u0026PID_D00D\\TB371FC-UNIT-A",
+                        "classKeys":  "fastboot",
+                        "coms":  ""
+                    }
+                ],
+    "meta":  {
+                 "files":  "pre185-nozygote.txt,adb-watch.log,run-manifest.json",
+                 "wdt_timeout":  "30",
+                 "wdt_pretimeout":  "8",
+                 "wdt_gov":  "panic"
+             },
+    "first_utc":  "2026-12-01T14:12:51.040+00:00",
+    "last_utc":  "2026-12-01T14:22:07.228+00:00",
+    "lines":  2671
+}

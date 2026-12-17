@@ -1,0 +1,75 @@
+--- dtb.sorted.dts	2026-12-04 21:12:19.374105935 +0800
++++ keys.dtb.sorted.dts	2026-12-04 21:12:19.382541543 +0800
+@@ -410,6 +410,21 @@
+ 		};
+ 	};
+ 
++	gpio-keys {
++		compatible = "gpio-keys";
++		pinctrl-0 = <0x10e>;
++		pinctrl-names = "default";
++
++		key-vol-up {
++			debounce-interval = <0x0f>;
++			gpios = <0x10d 0x06 0x01>;
++			label = "Volume Up";
++			linux,can-disable;
++			linux,code = <0x73>;
++			wakeup-source;
++		};
++	};
++
+ 	interconnect-qup-virt {
+ 		#interconnect-cells = <0x02>;
+ 		compatible = "qcom,sm8250-qup-virt";
+@@ -5347,12 +5362,50 @@
+ 				compatible = "qcom,pm8150\0qcom,spmi-pmic";
+ 				reg = <0x00 0x00>;
+ 
++				gpio@c000 {
++					#gpio-cells = <0x02>;
++					#interrupt-cells = <0x02>;
++					compatible = "qcom,pm8150-gpio\0qcom,spmi-gpio";
++					gpio-controller;
++					gpio-ranges = <0x10d 0x00 0x00 0x0a>;
++					interrupt-controller;
++					phandle = <0x10d>;
++					reg = <0xc000>;
++
++					vol-up-n-state {
++						bias-pull-up;
++						function = "normal";
++						input-enable;
++						phandle = <0x10e>;
++						pins = "gpio6";
++						power-source = <0x01>;
++					};
++				};
++
+ 				pon@800 {
+ 					compatible = "qcom,pm8998-pon";
+ 					mode-bootloader = <0x02>;
+ 					mode-normal = <0x00>;
+ 					mode-recovery = <0x02>;
+ 					reg = <0x800>;
++
++					pwrkey {
++						bias-pull-up;
++						compatible = "qcom,pm8941-pwrkey";
++						debounce = <0x3d09>;
++						interrupts = <0x00 0x08 0x00 0x03>;
++						linux,code = <0x74>;
++						status = "okay";
++					};
++
++					resin {
++						bias-pull-up;
++						compatible = "qcom,pm8941-resin";
++						debounce = <0x3d09>;
++						interrupts = <0x00 0x08 0x01 0x03>;
++						linux,code = <0x72>;
++						status = "okay";
++					};
+ 				};
+ 			};
+ 		};

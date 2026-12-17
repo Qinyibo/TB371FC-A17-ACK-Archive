@@ -1,0 +1,16 @@
+base: COMPATIBLE
+wireless: COMPATIBLE
+next: COMPATIBLE
+EROFS inventories 630 630 630 0 unlabeled
+step1 {'etc/selinux/vendor_file_contexts': ('content',), 'etc/selinux/vendor_sepolicy.cil': ('content',), 'firmware/ath11k/QCA6390/hw2.0/amss.bin': ('context',), 'firmware/ath11k/QCA6390/hw2.0/board-2.bin': ('context',), 'firmware/ath11k/QCA6390/hw2.0/m3.bin': ('context',)}
+step2 {'lib/modules/camcc-sm8250.ko': ('content',), 'lib/modules/fuse.ko': ('content',), 'lib/modules/hi1339_raw.ko': ('content',), 'lib/modules/i2c-qcom-cci.ko': ('content',), 'lib/modules/qcom-camss.ko': ('content',), 'lib/modules/qcom_pd_mapper.ko': ('content',), 'lib/modules/qcom_q6v5_pas.ko': ('content',), 'lib/modules/s5k4h7.ko': ('content',), 'lib/modules/snd-soc-tfa98xx.ko': ('content',), 'lib/modules/tb371fc_ctn730.ko': ('content',), 'lib/modules/tb371fc_firstcard_listen.ko': ('content',), 'lib/modules/tb371fc_gt9772.ko': ('content',), 'lib/modules/tb371fc_smb1396_pps.ko': ('content',), 'lib/modules/videobuf2-dma-sg.ko': ('content',)}
+v2 header same except sizes and image ID. DTB de030436163b669fc1e4854980c1396d99d38e589114ac63759752caac4bedd4
+189 newc entries, 100 ko changed, no other file changes. Kernels c6d6752974593dbd0a88bbb1d938baceb30cafe87e1d19d7065a773daae99fb4 edad336f411940bc36f1573cc6941d546f7f2856a275ee4fa03d8e6c47a06e51
+20+21 MATCH 0 mismatched modules
+20+WLAN24 MATCH 0 mismatched modules
+23+23 MATCH 0 mismatched modules
+20+23 REJECT 14 mismatched modules
+23+WLAN24 REJECT 14 mismatched modules
+23+21 REJECT 14 mismatched modules
+load order: boot 100 vendor rc 12 optional ['hi1339_raw.ko', 'tb371fc_gt9772.ko']
+vendor entries 630, unlabeled 0, matching modules 14

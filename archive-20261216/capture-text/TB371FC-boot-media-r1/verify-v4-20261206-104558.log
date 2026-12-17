@@ -1,0 +1,135 @@
+**********************
+PowerShell transcript start
+Start time: 20261206104558
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop';$d='D:\capture\TB371FC-boot-media-r1';$a='E:\android-sdk\platform-tools\adb.exe';$s='TB371FC-LINUX618-DIAG'
+$l=Get-ChildItem $d -Filter 'verify-v2-*.log' | Select-Object -First 1
+if(!(Select-String -LiteralPath $l.FullName -Pattern '^CAMCC_TEST_ROLLBACK_COMPLETE$' -Quiet)){throw 'Prior rollback did not complete'}
+$p='D:\capture\TB371FC-native-camera-abi\tb371fc-work\c2stable\camerastability.apk'
+if((Get-FileHash -LiteralPath $p).Hash -ne 'b6ed13d5f14ca09fe17bcf703e2689098e0de99d4e7c28368d1a2b5428bf7f6e'){throw 'APK integrity failed'}
+$existing=& $a -s $s shell 'pm list packages com.tb371fc.camerastability'
+if($LASTEXITCODE -or $existing){throw 'Unexpected diagnostic package state'}
+$src=[IO.File]::ReadAllText("$d\verify-v4-template.ps1").Replace('__BOOT_V4_SHA__','0cd98a0d4b4b7e698fd9eb349060b8b12457d278659f5e4fd8a14f89bd28ef4d')
+[IO.File]::WriteAllText("$d\verify-v4.ps1",$src,[Text.UTF8Encoding]::new($false))
+$installed=$false
+try{
+ $o=& $a -s $s install -g $p; $o
+ if($LASTEXITCODE -or ($o -join [char]10) -notmatch 'Success'){throw 'APK installation failed'}
+ $installed=$true
+ & "$d\verify-v4.ps1"
+}finally{
+ if($installed){& $a -s $s shell 'am force-stop com.tb371fc.camerastability; pm uninstall com.tb371fc.camerastability'}
+}
+Process ID: 34876
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.511s]
+Writing 'boot_a'                                   OKAY [  0.488s]
+Finished. Total time: 3.036s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+BOOT_MEDIA_INTEGRATED_BOOT_OK
+qs-tfa.ko: OK
+s5k4h7.ko: OK
+v4l2-async.ko: OK
+v4l2-cci.ko: OK
+v4l2-fwnode.ko: OK
+videobuf2-common.ko: OK
+videobuf2-dma-sg.ko: OK
+videobuf2-memops.ko: OK
+videobuf2-v4l2.ko: OK
+videodev.ko: OK
+camera.so: OK
+camera-provider: OK
+start.sh: OK
+TB371FC_BOOT_MEDIA AUDIO_RESULT=0
+Failed to write while dumping service media.camera: Broken pipe
+TB371FC_BOOT_MEDIA CAMERA_RESULT=0
+/vendor/etc/tb371fc-boot-media/start.sh[132]: can't open /proc/3174/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[132]: can't open /proc/4482/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[132]: can't open /proc/4579/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[132]: can't open /proc/4581/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[132]: can't open /proc/4582/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[132]: can't open /proc/4583/cmdline: No such file or directory
+TB371FC_BOOT_MEDIA DEADLINE_TARGET_MISSING timer=129 relay=
+TB371FC_BOOT_MEDIA DEADLINE_NOT_RELEASED
+stopped
+[   35.480254] TB371FC_BOOT_MEDIA AUDIO_RESULT=0
+[   41.645261] TB371FC_BOOT_MEDIA CAMERA_RESULT=0
+[   51.916905] TB371FC_BOOT_MEDIA DEADLINE_TARGET_MISSING timer=129 relay=
+[   51.917021] TB371FC_BOOT_MEDIA DEADLINE_NOT_RELEASED
+/dev/block/dm-4 /vendor erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+overlay /vendor overlay ro,seclabel,noatime,lowerdir=/postinstall:/vendor,redirect_dir=nofollow,userxattr 0 0
+-rw-r--r-- 1 root root 255 1969-12-31 13:00 /vendor/etc/init/tb371fc-boot-media.rc
+drwxr-xr-x 2 root root 480 1969-12-31 13:00 /vendor/etc/tb371fc-boot-media
+TRIAL_FAILED: Boot-time media service did not validate camera and audio
+
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.550s]
+Writing 'boot_a'                                   OKAY [  0.454s]
+Finished. Total time: 3.044s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+BASE_BOOT_READBACK_OK
+PS>TerminatingError(): "cat: /sys/module/snd_soc_tfa98xx/parameters/qs_group: No such file or directory"
+
+
+
+
+
+
+
+
+QS_AUDIO_ROUTE_RESTORED_NO_PLAYBACK
+CAMCC_TEST_ROLLBACK_COMPLETE
+**********************
+PowerShell transcript end
+End time: 20261206104832
+**********************

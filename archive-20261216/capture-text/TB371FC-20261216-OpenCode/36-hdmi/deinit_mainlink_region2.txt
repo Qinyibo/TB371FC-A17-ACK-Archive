@@ -1,0 +1,71 @@
+
+	ret = msm_dp_ctrl_enable_mainlink_clocks(ctrl);
+	if (ret) {
+		DRM_ERROR("Failed to enable mainlink clks. ret=%d\n", ret);
+		return ret;
+	}
+
+	return ret;
+}
+
+static int msm_dp_ctrl_deinitialize_mainlink(struct msm_dp_ctrl_private *ctrl)
+{
+	struct phy *phy;
+
+	phy = ctrl->phy;
+
+	msm_dp_ctrl_mainlink_disable(ctrl);
+
+	msm_dp_ctrl_reset(&ctrl->msm_dp_ctrl);
+
+	msm_dp_ctrl_link_clk_disable(&ctrl->msm_dp_ctrl);
+
+	phy_power_off(phy);
+
+	/* aux channel down, reinit phy */
+	phy_exit(phy);
+	phy_init(phy);
+
+	drm_dbg_dp(ctrl->drm_dev, "phy=%p init=%d power_on=%d\n",
+			phy, phy->init_count, phy->power_count);
+	return 0;
+}
+
+static int msm_dp_ctrl_link_maintenance(struct msm_dp_ctrl_private *ctrl)
+{
+	int ret = 0;
+	int training_step = DP_TRAINING_NONE;
+
+	msm_dp_ctrl_push_idle(&ctrl->msm_dp_ctrl);
+
+	ctrl->link->phy_params.p_level = 0;
+	ctrl->link->phy_params.v_level = 0;
+
+	ret = msm_dp_ctrl_setup_main_link(ctrl, &training_step);
+	if (ret)
+		goto end;
+
+	msm_dp_ctrl_clear_training_pattern(ctrl, DP_PHY_DPRX);
+
+	msm_dp_write_link(ctrl, REG_DP_STATE_CTRL, DP_STATE_CTRL_SEND_VIDEO);
+
+	ret = msm_dp_ctrl_wait4video_ready(ctrl);
+end:
+	return ret;
+}
+
+#define SCRAMBLER_RESET_COUNT_VALUE		0xFC
+
+static void msm_dp_ctrl_send_phy_pattern(struct msm_dp_ctrl_private *ctrl,
+				     u32 pattern)
+{
+	u32 value = 0x0;
+
+	/* Make sure to clear the current pattern before starting a new one */
+	msm_dp_write_link(ctrl, REG_DP_STATE_CTRL, 0x0);
+
+	drm_dbg_dp(ctrl->drm_dev, "pattern: %#x\n", pattern);
+	switch (pattern) {
+	case DP_PHY_TEST_PATTERN_D10_2:
+		msm_dp_write_link(ctrl, REG_DP_STATE_CTRL,
+			      DP_STATE_CTRL_LINK_TRAINING_PATTERN1);

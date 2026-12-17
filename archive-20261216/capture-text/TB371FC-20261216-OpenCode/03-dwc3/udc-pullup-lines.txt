@@ -1,0 +1,12 @@
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/usb/gadget/udc/core.c:712:	if (!gadget->ops->pullup) {
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/usb/gadget/udc/core.c:728:	ret = gadget->ops->pullup(gadget, 1);
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/usb/gadget/udc/core.c:733:	trace_usb_gadget_connect(gadget, ret);
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/usb/gadget/udc/core.c:748:int usb_gadget_connect(struct usb_gadget *gadget)
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/usb/gadget/udc/core.c:765:	if (!gadget->ops->pullup) {
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/usb/gadget/udc/core.c:782:	ret = gadget->ops->pullup(gadget, 0);
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/usb/gadget/udc/core.c:870: * usb_gadget_deactivate() call. It calls usb_gadget_connect() if needed.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/usb/gadget/udc/core.c:888:	 * while it was being deactivated, we call usb_gadget_connect().
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/usb/gadget/udc/core.c:1174: * a. Some of the gadget driver implementations expect the ->pullup
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/usb/gadget/udc/core.c:1656:	ret = driver->bind(udc->gadget, driver);
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/usb/gadget/udc/core.c:1739:	if (!driver || !driver->bind || !driver->setup)
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/usb/gadget/composite.c:2724:	if (!driver || !driver->dev || !driver->bind)

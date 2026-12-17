@@ -1,0 +1,67 @@
+﻿=== lsmod ===
+Module                  Size  Used by
+qcom_camss            454656  0 
+videobuf2_v4l2         36864  1 qcom_camss
+videobuf2_dma_sg       20480  1 qcom_camss
+videobuf2_memops       16384  1 videobuf2_dma_sg
+videobuf2_common       73728  4 qcom_camss,videobuf2_v4l2,videobuf2_dma_sg,videobuf2_memops
+s5k4h7                 20480  0 
+v4l2_cci               16384  1 s5k4h7
+v4l2_fwnode            24576  3 qcom_camss,s5k4h7
+v4l2_async             28672  3 qcom_camss,s5k4h7,v4l2_fwnode
+videodev              315392  5 qcom_camss,videobuf2_v4l2,s5k4h7,v4l2_fwnode,v4l2_async
+mc                     65536  6 qcom_camss,videobuf2_v4l2,videobuf2_common,s5k4h7,v4l2_async,videodev
+i2c_qcom_cci           20480  0 
+camcc_sm8250           61440  66 
+fuse                  184320  3 
+mm8013                 16384  0 
+nt36523_ts             49152  0 
+panel_novatek_nt36523   118784  0 
+tb371fc_ktz8866        16384  0 
+mhi                   102400  0 
+michael_mic            12288  0 
+pci_pwrctrl_pwrseq     16384  0 
+overlay               135168  1 
+=== asound ===
+=== video/media ===
+crw-rw---- 1 root   camera 506,   0 2026-01-08 20:55 /dev/media0
+crw-rw---- 1 root   camera  81,   0 2026-01-08 20:55 /dev/video0
+crw-rw---- 1 system camera  81,   1 2026-01-08 20:55 /dev/video1
+crw-rw---- 1 system camera  81,  10 2026-01-08 20:55 /dev/video10
+crw-rw---- 1 system camera  81,  11 2026-01-08 20:55 /dev/video11
+crw-rw---- 1 system camera  81,  12 2026-01-08 20:55 /dev/video12
+crw-rw---- 1 system camera  81,  13 2026-01-08 20:55 /dev/video13
+crw-rw---- 1 system camera  81,   2 2026-01-08 20:55 /dev/video2
+crw-rw---- 1 system camera  81,   3 2026-01-08 20:55 /dev/video3
+crw-rw---- 1 system camera  81,   4 2026-01-08 20:55 /dev/video4
+crw-rw---- 1 system camera  81,   5 2026-01-08 20:55 /dev/video5
+crw-rw---- 1 system camera  81,   6 2026-01-08 20:55 /dev/video6
+crw-rw---- 1 system camera  81,   7 2026-01-08 20:55 /dev/video7
+crw-rw---- 1 system camera  81,   8 2026-01-08 20:55 /dev/video8
+crw-rw---- 1 system camera  81,   9 2026-01-08 20:55 /dev/video9
+=== remoteproc ===
+=== wlan0 ===
+=== boot-media log ===
+camcc.ko: OK
+cci.ko: OK
+mc.ko: OK
+qcom-camss.ko: OK
+qs-card.ko: OK
+qs-tfa.ko: OK
+s5k4h7.ko: OK
+v4l2-async.ko: OK
+v4l2-cci.ko: OK
+v4l2-fwnode.ko: OK
+videobuf2-common.ko: OK
+videobuf2-dma-sg.ko: OK
+videobuf2-memops.ko: OK
+videobuf2-v4l2.ko: OK
+videodev.ko: OK
+camera.so: OK
+camera-provider: OK
+start.sh: OK
+cat: /sys/module/tb371fc_tdm_diag/parameters/allow_pcm: No such file or directory
+TB371FC_BOOT_MEDIA AUDIO_RESULT=1
+Failed to write while dumping service media.camera: Broken pipe
+TB371FC_BOOT_MEDIA CAMERA_RESULT=0
+

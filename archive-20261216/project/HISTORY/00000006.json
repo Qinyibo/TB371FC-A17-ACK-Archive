@@ -1,0 +1,10 @@
+{
+  "rev": 6,
+  "time": "2026-12-16T12:10:32+08:00",
+  "id": "43",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对跨启动留证：06:06 新启动 ro.boot.bootreason=bootloader,bootstrap-apexd-failed，apexd.rc 的 apexd-bootstrap 配 reboot_on_failure，仅能证某次启动在该阶段失败触发重启，不能倒推第一次复位源或并入 #05；RP01 已证 max_reason=4 生效且 pstore 挂载仍无 dmesg/console 文件，回退到 max_reason=2，不应重复 RP01。",
+  "next": "不盲复现；合法方向为实时日志转发和外设专用持久后端评估（需授权），仅做只读启动/apexd 证据核对",
+  "git": null
+}

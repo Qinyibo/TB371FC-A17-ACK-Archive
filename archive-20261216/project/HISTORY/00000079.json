@@ -1,0 +1,10 @@
+{
+  "rev": 79,
+  "time": "2026-12-16T16:06:04+08:00",
+  "id": "HALL",
+  "action": "note",
+  "status": "active",
+  "result": "离线评估正式Hall集成：内核CONFIG_INPUT_UINPUT=y且sensors HAL已暴露SLPI bu52053nvx qti.sensor.hall_effect(33171002)；产品当前无hall服务/vendor bin；闭源sensors.qti/ssc不可改、GPIO egpio归SLPI不可直接claim；建议未来产品化源码构建轻量传感器->uinput SW_LID桥（方案A），移除旧/data/misc依赖；当前受#04/#36带坞DP/DSI休眠花屏阻塞禁止启用",
+  "next": "等待#04/#36安全条件与专项评审后按方案A产品化集成；先无坞验证开/合盖极性、抖动、键盘与41传感器；禁止旧/data/misc服务和带坞合盖测试",
+  "git": null
+}

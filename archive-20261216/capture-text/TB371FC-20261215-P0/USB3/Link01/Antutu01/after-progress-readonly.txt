@@ -1,0 +1,28 @@
+3130.52 24657.49
+
+running
+N
+-263000
+4355000
+166
+97
+configured
+high-speed
+up
+2
+4
+0
+0
+none /sys/fs/pstore pstore rw,seclabel,nosuid,nodev,noexec,relatime 0 0
+0
+0 msmdrmfb
+-rwxr-xr-x 1 root shell u:object_r:hal_health_default_exec:s0  221824 2008-12-31 13:00 /vendor/bin/hw/android.hardware.health-service.tb371fc
+service vendor.charger /vendor/bin/hw/android.hardware.health-service.tb371fc --charger
+    class charger
+    capabilities SYS_BOOT
+absent /vendor/etc/res/values/charger/animation.txt
+absent /vendor/etc/res/images/charger
+absent /res/images/charger
+present /system/etc/res/images/charger
+absent /system/etc/res/values/charger/animation.txt
+3130.78 24659.27

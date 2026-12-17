@@ -1,0 +1,43 @@
+11166.728  1010  1010 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+ 11166.885  1010  1010 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=[AP] reason=4 locally_generated=1
+ 11166.888   772   911 D WifiClientModeImpl[11554:wlan0]: NETWORK_DISCONNECTION_EVENT in connected state BSSID=[AP] RSSI=-33 freq=5745 reason=4 Network Selection Status=NETWORK_SELECTION_ENABLED
+ 11166.935   772   917 W WifiScanningService: PNO is not available
+ 11168.950   772   917 W WifiScanningService: PNO is not available
+ 11170.956   772   917 W WifiScanningService: PNO is not available
+ 11172.961   772   917 W WifiScanningService: PNO is not available
+ 11174.968   772   917 W WifiScanningService: PNO is not available
+ 11176.986   772   917 W WifiScanningService: PNO is not available
+ 11176.987   772   911 V WifiConnectivityManager: Failed to successfully start PNO scan for 5 times
+11417.75 host: cmd wifi start-scan (one request, screen off; timestamp sampled just after command)
+ 11418.919   772   917 I WifiScanningService: singleScanResults: ClientInfo[uid=1000, package=com.android.shell, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@6fcd9b5],results=21
+ 11418.919   772   917 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@965628f],results=21
+ 11418.919   772   917 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@8398925],results=21
+ 11418.919   772   917 I WifiScanningService: singleScanResults listener: ClientInfo[uid=1000, package=android, attributionTag=null, com.android.server.wifi.scanner.WifiScannerInternal$ScanListener@fa08f25],results=21
+ 11419.000  1010  1010 I wpa_supplicant: wlan0: Trying to associate with [AP] (SSID=[SSID] freq=5745 MHz)
+ 11419.026  1010  1010 D wpa_supplicant: nl80211: Associated with [AP]
+ 11419.030  1010  1010 I wpa_supplicant: wlan0: Associated with [AP]
+ 11419.150  1087  1258 D DhcpClient: Confirmed lease: com.android.networkstack.android.net.DhcpResults@4b352911 DHCP server /[IP] Vendor info null lease 86400 seconds Servername 
+
+[post-scan]
+57dfca7f-236c-40be-b12c-a6f62e87762f
+11579.79 90095.02
+Off
+up
+1
+0
+1
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 26.866/26.891/26.907/0.190 ms
+HTTP/1.1 200 OK
+false
+false
+null
+	max # sched scan SSIDs: 16
+	max # match sets: 16
+		 * wake up on network detection, up to 16 match sets
+Off
+49
+-340000
+[2353ms · external]
+
+[2353ms · 1 jobs · 1 external]

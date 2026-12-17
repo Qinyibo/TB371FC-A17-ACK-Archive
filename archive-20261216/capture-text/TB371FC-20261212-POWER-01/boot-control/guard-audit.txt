@@ -1,0 +1,48 @@
+boot-m1-mm8013-cc.img: OK
+f650707783e751b49cbce084f135a78d3b3774067b0f37f8d64d09cf48b99b23  init
+98dc78807cac363871e1af4ce15aac4032042e0ac5cf0c4a493c85d152780a44  bin/tb371fc-android-guard
+0179dcf90de3aacc68a0667300272c3013413c4d6b516f5d5bfd239339f51e00  bin/vendor-overlay.erofs
+0fa8c86aa9f2ec5b359b4c9bdda6c3b86ed469a61bec5506a0a016333774b51d  /mnt/c/Users/<HOSTUSER>/.codex/worktrees/tb371fc-a17-batch3/TB371FC-Kernel-Evolution/tools/ack-workflow/android-guard.c
+c34bea20e9225f6b4a83b8c421abffd1197c4fcca84a2d8aa6e268461b80477b  /var/tmp/tb371fc-power-1212a/boot-control/src/tb371fc-aidl
+017c26d0b43476e9391c9a756644243c133cbb2961192569791d46de0d12924f  /var/tmp/tb371fc-power-1212a/music02/rotpack/stage/vendor/lib64/libboot_control_qti.so
+d27c126c6fe62216abbef8623f7090e77179061dc9afaeeb1c47d6fb547e6b8d  /var/tmp/tb371fc-power-1212a/music02/rotpack/stage/vendor/lib64/librecovery_updater.so
+157:/bin/tb371fc-android-guard prepare-persistent > /dev/kmsg 2>&1 || abort_transfer 'physical data guard refused the layout'
+171:scratch_misc=/tb371fc-test-misc.img
+178:"$bb" losetup /dev/tb371fc-misc-loop "$scratch_misc" || stop 'scratch misc attach failed'
+182:[ "$misc_backing" = "$scratch_misc" ] && [ "$misc_ro" = 0 ] && [ "$misc_sectors" = 128 ] || stop 'scratch misc identity mismatch'
+prepare-persistent
+sda11
+sda15
+TB371FC_ANDROID_STORAGE_PERSISTENT disks=6 block_nodes=%u ro=%u metadata=sda11 userdata=sda15
+/dev/tb371fc-ufs-guard
+/dev/tb371fc-ufs-guard
+505:  4009c8: d2824ba1     	mov	x1, #0x125d             // =4701
+524:  400a14: d2824bc1     	mov	x1, #0x125e             // =4702
+Status cp_commitChanges() {
+    LOG(INFO) << "cp_commitChanges called";
+
+    std::lock_guard<std::mutex> lock(isCheckpointingLock);
+
+    if (android::base::GetProperty("persist.vold.dont_commit_checkpoint", "0") == "1") {
+        LOG(WARNING)
+                << "NOT COMMITTING CHECKPOINT BECAUSE persist.vold.dont_commit_checkpoint IS 1";
+        return Status::ok();
+    }
+
+    auto module = BootControlClient::WaitForService();
+
+    if (module) {
+        auto cr = module->MarkBootSuccessful();
+        if (!cr.success) {
+            return error(EINVAL, "Error marking booted successfully: " + std::string(cr.errMsg));
+        }
+        LOG(INFO) << "Marked slot as booted successfully.";
+        // Clears the warm reset flag for next reboot.
+        if (!SetProperty("ota.warm_reset", "0")) {
+            LOG(WARNING) << "Failed to reset the warm reset flag";
+        }
+    } else {
+        LOG(ERROR) << "Failed to get BootControl HAL, not marking slot as successful.";
+    }
+
+grep: /mnt/aosp17/aosp17-qpr2-work/frameworks/base/services/core/java/com/android/server/SystemServer.java: No such file or directory

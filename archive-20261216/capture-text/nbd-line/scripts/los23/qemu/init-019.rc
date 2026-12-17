@@ -1,0 +1,42 @@
+on late-fs
+    mount_all /fstab.tb371fc --late
+
+on property:sys.boot_completed=1
+    write /dev/kmsg "TB371FC_QEMU_SYS_BOOT_COMPLETED=1"
+
+on early-init
+    mount none /system/etc/tb371fc-qemu/manifest.xml /vendor/etc/vintf/manifest.xml bind
+
+service tb371fc-qemu-keymint /system/etc/tb371fc-qemu/keymint-service
+    class early_hal
+    user nobody
+    setenv LD_LIBRARY_PATH /system/etc/tb371fc-qemu/lib64
+
+on boot
+    setprop service.adb.tcp.port 5555
+    start adbd
+
+on early-init
+    setprop ro.vendor.hwcomposer.mode noop
+    setprop ro.vendor.hwcomposer.display_finder_mode gem5
+    setprop debug.sf.boot_animation 0
+    setprop service.sf.prime_shader_cache 0
+
+on boot
+    stop vendor.qti.hardware.display.composer
+    start tb371fc-qemu-composer
+    start tb371fc-qemu-allocator
+
+service tb371fc-qemu-composer /system/etc/tb371fc-qemu/android.hardware.graphics.composer3-service.ranchu
+    interface aidl android.hardware.graphics.composer3.IComposer/default
+    disabled
+    user system
+    group graphics
+    setenv LD_LIBRARY_PATH /system/etc/tb371fc-qemu/lib64
+
+service tb371fc-qemu-allocator /system/etc/tb371fc-qemu/android.hardware.graphics.allocator-service.ranchu
+    interface aidl android.hardware.graphics.allocator.IAllocator/default
+    disabled
+    user system
+    group graphics
+    setenv LD_LIBRARY_PATH /system/etc/tb371fc-qemu/lib64

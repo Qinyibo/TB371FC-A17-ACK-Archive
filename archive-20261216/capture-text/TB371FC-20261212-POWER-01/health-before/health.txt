@@ -1,0 +1,71 @@
+73	battery: []
+74	batteryproperties: [android.os.IBatteryPropertiesRegistrar]
+75	batterystats: [com.android.internal.app.IBatteryStats]
+132	healthconnect: [android.health.connect.aidl.IHealthConnectService]
+u:r:hal_health_default:s0      system        1226     1   10872548   5792 do_epoll_wait       0 S android.hardware.health@2.1-service
+u:r:battery:s0                 system        1239     1   10820300   5612 binder_ioctl_write_read 0 S vendor.lenovo.hardware.battery@2.0-service
+u:r:priv_app:s0:c512,c768      u0_a193       5933  1188   15353912 119616 do_freezer_trap     0 S com.android.healthconnect.controller
+[debug.tracing.battery_stats.audio]: [0]
+[debug.tracing.battery_stats.brightness]: [0]
+[debug.tracing.battery_stats.charging]: [1]
+[debug.tracing.battery_stats.plugged]: [1]
+[debug.tracing.battery_stats.screen]: [0]
+[debug.tracing.battery_stats.sensor]: [0]
+[debug.tracing.battery_stats.wifi]: [1]
+[debug.tracing.battery_stats.wifi_multicast]: [1]
+[debug.tracing.battery_stats.wifi_radio]: [1]
+[debug.tracing.battery_stats.wifi_scan]: [0]
+[debug.tracing.battery_stats.wifi_signal_strength]: [4]
+[debug.tracing.battery_stats.wifi_suppl]: [10]
+[debug.tracing.battery_status]: [2]
+[init.svc.health-hal-2-1]: [running]
+[init.svc.vendor.lenovo.battery-hal-2-0]: [running]
+[init.svc_debug_pid.health-hal-2-1]: [1226]
+[init.svc_debug_pid.vendor.lenovo.battery-hal-2-0]: [1239]
+shutdown,battery,95]
+[ro.boottime.health-hal-2-1]: [95520395692]
+[ro.boottime.vendor.lenovo.battery-hal-2-0]: [95567674911]
+[vendor.audio.feature.battery_listener.enable]: [true]
+Permissive
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 0
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +1m38s269ms
+  Max charging voltage: 0
+  Charge counter: 0
+  status: 2
+  health: 2
+  present: true
+  level: 26
+  scale: 100
+  voltage: 3809
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7m58s749ms
+ The last voltage value sent via the battery changed broadcast: 3809
+  temperature: 206
+  technology: 
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+DEVTYPE=power_supply
+OF_NAME=fuel-gauge
+OF_FULLNAME=/soc@0/geniqup@9c0000/i2c@98c000/fuel-gauge@55
+OF_COMPATIBLE_0=mitsumi,mm8013
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=mm8013
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_HEALTH=Good
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_CYCLE_COUNT=137
+POWER_SUPPLY_VOLTAGE_NOW=3804000
+POWER_SUPPLY_CURRENT_MAX=3444000
+POWER_SUPPLY_CURRENT_NOW=-319000
+POWER_SUPPLY_CHARGE_FULL_DESIGN=10000000
+POWER_SUPPLY_CHARGE_FULL=9012000
+POWER_SUPPLY_CHARGE_NOW=2283000
+POWER_SUPPLY_CAPACITY=26
+POWER_SUPPLY_TEMP=206
+POWER_SUPPLY_TYPE=Battery

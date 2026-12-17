@@ -1,0 +1,499 @@
+**********************
+PowerShell transcript start
+Start time: 20261206101440
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop'; $root='D:\capture'; $w="$root\TB371FC-native-camera-abi\tb371fc-work"; $a='E:\android-sdk\platform-tools\adb.exe'; $s='TB371FC-LINUX618-DIAG'
+$old=Get-ChildItem $root -Filter 'TB371FC-s5k4h7-hal-fdlife-*.log' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+if(!(Select-String -LiteralPath $old.FullName -Quiet -SimpleMatch 'CAMCC_TEST_ROLLBACK_COMPLETE')){throw 'Prior rollback has not finished'}
+$src=[IO.File]::ReadAllText("$root\TB371FC-s5k4h7-hal-fdlife-template.ps1")
+$src=$src.Replace('hal-fdlife-','hal-fdlife-static-').Replace('camera-fdlife.qcom.so','camera-fdlife-static.qcom.so')
+$src=$src.Replace('c8777627a48a3ae45b91bc1a46b9db0acb04b5e0696bdf4ab0ecd395b481ea6b','f28738d80f38359ea23436530a8c414e77a417d9e549978e24fa31abdadfbb02')
+$src=$src.Replace('logcat -d -s tb371fc_camera:W | grep -F TB371FC_FD | tail -180','logcat -d -b main,system -s tb371fc_camera:W CamDevSession@3.2-impl:W CamDevSession@3.5-impl:W HandleImporter:W qdgralloc:E | tail -200')
+$fn="$root\TB371FC-s5k4h7-hal-fdlife-static-test.ps1"
+[IO.File]::WriteAllText($fn,$src,[Text.UTF8Encoding]::new($false)); & $fn
+Process ID: 29032
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.493s]
+Writing 'boot_a'                                   OKAY [  0.296s]
+Finished. Total time: 2.841s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+CAMCC_TRIAL_BOOT_OK
+494
+lrwxrwxrwx 1 root root 0 2026-01-08 20:55 /sys/bus/platform/devices/ad00000.clock-controller -> ../../../devices/platform/soc@0/ad00000.clock-controller
+30
+[    0.064727] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.064767] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.081676] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082067] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082120] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.088716] TB371FC_KDIAG: rpmh registered name=apps_rsc num_tcs=8
+[    0.214794] platform ac6a000.camss: Adding to iommu group 11
+[    0.636506] qcom_wdt 17c10000.watchdog: TB371FC_WDT_PROBE irq=134 request_nmi_rc=-22 fallback=IRQ pretimeout=8
+[    0.651710] watchdog: NMI not fully supported
+[    0.651715] watchdog: Hard watchdog permanently disabled
+[    6.674508] watchdogd: watchdogd started (interval 10, margin 20)!
+[   14.052056] qnoc-sm8250 163d000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.052067] qnoc-sm8250 1740000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.052078] qnoc-sm8250 1500000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.052087] qnoc-sm8250 9100000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.052097] gcc-sm8250 100000.clock-controller: sync_state() pending due to ac6a000.camss
+[   14.052133] qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to ad00000.clock-controller
+[   14.052143] qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to 8804000.mmc
+[   18.595515] TB371FC_DIAG WDT up=16.13 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.674697] fail=[]
+[   22.993356] TB371FC_DIAG WDT up=22.40 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.674697] fail=[]
+[   27.348997] TB371FC_DIAG WDT up=26.68 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.674798] fail=[]
+[   31.588872] TB371FC_DIAG WDT up=30.97 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.674798] fail=[]
+CAMCC_MANUAL_PROBE_BEGIN
+
+../../../../bus/platform/drivers/cam_cc-sm8250
+[    0.000000] Kernel command line: rdinit=/init log_buf_len=4M clk_ignore_unused panic=10 console=ttyGS0 lsm=landlock,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive loglevel=8 cpuidle.off=1 cpufreq.off=1 androidboot.boot_devices=soc@0/1d84000.ufshc androidboot.verifiedbootstate=orange androidboot.tb371fc_usb_adb=1 firmware_class.path=/vendor/firmware androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=TB371FC-UNIT-A androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc \
+[    0.064727] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.064767] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.081676] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082067] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082120] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.636506] qcom_wdt 17c10000.watchdog: TB371FC_WDT_PROBE irq=134 request_nmi_rc=-22 fallback=IRQ pretimeout=8
+[    0.651710] watchdog: NMI not fully supported
+[    0.651715] watchdog: Hard watchdog permanently disabled
+[    6.674508] watchdogd: watchdogd started (interval 10, margin 20)!
+[   18.595515] TB371FC_DIAG WDT up=16.13 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.674697] fail=[]
+[   22.993356] TB371FC_DIAG WDT up=22.40 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.674697] fail=[]
+[   27.348997] TB371FC_DIAG WDT up=26.68 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.674798] fail=[]
+[   31.588872] TB371FC_DIAG WDT up=30.97 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.674798] fail=[]
+35.65 136.80
+1
+37.71 143.64
+CAMCC_SINGLE_BOUND_AND_ALIVE
+CCI0_MANUAL_PROBE_BEGIN
+
+../../../../bus/platform/drivers/i2c-qcom-cci
+/sys/bus/i2c/devices/i2c-20 Qualcomm-CCI
+/sys/bus/i2c/devices/i2c-21 Qualcomm-CCI
+[    0.064727] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.064767] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.081676] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082067] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082120] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[   38.035858] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[   38.036633] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+1
+CCI0_BOUND_BEFORE_SENSOR_PROBE
+
+
+
+
+
+REAR_SINGLE_CHIP_ID_PROBE_BEGIN
+
+[    0.064727] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.064767] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.081676] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082067] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082120] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[   38.035858] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[   38.036633] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+../../../../../../bus/i2c/drivers/s5k4h7
+suspended
+1
+43.29 173.87
+REAR_S5K4H7_HARDWARE_ID_VERIFIED
+
+
+
+
+CAMSS_MANUAL_PROBE_BEGIN
+
+[    0.064727] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.064767] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.081676] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082067] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082120] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.214794] platform ac6a000.camss: Adding to iommu group 11
+[   14.052056] qnoc-sm8250 163d000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.052067] qnoc-sm8250 1740000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.052078] qnoc-sm8250 1500000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.052087] qnoc-sm8250 9100000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.052097] gcc-sm8250 100000.clock-controller: sync_state() pending due to ac6a000.camss
+[   38.035858] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[   38.036633] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+../../../../bus/platform/drivers/qcom-camss
+/dev/media0
+/dev/v4l-subdev0
+/dev/v4l-subdev1
+/dev/v4l-subdev10
+/dev/v4l-subdev11
+/dev/v4l-subdev12
+/dev/v4l-subdev13
+/dev/v4l-subdev14
+/dev/v4l-subdev15
+/dev/v4l-subdev16
+/dev/v4l-subdev17
+/dev/v4l-subdev18
+/dev/v4l-subdev19
+/dev/v4l-subdev2
+/dev/v4l-subdev20
+/dev/v4l-subdev21
+/dev/v4l-subdev22
+/dev/v4l-subdev23
+/dev/v4l-subdev24
+/dev/v4l-subdev3
+/dev/v4l-subdev4
+/dev/v4l-subdev5
+/dev/v4l-subdev6
+/dev/v4l-subdev7
+/dev/v4l-subdev8
+/dev/v4l-subdev9
+/dev/video0
+/dev/video1
+/dev/video10
+/dev/video11
+/dev/video12
+/dev/video13
+/dev/video2
+/dev/video3
+/dev/video4
+/dev/video5
+/dev/video6
+/dev/video7
+/dev/video8
+/dev/video9
+/sys/class/video4linux/v4l-subdev0 msm_csiphy0
+/sys/class/video4linux/v4l-subdev1 msm_csiphy1
+/sys/class/video4linux/v4l-subdev10 msm_vfe0_rdi0
+/sys/class/video4linux/v4l-subdev11 msm_vfe0_rdi1
+/sys/class/video4linux/v4l-subdev12 msm_vfe0_rdi2
+/sys/class/video4linux/v4l-subdev13 msm_vfe1_rdi0
+/sys/class/video4linux/v4l-subdev14 msm_vfe1_rdi1
+/sys/class/video4linux/v4l-subdev15 msm_vfe1_rdi2
+/sys/class/video4linux/v4l-subdev16 msm_vfe2_rdi0
+/sys/class/video4linux/v4l-subdev17 msm_vfe2_rdi1
+/sys/class/video4linux/v4l-subdev18 msm_vfe2_rdi2
+/sys/class/video4linux/v4l-subdev19 msm_vfe2_rdi3
+/sys/class/video4linux/v4l-subdev2 msm_csiphy2
+/sys/class/video4linux/v4l-subdev20 msm_vfe3_rdi0
+/sys/class/video4linux/v4l-subdev21 msm_vfe3_rdi1
+/sys/class/video4linux/v4l-subdev22 msm_vfe3_rdi2
+/sys/class/video4linux/v4l-subdev23 msm_vfe3_rdi3
+/sys/class/video4linux/v4l-subdev24 s5k4h7 20-0010
+/sys/class/video4linux/v4l-subdev3 msm_csiphy3
+/sys/class/video4linux/v4l-subdev4 msm_csiphy4
+/sys/class/video4linux/v4l-subdev5 msm_csiphy5
+/sys/class/video4linux/v4l-subdev6 msm_csid0
+/sys/class/video4linux/v4l-subdev7 msm_csid1
+/sys/class/video4linux/v4l-subdev8 msm_csid2
+/sys/class/video4linux/v4l-subdev9 msm_csid3
+/sys/class/video4linux/video0 msm_vfe0_video0
+/sys/class/video4linux/video1 msm_vfe0_video1
+/sys/class/video4linux/video10 msm_vfe3_video0
+/sys/class/video4linux/video11 msm_vfe3_video1
+/sys/class/video4linux/video12 msm_vfe3_video2
+/sys/class/video4linux/video13 msm_vfe3_video3
+/sys/class/video4linux/video2 msm_vfe0_video2
+/sys/class/video4linux/video3 msm_vfe1_video0
+/sys/class/video4linux/video4 msm_vfe1_video1
+/sys/class/video4linux/video5 msm_vfe1_video2
+/sys/class/video4linux/video6 msm_vfe2_video0
+/sys/class/video4linux/video7 msm_vfe2_video1
+/sys/class/video4linux/video8 msm_vfe2_video2
+/sys/class/video4linux/video9 msm_vfe2_video3
+1
+49.21 207.59
+REAR_CAMSS_MEDIA_GRAPH_ENUMERATED
+TB371FC_CAMERA_PROVIDER_TRIAL_BEGIN
+
+running
+Number of camera devices: 1
+== Camera Provider HAL legacy/0-0 (v2.5, remote) static info: 1 devices: ==
+TB371FC_ANDROID_REAR_ENUMERATED
+Starting: Intent { act=android.media.action.STILL_IMAGE_CAMERA cmp=org.lineageos.aperture/.CameraActivity }
+Status: ok
+LaunchState: COLD
+Activity: org.lineageos.aperture/.CameraActivity
+TotalTime: 726
+WaitTime: 732
+Complete
+(Camera ID: 0, Cost: 50, PID: 5722, Score: 0, State: 2User Id: 0, Client Package Name: org.lineageos.aperture, Conflicting Client Devices: {})
+  12-05 15:16:20 : CONNECT device 0 client for package org.lineageos.aperture (PID 5722)
+    Client package: org.lineageos.aperture
+    Latest received frame:
+      Consumer name: 244e87 SurfaceView[org.lineageos.aperture/org.lineageos.aperture.CameraActivity]#1(BLAST Consumer)1
+TB371FC_BUFFER_DIAG error=33 errno=29 native-version=12 fd-count=3 int-count=33 fourcc=0x3231564e width=1600 height=1200 planes=2 modifier=0
+TB371FC_PLANE_DIAG plane=0 bytes=1996736 end=1996736 declared=2023424 fstat=0 seek=0
+TB371FC_FRAME_COUNTS preview=0 jpeg=0 buffer_errors=113
+== Camera error traces (0): ==
+TB371FC_APERTURE_PREVIEW_UNVERIFIED
+12-05 15:16:20.841  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.842  5247  5253 W tb371fc_camera: TB371FC_FD phase=entry frame=8 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:20.842  5247  5253 W tb371fc_camera: TB371FC_FD phase=entry frame=8 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.842  5247  5253 W tb371fc_camera: TB371FC_FD phase=entry frame=8 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.846  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985fe50): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:20.863  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985f980): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:20.876  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:20.876  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.876  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.877  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=9 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:20.877  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=9 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.877  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=9 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.880  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985ee80): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:20.896  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d398601c0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:20.911  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:20.911  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.911  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.912  5247  5253 W tb371fc_camera: TB371FC_FD phase=entry frame=10 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:20.912  5247  5253 W tb371fc_camera: TB371FC_FD phase=entry frame=10 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.912  5247  5253 W tb371fc_camera: TB371FC_FD phase=entry frame=10 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.913  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985fe50): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:20.930  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985f980): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:20.946  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985ee80): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:20.953  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:20.953  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.953  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.954  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=11 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:20.954  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=11 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.954  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=11 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.963  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d398601c0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:20.980  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985fe50): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:20.988  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:20.988  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.988  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.989  5247  5253 W tb371fc_camera: TB371FC_FD phase=entry frame=12 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:20.989  5247  5253 W tb371fc_camera: TB371FC_FD phase=entry frame=12 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.989  5247  5253 W tb371fc_camera: TB371FC_FD phase=entry frame=12 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:20.996  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985f980): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:21.013  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985ee80): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:21.023  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.023  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.023  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.024  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=13 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.024  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=13 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.024  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=13 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.030  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d398601c0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:21.046  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985fe50): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:21.058  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.058  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.058  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.059  5247  5253 W tb371fc_camera: TB371FC_FD phase=entry frame=14 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.059  5247  5253 W tb371fc_camera: TB371FC_FD phase=entry frame=14 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.059  5247  5253 W tb371fc_camera: TB371FC_FD phase=entry frame=14 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.093  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.093  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.093  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.094  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=15 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.094  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=15 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.094  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=15 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.128  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.128  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.128  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.129  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=16 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.129  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=16 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.129  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=16 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.163  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.163  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.163  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.164  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=17 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.164  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=17 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.164  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=17 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.204  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.204  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.204  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.205  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=18 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.205  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=18 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.205  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=18 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.239  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.239  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.239  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.240  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=19 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.240  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=19 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.240  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=19 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.274  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.274  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.274  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.275  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=20 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.275  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=20 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.275  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=20 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.309  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.309  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.309  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.310  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=21 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.310  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=21 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.310  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=21 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.350  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.350  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.350  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.351  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=22 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.351  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=22 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.351  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=22 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.391  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.391  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.391  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.392  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=23 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.393  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=23 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.393  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=23 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.433  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.433  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.433  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.434  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=24 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.434  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=24 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.434  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=24 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.474  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.474  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.474  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.475  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=25 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.475  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=25 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.475  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=25 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.516  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.516  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.516  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.517  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=26 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.517  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=26 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.517  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=26 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.557  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.557  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.557  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.558  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=27 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.558  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=27 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.558  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=27 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.599  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.599  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.599  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.601  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=28 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.601  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=28 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.601  5247  6071 W tb371fc_camera: TB371FC_FD phase=entry frame=28 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.641  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.641  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.641  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.643  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=29 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.643  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=29 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.643  5247  6070 W tb371fc_camera: TB371FC_FD phase=entry frame=29 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.677  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.677  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.677  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.713  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.713  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.713  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.747  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.748  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.748  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.789  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=0 fd=10 type=0x2000 size=0 ino=1803 stat=0 name=/dev/v4l-subdev24
+12-05 15:16:21.789  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=1 fd=11 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:21.789  5247  6069 W tb371fc_camera: TB371FC_FD phase=worker frame=0 out=0 handle=0xe95233a042f0 plane=2 fd=12 type=0 size=0 ino=0 stat=9 name=unavailable
+12-05 15:16:22.406  5722  5744 E qdgralloc: Invalid gralloc handle (at 0xb400f76d39828980): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.079  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985f980): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.096  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985ee80): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.113  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d398601c0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.129  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985fe50): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.146  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985f980): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.163  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985ee80): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.179  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d398601c0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.186  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3980c9f0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.189   914   951 E qdgralloc: Invalid gralloc handle (at 0xb400f0702c943a00): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.196  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985fe50): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.198  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3980f5f0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.200   914   951 E qdgralloc: Invalid gralloc handle (at 0xb400f0702c93e0a0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.212  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d398121f0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.214  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985f980): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.215   914   951 E qdgralloc: Invalid gralloc handle (at 0xb400f0702c9445b0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.229  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3980b290): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.231   914   951 E qdgralloc: Invalid gralloc handle (at 0xb400f0702c946340): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.232  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985ee80): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.273  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3980c9f0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.280  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d398601c0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.281  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3980f5f0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.283  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985fe50): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.305  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d398121f0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.308  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985f980): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.322  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3980b290): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.323  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985ee80): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.339  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3980c9f0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.340  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d398601c0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.356  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3980f5f0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.357  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985fe50): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.373  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985f980): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.390  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985ee80): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.406  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d398601c0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.423  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985fe50): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.439  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985f980): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.456  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985ee80): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.473  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d398601c0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.489  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985fe50): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.506  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985f980): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.522  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985ee80): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.539  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d398601c0): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.556  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985fe50): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.573  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985f980): ver(12/12) ints(34/23) fds(2/2)
+12-05 15:16:24.590  1932  2205 E qdgralloc: Invalid gralloc handle (at 0xb400f76d3985ee80): ver(12/12) ints(34/23) fds(2/2)
+TB371FC_FD_OBSERVATION_DONE
+de179802f7b678b18121305b0bc5a838004740ae200d3b0c7fdbbf351729e400  /vendor/lib64/hw/camera.qcom.so
+
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.483s]
+Writing 'boot_a'                                   OKAY [  0.301s]
+Finished. Total time: 2.823s
+Rebooting                                          OKAY [  0.001s]
+Finished. Total time: 0.001s
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+BASE_BOOT_READBACK_OK
+PS>TerminatingError(): "cat: /sys/module/snd_soc_tfa98xx/parameters/qs_group: No such file or directory"
+
+
+
+
+
+
+
+
+QS_AUDIO_ROUTE_RESTORED_NO_PLAYBACK
+CAMCC_TEST_ROLLBACK_COMPLETE
+**********************
+PowerShell transcript end
+End time: 20261206101728
+**********************

@@ -1,0 +1,40 @@
+
+/var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/lib/modules/snd-soc-tfa98xx.ko:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000000989c <tfa98xx_key2>:
+    989c: 34000321     	cbz	w1, 0x9900 <tfa98xx_key2+0x64>
+    98a0: d503233f     	paciasp
+    98a4: a9be7bfd     	stp	x29, x30, [sp, #-0x20]!
+    98a8: f9000bf3     	str	x19, [sp, #0x10]
+    98ac: 910003fd     	mov	x29, sp
+    98b0: f9403408     	ldr	x8, [x0, #0x68]
+    98b4: 528001e1     	mov	w1, #0xf                // =15
+    98b8: 528b4d62     	mov	w2, #0x5a6b             // =23147
+    98bc: aa0003f3     	mov	x19, x0
+    98c0: d63f0100     	blr	x8
+    98c4: f9403668     	ldr	x8, [x19, #0x68]
+    98c8: aa1303e0     	mov	x0, x19
+    98cc: 52801421     	mov	w1, #0xa1               // =161
+    98d0: 2a1f03e2     	mov	w2, wzr
+    98d4: d63f0100     	blr	x8
+    98d8: b9415e68     	ldr	w8, [x19, #0x15c]
+    98dc: 350000c8     	cbnz	w8, 0x98f4 <tfa98xx_key2+0x58>
+    98e0: f9403668     	ldr	x8, [x19, #0x68]
+    98e4: aa1303e0     	mov	x0, x19
+    98e8: 528001e1     	mov	w1, #0xf                // =15
+    98ec: 2a1f03e2     	mov	w2, wzr
+    98f0: d63f0100     	blr	x8
+    98f4: f9400bf3     	ldr	x19, [sp, #0x10]
+    98f8: a8c27bfd     	ldp	x29, x30, [sp], #0x20
+    98fc: d50323bf     	autiasp
+    9900: d65f03c0     	ret
+
+0000000000009aa8 <tfa98xx_set_mtp>:
+    9aa8: 52800040     	mov	w0, #0x2                // =2
+    9aac: d65f03c0     	ret
+
+000000000000f2f8 <tfa_dev_mtp_set>:
+    f2f8: 52800040     	mov	w0, #0x2                // =2
+    f2fc: d65f03c0     	ret

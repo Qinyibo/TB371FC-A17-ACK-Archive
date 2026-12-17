@@ -1,0 +1,22 @@
+PASS two LMKD memory PSI triggers registered for EPOLLPRI
+lmkd 332
+lr-x------ 1 lmkd lmkd 64 2026-12-13 11:45 128 -> /proc/pressure/memory
+l-wx------ 1 lmkd lmkd 64 2026-12-13 11:45 5 -> /proc/pressure/memory
+l-wx------ 1 lmkd lmkd 64 2026-12-13 11:45 6 -> /proc/pressure/memory
+watch 23 19
+watch 5 1a
+watch 6 1a
+watch 8 19
+watch 38 19
+watch 13 19
+FAIL LMKD memory PSI triggers missing (see psi)
+REJECT /^watch 6 /d
+FAIL LMKD memory PSI triggers missing (see psi)
+REJECT s/^watch 6 .*/watch 6 19/
+FAIL LMKD memory PSI triggers missing (see psi)
+REJECT s/^watch 6 .*/watch 5 1a/
+FAIL LMKD memory PSI triggers missing (see psi)
+REJECT /^watch 6 /s/watch 6/watch 128/
+FAIL LMKD memory PSI triggers missing (see psi)
+REJECT s/^l-w/lr-/
+Verified 5 rejected samples, /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/memory40/live-check.Og9jh1

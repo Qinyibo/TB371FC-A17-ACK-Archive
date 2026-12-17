@@ -1,0 +1,61 @@
+**********************
+PowerShell transcript start
+Start time: 20261211190038
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1209-1414-0_26.1209.1414.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$ErrorActionPreference='Stop'
+$d='D:/capture/TB371FC-20261211-CODEX-A17-WIFI'
+$old="$d/flash-linkfix.sh"
+$src=[IO.File]::ReadAllText($old)
+$src=$src.Replace('test "$(getprop ro.boot.flash.locked)" = 0','test "$(getprop ro.boot.verifiedbootstate)" = orange')
+[IO.File]::WriteAllText("$d/flash-linkfix-twrp.sh",$src.Replace("`r`n","`n"),[Text.Encoding]::ASCII)
+$adb='D:/capture/TB371FC-JELLY-FIX/android-sdk/platform-tools/adb.exe'
+$id='TB371FC-UNIT-A'
+$sha='25fba0d5ea0813b6e35947583c7c49558debad3427e997836d3aea6ded5fa7b4'
+$img="$d/vendor_a_RC19h-linkfix.img"
+$size=(Get-Item -LiteralPath $img).Length
+if ($size -ne 561299456 -or (Get-FileHash -LiteralPath $img).Hash -ne $sha) { throw 'Candidate verification failed' }
+function Invoke-Adb { & $adb -s $id @args; if ($LASTEXITCODE -ne 0) { throw "ADB returned $LASTEXITCODE" } }
+Start-Transcript -LiteralPath "$d/flash-verified.log"
+try {
+    Get-Date -Format o
+    $pre=@(Invoke-Adb shell 'id -u; getprop ro.serialno; getprop ro.product.device; getprop ro.boot.slot_suffix; getprop ro.boot.verifiedbootstate; getprop ro.twrp.version')
+    $pre
+    if (($pre -join '|') -ne '0|TB371FC-UNIT-A|TB371FC|_a|orange|3.7.1_12-0') { throw 'Unexpected TWRP identity' }
+    Invoke-Adb push $img /tmp/tb371fc-rc19h-linkfix.img
+    Invoke-Adb push "$d/flash-linkfix-twrp.sh" /tmp/tb371fc-flash-linkfix.sh
+    Invoke-Adb shell sh /tmp/tb371fc-flash-linkfix.sh $size $sha
+    Get-Date -Format o
+    Invoke-Adb reboot
+} finally { Stop-Transcript }
+Process ID: 4456
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is D:/capture/TB371FC-20261211-CODEX-A17-WIFI/flash-verified.log
+2026-12-11T19:00:38.1578780+08:00
+0
+TB371FC-UNIT-A
+TB371FC
+_a
+orange
+3.7.1_12-0
+
+
+
+2026-12-11T19:01:00.5605002+08:00
+
+**********************
+PowerShell transcript end
+End time: 20261211190100
+**********************

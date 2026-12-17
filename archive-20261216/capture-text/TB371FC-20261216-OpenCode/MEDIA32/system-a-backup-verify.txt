@@ -1,0 +1,23 @@
+# #MEDIA32 当前 system_a 来源与回滚镜像核对
+
+- 时间：2026-12-16（会话 OpenCode-1216-A）
+- 方式：设备端 `su 0 dd` 只读计算逻辑分区前 324449 个 4096 字节块（1,328,943,104 bytes）的 SHA256；与 capture 历史镜像哈希对照。
+- 设备：TB371FC-UNIT-A，A 槽，当前 boot_a = `boot-qmp01.img`（#04 候选，已验证）。
+
+## 核对结果
+
+| 对象 | 哈希/属性 |
+|---|---|
+| 机内 `/dev/block/mapper/system_a` 前 1,328,943,104 bytes | SHA256 `9523823499aef5ada4ca084294a2984e904ae7a66321f289e1b0fe5b28fac3d0` |
+| `D:/capture/TB371FC-20261210-A17-RC9/system.raw` | SHA256 `9523823499aef5ada4ca084294a2984e904ae7a66321f289e1b0fe5b28fac3d0`（EROFS 原始镜像，324449 blocks × 4096 = 1,328,943,104 bytes） |
+| `D:/capture/TB371FC-20261210-A17-RC9/system.img` | SHA256 `c12a1eeb52e1c08812965482323e99ac7927c8a915364eea40f5dce832d199b5`（Android sparse image，解 sparse 即上述 raw） |
+| `D:/capture/TB371FC-20261210-A17-RC7/system.raw` | SHA256 `74827fcb...`（不是当前机内） |
+| 当前 AOSP 构建树 `out/target/product/tb371fc/system.img` | SHA256 `4219c44dce47afceb1a8c6a7c7238f48b8f3591edf90f2bf943ae31072036c4a`，339557 blocks，Dec12 构建；**不是**当前机内 system_a |
+| 机内 EROFS superblock（从 system_a 前 8 块读出） | magic `0xe0f5e1e2`, blkszbits 12, root_nid 72, inos 4409, build_time 1796893165, blocks 324449, fs_size 1328943104 |
+
+## 结论
+
+- 当前机内 `system_a` 与 `D:/capture/TB371FC-20261210-A17-RC9/system.raw` 逐字节一致；RC9 的 `system.img` 是当前 system_a 的精确可刷回退镜像（fastboot sparse）。
+- 与现有 WSL 构建树 Dec12 的 `out/.../system.img`（4219c44d...，339557 blocks）**不同**，说明当前在机系统是 Dec10 RC9；若用现构建树重新编 systemimage，必须注意它会包含 Dec10→Dec12 的既有差异，不能把整套差异都归因于 MEDIA32 单变量修复。
+- 回滚路径：保留 RC9 `system.img`（sparse SHA256 `c12a1eeb...`）及 `system.raw`（raw SHA256 `95238234...`）；异常时在 fastbootd 刷回 system_a。
+- 尚未修改任何源码/构建树，尚未开始构建新 systemimage，尚未刷入。

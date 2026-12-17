@@ -1,0 +1,171 @@
+
+########## id ##########
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0
+
+
+########## getprop ro.product.device; getprop ro.build.version.release; getprop ro.product.name ##########
+TB371FC
+99.87.36
+twrp_TB371FC
+
+
+########## cat /proc/cmdline ##########
+cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0xa90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket reboot=panic_warm buildvariant=user androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=TB371FC-UNIT-A androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc androidboot.pcbaverinfo=SOVP androidboot.hwboardid=SOVP_Prc androidboot.secureboot=1
+
+
+########## cat /proc/mounts ##########
+rootfs / rootfs rw,seclabel,size=2688272k,nr_inodes=672068 0 0
+tmpfs /dev tmpfs rw,seclabel,nosuid,relatime,size=3931736k,nr_inodes=982934,mode=755 0 0
+devpts /dev/pts devpts rw,seclabel,relatime,mode=600,ptmxmode=000 0 0
+proc /proc proc rw,relatime,gid=3009,hidepid=2 0 0
+sysfs /sys sysfs rw,seclabel,relatime 0 0
+selinuxfs /sys/fs/selinux selinuxfs rw,relatime 0 0
+tmpfs /mnt tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3931736k,nr_inodes=982934,mode=755,gid=1000 0 0
+tmpfs /apex tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3931736k,nr_inodes=982934,mode=755 0 0
+tmpfs /linkerconfig tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3931736k,nr_inodes=982934,mode=755 0 0
+tmpfs /mnt/installer tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3931736k,nr_inodes=982934,mode=755,gid=1000 0 0
+tmpfs /mnt/androidwritable tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3931736k,nr_inodes=982934,mode=755,gid=1000 0 0
+none /dev/blkio cgroup rw,nosuid,nodev,noexec,relatime,blkio 0 0
+none /dev/cg2_bpf cgroup2 rw,nosuid,nodev,noexec,relatime 0 0
+none /dev/cpuctl cgroup rw,nosuid,nodev,noexec,relatime,cpu 0 0
+none /acct cgroup rw,nosuid,nodev,noexec,relatime,cpuacct 0 0
+none /dev/cpuset cgroup rw,nosuid,nodev,noexec,relatime,cpuset,noprefix,release_agent=/sbin/cpuset_release_agent 0 0
+none /dev/memcg cgroup rw,nosuid,nodev,noexec,relatime,memory 0 0
+none /dev/stune cgroup rw,nosuid,nodev,noexec,relatime,schedtune 0 0
+tmpfs /tmp tmpfs rw,seclabel,relatime,size=3931736k,nr_inodes=982934 0 0
+binder /dev/binderfs binder rw,relatime,max=1048576,stats=global 0 0
+none /config configfs rw,relatime 0 0
+mtp /dev/usb-ffs/mtp functionfs rw,relatime 0 0
+adb /dev/usb-ffs/adb functionfs rw,relatime 0 0
+fastboot /dev/usb-ffs/fastboot functionfs rw,relatime 0 0
+tmpfs /vendor/lib/modules tmpfs rw,seclabel,relatime,size=3931736k,nr_inodes=982934 0 0
+tmpfs /vendor/lib/modules/1.1 tmpfs rw,seclabel,relatime,size=3931736k,nr_inodes=982934 0 0
+tmpfs /tmp/vendor/lib/modules/1.1 tmpfs rw,seclabel,relatime,size=3931736k,nr_inodes=982934 0 0
+tmpfs /vendor/lib/modules/4.19-gki tmpfs rw,seclabel,relatime,size=3931736k,nr_inodes=982934 0 0
+tmpfs /tmp/vendor/lib/modules/4.19-gki tmpfs rw,seclabel,relatime,size=3931736k,nr_inodes=982934 0 0
+/dev/block/sda15 /data f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=32768,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,fsync_mode=nobarrier 0 0
+/dev/block/mmcblk0p1 /external_sd vfat rw,nosuid,nodev,relatime,fmask=0000,dmask=0000,allow_utime=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro 0 0
+
+
+########## ls -l /dev/block/ | head -40 ##########
+total 0
+lrwxrwxrwx 1 root   root         37 1970-02-02 22:22 bootdevice -> /dev/block/platform/soc/1d84000.ufshc
+drwxr-xr-x 2 root   root       1980 1970-02-02 22:22 by-name
+brw------- 1 root   root   252,   0 1970-02-02 22:22 dm-0
+brw------- 1 root   root   252,   1 1970-02-02 22:22 dm-1
+brw------- 1 root   root   252,   2 1970-02-02 22:22 dm-2
+brw------- 1 root   root   252,   3 1970-02-02 22:22 dm-3
+brw------- 1 root   root   252,   4 1970-02-02 22:22 dm-4
+brw------- 1 root   root     7,   0 1970-02-02 22:22 loop0
+brw------- 1 root   root     7,   8 1970-02-02 22:22 loop1
+brw------- 1 root   root     7,  80 1970-02-02 22:22 loop10
+brw------- 1 root   root     7,  88 1970-02-02 22:22 loop11
+brw------- 1 root   root     7,  96 1970-02-02 22:22 loop12
+brw------- 1 root   root     7, 104 1970-02-02 22:22 loop13
+brw------- 1 root   root     7, 112 1970-02-02 22:22 loop14
+brw------- 1 root   root     7, 120 1970-02-02 22:22 loop15
+brw------- 1 root   root     7,  16 1970-02-02 22:22 loop2
+brw------- 1 root   root     7,  24 1970-02-02 22:22 loop3
+brw------- 1 root   root     7,  32 1970-02-02 22:22 loop4
+brw------- 1 root   root     7,  40 1970-02-02 22:22 loop5
+brw------- 1 root   root     7,  48 1970-02-02 22:22 loop6
+brw------- 1 root   root     7,  56 1970-02-02 22:22 loop7
+brw------- 1 root   root     7,  64 1970-02-02 22:22 loop8
+brw------- 1 root   root     7,  72 1970-02-02 22:22 loop9
+drwxr-xr-x 3 root   root        240 2026-12-03 08:01 mapper
+brw------- 1 root   root   179,   0 1970-02-02 22:22 mmcblk0
+brw------- 1 root   root   179,   1 1970-02-02 22:22 mmcblk0p1
+drwxr-xr-x 3 root   root         60 1970-02-02 22:22 platform
+brw------- 1 root   root     1,   0 1970-02-02 22:22 ram0
+brw------- 1 root   root     1,   1 1970-02-02 22:22 ram1
+brw------- 1 root   root     1,  10 1970-02-02 22:22 ram10
+brw------- 1 root   root     1,  11 1970-02-02 22:22 ram11
+brw------- 1 root   root     1,  12 1970-02-02 22:22 ram12
+brw------- 1 root   root     1,  13 1970-02-02 22:22 ram13
+brw------- 1 root   root     1,  14 1970-02-02 22:22 ram14
+brw------- 1 root   root     1,  15 1970-02-02 22:22 ram15
+brw------- 1 root   root     1,   2 1970-02-02 22:22 ram2
+brw------- 1 root   root     1,   3 1970-02-02 22:22 ram3
+brw------- 1 root   root     1,   4 1970-02-02 22:22 ram4
+brw------- 1 root   root     1,   5 1970-02-02 22:22 ram5
+
+
+########## ls /dev/block/by-name/ 2>/dev/null | tr '\n' ' ' ##########
+ALIGN_TO_128K_1 ALIGN_TO_128K_2 abl_a abl_b aop_a aop_b apdp bluetooth_a bluetooth_b boot_a boot_b cdt cmnlib64_a cmnlib64_b cmnlib_a cmnlib_b ddr devcfg_a devcfg_b devinfo dip dsp_a dsp_b dtbo_a dtbo_b featenabler_a featenabler_b frp fsc fsg hyp_a hyp_b imagefv_a imagefv_b keymaster_a keymaster_b keystore limits limits-cdsp logdump logfs mdm1m9kefs1 mdm1m9kefs2 mdm1m9kefs3 mdm1m9kefsc mdmddr mdtp_a mdtp_b mdtpsecapp_a mdtpsecapp_b metadata misc modem_a modem_b modemst1 modemst2 msadp multiimgoem_a multiimgoem_b multiimgqti_a multiimgqti_b persist qupfw_a qupfw_b rawdump recovery_a recovery_b sda sdb sdc sdd sde sdf secdata ssd storsec super tz_a tz_b uefisecapp_a uefisecapp_b uefivarstore userdata vbmeta_a vbmeta_b vbmeta_system_a vbmeta_system_b vm-data vm-keystore vm-linux_a vm-linux_b vm-system_a vm-system_b xbl_a xbl_b xbl_config_a xbl_config_b 
+
+########## ls /dev/block/bootdevice/by-name/ 2>/dev/null | tr '\n' ' ' ##########
+ALIGN_TO_128K_1 ALIGN_TO_128K_2 abl_a abl_b aop_a aop_b apdp bluetooth bluetooth_a bluetooth_b boot boot_a boot_b cdt cmnlib64_a cmnlib64_b cmnlib_a cmnlib_b ddr devcfg_a devcfg_b devinfo dip dsp dsp_a dsp_b dtbo dtbo_a dtbo_b featenabler_a featenabler_b frp fsc fsg hyp_a hyp_b imagefv_a imagefv_b keymaster_a keymaster_b keystore limits limits-cdsp logdump logfs mdm1m9kefs1 mdm1m9kefs2 mdm1m9kefs3 mdm1m9kefsc mdmddr mdtp_a mdtp_b mdtpsecapp_a mdtpsecapp_b metadata misc modem modem_a modem_b modemst1 modemst2 msadp multiimgoem_a multiimgoem_b multiimgqti_a multiimgqti_b odm persist product qupfw_a qupfw_b rawdump recovery recovery_a recovery_b secdata ssd storsec super system system_ext tz_a tz_b uefisecapp_a uefisecapp_b uefivarstore userdata vbmeta vbmeta_a vbmeta_b vbmeta_system vbmeta_system_a vbmeta_system_b vendor vm-data vm-keystore vm-linux_a vm-linux_b vm-system_a vm-system_b xbl_a xbl_b xbl_config_a xbl_config_b 
+
+########## ls -l /dev/block/bootdevice/by-name/ 2>/dev/null | head -40 ##########
+total 0
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 ALIGN_TO_128K_1 -> /dev/block/sdd1
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 ALIGN_TO_128K_2 -> /dev/block/sdf1
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 abl_a -> /dev/block/sde8
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 abl_b -> /dev/block/sde31
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 aop_a -> /dev/block/sde1
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 aop_b -> /dev/block/sde24
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 apdp -> /dev/block/sde49
+lrwxrwxrwx 1 root root 41 2026-12-03 08:01 bluetooth -> /dev/block/bootdevice/by-name/bluetooth_a
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 bluetooth_a -> /dev/block/sde5
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 bluetooth_b -> /dev/block/sde28
+lrwxrwxrwx 1 root root 36 2026-12-03 08:01 boot -> /dev/block/bootdevice/by-name/boot_a
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 boot_a -> /dev/block/sde11
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 boot_b -> /dev/block/sde34
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 cdt -> /dev/block/sdd2
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 cmnlib64_a -> /dev/block/sde13
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 cmnlib64_b -> /dev/block/sde36
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 cmnlib_a -> /dev/block/sde12
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 cmnlib_b -> /dev/block/sde35
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 ddr -> /dev/block/sdd3
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 devcfg_a -> /dev/block/sde14
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 devcfg_b -> /dev/block/sde37
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 devinfo -> /dev/block/sde47
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 dip -> /dev/block/sde48
+lrwxrwxrwx 1 root root 35 2026-12-03 08:01 dsp -> /dev/block/bootdevice/by-name/dsp_a
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 dsp_a -> /dev/block/sde9
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 dsp_b -> /dev/block/sde32
+lrwxrwxrwx 1 root root 36 2026-12-03 08:01 dtbo -> /dev/block/bootdevice/by-name/dtbo_a
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 dtbo_a -> /dev/block/sde17
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 dtbo_b -> /dev/block/sde40
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 featenabler_a -> /dev/block/sde22
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 featenabler_b -> /dev/block/sde45
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 frp -> /dev/block/sda5
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 fsc -> /dev/block/sdf5
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 fsg -> /dev/block/sdf4
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 hyp_a -> /dev/block/sde3
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 hyp_b -> /dev/block/sde26
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 imagefv_a -> /dev/block/sde23
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 imagefv_b -> /dev/block/sde46
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 keymaster_a -> /dev/block/sde10
+
+
+########## ls /mnt/ 2>/dev/null; ls /mnt/vendor 2>/dev/null; ls /mnt/system 2>/dev/null ##########
+androidwritable
+installer
+product
+system
+user
+vendor
+
+
+########## cat /etc/recovery.defaults 2>/dev/null; cat /tmp/recovery.defaults 2>/dev/null ##########
+
+
+########## ls -l /dev/block/sda* 2>/dev/null | head -30 ##########
+brw------- 1 root   root   8,   0 1970-02-02 22:22 /dev/block/sda
+brw------- 1 root   root   8,   1 1970-02-02 22:22 /dev/block/sda1
+brw------- 1 root   root   8,  10 1970-02-02 22:22 /dev/block/sda10
+brw------- 1 root   root   8,  11 1970-02-02 22:22 /dev/block/sda11
+brw------- 1 root   root   8,  12 1970-02-02 22:22 /dev/block/sda12
+brw------- 1 root   root   8,  13 1970-02-02 22:22 /dev/block/sda13
+brw------- 1 root   root   8,  14 1970-02-02 22:22 /dev/block/sda14
+brw------- 1 root   root   8,  15 1970-02-02 22:22 /dev/block/sda15
+brw------- 1 root   root   8,   2 1970-02-02 22:22 /dev/block/sda2
+brw------- 1 root   root   8,   3 2026-12-03 08:01 /dev/block/sda3
+brw------- 1 root   root   8,   4 1970-02-02 22:22 /dev/block/sda4
+brw------- 1 system system 8,   5 1970-02-02 22:22 /dev/block/sda5
+brw------- 1 root   root   8,   6 1970-02-02 22:22 /dev/block/sda6
+brw------- 1 root   root   8,   7 1970-02-02 22:22 /dev/block/sda7
+brw------- 1 root   root   8,   8 1970-02-02 22:22 /dev/block/sda8
+brw------- 1 root   root   8,   9 1970-02-02 22:22 /dev/block/sda9
+

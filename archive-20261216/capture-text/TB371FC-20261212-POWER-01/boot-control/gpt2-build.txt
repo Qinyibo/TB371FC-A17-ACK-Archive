@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: Apache-2.0
+cc_binary {
+    name: "android.hardware.boot-service.tb371fc",
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    srcs: ["ActiveSlot.cpp", "service.cpp"],
+    init_rc: ["bootctrl.rc"],
+    vintf_fragments: ["bootctrl.xml"],
+    static_libs: ["android.hardware.boot-V1-ndk"],
+    shared_libs: [
+        "libbinder_ndk",
+        "liblog",
+        "libboot_control_qti",
+        "librecovery_updater",
+    ],
+    stl: "libc++_static",
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}
+service vendor.boot-tb371fc /vendor/bin/hw/android.hardware.boot-service.tb371fc
+    interface aidl android.hardware.boot.IBootControl/default
+    class early_hal
+    user root
+    group root
+<manifest version="1.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.boot</name>
+        <version>1</version>
+        <fqname>IBootControl/default</fqname>
+    </hal>
+</manifest>
+#!/usr/bin/env bash
+# build-hal.sh AOSP_ROOT NDK_ROOT EXTRACTED_VENDOR NEW_OUTPUT_DIR
+set -euo pipefail
+test "$#" -eq 4
+src=$(dirname "$(realpath "$0")")
+a=$(realpath "$1")
+nd=$(realpath "$2")
+v=$(realpath "$3")
+mkdir "$4"
+cd "$4"
+q=$v/lib64/libboot_control_qti.so
+u=$v/lib64/librecovery_updater.so
+sha256sum -c <<SUMS
+017c26d0b43476e9391c9a756644243c133cbb2961192569791d46de0d12924f  $q
+d27c126c6fe62216abbef8623f7090e77179061dc9afaeeb1c47d6fb547e6b8d  $u
+SUMS
+cp "$src"/{ActiveSlot.cpp,service.cpp,QtiBoot.h,bootctrl.rc,bootctrl.xml,file_contexts} .
+target=$a/out/target/product/tb371fc/system/lib64
+gen=$a/out/soong/.intermediates/hardware/interfaces/boot/aidl/android.hardware.boot-V1-ndk-source/gen
+binder=$a/frameworks/native/libs/binder/ndk
+cc=("$nd/bin/aarch64-linux-android36-clang++" -std=c++20 -O2 -Wall -Wextra -Werror -fno-exceptions -fno-rtti -fvisibility=hidden -Wl,-z,relro,-z,now,-z,max-page-size=16384,--no-undefined,--build-id=sha1 -static-libstdc++ -Wl,--exclude-libs,ALL)
+libs=("$q" "$u")
+
+"${cc[@]}" -D__ANDROID_VENDOR__ -DBINDER_STABILITY_SUPPORT -I"$gen/include" -isystem "$binder/include_cpp" -isystem "$binder/include_ndk" -isystem "$binder/include_platform" service.cpp ActiveSlot.cpp "$gen/android/hardware/boot/IBootControl.cpp" "$gen/android/hardware/boot/MergeStatus.cpp" "${libs[@]}" "$target/libbinder_ndk.so" -llog -o tb371fc-aidl
+"$nd/bin/llvm-readelf" -d tb371fc-aidl | grep NEEDED
+sha256sum tb371fc-aidl
+

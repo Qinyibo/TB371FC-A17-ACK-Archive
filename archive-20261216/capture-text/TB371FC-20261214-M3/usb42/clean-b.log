@@ -1,0 +1,25 @@
+make: Entering directory '/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src'
+make[1]: Entering directory '/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/out'
+  GEN     Makefile
+  DESCEND bpf/resolve_btfids
+  INSTALL libsubcmd_headers
+  CALL    /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src/scripts/checksyscalls.sh
+  CC [M]  drivers/usb/typec/mux/ps5169.o
+  MODPOST Module.symvers
+ERROR: modpost: "fwnode_typec_switch_get" [drivers/usb/typec/mux/ps5169.ko] undefined!
+ERROR: modpost: "fwnode_typec_mux_get" [drivers/usb/typec/mux/ps5169.ko] undefined!
+ERROR: modpost: "typec_mux_put" [drivers/usb/typec/mux/ps5169.ko] undefined!
+ERROR: modpost: "typec_switch_put" [drivers/usb/typec/mux/ps5169.ko] undefined!
+ERROR: modpost: "drm_aux_bridge_register" [drivers/usb/typec/mux/ps5169.ko] undefined!
+ERROR: modpost: "typec_switch_register" [drivers/usb/typec/mux/ps5169.ko] undefined!
+ERROR: modpost: "typec_retimer_register" [drivers/usb/typec/mux/ps5169.ko] undefined!
+ERROR: modpost: "typec_switch_unregister" [drivers/usb/typec/mux/ps5169.ko] undefined!
+ERROR: modpost: "typec_retimer_unregister" [drivers/usb/typec/mux/ps5169.ko] undefined!
+ERROR: modpost: "typec_switch_get_drvdata" [drivers/usb/typec/mux/ps5169.ko] undefined!
+WARNING: modpost: suppressed 3 unresolved symbol warnings because there were too many)
+make[3]: *** [/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src/scripts/Makefile.modpost:195: Module.symvers] Error 1
+make[2]: *** [/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src/Makefile:2102: single_modules] Error 2
+make[1]: *** [/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src/Makefile:266: __sub-make] Error 2
+make[1]: Leaving directory '/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/out'
+make: *** [Makefile:266: __sub-make] Error 2
+make: Leaving directory '/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src'

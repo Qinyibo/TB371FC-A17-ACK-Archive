@@ -1,0 +1,229 @@
+{
+  "boots": [
+    {
+      "boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+      "samples": 60,
+      "slope": 1.0001956924638216,
+      "intercept": -10754.234189662471,
+      "residual_max_s": 0.02156770267552588,
+      "first_utc": "2026-12-01T18:56:55.819+00:00",
+      "last_utc": "2026-12-01T18:58:27.194+00:00",
+      "first_mono_s": 10854.515,
+      "last_mono_s": 10945.89,
+      "first_uptime": 102.41,
+      "last_uptime": 193.8,
+      "rtc_minus_host_s_median": -10752.484
+    }
+  ],
+  "active_boot": {
+    "boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+    "samples": 60,
+    "slope": 1.0001956924638216,
+    "intercept": -10754.234189662471,
+    "residual_max_s": 0.02156770267552588,
+    "first_utc": "2026-12-01T18:56:55.819+00:00",
+    "last_utc": "2026-12-01T18:58:27.194+00:00",
+    "first_mono_s": 10854.515,
+    "last_mono_s": 10945.89,
+    "first_uptime": 102.41,
+    "last_uptime": 193.8,
+    "rtc_minus_host_s_median": -10752.484
+  },
+  "timeline": {
+    "capture_started": {
+      "utc": "2026-12-01T18:54:19.819+00:00",
+      "host_monotonic_ns": 10698515000000,
+      "source": "collector_start",
+      "boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+      "kernel_uptime_s": -53.626,
+      "extrapolation_s": 0.0,
+      "fit_residual_max_s": 0.02156770267552588
+    },
+    "kernel_log_last_output": null,
+    "console_last_output": {
+      "utc": "2026-12-01T18:59:38.444+00:00",
+      "host_monotonic_ns": 11017140000000,
+      "source": "host:cdc",
+      "boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+      "kernel_uptime_s": 265.062,
+      "extrapolation_s": 71.25,
+      "fit_residual_max_s": 0.02156770267552588,
+      "port": "COM3"
+    },
+    "adb_last_seen": {
+      "utc": "2026-12-01T18:58:44.850+00:00",
+      "host_monotonic_ns": 10963546000000,
+      "source": "host:adb_server",
+      "boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+      "kernel_uptime_s": 211.457,
+      "extrapolation_s": 17.656,
+      "fit_residual_max_s": 0.02156770267552588
+    },
+    "adb_lost": {
+      "utc": "2026-12-01T18:58:39.819+00:00",
+      "host_monotonic_ns": 10958515000000,
+      "source": "host:adb_server",
+      "boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+      "kernel_uptime_s": 206.425,
+      "extrapolation_s": 12.625,
+      "fit_residual_max_s": 0.02156770267552588,
+      "cause": "snapshot_stall",
+      "note": "first ADB loss after the device had been seen"
+    },
+    "usb_last_present": {
+      "utc": "2026-12-01T18:59:39.788+00:00",
+      "host_monotonic_ns": 11018484000000,
+      "source": "host:pnputil",
+      "boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+      "kernel_uptime_s": 266.406,
+      "extrapolation_s": 72.594,
+      "fit_residual_max_s": 0.02156770267552588
+    },
+    "usb_disconnect_detected": {
+      "utc": "2026-12-01T18:54:26.475+00:00",
+      "host_monotonic_ns": 10705171000000,
+      "source": "host:pnputil",
+      "boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+      "kernel_uptime_s": -46.968,
+      "extrapolation_s": 0.0,
+      "fit_residual_max_s": 0.02156770267552588,
+      "sample_period_s": 0.2,
+      "note": "first valid USB sample with no matching interface"
+    },
+    "usb_reappeared": {
+      "utc": "2026-12-01T18:59:03.772+00:00",
+      "host_monotonic_ns": 10982468000000,
+      "source": "host:pnputil",
+      "boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+      "kernel_uptime_s": 230.383,
+      "extrapolation_s": 36.578,
+      "fit_residual_max_s": 0.02156770267552588
+    },
+    "capture_finished": {
+      "utc": "2026-12-01T18:59:39.819+00:00",
+      "host_monotonic_ns": 11018515000000,
+      "source": "collector_stop",
+      "boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+      "kernel_uptime_s": 266.437,
+      "extrapolation_s": 72.625,
+      "fit_residual_max_s": 0.02156770267552588,
+      "reason": "duration_elapsed"
+    },
+    "log_last_output": {
+      "utc": "2026-12-01T18:59:38.444+00:00",
+      "host_monotonic_ns": 11017140000000,
+      "source": "host:cdc",
+      "boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+      "kernel_uptime_s": 265.062,
+      "extrapolation_s": 71.25,
+      "fit_residual_max_s": 0.02156770267552588,
+      "port": "COM3",
+      "channel": "cdc"
+    }
+  },
+  "derived": {
+    "last_snapshot_uptime_s": 193.8,
+    "last_snapshot_boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+    "fit_residual_max_s": 0.02156770267552588,
+    "last_kmsg_uptime_s": null,
+    "last_kmsg_boot_id": null,
+    "console_last_uptime_s": 265.062,
+    "console_last_boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+    "adb_lost_uptime_s": 206.425,
+    "adb_lost_boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+    "usb_absence_detected_uptime_s": -46.968,
+    "usb_absence_detected_boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+    "adb_lost_cause": "snapshot_stall",
+    "last_evidence_uptime_s": 265.062,
+    "last_evidence_boot_id": "0b8c15da-9bec-48b5-8bec-407a84945941",
+    "unlogged_window_s": -312.03,
+    "log_outlived_usb_detection": true,
+    "adb_loss_to_usb_disconnect_s": -253.393
+  },
+  "host": {
+    "utc": "2026-12-01T18:59:39.819+00:00",
+    "host_monotonic_ns": 11018515000000,
+    "host_tick_ms": 11018515
+  },
+  "batch": {
+    "usb_samples": 1538,
+    "usb_sample_failures": 0,
+    "usb_classes_present": {
+      "r108_stage1": [
+        "USB\\VID_1D6B&PID_0104\\TB371FC-R108-STAGE1"
+      ]
+    },
+    "channels": {
+      "elapsed_s": 320.0,
+      "usb": {
+        "samples": 1538,
+        "valid_samples": 1538,
+        "failed_samples": 0,
+        "changes": 9,
+        "backend": "pnputil",
+        "stale": false,
+        "present": true,
+        "last_present_utc": "2026-12-01T18:59:39.788+00:00"
+      },
+      "adb": {
+        "snapshot_ok": 60,
+        "snapshot_fail": 5,
+        "consecutive_failures": 5,
+        "kmsg_bytes": 0,
+        "kmsg_lines": 0,
+        "logcat_bytes": 0,
+        "kmsg_bytes_per_s": 0.0,
+        "logcat_bytes_per_s": 0.0,
+        "streams": {},
+        "last_snapshot_utc": "2026-12-01T18:58:44.850+00:00"
+      },
+      "cdc": {
+        "bytes": 3013689,
+        "chunks": 1057,
+        "bytes_per_s": 9417.8,
+        "port": "COM3",
+        "reopens": 5,
+        "last_utc": "2026-12-01T18:59:38.444+00:00"
+      }
+    },
+    "adb_ok_snapshots": 60,
+    "adb_lost_count": 1,
+    "adb_counters": {
+      "probes": 272,
+      "transport_visible_polls": 65,
+      "transport_absent_polls": 207,
+      "snapshot_ok": 60,
+      "snapshot_fail": 5,
+      "snapshot_failure_streak": 5,
+      "stall_events": 1,
+      "lost_count": 1,
+      "last_ports_probed": [
+        5038
+      ]
+    },
+    "handshake": {
+      "enabled": true,
+      "armed": true,
+      "sent": true,
+      "timed_out": false,
+      "write_failed": false,
+      "port": "COM3",
+      "cpu_marker": "online CPUs: 0",
+      "ready_seen": true
+    },
+    "console_bytes": 3013689,
+    "console_port": "COM3",
+    "console_reopens": 5,
+    "kmsg_lines": 0,
+    "deadline": {
+      "planned_s": 320.0,
+      "post_loss_seconds": 20.0,
+      "extend_seconds": 0.0,
+      "end_utc": "2026-12-01T18:59:39.819+00:00",
+      "extended": false,
+      "extensions": []
+    },
+    "collector_crashes": []
+  },
+  "timebase_note": "kernel uptime is /proc/uptime (CLOCK_BOOTTIME, includes suspend); host_monotonic_ns is CLOCK_MONOTONIC (QPC). Fit per kernel boot_id; timeline entries carry extrapolation_s, the distance beyond the last snapshot, so the linear extrapolation error stays visible. A slope far from 1.0 or a large residual means clock drift or a suspend between anchors."
+}

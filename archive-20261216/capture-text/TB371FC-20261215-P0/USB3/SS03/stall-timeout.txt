@@ -1,0 +1,13 @@
+231.19 1733.53
+       svc usb getUsbHalVersion
+         Gets current USB Hal Version
+         possible values of Hal version are any of 'unknown', 'V1_0', 'V1_1',
+         'V1_2', 'V1_3'
+       svc usb resetUsbPort [port number]
+         Reset the specified connected usb port
+         default: the first connected usb port
+       svc usb enableUsbDataSignal [enable]
+         Toggle USB data signaling, possible values are `true` and `false`
+
+243:       3981          0          0          0          0          0          0          0    GICv3 165 Level     dwc3
+ls: /dev/tbtransfer.*: No such file or directory

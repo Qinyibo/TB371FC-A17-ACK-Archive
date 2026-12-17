@@ -1,0 +1,10 @@
+{
+  "rev": 18,
+  "time": "2026-12-16T12:19:46+08:00",
+  "id": "MEDIA32",
+  "action": "note",
+  "status": "active",
+  "result": "只读现场+离线源码确认根因：/system/bin/mediaserver 为 ELFCLASS32 (7f454c4601)，无 mediaserver64；AOSP Android.bp 默认 prefer32 且产品未设 TARGET_DYNAMIC_64_32_MEDIASERVER；device.mk 仅装 mapper.minigbm:64，vendor 只有 /vendor/lib64/hw/mapper.minigbm.so(ELFCLASS64)，无 /vendor/lib/hw 32位库；sphal 32位搜 /vendor/lib/hw 失败 -> GraphicBufferMapper\\n Android.bp LOG_ALWAYS_FATAL(gralloc-mapper is missing)；栈 C2AllocatorGralloc 在 NPDecoder-CL 触发，设备同 boot 16:21、17:14 两次复现；合法32位消费者为系统 mediaserver。",
+  "next": "隔离评估方案A(TARGET_DYNAMIC_64_32_MEDIASERVER，需 system 镜像/授权)或B(vendor 提供32位 mapper+依赖，需编译验证)；未改源码未刷机",
+  "git": null
+}

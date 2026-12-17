@@ -1,0 +1,9 @@
+  "board_bad_modules": 0,
+  "board_mismatches": 0,
+  "imports": 6523,
+  "packaged": 114,
+  "unversioned_imports": 0,
+{('keep', 'match'): 223, ('m3', 'match'): 19, ('review', 'review'): 48} blocking mismatches: 0
+A17 BPF providers in /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/repro/fresh/out/vmlinux: dma_buf_export register_kprobe perf_kprobe_init fuse_prog_ops fuse_verifier_ops
+A17 BPF providers in modules/vendor/fuse.ko: bpf_prog_type_fuse_attr bpf_prog_type_fuse_show
+boot v2 30269440 fc142f63027a06e7d0d8ad796505044e4f2fb8049bf76b54db4b4a16b9d637d6 dtb de030436163b669fc1e4854980c1396d99d38e589114ac63759752caac4bedd4

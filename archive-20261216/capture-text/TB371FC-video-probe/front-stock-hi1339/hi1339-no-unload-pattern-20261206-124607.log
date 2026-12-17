@@ -1,0 +1,103 @@
+**********************
+PowerShell transcript start
+Start time: 20261206124607
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop';$a='E:\android-sdk\platform-tools\adb.exe';$s='TB371FC-LINUX618-DIAG';$d='D:\capture\TB371FC-video-probe\front-stock-hi1339';$log=Join-Path $d ('hi1339-no-unload-pattern-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log');Start-Transcript -LiteralPath $log|Out-Null
+function A($q){& $a -s $s shell $q};function M($q){A $q;if($LASTEXITCODE -ne 0){throw "Device status $LASTEXITCODE $q"}}
+function P($m,$h){$p=Join-Path $d $m;if((Get-FileHash -LiteralPath $p).Hash -ne $h){throw 'Local hash mismatch'};& $a -s $s push $p "/dev/$m";if($LASTEXITCODE -ne 0 -or (A "sha256sum /dev/$m") -notmatch "^$h\s"){throw 'Remote hash mismatch'}}
+$down='timeout 10 sh -c "printf %s ac6a000.camss > /sys/bus/platform/drivers/qcom-camss/unbind"';$up='timeout 10 sh -c "printf %s ac6a000.camss > /sys/bus/platform/drivers/qcom-camss/bind"'
+$param='/sys/module/hi1339_live_test/parameters/diagnostic_pattern'
+$pause=$false;$changed=$false;$ok=$false
+try{
+ $v=A 'getprop ro.boot.serialno; getprop sys.boot_completed; sha256sum /dev/block/by-name/boot_a; timeout 5 dumpsys media.camera | grep -Ei "Number of camera devices|Client package"'
+ if($v[0] -ne 'TB371FC-UNIT-A' -or $v[1] -ne '1' -or $v[2] -notmatch '^7c590153f7bf149bc44d4d5f05cb81c7a1a681c45f385a19f9f9e106c6bbf7c7\s' -or ($v -join ' ') -match 'Client package' -or ($v -join ' ') -notmatch 'Number of camera devices: 1'){throw 'Wrong baseline or camera in use'}
+ P 'tb371fc-cci1-only.ko' '4298e159c1263c97f702c7bdc0b8068c94fa093caaf62c93d9ed747357ac0d8d'
+ P 'hi1339-rails-ok.ko' 'eb6793103da25c1b51a579e5be45d1c45848f5688465f693806ef487eeed52e2'
+ P 'tb371fc-hi1339-live-raw.ko' '20c8cc4cf2c699898bfa132389817ec4f53f7c42ce8d50ebaca3c339b0f75622'
+ P 'hi1339-live-test.ko' '16b7bdc9abe43d18327190485b69496790a927197845ca9d0b6d72d0fdb47f0c'
+ P 'tb371fc-front-pattern-read' '46609cbfd023aa5894b1b93eb5cf5e2f207420247c23a846fffced1491372175'
+ M 'chmod 700 /dev/tb371fc-front-pattern-read; timeout 10 insmod /dev/tb371fc-cci1-only.ko armed=1'
+ M 'test -L /sys/bus/platform/devices/ac50000.cci/driver && timeout 10 insmod /dev/hi1339-rails-ok.ko armed=1'
+ $r=A 'for f in /sys/class/regulator/regulator.*/name; do n=$(cat "$f"); case "$n" in tb371fc_front_*) echo "$n";; esac; done; readlink -f /sys/bus/i2c/devices/22-0020'
+ if(($r -join ' ') -notmatch 'tb371fc_front_dig' -or ($r -join ' ') -notmatch 'tb371fc_front_ana' -or ($r -join ' ') -notmatch '/ac50000\.cci/i2c-22/22-0020'){throw 'Rails or I2C path not ready'}
+ M 'timeout 10 insmod /dev/tb371fc-hi1339-live-raw.ko armed=1; timeout 10 insmod /dev/hi1339-live-test.ko'
+ M 'readlink /sys/bus/i2c/devices/22-0020/driver | grep "/hi1339$"'
+ M 'stop vendor.camera-provider-2-4';$pause=$true;Start-Sleep 2
+ if((A 'getprop init.svc.vendor.camera-provider-2-4') -ne 'stopped' -or (A 'lsof 2>/dev/null | grep -E "/dev/(media[0-9]|v4l-subdev[0-9]|video[0-9])" | head -8')){throw 'Camera nodes still in use'}
+ $changed=$true; M $down;M $up
+ M "echo Y > $param"
+ $r=A 'timeout 13 /dev/tb371fc-front-pattern-read /dev/media0 msm_vfe1_video0';$prc=$LASTEXITCODE; $r | Select-String 'BAND 3 |RAW10 sites|STRIDE|FRAME'
+ M "echo N > $param"
+ $n=A 'timeout 13 /dev/tb371fc-front-pattern-read /dev/media0 msm_vfe1_video0';$nrc=$LASTEXITCODE; $n | Select-String 'RAW10 sites|FRAME'
+ if($nrc -ne 0 -or ($n -join ' ') -notmatch 'FRONT_3_RAW10_FRAMES_OK'){throw 'Normal front stream could not resume'}
+ M 'for f in /dev/media[0-9]* /dev/video[0-9]* /dev/v4l-subdev[0-9]*; do if [ -c "$f" ]; then chown root:camera "$f" && chmod 0660 "$f" || exit; fi; done'
+ $ok=$true
+ "PATTERN_RETURN=$prc"
+}finally{
+ A "test ! -w $param || echo N > $param"
+ A 'dmesg | grep -Ei "stock diagnostic preset|hi1339.*-110|stock array stopped|CCI1_ONLY overlay result" | tail -12'
+ if($pause){A 'start vendor.camera-provider-2-4'}
+ Stop-Transcript|Out-Null;"LOG=$log"
+}
+Process ID: 42832
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+STRIDE 5264
+frame 0 bytes=16423680
+RAW10 sites TL,TR,BL,BR 640.0[640,640] dark=0.0% hit=0.0% 128.0[128,128] dark=0.0% hit=0.0% 896.0[896,896] dark=0.0% hi
+t=0.0% 384.0[384,384] dark=0.0% hit=0.0%
+BAND 3 TL=640.0 TR=128.0 BL=896.0 BR=384.0
+frame 1 bytes=16423680
+RAW10 sites TL,TR,BL,BR 640.0[640,640] dark=0.0% hit=0.0% 128.0[128,128] dark=0.0% hit=0.0% 896.0[896,896] dark=0.0% hi
+t=0.0% 384.6[384,385] dark=0.0% hit=0.0%
+BAND 3 TL=640.0 TR=128.0 BL=896.0 BR=384.7
+frame 2 bytes=16423680
+RAW10 sites TL,TR,BL,BR 640.0[640,640] dark=0.0% hit=0.0% 128.0[128,128] dark=0.0% hit=0.0% 896.0[896,896] dark=0.0% hi
+t=0.0% 384.5[384,385] dark=0.0% hit=0.0%
+BAND 3 TL=640.0 TR=128.0 BL=896.0 BR=384.7
+FRONT_3_RAW10_FRAMES_OK 4208x3120
+
+frame 0 bytes=16423680
+RAW10 sites TL,TR,BL,BR 92.3[65,121] dark=1.9% hit=0.0% 79.4[64,97] dark=56.1% hit=0.0% 75.7[63,91] dark=90.8% hit=0.0%
+ 92.2[65,120] dark=2.0% hit=0.0%
+frame 1 bytes=16423680
+RAW10 sites TL,TR,BL,BR 92.3[65,119] dark=1.9% hit=0.0% 79.4[64,97] dark=55.7% hit=0.0% 75.8[63,95] dark=90.3% hit=0.0%
+ 92.2[64,120] dark=1.9% hit=0.0%
+frame 2 bytes=16423680
+RAW10 sites TL,TR,BL,BR 92.3[65,119] dark=1.9% hit=0.0% 79.4[64,96] dark=55.5% hit=0.0% 75.8[63,95] dark=90.2% hit=0.0%
+ 92.3[65,121] dark=1.9% hit=0.0%
+FRONT_3_RAW10_FRAMES_OK 4208x3120
+
+PATTERN_RETURN=0
+
+
+
+**********************
+PowerShell transcript end
+End time: 20261206124616
+**********************

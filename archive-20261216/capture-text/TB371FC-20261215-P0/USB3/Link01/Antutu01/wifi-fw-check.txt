@@ -1,0 +1,24 @@
+2130.72 12766.53
+/sys/devices/platform/soc@0/1c00000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0
+0
+000000 41 54 48 31 31 4b 2d 46 57 2d 44 55 4d 50 00 00
+000010 dc c1 b5 00 02 00 00 00 01 11 00 00 01 00 00 00
+000020 00 00 00 00 ab ec 3d b2 97 66 e9 43 81 28 c5 11
+000030 21 76 01 6a 6a 48 21 6b 00 00 00 00 31 aa 99 1d
+000040
+[    6.929253] init: ... started service 'exec 9 (/system/bin/recovery-persist)' has pid 545
+[    6.942762] init: Service 'exec 9 (/system/bin/recovery-persist)' (pid 545) exited with status 0 oneshot service took 0.016000 second
+[    6.942785] init: Sending SIGKILL to service 'exec 9 (/system/bin/recovery-persist)' (pid 545) process group...
+[   13.436861] wlan0: authenticated
+[   13.467243] wlan0: associated
+[   97.651596] apexd: Found pre-installed APEX /system/apex/com.android.crashrecovery.capex
+[   97.669098] apexd: Found "/apex/com.android.crashrecovery@374399999" backed by file /data/apex/decompressed/com.android.crashrecovery
+[ 1928.867360] wlan0: deauthenticating from AP by local choice (Reason: 3=DEAUTH_LEAVING)
+[ 1937.596698] ath11k_pci 0000:01:00.0: firmware crashed: MHI_CB_EE_RDDM
+[ 1957.349224] WARNING: CPU: 3 PID: 6841 at net/mac80211/util.c:1900 ieee80211_reconfig+0x3a0/0x18f8 [mac80211]
+[ 1957.351379] pc : ieee80211_reconfig+0x3a0/0x18f8 [mac80211]
+[ 1957.352056] lr : ieee80211_reconfig+0x3a0/0x18f8 [mac80211]
+[ 1957.353050] ieee80211_reconfig+0x3a0/0x18f8 [mac80211] (P)
+[ 1957.535994] ath11k_pci 0000:01:00.0: failed to process regulatory info -22
+down
+2131.50 12771.64

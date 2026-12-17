@@ -1,0 +1,120 @@
+﻿--------- beginning of crash
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: FATAL EXCEPTION: main
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: PID: 1629
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.pm.PackageManager android.content.Context.getPackageManager()' on a null object reference
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.os.FileUtils.getMediaProviderAppId(FileUtils.java:1657)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.os.FileUtils.convertToModernFd(FileUtils.java:1637)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1305)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1288)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at MediaPlayerProbe.main(MediaPlayerProbe.java:24)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: Couldn't report crash. Here's the crash:
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'android.content.pm.PackageManager android.content.Context.getPackageManager()' on a null object reference
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.os.FileUtils.getMediaProviderAppId(FileUtils.java:1657)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.os.FileUtils.convertToModernFd(FileUtils.java:1637)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1305)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1288)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at MediaPlayerProbe.main(MediaPlayerProbe.java:24)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: Error reporting crash. Here's the error:
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:694)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService2(IServiceManager.java:590)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.os.ServiceManagerProxy.checkService2(ServiceManagerNative.java:81)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService2(ServiceManagerNative.java:70)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:389)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:156)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.app.ActivityManager$4.create(ActivityManager.java:6236)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.app.ActivityManager$4.create(ActivityManager.java:6233)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.util.Singleton.maybeCreate(Singleton.java:55)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:46)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:6224)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:166)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1098)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1093)
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:3380)
+12-15 21:36:08.917   786   848 F libc    : Fatal signal 7 (SIGBUS), code 2 (BUS_ADRERR), fault addr 0xe3237b676068 in tid 848 (AppOpHistoryHel), pid 786 (system_server)
+12-15 21:36:09.368  1939  1939 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-15 21:36:09.368  1939  1939 F DEBUG   : Build fingerprint: 'lenovo/tb371fc/tb371fc:DEV/CP4A.261205.010/eng:userdebug/test-keys'
+12-15 21:36:09.368  1939  1939 F DEBUG   : Kernel Release: '6.18.65-tb371fc-android16-firststage'
+12-15 21:36:09.368  1939  1939 F DEBUG   : Revision: '0'
+12-15 21:36:09.368  1939  1939 F DEBUG   : ABI: 'arm64'
+12-15 21:36:09.368  1939  1939 F DEBUG   : Timestamp: 2026-12-15 21:36:09.106371935-1100
+12-15 21:36:09.368  1939  1939 F DEBUG   : Process uptime: 6268s
+12-15 21:36:09.368  1939  1939 F DEBUG   : Executable: /system/bin/app_process64
+12-15 21:36:09.368  1939  1939 F DEBUG   : Cmdline: system_server
+12-15 21:36:09.368  1939  1939 F DEBUG   : pid: 786, ppid: 574, tid: 848, name: AppOpHistoryHel  >>> system_server <<<
+12-15 21:36:09.368  1939  1939 F DEBUG   : uid: 1000
+12-15 21:36:09.368  1939  1939 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-15 21:36:09.368  1939  1939 F DEBUG   : esr: 000000009200004f (Data Abort Exception 0x24)
+12-15 21:36:09.368  1939  1939 F DEBUG   : signal 7 (SIGBUS), code 2 (BUS_ADRERR), fault addr 0x0000e3237b676068 (write)
+12-15 21:36:09.368  1939  1939 F DEBUG   : 
+12-15 21:36:09.368  1939  1939 F DEBUG   :     x0  0000000000000000  x1  b400e3222eedccd8  x2  0000000000000004  x3  0000000000000000
+12-15 21:36:09.368  1939  1939 F DEBUG   :     x4  b400e322aee0c2ac  x5  b400e322aee0c2ac  x6  575d513146790aee  x7  b400e3217eebf350
+12-15 21:36:09.368  1939  1939 F DEBUG   :     x8  0000000000000001  x9  0000e32380e6a8b4  x10 ffffff80ffffffd0  x11 00000000ffffffff
+12-15 21:36:09.368  1939  1939 F DEBUG   :     x12 0000000000000000  x13 0000000000000003  x14 0000e32380e162ce  x15 00000000712422f8
+12-15 21:36:09.368  1939  1939 F DEBUG   :     x16 0000000000000001  x17 0000e3237bd448d0  x18 0000e32028f9c000  x19 b400e3217eebf2d8
+12-15 21:36:09.368  1939  1939 F DEBUG   :     x20 0000000000000004  x21 b400e3217eebf308  x22 0000e3237b676060  x23 0000000000000001
+12-15 21:36:09.368  1939  1939 F DEBUG   :     x24 0000e3237b676064  x25 000000000000000d  x26 000000000000000c  x27 b400e321feed7820
+12-15 21:36:09.368  1939  1939 F DEBUG   :     x28 b400e321feed7cb8  x29 0000e320291f72b0
+12-15 21:36:09.368  1939  1939 F DEBUG   :     lr  0000e32380e74628  sp  0000e320291f72b0  pc  0000e32380e74550  pst 0000000080001000
+12-15 21:36:09.368  1939  1939 F DEBUG   :     esr 000000009200004f  vg  0000000000000000
+12-15 21:36:09.368  1939  1939 F DEBUG   : 
+12-15 21:36:09.368  1939  1939 F DEBUG   : 31 total frames
+12-15 21:36:09.368  1939  1939 F DEBUG   : backtrace:
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #00 pc 0000000000064550  /system/lib64/libsqlite.so (walTryBeginRead(Wal*, int*, int, int*) (.__uniq.49864232139296226039542247253949100936)+288) (BuildId: cdce0336d592edbe8534c7b7e915df2f)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #01 pc 0000000000060cf0  /system/lib64/libsqlite.so (pagerBeginReadTransaction(Pager*) (.__uniq.49864232139296226039542247253949100936)+72) (BuildId: cdce0336d592edbe8534c7b7e915df2f)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #02 pc 000000000005ff80  /system/lib64/libsqlite.so (sqlite3PagerSharedLock(Pager*) (.__uniq.49864232139296226039542247253949100936)+48) (BuildId: cdce0336d592edbe8534c7b7e915df2f)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #03 pc 000000000005f9c8  /system/lib64/libsqlite.so (lockBtree(BtShared*) (.__uniq.49864232139296226039542247253949100936)+52) (BuildId: cdce0336d592edbe8534c7b7e915df2f)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #04 pc 000000000004f704  /system/lib64/libsqlite.so (btreeBeginTrans(Btree*, int, int*) (.__uniq.49864232139296226039542247253949100936)+540) (BuildId: cdce0336d592edbe8534c7b7e915df2f)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #05 pc 000000000004674c  /system/lib64/libsqlite.so (sqlite3VdbeExec(Vdbe*) (.__uniq.49864232139296226039542247253949100936)+18984) (BuildId: cdce0336d592edbe8534c7b7e915df2f)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #06 pc 0000000000039c94  /system/lib64/libsqlite.so (sqlite3_step+120) (BuildId: cdce0336d592edbe8534c7b7e915df2f)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #07 pc 000000000019fe48  /system/lib64/libandroid_runtime.so (android::nativeExecute(_JNIEnv*, _jclass*, long, long, unsigned char) (.__uniq.55810010388865333560447868868225163683)+36) (BuildId: d7214a300b1f7707f9f803c5e06ef44e)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #08 pc 00000000007e9734  /system/framework/arm64/boot-framework.oat (art_jni_trampoline+116) (BuildId: 1b3607d791377d8a67945c63b87b7b27a4444b81)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #09 pc 00000000003c281c  /system/framework/arm64/boot-framework.oat (android.database.sqlite.SQLiteConnection.execute+748) (BuildId: 1b3607d791377d8a67945c63b87b7b27a4444b81)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #10 pc 00000000003d727c  /system/framework/arm64/boot-framework.oat (android.database.sqlite.SQLiteSession.beginTransactionUnchecked+636) (BuildId: 1b3607d791377d8a67945c63b87b7b27a4444b81)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #11 pc 00000000003cb808  /system/framework/arm64/boot-framework.oat (android.database.sqlite.SQLiteDatabase.beginTransaction+472) (BuildId: 1b3607d791377d8a67945c63b87b7b27a4444b81)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #12 pc 00000000003d7014  /system/framework/oat/arm64/services.odex (com.android.server.appop.AppOpHistoryDbHelper.insertAppOpHistory+436) (BuildId: b82ca3e875074b33ef819f05892d80cbd9f672fe)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #13 pc 000000000077095c  /apex/com.android.art/lib64/libart.so (nterp_helper+2124) (BuildId: 7a1265609994ccdf6aa5e6d96d77295e)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #14 pc 0000000000369172  /system/framework/services.jar (com.android.server.appop.AppOpHistoryHelper.insertAppOpHistory+10)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #15 pc 0000000000770904  /apex/com.android.art/lib64/libart.so (nterp_helper+2036) (BuildId: 7a1265609994ccdf6aa5e6d96d77295e)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #16 pc 00000000003689d8  /system/framework/services.jar (com.android.server.appop.AppOpHistoryHelper.-$$Nest$minsertAppOpHistory+0)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #17 pc 000000000075dc6c  /apex/com.android.art/lib64/libart.so (nterp0_op_invoke_static+44) (BuildId: 7a1265609994ccdf6aa5e6d96d77295e)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #18 pc 000000000036858e  /system/framework/services.jar (com.android.server.appop.AppOpHistoryHelper$SqliteWriteHandler.handleMessage+334)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #19 pc 0000000000491688  /system/framework/arm64/boot-framework.oat (android.os.Handler.dispatchMessage+152) (BuildId: 1b3607d791377d8a67945c63b87b7b27a4444b81)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #20 pc 00000000004f2504  /system/framework/arm64/boot-framework.oat (android.os.Looper.loopOnce+2180) (BuildId: 1b3607d791377d8a67945c63b87b7b27a4444b81)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #21 pc 00000000004f1bfc  /system/framework/arm64/boot-framework.oat (android.os.Looper.loop+332) (BuildId: 1b3607d791377d8a67945c63b87b7b27a4444b81)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #22 pc 00000000004e8898  /system/framework/arm64/boot-framework.oat (android.os.HandlerThread.run+472) (BuildId: 1b3607d791377d8a67945c63b87b7b27a4444b81)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #23 pc 000000000077095c  /apex/com.android.art/lib64/libart.so (nterp_helper+2124) (BuildId: 7a1265609994ccdf6aa5e6d96d77295e)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #24 pc 0000000001fa928a  /system/framework/framework.jar (offset 0x6000) (com.android.server.ServiceThread.run+22)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #25 pc 000000000032fef4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+612) (BuildId: 7a1265609994ccdf6aa5e6d96d77295e)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #26 pc 00000000002a46f0  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+232) (BuildId: 7a1265609994ccdf6aa5e6d96d77295e)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #27 pc 00000000005196e4  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1604) (BuildId: 7a1265609994ccdf6aa5e6d96d77295e)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #28 pc 000000000051908c  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallbackWithUffdGc(void*)+12) (BuildId: 7a1265609994ccdf6aa5e6d96d77295e)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #29 pc 000000000008ae40  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+184) (BuildId: c4b1f4a2273ae85d0a136e4d0a3aafa0)
+12-15 21:36:09.368  1939  1939 F DEBUG   :       #30 pc 000000000007c4ac  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+68) (BuildId: c4b1f4a2273ae85d0a136e4d0a3aafa0)
+12-15 21:36:09.368  1939  1939 F DEBUG   : 
+12-15 21:36:09.368  1939  1939 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+12-15 21:36:09.368  1939  1939 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+12-15 21:36:10.567  1967  1967 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1967 (app_process64), pid 1967 (app_process64)
+12-15 21:36:10.743  2022  2022 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-15 21:36:10.743  2022  2022 F DEBUG   : Build fingerprint: 'lenovo/tb371fc/tb371fc:DEV/CP4A.261205.010/eng:userdebug/test-keys'
+12-15 21:36:10.743  2022  2022 F DEBUG   : Kernel Release: '6.18.65-tb371fc-android16-firststage'
+12-15 21:36:10.743  2022  2022 F DEBUG   : Revision: '0'
+12-15 21:36:10.743  2022  2022 F DEBUG   : ABI: 'arm64'
+12-15 21:36:10.743  2022  2022 F DEBUG   : Timestamp: 2026-12-15 21:36:10.667244122-1100
+12-15 21:36:10.743  2022  2022 F DEBUG   : Process uptime: 1s
+12-15 21:36:10.743  2022  2022 F DEBUG   : Executable: /system/bin/app_process64
+12-15 21:36:10.743  2022  2022 F DEBUG   : Cmdline: /system/bin/app_process64 -Xzygote /system/bin --zygote --start-system-server --socket-name=zygote
+12-15 21:36:10.743  2022  2022 F DEBUG   : pid: 1967, ppid: 1, tid: 1967, name: app_process64  >>> /system/bin/app_process64 <<<
+12-15 21:36:10.743  2022  2022 F DEBUG   : uid: 0
+12-15 21:36:10.743  2022  2022 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-15 21:36:10.743  2022  2022 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-15 21:36:10.743  2022  2022 F DEBUG   : Abort message: 'Error changing dalvik-cache ownership : I/O error'
+12-15 21:36:10.743  2022  2022 F DEBUG   : 
+12-15 21:36:10.743  2022  2022 F DEBUG   :     x0  0000000000000000  x1  00000000000007af  x2  0000000000000006  x3  0000ffffdda95e40
+12-15 21:36:10.743  2022  2022 F DEBUG   :     x4  646d766e1f646762  x5  646d766e1f646762  x6  646d766e1f646762  x7  7f7f7f7f7f7f7f7f
+12-15 21:36:10.743  2022  2022 F DEBUG   :     x8  00000000000000f0  x9  2ea838449753cf83  x10 000000ff00000020  x11 000000003b9ac9ff

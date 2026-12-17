@@ -1,0 +1,319 @@
+**********************
+PowerShell transcript start
+Start time: 20261206093954
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $end=[DateTime]::UtcNow.AddSeconds(120)
+do {
+$l=Get-ChildItem D:\capture -Filter 'TB371FC-s5k4h7-hal-stable-handles-*.log' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+$ready=Select-String $l.FullName -Quiet -Pattern '^CAMCC_TEST_ROLLBACK_COMPLETE$'
+if($ready){break}
+Start-Sleep -Seconds 3
+}while([DateTime]::UtcNow -lt $end)
+if(!$ready){throw 'Prior rollback missing'}
+$src='D:\capture\TB371FC-s5k4h7-hal-stable-handles-test.ps1'
+$p='D:\capture\TB371FC-s5k4h7-hal-dma-size-test.ps1'
+$t=[IO.File]::ReadAllText($src).Replace('TB371FC-s5k4h7-hal-stable-handles-','TB371FC-s5k4h7-hal-dma-size-').Replace('camera-stable-handles.qcom.so','camera-dma-size.qcom.so').Replace('fe7f5f1ccc529612d26e02f4384cc5a24383c561ee5d2f288500d932be57f601','c8777627a48a3ae45b91bc1a46b9db0acb04b5e0696bdf4ab0ecd395b481ea6b').Replace('TB371FC_BUFFER_DIAG|','TB371FC_BUFFER_DIAG|TB371FC_PLANE_DIAG|')
+[IO.File]::WriteAllText($p,$t)
+$tok=$null;$errs=$null;[void][Management.Automation.Language.Parser]::ParseFile($p,[ref]$tok,[ref]$errs);if($errs){$errs;throw 'Invalid script'}
+& $p
+Process ID: 38804
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.539s]
+Writing 'boot_a'                                   OKAY [  0.244s]
+Finished. Total time: 2.821s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+CAMCC_TRIAL_BOOT_OK
+492
+lrwxrwxrwx 1 root root 0 2026-01-08 20:55 /sys/bus/platform/devices/ad00000.clock-controller -> ../../../devices/platform/soc@0/ad00000.clock-controller
+30
+[    0.064712] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.081662] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082068] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082122] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.088643] TB371FC_KDIAG: rpmh registered name=apps_rsc num_tcs=8
+[    0.219034] platform ac6a000.camss: Adding to iommu group 11
+[    0.634444] qcom_wdt 17c10000.watchdog: TB371FC_WDT_PROBE irq=134 request_nmi_rc=-22 fallback=IRQ pretimeout=8
+[    0.645255] watchdog: NMI not fully supported
+[    0.645260] watchdog: Hard watchdog permanently disabled
+[    6.623418] watchdogd: watchdogd started (interval 10, margin 20)!
+[   14.051209] qnoc-sm8250 163d000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.051216] qnoc-sm8250 1740000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.051223] qnoc-sm8250 1500000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.051229] qnoc-sm8250 9100000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.051236] gcc-sm8250 100000.clock-controller: sync_state() pending due to ac6a000.camss
+[   14.051264] qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to ad00000.clock-controller
+[   14.051272] qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to 8804000.mmc
+[   18.525589] TB371FC_DIAG WDT up=16.27 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.623605] fail=[]
+[   22.797025] TB371FC_DIAG WDT up=22.22 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.623605] fail=[]
+[   27.038737] TB371FC_DIAG WDT up=26.41 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.623770] fail=[]
+[   31.319836] TB371FC_DIAG WDT up=30.72 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.623770] fail=[]
+[   35.564734] TB371FC_DIAG WDT up=34.89 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.623770] fail=[]
+CAMCC_MANUAL_PROBE_BEGIN
+
+../../../../bus/platform/drivers/cam_cc-sm8250
+[    0.000000] Kernel command line: rdinit=/init log_buf_len=4M clk_ignore_unused panic=10 console=ttyGS0 lsm=landlock,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive loglevel=8 cpuidle.off=1 cpufreq.off=1 androidboot.boot_devices=soc@0/1d84000.ufshc androidboot.verifiedbootstate=orange androidboot.tb371fc_usb_adb=1 firmware_class.path=/vendor/firmware androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=TB371FC-UNIT-A androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc \
+[    0.064674] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.064712] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.081662] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082068] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082122] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.634444] qcom_wdt 17c10000.watchdog: TB371FC_WDT_PROBE irq=134 request_nmi_rc=-22 fallback=IRQ pretimeout=8
+[    0.645255] watchdog: NMI not fully supported
+[    0.645260] watchdog: Hard watchdog permanently disabled
+[    6.623418] watchdogd: watchdogd started (interval 10, margin 20)!
+[   18.525589] TB371FC_DIAG WDT up=16.27 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.623605] fail=[]
+[   22.797025] TB371FC_DIAG WDT up=22.22 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.623605] fail=[]
+[   27.038737] TB371FC_DIAG WDT up=26.41 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.623770] fail=[]
+[   31.319836] TB371FC_DIAG WDT up=30.72 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.623770] fail=[]
+[   35.564734] TB371FC_DIAG WDT up=34.89 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.623770] fail=[]
+37.73 144.61
+1
+39.80 152.43
+CAMCC_SINGLE_BOUND_AND_ALIVE
+CCI0_MANUAL_PROBE_BEGIN
+
+../../../../bus/platform/drivers/i2c-qcom-cci
+/sys/bus/i2c/devices/i2c-20 Qualcomm-CCI
+/sys/bus/i2c/devices/i2c-21 Qualcomm-CCI
+[    0.064674] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.064712] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.081662] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082068] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082122] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[   40.083947] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[   40.084125] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+1
+CCI0_BOUND_BEFORE_SENSOR_PROBE
+
+
+
+
+
+REAR_SINGLE_CHIP_ID_PROBE_BEGIN
+
+[    0.064674] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.064712] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.081662] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082068] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082122] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[   40.083947] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[   40.084125] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+../../../../../../bus/i2c/drivers/s5k4h7
+suspended
+1
+45.22 183.35
+REAR_S5K4H7_HARDWARE_ID_VERIFIED
+
+
+
+
+CAMSS_MANUAL_PROBE_BEGIN
+
+[    0.064674] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.064712] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.081662] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082068] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.082122] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.219034] platform ac6a000.camss: Adding to iommu group 11
+[   14.051209] qnoc-sm8250 163d000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.051216] qnoc-sm8250 1740000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.051223] qnoc-sm8250 1500000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.051229] qnoc-sm8250 9100000.interconnect: sync_state() pending due to ac6a000.camss
+[   14.051236] gcc-sm8250 100000.clock-controller: sync_state() pending due to ac6a000.camss
+[   40.083947] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[   40.084125] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+../../../../bus/platform/drivers/qcom-camss
+/dev/media0
+/dev/v4l-subdev0
+/dev/v4l-subdev1
+/dev/v4l-subdev10
+/dev/v4l-subdev11
+/dev/v4l-subdev12
+/dev/v4l-subdev13
+/dev/v4l-subdev14
+/dev/v4l-subdev15
+/dev/v4l-subdev16
+/dev/v4l-subdev17
+/dev/v4l-subdev18
+/dev/v4l-subdev19
+/dev/v4l-subdev2
+/dev/v4l-subdev20
+/dev/v4l-subdev21
+/dev/v4l-subdev22
+/dev/v4l-subdev23
+/dev/v4l-subdev24
+/dev/v4l-subdev3
+/dev/v4l-subdev4
+/dev/v4l-subdev5
+/dev/v4l-subdev6
+/dev/v4l-subdev7
+/dev/v4l-subdev8
+/dev/v4l-subdev9
+/dev/video0
+/dev/video1
+/dev/video10
+/dev/video11
+/dev/video12
+/dev/video13
+/dev/video2
+/dev/video3
+/dev/video4
+/dev/video5
+/dev/video6
+/dev/video7
+/dev/video8
+/dev/video9
+/sys/class/video4linux/v4l-subdev0 msm_csiphy0
+/sys/class/video4linux/v4l-subdev1 msm_csiphy1
+/sys/class/video4linux/v4l-subdev10 msm_vfe0_rdi0
+/sys/class/video4linux/v4l-subdev11 msm_vfe0_rdi1
+/sys/class/video4linux/v4l-subdev12 msm_vfe0_rdi2
+/sys/class/video4linux/v4l-subdev13 msm_vfe1_rdi0
+/sys/class/video4linux/v4l-subdev14 msm_vfe1_rdi1
+/sys/class/video4linux/v4l-subdev15 msm_vfe1_rdi2
+/sys/class/video4linux/v4l-subdev16 msm_vfe2_rdi0
+/sys/class/video4linux/v4l-subdev17 msm_vfe2_rdi1
+/sys/class/video4linux/v4l-subdev18 msm_vfe2_rdi2
+/sys/class/video4linux/v4l-subdev19 msm_vfe2_rdi3
+/sys/class/video4linux/v4l-subdev2 msm_csiphy2
+/sys/class/video4linux/v4l-subdev20 msm_vfe3_rdi0
+/sys/class/video4linux/v4l-subdev21 msm_vfe3_rdi1
+/sys/class/video4linux/v4l-subdev22 msm_vfe3_rdi2
+/sys/class/video4linux/v4l-subdev23 msm_vfe3_rdi3
+/sys/class/video4linux/v4l-subdev24 s5k4h7 20-0010
+/sys/class/video4linux/v4l-subdev3 msm_csiphy3
+/sys/class/video4linux/v4l-subdev4 msm_csiphy4
+/sys/class/video4linux/v4l-subdev5 msm_csiphy5
+/sys/class/video4linux/v4l-subdev6 msm_csid0
+/sys/class/video4linux/v4l-subdev7 msm_csid1
+/sys/class/video4linux/v4l-subdev8 msm_csid2
+/sys/class/video4linux/v4l-subdev9 msm_csid3
+/sys/class/video4linux/video0 msm_vfe0_video0
+/sys/class/video4linux/video1 msm_vfe0_video1
+/sys/class/video4linux/video10 msm_vfe3_video0
+/sys/class/video4linux/video11 msm_vfe3_video1
+/sys/class/video4linux/video12 msm_vfe3_video2
+/sys/class/video4linux/video13 msm_vfe3_video3
+/sys/class/video4linux/video2 msm_vfe0_video2
+/sys/class/video4linux/video3 msm_vfe1_video0
+/sys/class/video4linux/video4 msm_vfe1_video1
+/sys/class/video4linux/video5 msm_vfe1_video2
+/sys/class/video4linux/video6 msm_vfe2_video0
+/sys/class/video4linux/video7 msm_vfe2_video1
+/sys/class/video4linux/video8 msm_vfe2_video2
+/sys/class/video4linux/video9 msm_vfe2_video3
+1
+50.69 217.54
+REAR_CAMSS_MEDIA_GRAPH_ENUMERATED
+TB371FC_CAMERA_PROVIDER_TRIAL_BEGIN
+
+running
+Number of camera devices: 1
+== Camera Provider HAL legacy/0-0 (v2.5, remote) static info: 1 devices: ==
+TB371FC_ANDROID_REAR_ENUMERATED
+Starting: Intent { act=android.media.action.STILL_IMAGE_CAMERA cmp=org.lineageos.aperture/.CameraActivity }
+Status: ok
+LaunchState: COLD
+Activity: org.lineageos.aperture/.CameraActivity
+TotalTime: 672
+WaitTime: 674
+Complete
+(Camera ID: 0, Cost: 50, PID: 5743, Score: 0, State: 2User Id: 0, Client Package Name: org.lineageos.aperture, Conflicting Client Devices: {})
+  12-05 14:41:37 : CONNECT device 0 client for package org.lineageos.aperture (PID 5743)
+    Client package: org.lineageos.aperture
+    Latest received frame:
+      Consumer name: 244e87 SurfaceView[org.lineageos.aperture/org.lineageos.aperture.CameraActivity]#1(BLAST Consumer)1
+TB371FC_BUFFER_DIAG error=33 errno=29 native-version=12 fd-count=3 int-count=33 fourcc=0x3231564e width=1600 height=1200 planes=2 modifier=0
+TB371FC_PLANE_DIAG plane=0 bytes=1996736 end=1996736 declared=2023424 fstat=0 seek=0
+TB371FC_FRAME_COUNTS preview=0 jpeg=0 buffer_errors=326
+== Camera error traces (0): ==
+TB371FC_APERTURE_PREVIEW_UNVERIFIED
+TB371FC_C2_TRIAL_BEGIN
+Starting: Intent { cmp=com.tb371fc.cameracheck/.Smoke }
+Status: ok
+LaunchState: COLD
+Activity: com.tb371fc.cameracheck/.Smoke
+TotalTime: 476
+WaitTime: 485
+Complete
+12-05 14:42:08 : DISCONNECT device 0 client for package com.tb371fc.cameracheck (PID 6790)
+  12-05 14:41:51 : CONNECT device 0 client for package com.tb371fc.cameracheck (PID 6790)
+    Client package: com.tb371fc.cameracheck
+    Latest received frame:
+cat: /data/data/com.tb371fc.cameracheck/files/result.txt: No such file or directory
+Success
+de179802f7b678b18121305b0bc5a838004740ae200d3b0c7fdbbf351729e400  /vendor/lib64/hw/camera.qcom.so
+TRIAL_FAILED: Camera2 did not verify both YUV and JPEG
+
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.515s]
+Writing 'boot_a'                                   OKAY [  0.325s]
+Finished. Total time: 2.876s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+BASE_BOOT_READBACK_OK
+PS>TerminatingError(): "cat: /sys/module/snd_soc_tfa98xx/parameters/qs_group: No such file or directory"
+
+
+
+
+
+
+
+
+QS_AUDIO_ROUTE_RESTORED_NO_PLAYBACK
+CAMCC_TEST_ROLLBACK_COMPLETE
+**********************
+PowerShell transcript end
+End time: 20261206094320
+**********************

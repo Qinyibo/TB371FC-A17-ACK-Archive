@@ -1,0 +1,12 @@
+# test-211 family: three single-variable variants of the ACK boot image
+# base = /mnt/d/capture/test-206-direct-ack-vbmeta-uevents/test-206.img
+#   fd1c7b398635f598555118f8897344be90b4106daeded12da36b23d04f71b08e  test-206.img  (reference)
+#
+# A) test-211.img  : DT  /firmware/android/fstab/metadata/dev
+#                    = /dev/block/by-name/metadata   (208 used the wrong /dev/block/sda11)
+# B) test-211m.img : test-211 + the ACK211 early boot marker in the initramfs /init
+# C) test-211e.img : test-211 + 'earlycon=msm_geni_serial,0xa90000' prepended to the cmdline
+
+a9ec8da5ee89b39d5728cb34f249e8423dfa46ae724733a5fba463e30d5c8ea1  test-211.img
+ac943b9f128454476c1c8fa4f7784f0d26557ff4dd07bf3444b67aacc602d15c  test-211m.img
+98f2173b10ae7237a1bcb439d762f9d1495e1d5a20c35d18c0b58b5e70349011  test-211e.img

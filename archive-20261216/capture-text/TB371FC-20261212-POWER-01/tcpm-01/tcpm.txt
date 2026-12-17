@@ -1,0 +1,1023 @@
+[    4.933692] load-step:0x0 load-char:0x0 compl:0x0 op-pdp:0x0 max-pdp:0x21
+[    4.933699] Unable to find pd-revision property or incorrect array size
+[    4.934226] Setting usb_comm capable false
+[    4.934386] Setting voltage/current limit 0 mV 0 mA
+[    4.934503] polarity 0
+[    4.934505] Requesting mux state 0, usb-role 0, orientation 0
+[    4.934594] state change INVALID_STATE -> SNK_UNATTACHED [rev1 NONE_AMS]
+[    4.934623] CC1: 0 -> 0, CC2: 0 -> 3 [state SNK_UNATTACHED, polarity 0, connected]
+[    4.934627] state change SNK_UNATTACHED -> SNK_ATTACH_WAIT [rev1 NONE_AMS]
+[    4.934630] state change SNK_ATTACH_WAIT -> PORT_RESET [rev1 NONE_AMS]
+[    4.934632] c440000.spmi:pmic@2:typec@1500: registered
+[    4.934634] Setting usb_comm capable false
+[    4.934899] Setting voltage/current limit 0 mV 0 mA
+[    4.935010] polarity 0
+[    4.935011] Requesting mux state 0, usb-role 0, orientation 0
+[    4.935046] cc:=2
+[    4.935071] pending state change PORT_RESET -> PORT_RESET_WAIT_OFF @ 100 ms [rev1 NONE_AMS]
+[    4.935078] state change PORT_RESET -> PORT_RESET_WAIT_OFF [delayed 100 ms]
+[    4.935082] pending state change PORT_RESET_WAIT_OFF -> SNK_UNATTACHED @ 920 ms [rev1 NONE_AMS]
+[    5.855530] state change PORT_RESET_WAIT_OFF -> SNK_UNATTACHED [delayed 920 ms]
+[    5.855548] Start toggling
+[    5.855613] state change SNK_UNATTACHED -> TOGGLING [rev1 NONE_AMS]
+[    5.981921] CC1: 0 -> 0, CC2: 3 -> 3 [state TOGGLING, polarity 0, connected]
+[    5.981933] state change TOGGLING -> SNK_ATTACH_WAIT [rev1 NONE_AMS]
+[    5.981940] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev1 NONE_AMS]
+[    6.182279] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[    6.182298] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev1 NONE_AMS]
+[    6.182304] polarity 1
+[    6.182309] Requesting mux state 1, usb-role 2, orientation 2
+[    6.182400] state change SNK_ATTACHED -> SNK_STARTUP [rev1 NONE_AMS]
+[    6.182406] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[    6.182412] Setting voltage/current limit 5000 mV 0 mA
+[    6.182527] vbus=0 charge:=1
+[    6.182576] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[    6.182591] pending state change SNK_WAIT_CAPABILITIES -> SNK_SOFT_RESET @ 310 ms [rev3 NONE_AMS]
+[    6.492631] state change SNK_WAIT_CAPABILITIES -> SNK_SOFT_RESET [delayed 310 ms]
+[    6.492640] AMS SOFT_RESET_AMS start
+[    6.492643] state change SNK_SOFT_RESET -> AMS_START [rev3 SOFT_RESET_AMS]
+[    6.492647] state change AMS_START -> SOFT_RESET_SEND [rev3 SOFT_RESET_AMS]
+[    6.492651] PD TX, header: 0x8d
+[    6.497358] PD TX complete, status: 2
+[    6.497377] state change SOFT_RESET_SEND -> HARD_RESET_SEND [rev3 SOFT_RESET_AMS]
+[    6.497384] AMS SOFT_RESET_AMS finished
+[    6.497425] AMS HARD_RESET start
+[    6.497427] PD TX, type: 0x5
+[    6.497813] PD TX complete, status: 0
+[    6.497828] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[    6.497847] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[    6.497850] vconn:=0
+[    6.497878] Requesting mux state 1, usb-role 2, orientation 2
+[    6.497926] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[    7.147959] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON [delayed 650 ms]
+[    7.147969] AMS HARD_RESET finished
+[    7.147994] state change SNK_HARD_RESET_SINK_ON -> SNK_STARTUP [rev3 NONE_AMS]
+[    7.148000] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[    7.148005] Setting voltage/current limit 5000 mV 0 mA
+[    7.148097] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[    7.148112] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[    7.458136] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[    7.458143] PD TX, header: 0x87
+[    7.462845] PD TX complete, status: 2
+[    7.462863] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[    7.462899] AMS HARD_RESET start
+[    7.462902] PD TX, type: 0x5
+[    7.463270] PD TX complete, status: 0
+[    7.463283] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[    7.463300] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[    7.463304] vconn:=0
+[    7.463331] Requesting mux state 1, usb-role 2, orientation 2
+[    7.463390] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[    8.113424] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON [delayed 650 ms]
+[    8.113435] AMS HARD_RESET finished
+[    8.113459] state change SNK_HARD_RESET_SINK_ON -> SNK_STARTUP [rev3 NONE_AMS]
+[    8.113466] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[    8.113469] Setting voltage/current limit 5000 mV 0 mA
+[    8.113561] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[    8.113576] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[    8.423607] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[    8.423617] PD TX, header: 0x87
+[    8.428330] PD TX complete, status: 2
+[    8.428360] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> SNK_READY [rev3 NONE_AMS]
+[ 2622.204280] VBUS off
+[ 2622.204283] state change SNK_READY -> SNK_UNATTACHED [rev3 NONE_AMS]
+[ 2622.204285] VBUS VSAFE0V
+[ 2622.204297] CC1: 0 -> 0, CC2: 3 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2622.204637] Start toggling
+[ 2628.497670] VBUS on
+[ 2628.518818] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2628.518832] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2628.518841] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2628.718895] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2628.718910] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2628.718919] polarity 1
+[ 2628.718925] Requesting mux state 1, usb-role 2, orientation 2
+[ 2628.719121] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2628.719180] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2628.719190] Setting voltage/current limit 5000 mV 3000 mA
+[ 2628.719296] vbus=0 charge:=1
+[ 2628.719351] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2628.719366] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2629.029392] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2629.029400] PD TX, header: 0x87
+[ 2629.034102] PD TX complete, status: 2
+[ 2629.034123] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2629.034147] AMS HARD_RESET start
+[ 2629.034148] PD TX, type: 0x5
+[ 2629.034528] PD TX complete, status: 0
+[ 2629.034538] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2629.034555] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2629.034556] vconn:=0
+[ 2629.034581] Requesting mux state 1, usb-role 2, orientation 2
+[ 2629.034655] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2629.076198] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_SINK_OFF, polarity 1, disconnected]
+[ 2629.076209] state change SNK_HARD_RESET_SINK_OFF -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2629.076223] VBUS off
+[ 2629.076225] VBUS VSAFE0V
+[ 2629.076475] Start toggling
+[ 2629.865296] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2629.865315] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2629.865342] VBUS on
+[ 2629.865372] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2629.865384] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2629.865398] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2630.065419] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2630.065424] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2630.065426] polarity 1
+[ 2630.065428] Requesting mux state 1, usb-role 2, orientation 2
+[ 2630.065511] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2630.065513] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2630.065515] Setting voltage/current limit 5000 mV 3000 mA
+[ 2630.065583] vbus=0 charge:=1
+[ 2630.065634] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2630.065648] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2630.375664] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2630.375672] PD TX, header: 0x87
+[ 2630.380377] PD TX complete, status: 2
+[ 2630.380436] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2630.380459] AMS HARD_RESET start
+[ 2630.380460] PD TX, type: 0x5
+[ 2630.380842] PD TX complete, status: 0
+[ 2630.380858] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2630.380876] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2630.380877] vconn:=0
+[ 2630.380902] Requesting mux state 1, usb-role 2, orientation 2
+[ 2630.381002] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2630.422994] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_SINK_OFF, polarity 1, disconnected]
+[ 2630.423000] state change SNK_HARD_RESET_SINK_OFF -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2630.423013] VBUS off
+[ 2630.423014] VBUS VSAFE0V
+[ 2630.423025] CC1: 0 -> 0, CC2: 0 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2630.423346] Start toggling
+[ 2631.212824] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2631.212833] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2631.212839] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2631.212867] VBUS on
+[ 2631.413529] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2631.413540] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2631.413546] polarity 1
+[ 2631.413549] Requesting mux state 1, usb-role 2, orientation 2
+[ 2631.413662] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2631.413668] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2631.413673] Setting voltage/current limit 5000 mV 3000 mA
+[ 2631.413767] vbus=0 charge:=1
+[ 2631.413819] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2631.413836] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2631.724526] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2631.724536] PD TX, header: 0x87
+[ 2631.729479] PD TX complete, status: 2
+[ 2631.730164] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2631.730196] AMS HARD_RESET start
+[ 2631.730200] PD TX, type: 0x5
+[ 2631.730623] PD TX complete, status: 0
+[ 2631.730640] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2631.730654] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2631.730655] vconn:=0
+[ 2631.730680] Requesting mux state 1, usb-role 2, orientation 2
+[ 2631.730737] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2631.773474] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_SINK_OFF, polarity 1, disconnected]
+[ 2631.773484] state change SNK_HARD_RESET_SINK_OFF -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2631.773738] Start toggling
+[ 2631.773785] VBUS off
+[ 2631.773786] VBUS VSAFE0V
+[ 2632.563520] VBUS on
+[ 2632.563546] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2632.563550] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2632.563553] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2632.764259] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2632.764269] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2632.764275] polarity 1
+[ 2632.764278] Requesting mux state 1, usb-role 2, orientation 2
+[ 2632.764419] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2632.764424] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2632.764429] Setting voltage/current limit 5000 mV 3000 mA
+[ 2632.764525] vbus=0 charge:=1
+[ 2632.764574] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2632.764587] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2633.075280] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2633.075289] PD TX, header: 0x87
+[ 2633.080157] PD TX complete, status: 2
+[ 2633.080505] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2633.080574] AMS HARD_RESET start
+[ 2633.080581] PD TX, type: 0x5
+[ 2633.081007] PD TX complete, status: 0
+[ 2633.081018] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2633.081034] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2633.081035] vconn:=0
+[ 2633.081063] Requesting mux state 1, usb-role 2, orientation 2
+[ 2633.081124] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2633.123413] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_SINK_OFF, polarity 1, disconnected]
+[ 2633.123424] state change SNK_HARD_RESET_SINK_OFF -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2633.123683] Start toggling
+[ 2633.123730] VBUS off
+[ 2633.123731] VBUS VSAFE0V
+[ 2633.913205] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2633.913216] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2633.913224] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2633.913261] VBUS on
+[ 2634.113928] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2634.113938] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2634.113944] polarity 1
+[ 2634.113949] Requesting mux state 1, usb-role 2, orientation 2
+[ 2634.114039] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2634.114044] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2634.114048] Setting voltage/current limit 5000 mV 3000 mA
+[ 2634.114131] vbus=0 charge:=1
+[ 2634.114188] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2634.114206] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2634.424224] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2634.424230] PD TX, header: 0x87
+[ 2634.428921] PD TX complete, status: 2
+[ 2634.428936] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2634.428954] AMS HARD_RESET start
+[ 2634.428959] PD TX, type: 0x5
+[ 2634.429336] PD TX complete, status: 0
+[ 2634.429344] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2634.429360] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2634.429362] vconn:=0
+[ 2634.429388] Requesting mux state 1, usb-role 2, orientation 2
+[ 2634.429469] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2634.471390] VBUS off
+[ 2634.471394] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2634.471396] VBUS VSAFE0V
+[ 2634.471408] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2634.471412] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2634.471696] Start toggling
+[ 2635.261649] VBUS on
+[ 2635.261676] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2635.261680] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2635.261683] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2635.461701] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2635.461707] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2635.461710] polarity 1
+[ 2635.461713] Requesting mux state 1, usb-role 2, orientation 2
+[ 2635.461804] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2635.461806] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2635.461807] Setting voltage/current limit 5000 mV 3000 mA
+[ 2635.461868] vbus=0 charge:=1
+[ 2635.461916] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2635.461929] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2635.772124] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2635.772129] PD TX, header: 0x87
+[ 2635.776847] PD TX complete, status: 2
+[ 2635.777172] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2635.777229] AMS HARD_RESET start
+[ 2635.777238] PD TX, type: 0x5
+[ 2635.777628] PD TX complete, status: 0
+[ 2635.777635] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2635.777650] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2635.777651] vconn:=0
+[ 2635.777675] Requesting mux state 1, usb-role 2, orientation 2
+[ 2635.777746] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2635.819429] VBUS off
+[ 2635.819431] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2635.819436] VBUS VSAFE0V
+[ 2635.819451] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2635.819453] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2635.819465] CC1: 0 -> 0, CC2: 0 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2635.819720] Start toggling
+[ 2636.609154] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2636.609160] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2636.609175] VBUS on
+[ 2636.609198] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2636.609200] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2636.609203] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2636.809236] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2636.809245] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2636.809251] polarity 1
+[ 2636.809255] Requesting mux state 1, usb-role 2, orientation 2
+[ 2636.809370] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2636.809375] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2636.809380] Setting voltage/current limit 5000 mV 3000 mA
+[ 2636.809471] vbus=0 charge:=1
+[ 2636.809523] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2636.809541] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2637.120256] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2637.120265] PD TX, header: 0x87
+[ 2637.125103] PD TX complete, status: 2
+[ 2637.125164] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2637.125195] AMS HARD_RESET start
+[ 2637.125197] PD TX, type: 0x5
+[ 2637.125716] PD TX complete, status: 0
+[ 2637.125730] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2637.125745] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2637.125746] vconn:=0
+[ 2637.125772] Requesting mux state 1, usb-role 2, orientation 2
+[ 2637.125829] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2637.167475] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_SINK_OFF, polarity 1, disconnected]
+[ 2637.167482] state change SNK_HARD_RESET_SINK_OFF -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2637.167809] Start toggling
+[ 2637.167858] VBUS off
+[ 2637.167859] VBUS VSAFE0V
+[ 2637.957351] VBUS on
+[ 2637.957378] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2637.957381] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2637.957384] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2638.158078] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2638.158089] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2638.158095] polarity 1
+[ 2638.158098] Requesting mux state 1, usb-role 2, orientation 2
+[ 2638.158209] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2638.158212] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2638.158215] Setting voltage/current limit 5000 mV 3000 mA
+[ 2638.158298] vbus=0 charge:=1
+[ 2638.158349] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2638.158365] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2638.468424] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2638.468442] PD TX, header: 0x87
+[ 2638.473511] PD TX complete, status: 2
+[ 2638.473757] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2638.473793] AMS HARD_RESET start
+[ 2638.473796] PD TX, type: 0x5
+[ 2638.474276] PD TX complete, status: 0
+[ 2638.474287] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2638.474302] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2638.474304] vconn:=0
+[ 2638.474328] Requesting mux state 1, usb-role 2, orientation 2
+[ 2638.474389] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2638.517519] VBUS off
+[ 2638.517523] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2638.517525] VBUS VSAFE0V
+[ 2638.517537] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2638.517540] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2638.517779] Start toggling
+[ 2639.307222] VBUS on
+[ 2639.307248] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2639.307252] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2639.307256] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2639.507274] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2639.507280] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2639.507284] polarity 1
+[ 2639.507286] Requesting mux state 1, usb-role 2, orientation 2
+[ 2639.507385] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2639.507386] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2639.507387] Setting voltage/current limit 5000 mV 3000 mA
+[ 2639.507455] vbus=0 charge:=1
+[ 2639.507508] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2639.507521] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2639.817706] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2639.817712] PD TX, header: 0x87
+[ 2639.822404] PD TX complete, status: 2
+[ 2639.822416] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2639.822433] AMS HARD_RESET start
+[ 2639.822434] PD TX, type: 0x5
+[ 2639.822820] PD TX complete, status: 0
+[ 2639.822828] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2639.822843] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2639.822845] vconn:=0
+[ 2639.822869] Requesting mux state 1, usb-role 2, orientation 2
+[ 2639.822925] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2639.865106] VBUS off
+[ 2639.865110] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2639.865118] VBUS VSAFE0V
+[ 2639.865134] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2639.865137] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2639.865383] Start toggling
+[ 2640.654040] VBUS on
+[ 2640.654065] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2640.654069] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2640.654073] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2640.854091] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2640.854095] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2640.854097] polarity 1
+[ 2640.854098] Requesting mux state 1, usb-role 2, orientation 2
+[ 2640.854164] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2640.854166] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2640.854168] Setting voltage/current limit 5000 mV 3000 mA
+[ 2640.854240] vbus=0 charge:=1
+[ 2640.854289] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2640.854304] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2641.164315] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2641.164322] PD TX, header: 0x87
+[ 2641.169179] PD TX complete, status: 2
+[ 2641.169872] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2641.169901] AMS HARD_RESET start
+[ 2641.169904] PD TX, type: 0x5
+[ 2641.170380] PD TX complete, status: 0
+[ 2641.170390] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2641.170404] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2641.170405] vconn:=0
+[ 2641.170434] Requesting mux state 1, usb-role 2, orientation 2
+[ 2641.170498] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2641.213490] VBUS off
+[ 2641.213495] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2641.213502] VBUS VSAFE0V
+[ 2641.213516] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2641.213530] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2641.213778] Start toggling
+[ 2642.001539] VBUS on
+[ 2642.001569] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2642.001575] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2642.001580] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2642.201612] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2642.201616] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2642.201618] polarity 1
+[ 2642.201619] Requesting mux state 1, usb-role 2, orientation 2
+[ 2642.201687] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2642.201688] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2642.201690] Setting voltage/current limit 5000 mV 3000 mA
+[ 2642.201753] vbus=0 charge:=1
+[ 2642.201801] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2642.201814] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2642.511855] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2642.511864] PD TX, header: 0x87
+[ 2642.516603] PD TX complete, status: 2
+[ 2642.517373] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2642.517432] AMS HARD_RESET start
+[ 2642.517440] PD TX, type: 0x5
+[ 2642.517831] PD TX complete, status: 0
+[ 2642.517838] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2642.517854] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2642.517856] vconn:=0
+[ 2642.517884] Requesting mux state 1, usb-role 2, orientation 2
+[ 2642.517952] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2642.560468] VBUS off
+[ 2642.560470] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2642.560474] VBUS VSAFE0V
+[ 2642.560487] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2642.560490] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2642.560728] Start toggling
+[ 2643.349297] VBUS on
+[ 2643.349333] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2643.349338] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2643.349364] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2643.349367] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2643.349372] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2643.549411] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2643.549422] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2643.549428] polarity 1
+[ 2643.549431] Requesting mux state 1, usb-role 2, orientation 2
+[ 2643.549555] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2643.549560] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2643.549563] Setting voltage/current limit 5000 mV 3000 mA
+[ 2643.549662] vbus=0 charge:=1
+[ 2643.549713] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2643.549729] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2643.860427] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2643.860436] PD TX, header: 0x87
+[ 2643.865544] PD TX complete, status: 2
+[ 2643.866874] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2643.866892] AMS HARD_RESET start
+[ 2643.866894] PD TX, type: 0x5
+[ 2643.867521] PD TX complete, status: 0
+[ 2643.869066] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2643.869094] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2643.869100] vconn:=0
+[ 2643.869129] Requesting mux state 1, usb-role 2, orientation 2
+[ 2643.869250] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2643.909913] VBUS off
+[ 2643.909919] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2643.909927] VBUS VSAFE0V
+[ 2643.909942] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2643.909949] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2643.909965] CC1: 0 -> 0, CC2: 0 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2643.910251] Start toggling
+[ 2644.699324] VBUS on
+[ 2644.699354] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2644.699361] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2644.699366] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2644.699611] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2644.899541] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2644.899545] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2644.899547] polarity 1
+[ 2644.899548] Requesting mux state 1, usb-role 2, orientation 2
+[ 2644.899607] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2644.899608] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2644.899609] Setting voltage/current limit 5000 mV 3000 mA
+[ 2644.899681] vbus=0 charge:=1
+[ 2644.899727] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2644.899740] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2645.209765] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2645.209769] PD TX, header: 0x87
+[ 2645.214485] PD TX complete, status: 2
+[ 2645.214514] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2645.214542] AMS HARD_RESET start
+[ 2645.214543] PD TX, type: 0x5
+[ 2645.215077] PD TX complete, status: 0
+[ 2645.215084] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2645.215098] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2645.215099] vconn:=0
+[ 2645.215123] Requesting mux state 1, usb-role 2, orientation 2
+[ 2645.215174] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2645.256944] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_SINK_OFF, polarity 1, disconnected]
+[ 2645.256953] state change SNK_HARD_RESET_SINK_OFF -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2645.256974] VBUS off
+[ 2645.256976] VBUS VSAFE0V
+[ 2645.257275] Start toggling
+[ 2646.047235] VBUS on
+[ 2646.047273] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2646.047280] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2646.047308] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2646.047313] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2646.047317] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2646.247331] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2646.247337] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2646.247339] polarity 1
+[ 2646.247341] Requesting mux state 1, usb-role 2, orientation 2
+[ 2646.247402] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2646.247405] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2646.247407] Setting voltage/current limit 5000 mV 3000 mA
+[ 2646.247473] vbus=0 charge:=1
+[ 2646.247529] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2646.247543] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2646.557572] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2646.557581] PD TX, header: 0x87
+[ 2646.562316] PD TX complete, status: 2
+[ 2646.562488] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2646.562503] AMS HARD_RESET start
+[ 2646.562505] PD TX, type: 0x5
+[ 2646.562877] PD TX complete, status: 0
+[ 2646.562902] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2646.562924] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2646.562934] vconn:=0
+[ 2646.562967] Requesting mux state 1, usb-role 2, orientation 2
+[ 2646.563176] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2646.604835] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_SINK_OFF, polarity 1, disconnected]
+[ 2646.604846] state change SNK_HARD_RESET_SINK_OFF -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2646.604865] CC1: 0 -> 0, CC2: 0 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2646.605173] Start toggling
+[ 2646.605219] VBUS off
+[ 2646.605220] VBUS VSAFE0V
+[ 2647.395288] VBUS on
+[ 2647.395314] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2647.395317] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2647.395320] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2647.596011] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2647.596021] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2647.596026] polarity 1
+[ 2647.596030] Requesting mux state 1, usb-role 2, orientation 2
+[ 2647.596139] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2647.596144] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2647.596149] Setting voltage/current limit 5000 mV 3000 mA
+[ 2647.596238] vbus=0 charge:=1
+[ 2647.596290] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2647.596308] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2647.906342] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2647.906353] PD TX, header: 0x87
+[ 2647.911162] PD TX complete, status: 2
+[ 2647.911688] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2647.911756] AMS HARD_RESET start
+[ 2647.911764] PD TX, type: 0x5
+[ 2647.912303] PD TX complete, status: 0
+[ 2647.912336] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2647.912361] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2647.912367] vconn:=0
+[ 2647.912398] Requesting mux state 1, usb-role 2, orientation 2
+[ 2647.912597] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2647.954755] VBUS off
+[ 2647.954757] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2647.954760] VBUS VSAFE0V
+[ 2647.954780] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2647.954781] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2647.954793] CC1: 0 -> 0, CC2: 0 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2647.955030] Start toggling
+[ 2648.743816] VBUS on
+[ 2648.743855] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2648.743867] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2648.743877] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2648.944571] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2648.944581] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2648.944584] polarity 1
+[ 2648.944587] Requesting mux state 1, usb-role 2, orientation 2
+[ 2648.944705] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2648.944710] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2648.944713] Setting voltage/current limit 5000 mV 3000 mA
+[ 2648.944804] vbus=0 charge:=1
+[ 2648.944855] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2648.944870] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2649.255610] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2649.255615] PD TX, header: 0x87
+[ 2649.260508] PD TX complete, status: 2
+[ 2649.261204] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2649.261230] AMS HARD_RESET start
+[ 2649.261232] PD TX, type: 0x5
+[ 2649.261615] PD TX complete, status: 0
+[ 2649.261622] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2649.261637] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2649.261638] vconn:=0
+[ 2649.261662] Requesting mux state 1, usb-role 2, orientation 2
+[ 2649.261732] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2649.303569] VBUS off
+[ 2649.303571] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2649.303574] VBUS VSAFE0V
+[ 2649.303587] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2649.303589] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2649.303832] Start toggling
+[ 2650.092521] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2650.092526] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2650.092542] VBUS on
+[ 2650.092565] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2650.092566] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2650.092568] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2650.292605] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2650.292615] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2650.292621] polarity 1
+[ 2650.292625] Requesting mux state 1, usb-role 2, orientation 2
+[ 2650.292735] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2650.292739] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2650.292741] Setting voltage/current limit 5000 mV 3000 mA
+[ 2650.292822] vbus=0 charge:=1
+[ 2650.292874] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2650.292890] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2650.602915] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2650.602925] PD TX, header: 0x87
+[ 2650.607640] PD TX complete, status: 2
+[ 2650.607652] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2650.607663] AMS HARD_RESET start
+[ 2650.607664] PD TX, type: 0x5
+[ 2650.608041] PD TX complete, status: 0
+[ 2650.608065] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2650.608090] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2650.608095] vconn:=0
+[ 2650.608128] Requesting mux state 1, usb-role 2, orientation 2
+[ 2650.608323] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2650.650128] VBUS off
+[ 2650.650133] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2650.650142] VBUS VSAFE0V
+[ 2650.650156] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2650.650163] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2650.650179] CC1: 0 -> 0, CC2: 0 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2650.650417] Start toggling
+[ 2651.440035] VBUS on
+[ 2651.440063] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2651.440078] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2651.440087] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2651.440121] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2651.640112] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2651.640119] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2651.640124] polarity 1
+[ 2651.640127] Requesting mux state 1, usb-role 2, orientation 2
+[ 2651.640240] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2651.640241] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2651.640242] Setting voltage/current limit 5000 mV 3000 mA
+[ 2651.640305] vbus=0 charge:=1
+[ 2651.640351] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2651.640365] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2651.951070] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2651.951080] PD TX, header: 0x87
+[ 2651.955987] PD TX complete, status: 2
+[ 2651.957515] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2651.957533] AMS HARD_RESET start
+[ 2651.957535] PD TX, type: 0x5
+[ 2651.957932] PD TX complete, status: 0
+[ 2651.959742] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2651.959767] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2651.959770] vconn:=0
+[ 2651.959798] Requesting mux state 1, usb-role 2, orientation 2
+[ 2651.959873] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2652.000276] VBUS off
+[ 2652.000281] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2652.000288] VBUS VSAFE0V
+[ 2652.000303] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2652.000310] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2652.000327] CC1: 0 -> 0, CC2: 0 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2652.000563] Start toggling
+[ 2652.790752] VBUS on
+[ 2652.790788] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2652.790798] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2652.790825] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2652.790827] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2652.790832] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2652.991525] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2652.991534] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2652.991538] polarity 1
+[ 2652.991540] Requesting mux state 1, usb-role 2, orientation 2
+[ 2652.991645] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2652.991648] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2652.991650] Setting voltage/current limit 5000 mV 3000 mA
+[ 2652.991735] vbus=0 charge:=1
+[ 2652.991790] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2652.991806] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2653.302506] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2653.302516] PD TX, header: 0x87
+[ 2653.307392] PD TX complete, status: 2
+[ 2653.308583] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2653.308597] AMS HARD_RESET start
+[ 2653.308600] PD TX, type: 0x5
+[ 2653.308998] PD TX complete, status: 0
+[ 2653.310327] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2653.310357] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2653.310362] vconn:=0
+[ 2653.310390] Requesting mux state 1, usb-role 2, orientation 2
+[ 2653.310500] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2653.351376] VBUS off
+[ 2653.351381] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2653.351390] VBUS VSAFE0V
+[ 2653.351406] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2653.351418] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2653.351442] CC1: 0 -> 0, CC2: 0 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2653.351751] Start toggling
+[ 2654.141525] VBUS on
+[ 2654.141561] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2654.141568] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2654.141596] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2654.141599] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2654.141604] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2654.341817] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2654.341824] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2654.341830] polarity 1
+[ 2654.341835] Requesting mux state 1, usb-role 2, orientation 2
+[ 2654.341912] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2654.341913] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2654.341915] Setting voltage/current limit 5000 mV 3000 mA
+[ 2654.341979] vbus=0 charge:=1
+[ 2654.342028] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2654.342040] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2654.652269] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2654.652278] PD TX, header: 0x87
+[ 2654.656983] PD TX complete, status: 2
+[ 2654.657559] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2654.657578] AMS HARD_RESET start
+[ 2654.657580] PD TX, type: 0x5
+[ 2654.657963] PD TX complete, status: 0
+[ 2654.657973] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2654.657988] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2654.657989] vconn:=0
+[ 2654.658014] Requesting mux state 1, usb-role 2, orientation 2
+[ 2654.658082] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2654.700386] VBUS off
+[ 2654.700391] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2654.700398] VBUS VSAFE0V
+[ 2654.700412] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2654.700420] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2654.700437] CC1: 0 -> 0, CC2: 0 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2654.700724] Start toggling
+[ 2655.489345] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2655.489350] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2655.489363] VBUS on
+[ 2655.489386] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2655.489388] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2655.489390] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2655.689421] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2655.689431] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2655.689436] polarity 1
+[ 2655.689440] Requesting mux state 1, usb-role 2, orientation 2
+[ 2655.689551] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2655.689556] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2655.689562] Setting voltage/current limit 5000 mV 3000 mA
+[ 2655.689652] vbus=0 charge:=1
+[ 2655.689704] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2655.689723] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2655.999963] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2655.999973] PD TX, header: 0x87
+[ 2656.004824] PD TX complete, status: 2
+[ 2656.004852] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2656.004885] AMS HARD_RESET start
+[ 2656.004887] PD TX, type: 0x5
+[ 2656.005289] PD TX complete, status: 0
+[ 2656.005295] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2656.005309] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2656.005311] vconn:=0
+[ 2656.005334] Requesting mux state 1, usb-role 2, orientation 2
+[ 2656.005883] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2656.047732] VBUS off
+[ 2656.047737] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2656.047743] VBUS VSAFE0V
+[ 2656.047759] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2656.047768] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2656.047782] CC1: 0 -> 0, CC2: 0 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2656.048056] Start toggling
+[ 2656.837953] VBUS on
+[ 2656.837984] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2656.837993] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2656.838001] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2657.038700] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2657.038711] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2657.038718] polarity 1
+[ 2657.038721] Requesting mux state 1, usb-role 2, orientation 2
+[ 2657.038831] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2657.038834] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2657.038837] Setting voltage/current limit 5000 mV 3000 mA
+[ 2657.038925] vbus=0 charge:=1
+[ 2657.038979] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2657.038996] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2657.349028] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2657.349038] PD TX, header: 0x87
+[ 2657.354019] PD TX complete, status: 2
+[ 2657.354717] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2657.354748] AMS HARD_RESET start
+[ 2657.354753] PD TX, type: 0x5
+[ 2657.355145] PD TX complete, status: 0
+[ 2657.355152] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2657.355166] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2657.355167] vconn:=0
+[ 2657.355190] Requesting mux state 1, usb-role 2, orientation 2
+[ 2657.355243] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2657.398203] VBUS off
+[ 2657.398211] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2657.398218] VBUS VSAFE0V
+[ 2657.398233] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2657.398240] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2657.398257] CC1: 0 -> 0, CC2: 0 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2657.398578] Start toggling
+[ 2658.186985] VBUS on
+[ 2658.187026] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2658.187032] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2658.187058] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2658.187061] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2658.187066] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2658.387101] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2658.387112] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2658.387118] polarity 1
+[ 2658.387122] Requesting mux state 1, usb-role 2, orientation 2
+[ 2658.387231] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2658.387234] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2658.387237] Setting voltage/current limit 5000 mV 3000 mA
+[ 2658.387328] vbus=0 charge:=1
+[ 2658.387384] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2658.387400] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2658.698099] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2658.698109] PD TX, header: 0x87
+[ 2658.703005] PD TX complete, status: 2
+[ 2658.703246] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2658.703287] AMS HARD_RESET start
+[ 2658.703289] PD TX, type: 0x5
+[ 2658.703677] PD TX complete, status: 0
+[ 2658.703685] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2658.703701] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2658.703702] vconn:=0
+[ 2658.703727] Requesting mux state 1, usb-role 2, orientation 2
+[ 2658.703796] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2658.745732] VBUS off
+[ 2658.745737] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2658.745745] VBUS VSAFE0V
+[ 2658.745759] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2658.745768] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2658.746040] Start toggling
+[ 2659.534901] VBUS on
+[ 2659.534931] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2659.534937] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2659.534964] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2659.534970] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2659.534974] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2659.735023] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2659.735033] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2659.735039] polarity 1
+[ 2659.735043] Requesting mux state 1, usb-role 2, orientation 2
+[ 2659.735165] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2659.735170] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2659.735174] Setting voltage/current limit 5000 mV 3000 mA
+[ 2659.735268] vbus=0 charge:=1
+[ 2659.735320] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2659.735339] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2660.045351] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2660.045355] PD TX, header: 0x87
+[ 2660.050098] PD TX complete, status: 2
+[ 2660.050138] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2660.050198] AMS HARD_RESET start
+[ 2660.050204] PD TX, type: 0x5
+[ 2660.050587] PD TX complete, status: 0
+[ 2660.050602] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2660.050621] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2660.050624] vconn:=0
+[ 2660.050650] Requesting mux state 1, usb-role 2, orientation 2
+[ 2660.050737] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2660.092444] VBUS off
+[ 2660.092447] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2660.092450] VBUS VSAFE0V
+[ 2660.092463] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2660.092467] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2660.092750] Start toggling
+[ 2660.881558] VBUS on
+[ 2660.881585] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2660.881588] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2660.881591] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2660.881632] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2661.081924] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2661.081934] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2661.081940] polarity 1
+[ 2661.081943] Requesting mux state 1, usb-role 2, orientation 2
+[ 2661.082072] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2661.082077] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2661.082082] Setting voltage/current limit 5000 mV 3000 mA
+[ 2661.082175] vbus=0 charge:=1
+[ 2661.082227] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2661.082244] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2661.392932] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2661.392943] PD TX, header: 0x87
+[ 2661.397989] PD TX complete, status: 2
+[ 2661.398683] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2661.398716] AMS HARD_RESET start
+[ 2661.398718] PD TX, type: 0x5
+[ 2661.399197] PD TX complete, status: 0
+[ 2661.399209] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2661.399224] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2661.399225] vconn:=0
+[ 2661.399249] Requesting mux state 1, usb-role 2, orientation 2
+[ 2661.399311] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2661.441775] VBUS off
+[ 2661.441779] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2661.441788] VBUS VSAFE0V
+[ 2661.441803] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2661.441808] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2661.441822] CC1: 0 -> 0, CC2: 0 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2661.442093] Start toggling
+[ 2662.230801] VBUS on
+[ 2662.230854] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2662.230859] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2662.230863] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2662.230961] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2662.431659] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2662.431678] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2662.431688] polarity 1
+[ 2662.431698] Requesting mux state 1, usb-role 2, orientation 2
+[ 2662.431891] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2662.431900] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2662.431909] Setting voltage/current limit 5000 mV 3000 mA
+[ 2662.432018] vbus=0 charge:=1
+[ 2662.432070] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2662.432084] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2662.742775] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2662.742785] PD TX, header: 0x87
+[ 2662.747557] PD TX complete, status: 2
+[ 2662.747908] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2662.747977] AMS HARD_RESET start
+[ 2662.747986] PD TX, type: 0x5
+[ 2662.748473] PD TX complete, status: 0
+[ 2662.748527] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2662.748557] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2662.748569] vconn:=0
+[ 2662.748609] Requesting mux state 1, usb-role 2, orientation 2
+[ 2662.748768] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2662.791304] VBUS off
+[ 2662.791311] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2662.791323] VBUS VSAFE0V
+[ 2662.791342] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2662.791355] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2662.791376] CC1: 0 -> 0, CC2: 0 -> 0 [state SNK_UNATTACHED, polarity 1, disconnected]
+[ 2662.791701] Start toggling
+[ 2663.580622] VBUS on
+[ 2663.580654] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2663.580660] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2663.580691] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2663.580695] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2663.580700] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2663.781391] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2663.781402] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2663.781407] polarity 1
+[ 2663.781412] Requesting mux state 1, usb-role 2, orientation 2
+[ 2663.781529] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2663.781535] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2663.781540] Setting voltage/current limit 5000 mV 3000 mA
+[ 2663.781634] vbus=0 charge:=1
+[ 2663.781687] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2663.781704] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2664.092414] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2664.092425] PD TX, header: 0x87
+[ 2664.097144] PD TX complete, status: 2
+[ 2664.098993] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2664.099031] AMS HARD_RESET start
+[ 2664.099036] PD TX, type: 0x5
+[ 2664.099430] PD TX complete, status: 0
+[ 2664.099441] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2664.099457] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2664.099459] vconn:=0
+[ 2664.099485] Requesting mux state 1, usb-role 2, orientation 2
+[ 2664.099539] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2664.142125] VBUS off
+[ 2664.142130] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_WAIT_VBUS [rev3 HARD_RESET]
+[ 2664.142136] VBUS VSAFE0V
+[ 2664.142150] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_WAIT_VBUS, polarity 1, disconnected]
+[ 2664.142158] state change SNK_HARD_RESET_WAIT_VBUS -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2664.142436] Start toggling
+[ 2664.932102] VBUS on
+[ 2664.932128] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2664.932131] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2664.932155] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2664.932156] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2664.932159] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2665.132433] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2665.132442] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[ 2665.132448] polarity 1
+[ 2665.132452] Requesting mux state 1, usb-role 2, orientation 2
+[ 2665.132564] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[ 2665.132569] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[ 2665.132573] Setting voltage/current limit 5000 mV 3000 mA
+[ 2665.132663] vbus=0 charge:=1
+[ 2665.132714] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[ 2665.132727] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[ 2665.442740] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[ 2665.442745] PD TX, header: 0x87
+[ 2665.447611] PD TX complete, status: 2
+[ 2665.447625] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[ 2665.447640] AMS HARD_RESET start
+[ 2665.447641] PD TX, type: 0x5
+[ 2665.448008] PD TX complete, status: 0
+[ 2665.448020] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[ 2665.448034] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[ 2665.448035] vconn:=0
+[ 2665.448065] Requesting mux state 1, usb-role 2, orientation 2
+[ 2665.448126] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[ 2665.489774] CC1: 0 -> 0, CC2: 5 -> 0 [state SNK_HARD_RESET_SINK_OFF, polarity 1, disconnected]
+[ 2665.489778] state change SNK_HARD_RESET_SINK_OFF -> SNK_UNATTACHED [rev3 HARD_RESET]
+[ 2665.489796] VBUS off
+[ 2665.489797] VBUS VSAFE0V
+[ 2665.490063] Start toggling
+[ 2666.279256] VBUS on
+[ 2666.279283] CC1: 0 -> 0, CC2: 0 -> 5 [state TOGGLING, polarity 0, connected]
+[ 2666.279290] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2666.279316] CC1: 0 -> 0, CC2: 5 -> 5 [state SNK_ATTACH_WAIT, polarity 0, connected]
+[ 2666.279319] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[ 2666.279323] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[ 2666.480012] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[ 2858.963882] overflow

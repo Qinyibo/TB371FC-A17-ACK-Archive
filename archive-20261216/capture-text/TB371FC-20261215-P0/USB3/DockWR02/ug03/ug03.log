@@ -1,0 +1,47 @@
+/mnt/aosp17/tb371fc-p0-clock-1215/dock-wr01-02/vendor-fw-role/vendor-dr01.img: OK
+/mnt/aosp17/tb371fc-p0-clock-1215/dock-wr01-02/gadget-wr01/b2/android.hardware.usb.gadget-service.tb371fc: OK
+.config: OK
+out/Module.symvers: OK
+oot/Module.symvers: OK
+not packaged: []
+unmatched live IDs: []
+outside modules.order: ['hi1339_raw', 'led_class_flash', 'leds_qcom_flash', 'nt36523_ts', 's5k4h7', 'sg', 'snd_soc_tfa98xx', 'tb371fc_charge_report', 'tb371fc_ctn730', 'tb371fc_firstcard_listen', 'tb371fc_goodix_fp', 'tb371fc_gt9772', 'tb371fc_qseecom_compat', 'tb371fc_smb1396_pps', 'tb371fc_torch']
+{
+  "additional_packaged_names": 15,
+  "board_bad_modules": 0,
+  "board_layout": "0xe2d15697",
+  "board_mismatches": 0,
+  "boot": 104,
+  "built_names": 1355,
+  "imports": 6832,
+  "live_only": 0,
+  "loaded_names": 119,
+  "matched_live_names": 119,
+  "not_packaged_by_name": 1251,
+  "packaged": 119,
+  "trial_bad_modules": 0,
+  "trial_layout": "0xe2d15697",
+  "trial_mismatches": 0,
+  "unique_names": 119,
+  "unversioned_imports": 0,
+  "vendor": 15
+}
+{('keep', 'match'): 224, ('m3', 'match'): 19, ('review', 'review'): 45, ('review', 'match'): 3} blocking mismatches: 0
+sched_switch FUNC_PROTO parameters 5
+cpu_frequency FUNC_PROTO parameters 3
+sched_process_free FUNC_PROTO parameters 2
+A17 BPF providers in /mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/out/vmlinux: dma_buf_export register_kprobe perf_kprobe_init fuse_prog_ops fuse_verifier_ops
+A17 BPF providers in baseline/lib/modules/fuse.ko: bpf_prog_type_fuse_attr bpf_prog_type_fuse_show
+695 entries; no unlabeled; mode uid gid xattrs unchanged; only delta bin/hw/android.hardware.usb.gadget-service.tb371fc
+Android ELF64 196, pinned 4 KiB exceptions 26
+load order: boot 104 vendor rc 15 optional []
+vendor entries 695, unlabeled 0, matching modules 15
+COMPATIBLE
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x007228 0x007228 R   0x4000
+  LOAD           0x007230 0x000000000000b230 0x000000000000b230 0x00c370 0x00c370 R E 0x4000
+  LOAD           0x0135c0 0x000000000001b5c0 0x000000000001b5c0 0x000ca8 0x001a40 RW  0x4000
+  LOAD           0x014268 0x0000000000020268 0x0000000000020268 0x000088 0x000c28 RW  0x4000
+ff9e8b0f9f4016729600113a949c7590a8cab59173318d091c0e3d955f6c2aa7  control.img
+d8b821a89d207043d572ce6943aaade25011010ef492033bfd29394e07878b0f  vendor-ug03.img
+110526464
+UG03_VENDOR_PASS

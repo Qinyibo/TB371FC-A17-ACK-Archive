@@ -1,0 +1,20 @@
+--- vendor/etc/init/hw/init.target.rc	1970-01-01 08:00:00.000000000 +0800
++++ check/etc/init/hw/init.target.rc	1970-01-01 08:00:00.000000000 +0800
+@@ -159,7 +159,7 @@
+     setprop vendor.usb.rmnet.inst.name "rmnet"
+     setprop vendor.usb.dpl.inst.name "dpl"
+     setprop vendor.usb.qdss.inst.name "qdss"
+-    setprop vendor.usb.controller a600000.dwc3
++    setprop vendor.usb.controller a600000.usb
+     #Spinel code for OSPINEL-12 by gucheng1 at 20230116 start
+     setprop persist.vendor.cp.support_qc3p5 0
+     #Spinel code for OSPINEL-12 by gucheng1 at 20230116 End
+@@ -203,7 +203,7 @@
+    setprop dalvik.vm.heapgrowthlimit 512m
+ 
+ on boot && property:persist.vendor.usb.controller.default=*
+-    setprop vendor.usb.controller ${persist.vendor.usb.controller.default}
++    setprop vendor.usb.controller a600000.usb
+ 
+ on charger
+     start vendor.power_off_alarm

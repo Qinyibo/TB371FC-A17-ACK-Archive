@@ -1,0 +1,48 @@
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=smb1396-cp
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_STATUS=Not charging
+POWER_SUPPLY_ONLINE=0
+POWER_SUPPLY_VOLTAGE_NOW=0
+POWER_SUPPLY_CURRENT_MAX=0
+POWER_SUPPLY_TYPE=USB
+total 0
+lrwxrwxrwx 1 root root 0 2026-12-11 00:18 0-00 -> ../../../devices/platform/soc@0/c440000.spmi/spmi-0/0-00
+lrwxrwxrwx 1 root root 0 2026-12-11 00:18 0-02 -> ../../../devices/platform/soc@0/c440000.spmi/spmi-0/0-02
+lrwxrwxrwx 1 root root 0 2026-12-11 00:18 0-04 -> ../../../devices/platform/soc@0/c440000.spmi/spmi-0/0-04
+lrwxrwxrwx 1 root root 0 2026-12-11 00:18 0-05 -> ../../../devices/platform/soc@0/c440000.spmi/spmi-0/0-05
+lrwxrwxrwx 1 root root 0 2026-12-11 00:18 spmi-0 -> ../../../devices/platform/soc@0/c440000.spmi/spmi-0
+on post-fs-data
+    chmod 0666 /dev/video0
+    mkdir /apex/com.android.hardware.media.c2.v4l2 0755 root root
+    mount none /vendor/tb371fc-c2-v4l2 /apex/com.android.hardware.media.c2.v4l2 bind rec
+    copy /vendor/tb371fc-c2-v4l2/bin/hw/android.hardware.media.c2-service-v4l2 /data/misc/tb371fc-c2-v4l2-service
+    chmod 0755 /data/misc/tb371fc-c2-v4l2-service
+    setprop media.c2.hal.selection aidl
+    setprop debug.stagefright.ccodec 4
+    start vendor.tb371fc_c2_v4l2
+
+on boot
+    chmod 0666 /dev/video0
+    start vendor.tb371fc_c2_v4l2
+
+service vendor.tb371fc_c2_v4l2 /data/misc/tb371fc-c2-v4l2-service
+    class hal
+    user root
+    group root system media camera drmrpc
+    setenv LD_LIBRARY_PATH /system/lib64:/vendor/lib64:/apex/com.android.hardware.media.c2.v4l2/lib64
+    setenv MESA_GLSL_CACHE_DISABLE 1
+    disabled
+on property:sys.boot_completed=1
+    insmod /vendor/lib/modules/snd-soc-tfa98xx.ko fw_name=tfa98xx_QS.cnt tb371fc_probe_only=0 qs_group=1
+    insmod /vendor/lib/modules/tb371fc_firstcard_listen.ko qs_group=1 permit_test_pcm=1 android_media=1
+
+-rwxr-xr-x 1 root shell u:object_r:hal_audio_default_exec:s0  9544 2008-12-31 13:00 /vendor/bin/hw/android.hardware.audio.service
+
+/apex/com.android.hardware.media.c2.v4l2/bin/hw:
+total 12
+-rwxr-xr-x 1 root root u:object_r:unlabeled:s0  51936 2008-12-31 13:00 android.hardware.media.c2-service-v4l2
+
+/vendor/tb371fc-c2-v4l2/bin/hw:
+total 12
+-rwxr-xr-x 1 root root u:object_r:unlabeled:s0  51936 2008-12-31 13:00 android.hardware.media.c2-service-v4l2

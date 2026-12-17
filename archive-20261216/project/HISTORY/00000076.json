@@ -1,0 +1,10 @@
+{
+  "rev": 76,
+  "time": "2026-12-16T16:04:49+08:00",
+  "id": "05",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 #05：原始事件仅确认一次异常重启+uptime/PID变化+bootreason=reboot+pstore空，缺同轮时序与日志不能区分供电/PMIC复位、DWC3/TCMP/DP teardown、有序重启或事件拼接；garble 显示 PD Hard Reset 后同 boot 仍可采集不能等同整机重启；后续先拔HDMI再拔坞未复现；RP01 max-reason路线已无收益回退勿重做",
+  "next": "等待机主在场/安全现场按先HDMI再坞顺序，仅只读同步采集双通道+PMIC/TCMP/VBUS/uptime/bootreason/pstore，异常即停；不自动复现/不重复RP01",
+  "git": null
+}

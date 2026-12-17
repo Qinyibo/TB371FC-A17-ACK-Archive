@@ -1,0 +1,1 @@
+date;time "${nj[@]}" $DRY -d stats -d explain -k 1 nothing out/target/product/tb371fc/system/etc/device-config-defaults out/target/product/tb371fc/obj/PACKAGING/vendor_intermediates/staging_dir.stamp checkfc sepolicy-analyze vendor_file_contexts_test sepolicy_neverallows out/target/product/tb371fc/obj/ETC/file_contexts.bin_intermediates/file_contexts.bin > "$run/$REPORT" 2>&1

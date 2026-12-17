@@ -1,0 +1,11 @@
+/dts-v1/;
+/plugin/;
+/ {
+ fragment@0 {
+  target-path = "/soc@0/rsc@18200000/regulators-tb371fc-front/ldo2";
+  __overlay__ {
+   regulator-min-microvolt = <1104000>;
+   regulator-max-microvolt = <1104000>;
+  };
+ };
+};

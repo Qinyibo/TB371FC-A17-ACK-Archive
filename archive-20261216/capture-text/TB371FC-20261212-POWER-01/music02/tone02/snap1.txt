@@ -1,0 +1,38 @@
+515.67 3391.09
+closed
+closed
+closed
+9	ENUM	1	TX0 MODE                                 ADC_INVALID
+27	BOOL	1	ADC1 Switch                              Off
+41	INT	1	ADC1 Volume                              0
+45	INT	1	TX_DEC0 Volume                           84
+707	BOOL	1	MultiMedia2 Mixer TX_CODEC_DMA_TX_3      Off
+1119	BOOL	1	ADC1_MIXER Switch                        Off
+1136	BOOL	1	TX_AIF1_CAP Mixer DEC0                   Off
+1160	ENUM	1	TX DMIC MUX0                             ZERO
+1168	ENUM	1	TX DEC0 MUX                              MSM_DMIC
+1176	ENUM	1	TX SMIC MUX0                             ZERO
+  Standby: yes
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Frames written: 2265088
+Input thread 0xb400edb8bd222a38, name AudioIn_26, tid 5498, type 3 (RECORD):
+  Standby: no
+  Audio source: 5 (AUDIO_SOURCE_CAMCORDER)
+  Frames read: 0
+- Input thread 0xb400edb8bd222a38, name AudioIn_1E, tid 23713, type 3 (RECORD):
+-   Standby: yes
+-   Audio source: 5 (AUDIO_SOURCE_CAMCORDER)
+-   Frames read: 0
+logd           977   983     1   10915436   8784 do_sys_poll         0 S logd.reader
+logd           977   984     1   10915436   8784 __arm64_sys_io_uring_enter 0 S logd.writer
+statsd        1198  1206     1   11041444   7808 __arm64_sys_io_uring_enter 0 S statsd.writer
+statsd        1198  1209     1   11041444   7808 __futex_wait        0 S statsd.reader
+audioserver   1275  1347     1   11131112  15212 __futex_wait        0 S writer
+audioserver   1275  5495     1   11131112  15212 __futex_wait        0 S reader
+audioserver   1288  5498     1   11248880  34164 __futex_wait        0 S AudioIn_26
+system        1565  1608  1202   21487584 517360 __futex_wait        0 S socket_writer_q
+system        2617  2973  1202   15581116 171728 do_freezer_trap     0 S socket_writer_q
+system        4866  6167  1202   14962068 112992 do_freezer_trap     0 S socket_writer_q
+system        5727  7109  1202   14941020 111456 do_freezer_trap     0 S socket_writer_q
+system        5785  7116  1202   14958492 112624 do_freezer_trap     0 S socket_writer_q
+system        7387  7134  1202   14975992 114676 do_freezer_trap     0 S socket_writer_q

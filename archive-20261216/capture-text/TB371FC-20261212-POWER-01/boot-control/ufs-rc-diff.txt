@@ -1,0 +1,159 @@
+etc/init/hw/init.target.rc 554fbbb8ec320b92fe98c96dac3855792843b6f6e15d09d6ef215bf97943b5e2 54f861ee840464640f2ef2c17cd065837ca4f51ea912fec1042129b87d937587
+--- 
++++ 
+@@ -73,4 +73,4 @@
+     write /dev/stune/top-app/schedtune.colocate 1
+-    wait /dev/block/platform/soc/1d84000.ufshc
+-    symlink /dev/block/platform/soc/1d84000.ufshc /dev/block/bootdevice
++    wait /dev/block/platform/soc@0/1d84000.ufshc
++    symlink /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+     chown system system /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
+@@ -161,3 +161,3 @@
+     setprop vendor.usb.qdss.inst.name "qdss"
+-    setprop vendor.usb.controller a600000.usb
++    setprop vendor.usb.controller a600000.dwc3
+     #Spinel code for OSPINEL-12 by gucheng1 at 20230116 start
+@@ -205,3 +205,3 @@
+ on boot && property:persist.vendor.usb.controller.default=*
+-    setprop vendor.usb.controller a600000.usb
++    setprop vendor.usb.controller ${persist.vendor.usb.controller.default}
+ 
+
+etc/init/init.tb371fc.adsp.rc f4605c56740ab7a8509af560959aaae01b3595929517091ac271686990e5a9f7 e879cf1de278bdf52af102317a8e27042ef09110015fa1ab455e65ffff17db6e
+--- 
++++ 
+@@ -4,3 +4,2 @@
+     wait /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist 5
+-    mount ext4 /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist /mnt/vendor/persist noatime nosuid nodev
+     mount ext4 /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist /mnt/vendor/persist ro noatime nosuid nodev
+@@ -8,3 +7,3 @@
+     mkdir /dev/sns_reg_rw/registry 0775 root system
+-    exec u:r:su:s0 root root -- /vendor/bin/toybox_vendor cp -a /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/
++    exec u:r:su:s0 root root -- /vendor/bin/sh -c 'if [ -x /vendor/bin/toybox_vendor ]; then /vendor/bin/toybox_vendor cp -a /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/; else /system/bin/cp -a /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/; fi'
+     start vendor.tb371fc_pd_mapper
+@@ -32,3 +31,2 @@
+     group root system
+-    seclabel u:r:su:s0
+     disabled
+
+etc/fstab.qcom 3a63c29cf5ea5cbd08b71b2e895758cc79920f3d0a9d4c718bfc40960daa8f56 2cbbd94b59aa83776d32179d58f2fbbf1684607439eec0c659e06aa1fff2d36d
+--- 
++++ 
+@@ -1,48 +1,4 @@
+-# Copyright (c) 2018-2019 The Linux Foundation. All rights reserved.
+-#
+-# Redistribution and use in source and binary forms, with or without
+-# modification, are permitted (subject to the limitations in the
+-# disclaimer below) provided that the following conditions are met:
+-#
+-#    * Redistributions of source code must retain the above copyright
+-#      notice, this list of conditions and the following disclaimer.
+-#
+-#    * Redistributions in binary form must reproduce the above
+-#      copyright notice, this list of conditions and the following
+-#      disclaimer in the documentation and/or other materials provided
+-#      with the distribution.
+-#
+-#    * Neither the name of The Linux Foundation nor the names of its
+-#      contributors may be used to endorse or promote products derived
+-#      from this software without specific prior written permission.
+-#
+-# NO EXPRESS OR IMPLIED LICENSES TO ANY PARTY'S PATENT RIGHTS ARE
+-# GRANTED BY THIS LICENSE. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT
+-# HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+-# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+-# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+-# IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+-# ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+-# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
+-# GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+-# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
+-# IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+-# OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+-# IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-
+-# Android fstab file.
+-# The filesystem that contains the filesystem checker binary (typically /system) cannot
+-# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+-
+-#<src>                                                 <mnt_point>            <type>  <mnt_flags and options>                            <fs_mgr_flags>
++/dev/block/by-name/misc /misc emmc defaults defaults
+ /dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev wait,first_stage_mount
+ /dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard latemount,wait,fileencryption=aes-256-xts:aes-256-cts:v2,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/tb371fc/metadata_encryption
+-/dev/block/bootdevice/by-name/persist                   /mnt/vendor/persist    ext4    noatime,nosuid,nodev,barrier=1                       wait
+-/dev/block/by-name/misc                      /misc                  emmc    defaults                                             defaults
+-/devices/platform/soc/8804000.sdhci/mmc_host*           /storage/sdcard1       vfat    nosuid,nodev                                         wait,voldmanaged=sdcard1:auto,encryptable=footer
+-/devices/platform/soc/1da4000.ufshc_card/host*          /storage/sdcard1       vfat    nosuid,nodev                                         wait,voldmanaged=sdcard1:auto,encryptable=footer
+-/devices/platform/soc/*.ssusb/*.dwc3/xhci-hcd.*.auto*   /storage/usbotg        vfat    nosuid,nodev                                         wait,voldmanaged=usbotg:auto
+-/dev/block/bootdevice/by-name/modem                     /vendor/firmware_mnt   vfat    ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0 wait,slotselect
+-/dev/block/bootdevice/by-name/dsp                       /vendor/dsp            ext4    ro,nosuid,nodev,barrier=1                            wait,slotselect
+-/dev/block/bootdevice/by-name/bluetooth                 /vendor/bt_firmware    vfat    ro,shortname=lower,uid=1002,gid=3002,dmask=227,fmask=337,context=u:object_r:bt_firmware_file:s0 wait,slotselect
+-
++/devices/platform/soc@0/a6f8800.usb* auto auto defaults voldmanaged=usbotg:auto
+
+etc/fstab.tb371fc 3a63c29cf5ea5cbd08b71b2e895758cc79920f3d0a9d4c718bfc40960daa8f56 2cbbd94b59aa83776d32179d58f2fbbf1684607439eec0c659e06aa1fff2d36d
+--- 
++++ 
+@@ -1,48 +1,4 @@
+-# Copyright (c) 2018-2019 The Linux Foundation. All rights reserved.
+-#
+-# Redistribution and use in source and binary forms, with or without
+-# modification, are permitted (subject to the limitations in the
+-# disclaimer below) provided that the following conditions are met:
+-#
+-#    * Redistributions of source code must retain the above copyright
+-#      notice, this list of conditions and the following disclaimer.
+-#
+-#    * Redistributions in binary form must reproduce the above
+-#      copyright notice, this list of conditions and the following
+-#      disclaimer in the documentation and/or other materials provided
+-#      with the distribution.
+-#
+-#    * Neither the name of The Linux Foundation nor the names of its
+-#      contributors may be used to endorse or promote products derived
+-#      from this software without specific prior written permission.
+-#
+-# NO EXPRESS OR IMPLIED LICENSES TO ANY PARTY'S PATENT RIGHTS ARE
+-# GRANTED BY THIS LICENSE. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT
+-# HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+-# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+-# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+-# IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+-# ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+-# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
+-# GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+-# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
+-# IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+-# OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+-# IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-
+-# Android fstab file.
+-# The filesystem that contains the filesystem checker binary (typically /system) cannot
+-# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+-
+-#<src>                                                 <mnt_point>            <type>  <mnt_flags and options>                            <fs_mgr_flags>
++/dev/block/by-name/misc /misc emmc defaults defaults
+ /dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev wait,first_stage_mount
+ /dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard latemount,wait,fileencryption=aes-256-xts:aes-256-cts:v2,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/tb371fc/metadata_encryption
+-/dev/block/bootdevice/by-name/persist                   /mnt/vendor/persist    ext4    noatime,nosuid,nodev,barrier=1                       wait
+-/dev/block/by-name/misc                      /misc                  emmc    defaults                                             defaults
+-/devices/platform/soc/8804000.sdhci/mmc_host*           /storage/sdcard1       vfat    nosuid,nodev                                         wait,voldmanaged=sdcard1:auto,encryptable=footer
+-/devices/platform/soc/1da4000.ufshc_card/host*          /storage/sdcard1       vfat    nosuid,nodev                                         wait,voldmanaged=sdcard1:auto,encryptable=footer
+-/devices/platform/soc/*.ssusb/*.dwc3/xhci-hcd.*.auto*   /storage/usbotg        vfat    nosuid,nodev                                         wait,voldmanaged=usbotg:auto
+-/dev/block/bootdevice/by-name/modem                     /vendor/firmware_mnt   vfat    ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0 wait,slotselect
+-/dev/block/bootdevice/by-name/dsp                       /vendor/dsp            ext4    ro,nosuid,nodev,barrier=1                            wait,slotselect
+-/dev/block/bootdevice/by-name/bluetooth                 /vendor/bt_firmware    vfat    ro,shortname=lower,uid=1002,gid=3002,dmask=227,fmask=337,context=u:object_r:bt_firmware_file:s0 wait,slotselect
+-
++/devices/platform/soc@0/a6f8800.usb* auto auto defaults voldmanaged=usbotg:auto
+
+etc/ueventd.rc c715b67d9ce54b12b5c2633aa3f5f83a44ea4aa39f1f9eafbf881479f54aac73 33779450f28a932d65963c80b2ac3ddf30a19ca5541ef1ece28accfdb6ddc45c
+--- 
++++ 
+@@ -487,6 +487,2 @@
+ 
+-# The paired KTZ8866 driver registers the internal panel backlight under this class name.
+ /sys/class/backlight/panel0-backlight brightness 0664 root system
+-
+-# TB371FC torch synchronous hardware endpoint
+-/sys/devices/platform/soc@0/c440000.spmi/spmi-0/0-05/c440000.spmi:pmic@5:led-controller@d300 tb371fc_torch_sync 0660 cameraserver camera
+

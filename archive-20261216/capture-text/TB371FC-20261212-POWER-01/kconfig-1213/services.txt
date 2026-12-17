@@ -1,0 +1,149 @@
+
+$ getprop | grep -E '^\[init[.]svc[.]' |grep -E 'camera|gatekeeper|finger|health|sensors|supplicant|power|usb|memtrack|thermal|restarting|cpustatsd|zygote|system_suspend'
+[init.svc.camera_lenovo_service]: [stopped]
+[init.svc.cameraserver]: [running]
+[init.svc.cpustatsd]: [running]
+[init.svc.gatekeeperd]: [running]
+[init.svc.health-hal-2-1]: [running]
+[init.svc.qti_esepowermanager_service_1_1]: [running]
+[init.svc.sensorscal-hal-1-0]: [running]
+[init.svc.system_suspend]: [running]
+[init.svc.thermal-engine]: [running]
+[init.svc.usbd]: [stopped]
+[init.svc.vendor.camera-provider-2-4]: [restarting]
+[init.svc.vendor.gatekeeper-software]: [running]
+[init.svc.vendor.memtrack-hal-1-0]: [running]
+[init.svc.vendor.power-aidl]: [running]
+[init.svc.vendor.sensors-hal-2-0-multihal]: [running]
+[init.svc.vendor.sensors.qti]: [running]
+[init.svc.vendor.thermal-tb371fc]: [running]
+[init.svc.vendor.usb-tb371fc]: [running]
+[init.svc.wpa_supplicant]: [running]
+[init.svc.zygote]: [running]
+[init.svc.zygote_secondary]: [running]
+
+
+$ getprop ro.boot.slot_suffix; getprop sys.boot_completed; getprop ro.build.version.sdk; getprop ro.product.first_api_level; getprop ro.vendor.api_level; getprop ro.board.api_level; getprop ro.crypto.state; getprop ro.crypto.type; getprop ro.virtual_ab.enabled
+_a
+1
+37
+33
+30
+30
+encrypted
+file
+true
+
+
+$ getprop ro.boot.bootreason; getprop ro.boot.verifiedbootstate
+reboot,shell
+orange
+
+
+$ ps -A -o NAME |grep -E 'camera|gatekeeper|health|sensors|supplicant|power|usb|memtrack|thermal'
+[irq/130-c263000.thermal-sensor]
+[irq/131-c263000.thermal-sensor]
+[irq/132-c265000.thermal-sensor]
+[irq/133-c265000.thermal-sensor]
+android.hardware.gatekeeper@1.0-service.software
+android.hardware.health@2.1-service
+android.hardware.memtrack@1.0-service
+android.hardware.power-service.tb371fc
+android.hardware.thermal-service.tb371fc
+android.hardware.usb-service.tb371fc
+vendor.qti.esepowermanager@1.1-service
+vendor.qti.hardware.sensorscalibrate@1.0-service
+vendor.qti.power.pasrmanager@1.0-service
+sensors.qti
+android.hardware.sensors@2.0-service.multihal
+cameraserver
+gatekeeperd
+thermal-engine
+com.android.camera2
+com.android.healthconnect.controller
+wpa_supplicant
+
+
+$ cat /proc/mounts | awk '$2=="/data" || $2=="/vendor" || $2=="/metadata" || $2=="/postinstall" || $2=="/"{ print $1,$2,$3 }'
+/dev/block/dm-2 / erofs
+/dev/block/sda11 /metadata ext4
+/dev/block/dm-4 /vendor erofs
+/dev/block/dm-46 /data f2fs
+
+
+$ cmd package list features |grep -Ei 'camera|bluetooth|android.hardware.usb|fingerprint|microphone|sensor|vulkan|nfc|wifi' 
+feature:android.hardware.bluetooth
+feature:android.hardware.bluetooth_le
+feature:android.hardware.camera
+feature:android.hardware.camera.any
+feature:android.hardware.camera.autofocus
+feature:android.hardware.camera.capability.manual_post_processing
+feature:android.hardware.camera.capability.manual_sensor
+feature:android.hardware.camera.capability.raw
+feature:android.hardware.camera.flash
+feature:android.hardware.camera.front
+feature:android.hardware.camera.level.full
+feature:android.hardware.microphone
+feature:android.hardware.sensor.accelerometer
+feature:android.hardware.sensor.compass
+feature:android.hardware.sensor.gyroscope
+feature:android.hardware.sensor.light
+feature:android.hardware.sensor.stepcounter
+feature:android.hardware.sensor.stepdetector
+feature:android.hardware.usb.accessory
+feature:android.hardware.usb.host
+feature:android.hardware.vulkan.compute
+feature:android.hardware.vulkan.level=1
+feature:android.hardware.vulkan.version=4198400
+feature:android.hardware.wifi
+feature:android.hardware.wifi.direct
+feature:android.hardware.wifi.passpoint
+feature:android.software.vulkan.deqp.level=132383489
+
+
+$ dumpsys media.camera | grep -E 'Number of camera devices|Number of normal camera devices|Number of public camera devices' |head -6
+Number of camera devices: 0
+Number of normal camera devices: 0
+Number of public camera devices visible to API1: 0
+
+
+$ dumpsys display | grep -E 'mActiveModeId|mActiveSfDisplayMode|mDisplayState=' |cut -c1-110|head -5
+    mActiveModeId=1
+    mActiveSfDisplayMode=DisplayMode{id=0, width=1840, height=2944, xDpi=272.91095, yDpi=272.91095, peakRefres
+
+
+$ sha256sum /vendor/etc/vintf/manifest.xml /vendor/etc/vintf/manifest/*.xml
+8946b864165fbf058500fe2cd4ba6f95f0c8f393e394d670bd90eec527e0780c  /vendor/etc/vintf/manifest.xml
+efb2df475b98eda86c63723b809569293e9eb1d9a71acdc83b92f3b701b534f3  /vendor/etc/vintf/manifest/allocator-minigbm.xml
+49e4a804e77b653064e7cb8fc5dc6c6b4aeea2ae4a2a62dab0ff52e0c463ee01  /vendor/etc/vintf/manifest/android.hardware.atrace@1.0-service.xml
+473cf370500637de575dc89fbac74e4942d969717a0a72cb5adaa3511bdba693  /vendor/etc/vintf/manifest/android.hardware.biometrics.fingerprint@2.1-service.xml
+7d67228386cc1a1cbe4685b9f1585adca6c3507912865c149735ed5029898594  /vendor/etc/vintf/manifest/android.hardware.bluetooth-service.btlinux.xml
+94a6b2d585803dc0a4820e3ecf1ae8286aac3b42fd126e844d223d6a611936ca  /vendor/etc/vintf/manifest/android.hardware.gatekeeper@1.0-service-qti.xml
+d79a8058bf0dd9d4cf7bf65f6ef2f47c3fd9452e641ebc746465d619aabb509c  /vendor/etc/vintf/manifest/android.hardware.health@2.1.xml
+202fd854aaa7d849d900c16501a30cd626b46a9b306415d4c0c13c36dacd85d2  /vendor/etc/vintf/manifest/android.hardware.lights-qti.xml
+e32fd51f82182845253d9cac4539ad0078317c864ad1614f7edf19685138db9b  /vendor/etc/vintf/manifest/android.hardware.security.keymint-service.xml
+f46ca5fbae32a642f89d4dfaa4b6623781a3df42d3608d29308c301f18c2c70b  /vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.xml
+4a695ea68f735c7501a4ee885a28ed0dee8f533b1975c4d297c896a28766b9ff  /vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.xml
+5915f6e142726b3b608379a2e03c2b23478c393b310b024ac7687f73458a630e  /vendor/etc/vintf/manifest/android.hardware.sensors@2.0-multihal.xml
+ff06e7bc72bd5ef549fb45c2094542f91b8fe25abc6a5dcccc76fae724585814  /vendor/etc/vintf/manifest/android.hardware.wifi-service.xml
+ab3810ab4761f8ccf76ec5604fcbe743f5cc1e434977e8c080fa11dd4ab17356  /vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml
+b49c28a208965a31f79585a909a223b3ac5c4f18d13b00863bd4548ef2e91443  /vendor/etc/vintf/manifest/bootctrl.xml
+6b891e5d58cadc73f7a34de0312a8398076276242bccf536a47acc224f04fc7c  /vendor/etc/vintf/manifest/hwc3-drm.xml
+44eb838887d1bb904a0270bb80592691e0dcb01cea920012e681eb62bfb55b47  /vendor/etc/vintf/manifest/manifest.xml
+4b9a9214df27df7f546dcd7b27efac3803f8d172548671c8d94903ef1d804aef  /vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.3-service.clearkey.xml
+61cee1f6a061cf5348ca82f5326bd09cedda6bf2eea016c9ad3374f2cd03df7a  /vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.3-service.widevine.xml
+be5da1798cd9b723ae14644113c3c62bc69641e01e872a24debeeb1565e0e73e  /vendor/etc/vintf/manifest/mapper-minigbm.xml
+56c6f57ad51b6e2d7d1fa952709223f4766cbecdb9d239b7aea19c770f209a0f  /vendor/etc/vintf/manifest/motorola.hardware.input@1.1-service.xml
+31292ec20cb010484cfa17d64bc280f7d1fd15d3c7cee87022a698928820b34a  /vendor/etc/vintf/manifest/power.tb371fc.xml
+dc566b456f36f7f3dbd658d01b1e30c017f0255c46b42244c0f665d703cdec1e  /vendor/etc/vintf/manifest/tb371fc-audio-usb-vintf.xml
+b9e8c8f8a398a9d1b0d3807940f467675e4ad8e8c8c98758fd58a23266b79ea6  /vendor/etc/vintf/manifest/tb371fc-codec2-venus.xml
+1fb0b258b4628a44fa2c67fd571291d4b0c365c3d0655753c058099bd9123764  /vendor/etc/vintf/manifest/thermal-tb371fc.xml
+43d7626e9fecea418b47b7ac17001b04eb4856f0d8f5f8388e26f4e65265beef  /vendor/etc/vintf/manifest/usb-tb371fc.xml
+b00a8f2eec8025458b419d272aa20dfc33ea32dd44624ddadd75ff2a4cddebe5  /vendor/etc/vintf/manifest/vendor.qti.hardware.qxr-service.xml
+f57b12f5747dc5ba00186e1254dabebd071561c72ce3ae866cf8f9ce0ef901e0  /vendor/etc/vintf/manifest/vendor.qti.hardware.servicetracker@1.2-service.xml
+00483cdfcf68ad2af9a2dbf402a90089aab8762ee4adcfde96b8e5bf85a037a6  /vendor/etc/vintf/manifest/vendor.qti.hardware.vibrator.service.xml
+
+
+$ cat /proc/uptime
+13336.72 104374.79
+

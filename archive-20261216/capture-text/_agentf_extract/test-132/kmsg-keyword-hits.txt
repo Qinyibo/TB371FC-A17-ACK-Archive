@@ -1,0 +1,480 @@
+﻿228:11,1937,99188967,-;TB371FC_AUTOCONFIG: START mode=apply cmdline=console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 sysctl.kernel.panic_on_rcu_stall=1 tb371fc_dsi_delay_ms=180000 irqchip.gicv3_pseudo_nmi=1 nmi_watchdog=1 audit=0 sysctl.kernel.hardlockup_panic=1 sysctl.kernel.softlockup_panic=1
+234:11,1943,99625353,-;TB371FC_AUTOCONFIG: AUDIO_HAL starts with the stub in this boot; no ctl.restart needed
+372:11,2081,100807633,-;TB371FC_DIAG DIAG_READY version=test-082.2 tag=android pid=686 up=100.69 boot=0556da12 console=/dev/ttyGS0 tick=2s tf=off trace=on
+373:11,2082,100884631,-;TB371FC_DIAG TF unavailable (no writable /dev/mmcblk mount)
+374:11,2083,101036712,-;TB371FC_DIAG BEACON up=100.92 boot=0556da12 tag=android link=ok tf=off trace=on
+551:15,2260,101289444,-;UprobeStatsBpfLoad: prog /sys/fs/bpf/uprobestats/prog_MalwareSignal_uprobe_set_component_enabled_setting id 39
+566:11,2275,101336009,-;TB371FC_DIAG WDT up=100.92 watchdog0=active/30/? trace=on pings_ok=[watchdog0@101.010471] fail=[]
+645:14,2354,101635565,-;init: processing action (early-boot) from (/system/etc/init/kcmdlinectrl.rc:17)
+646:14,2355,101635843,-;init: starting service 'exec 16 (/system/bin/kcmdlinectrl update-props)'...
+647:14,2356,101640026,-;init: ... started service 'exec 16 (/system/bin/kcmdlinectrl update-props)' has pid 781
+652:14,2361,101676243,-;init: Service 'exec 16 (/system/bin/kcmdlinectrl update-props)' (pid 781) exited with status 0 oneshot service took 0.037000 seconds in background
+653:14,2362,101676277,-;init: Sending signal 9 to service 'exec 16 (/system/bin/kcmdlinectrl update-props)' (pid 781) process group...
+658:11,2367,101739505,-;TB371FC_DIAG PROC up=100.92 zy= ss= sf= ba=
+740:11,2449,102110459,-;TB371FC_DIAG USB up=100.92 udc=configured gadget=a600000.usb ffs=yes adbd= usb_state= ffs_ready=
+789:14,2498,102307702,-;init: service 'watchdogd-gsi' requested start, but it is already running (flags: 134)
+801:11,2510,102488368,-;TB371FC_DIAG FRAME up=100.92 boot_completed= phase=? zygote=running bootanim=
+819:11,2528,102654215,-;TB371FC_DIAG AUTOCONFIG DONE status=missing ok=0 fail=0 failed=none
+880:11,2589,103388798,-;TB371FC_AUTOCONFIG: START mode=verify cmdline=console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 sysctl.kernel.panic_on_rcu_stall=1 tb371fc_dsi_delay_ms=180000 irqchip.gicv3_pseudo_nmi=1 nmi_watchdog=1 audit=0 sysctl.kernel.hardlockup_panic=1 sysctl.kernel.softlockup_panic=1
+964:14,2673,104110451,-;init: processing action (kcmdline.binder=*) from (/system/etc/init/kcmdlinectrl.rc:20)
+965:14,2674,104110481,-;init: start_waiting_for_property("kcmdline.loaded", "1"): already set
+966:14,2675,104110704,-;init: starting service 'exec 26 (/system/bin/kcmdlinectrl store binder c)'...
+967:14,2676,104114602,-;init: ... started service 'exec 26 (/system/bin/kcmdlinectrl store binder c)' has pid 1066
+968:14,2677,104114637,-;init: SVC_EXEC service 'exec 26 (/system/bin/kcmdlinectrl store binder c)' pid 1066 (uid 0 gid 0+0 context default) started; waiting...
+969:14,2678,104138029,-;init: Service 'exec 26 (/system/bin/kcmdlinectrl store binder c)' (pid 1066) exited with status 0 waiting took 0.025000 seconds
+970:14,2679,104138054,-;init: Sending signal 9 to service 'exec 26 (/system/bin/kcmdlinectrl store binder c)' (pid 1066) process group...
+1003:14,2712,104443894,-;init: Control message: Processed ctl.restart for 'audioserver' from pid: 1086 (setprop ctl.restart audioserver)
+1010:14,2719,104446997,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+1011:14,2720,104447036,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+1012:14,2721,104447059,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+1013:14,2722,104447079,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+1019:11,2728,104508490,-;init: vendor.audio-hal' for ctl.restart from pid: 1089 (setprop ctl.restart system.bt-audio-hal
+1021:11,2730,104526004,-;init: Control message: Could not find 'vendor.audio-hal-2-0' for ctl.restart from pid: 1090 (setprop ctl.restart vendor.audio-hal-2-0)
+1022:11,2731,104538265,-;init: Control message: Could not find 'audio-hal-2-0' for ctl.restart from pid: 1091 (setprop ctl.restart audio-hal-2-0)
+1128:11,2837,104918049,-;TB371FC_DIAG BEACON up=104.78 boot=0556da12 tag=android link=ok tf=off trace=on
+1243:11,2950,105286110,-;TB371FC_DIAG WDT up=104.78 watchdog0=active/30/? trace=on pings_ok=[watchdog0@101.010471] fail=[]
+1256:11,2963,105752267,-;TB371FC_DIAG PROC up=104.78 zy= ss= sf=912 ba=
+1272:11,2979,106121274,-;TB371FC_DIAG USB up=104.78 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+1280:11,2987,106491407,-;TB371FC_DIAG FRAME up=104.78 boot_completed= phase=? zygote=running bootanim=
+1382:11,3089,108732854,-;TB371FC_DIAG BEACON up=108.60 boot=0556da12 tag=android link=ok tf=off trace=on
+1383:11,3090,109055627,-;TB371FC_DIAG WDT up=108.60 watchdog0=active/30/? trace=on pings_ok=[watchdog0@101.010471] fail=[]
+1384:11,3091,109461614,-;TB371FC_DIAG PROC up=108.60 zy= ss= sf=912 ba=
+1413:14,3120,109812883,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+1414:14,3121,109813156,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+1426:14,3133,109834996,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+1441:11,3148,109852103,-;TB371FC_DIAG USB up=108.60 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+1460:14,3167,109862795,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+1461:14,3168,109862846,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+1462:14,3169,109862879,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+1463:14,3170,109862909,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+1553:11,3260,110272740,-;TB371FC_DIAG FRAME up=108.60 boot_completed= phase=? zygote=running bootanim=
+1569:14,3276,110441515,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+1570:14,3277,110441923,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+1575:14,3282,110450682,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+1614:14,3321,110481632,-;servicemanager: Caller(pid=1137,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+1615:14,3322,110482219,-;servicemanager: Caller(pid=1137,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+1681:11,3388,112537426,-;TB371FC_DIAG BEACON up=112.39 boot=0556da12 tag=android link=ok tf=off trace=on
+1685:11,3392,112903190,-;TB371FC_DIAG WDT up=112.39 watchdog0=active/30/? trace=on pings_ok=[watchdog0@111.010564] fail=[]
+1691:11,3398,113357593,-;TB371FC_DIAG PROC up=112.39 zy= ss= sf= ba=
+1693:11,3400,113736150,-;TB371FC_DIAG USB up=112.39 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+1697:11,3404,114117795,-;TB371FC_DIAG FRAME up=112.39 boot_completed= phase=? zygote=restarting bootanim=
+1812:14,3519,115568879,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+1813:14,3520,115569184,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+1820:14,3527,115590206,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+1834:14,3541,115602272,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+1835:14,3542,115602318,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+1836:14,3543,115602349,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+1837:14,3544,115602380,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+1871:11,3578,116375679,-;TB371FC_DIAG BEACON up=116.24 boot=0556da12 tag=android link=ok tf=off trace=on
+1873:11,3580,116695417,-;TB371FC_DIAG WDT up=116.24 watchdog0=active/30/? trace=on pings_ok=[watchdog0@111.010564] fail=[]
+1883:11,3590,117124627,-;TB371FC_DIAG PROC up=116.24 zy= ss= sf= ba=
+1930:11,3637,117496502,-;TB371FC_DIAG USB up=116.24 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+1941:11,3648,117895947,-;TB371FC_DIAG FRAME up=116.24 boot_completed= phase=? zygote=restarting bootanim=
+1942:11,3649,118285195,-;TB371FC_DIAG GFX up=116.24 allocator=missing composer=found sf=missing drm=
+2035:11,3742,120181084,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+2072:14,3779,120456946,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+2073:14,3780,120457238,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+2083:14,3790,120492668,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+2086:14,3793,120544332,-;init: Command 'restart netd' action=onrestart (<Service 'zygote' onrestart>:8) took 51ms and succeeded
+2095:14,3802,120550870,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+2096:14,3803,120550911,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+2097:14,3804,120550933,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+2098:14,3805,120550953,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+2131:11,3838,120581759,-;TB371FC_DIAG BEACON up=120.45 boot=0556da12 tag=android link=ok tf=off trace=on
+2132:11,3839,120906676,-;TB371FC_DIAG WDT up=120.45 watchdog0=active/30/? trace=on pings_ok=[watchdog0@111.010564] fail=[]
+2133:11,3840,121342354,-;TB371FC_DIAG PROC up=120.45 zy= ss= sf= ba=
+2135:11,3842,121743831,-;TB371FC_DIAG USB up=120.45 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+2143:11,3850,122025589,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+2155:11,3862,122136395,-;TB371FC_DIAG FRAME up=120.45 boot_completed= phase=? zygote=restarting bootanim=
+2159:11,3866,122158346,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+2191:11,3898,122357118,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+2206:11,3913,122422530,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+2228:11,3935,122517055,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+2246:11,3953,124363828,-;TB371FC_DIAG BEACON up=124.24 boot=0556da12 tag=android link=ok tf=off trace=on
+2253:11,3960,124734988,-;TB371FC_DIAG WDT up=124.24 watchdog0=active/30/? trace=on pings_ok=[watchdog0@121.010658] fail=[]
+2265:11,3972,124809302,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+2275:11,3982,124829313,-;init: process with updatable components 'wfdhdcphalservice' exited 4 times before boot completed
+2281:11,3988,124852326,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+2298:11,4005,124896523,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+2339:11,4046,125031043,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+2364:11,4071,125195387,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+2378:11,4085,125239171,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+2393:11,4100,125334153,-;TB371FC_DIAG PROC up=124.24 zy= ss= sf=2838 ba=
+2397:11,4104,125353385,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+2412:11,4119,125377622,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+2428:11,4135,125484452,-;init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+2437:14,4144,125528943,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+2438:14,4145,125529259,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+2448:14,4155,125552394,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+2459:14,4166,125566276,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+2460:14,4167,125566352,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+2461:14,4168,125566385,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+2462:14,4169,125566414,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+2509:11,4216,125706400,-;TB371FC_DIAG USB up=124.24 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+2510:11,4217,126097263,-;TB371FC_DIAG FRAME up=124.24 boot_completed= phase=? zygote=restarting bootanim=
+2519:11,4226,127001418,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+2534:11,4241,127182185,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+2566:11,4273,127366111,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+2581:11,4288,127440908,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+2602:11,4309,127519279,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+2617:11,4324,128359659,-;TB371FC_DIAG BEACON up=128.22 boot=0556da12 tag=android link=ok tf=off trace=on
+2622:11,4329,128717327,-;TB371FC_DIAG WDT up=128.22 watchdog0=active/30/? trace=on pings_ok=[watchdog0@121.010658] fail=[]
+2623:11,4330,129190893,-;TB371FC_DIAG PROC up=128.22 zy= ss= sf= ba=
+2625:11,4332,129583774,-;TB371FC_DIAG USB up=128.22 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+2644:11,4351,129831754,-;init: process with updatable components 'wfdhdcphalservice' exited 4 times before boot completed
+2654:11,4361,129839615,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+2671:11,4378,129909955,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+2675:11,4382,129911697,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+2711:11,4418,130004735,-;TB371FC_DIAG FRAME up=128.22 boot_completed= phase=? zygote=restarting bootanim=
+2724:11,4431,130045151,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+2747:11,4454,130269701,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+2762:11,4469,130349937,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+2774:11,4481,130389255,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+2796:11,4503,130538952,-;init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+2805:14,4512,130572914,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+2806:14,4513,130573217,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+2817:14,4524,130610917,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+2828:14,4535,130624345,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+2829:14,4536,130624395,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+2830:14,4537,130624432,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+2831:14,4538,130624463,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+2879:11,4586,132026147,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+2894:11,4601,132171973,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+2907:11,4614,132299276,-;TB371FC_DIAG BEACON up=132.16 boot=0556da12 tag=android link=ok tf=off trace=on
+2927:11,4634,132369979,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+2940:11,4647,132432359,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+2963:11,4670,132522940,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+2973:11,4680,132670056,-;TB371FC_DIAG WDT up=132.16 watchdog0=active/30/? trace=on pings_ok=[watchdog0@131.010747] fail=[]
+2979:11,4686,133142839,-;TB371FC_DIAG PROC up=132.16 zy= ss= sf= ba=
+2980:11,4687,133510686,-;TB371FC_DIAG USB up=132.16 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+2985:11,4692,133902939,-;TB371FC_DIAG FRAME up=132.16 boot_completed= phase=? zygote=restarting bootanim=
+3001:11,4708,134822042,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+3016:11,4723,134881368,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+3030:11,4737,134915563,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+3072:11,4779,135023920,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+3090:11,4797,135239704,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+3105:11,4812,135291624,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+3120:11,4827,135355767,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+3138:11,4845,135598364,-;init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+3148:14,4855,135645255,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+3149:14,4856,135645586,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+3159:14,4866,135680605,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+3170:14,4877,135693237,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+3171:14,4878,135693279,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+3172:14,4879,135693311,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+3173:14,4880,135693340,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+3214:11,4921,136162677,-;TB371FC_DIAG BEACON up=136.03 boot=0556da12 tag=android link=ok tf=off trace=on
+3215:11,4922,136512817,-;TB371FC_DIAG WDT up=136.03 watchdog0=active/30/? trace=on pings_ok=[watchdog0@131.010747] fail=[]
+3220:11,4927,136971400,-;TB371FC_DIAG PROC up=136.03 zy= ss= sf= ba=
+3225:11,4932,137037511,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+3240:11,4947,137177042,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+3266:11,4973,137356828,-;TB371FC_DIAG USB up=136.03 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+3273:11,4980,137368069,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+3286:11,4993,137433989,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+3309:11,5016,137529158,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+3324:11,5031,137742232,-;TB371FC_DIAG FRAME up=136.03 boot_completed= phase=? zygote=restarting bootanim=
+3325:11,5032,138144469,-;TB371FC_DIAG GFX up=136.03 allocator=missing composer=found sf=missing drm=
+3343:11,5050,139823568,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+3368:11,5075,139957295,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+3372:11,5079,139959126,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+3410:11,5117,140075856,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+3433:11,5140,140262931,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+3441:11,5148,140289721,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+3462:11,5169,140393744,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+3473:11,5180,140465533,-;TB371FC_DIAG BEACON up=140.31 boot=0556da12 tag=android link=ok tf=off trace=on
+3481:11,5188,140533756,-;init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+3491:14,5198,140585547,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+3492:14,5199,140585955,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+3502:14,5209,140620785,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+3513:14,5220,140634303,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+3514:14,5221,140634351,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+3515:14,5222,140634420,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+3516:14,5223,140634465,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+3558:11,5265,140819073,-;TB371FC_DIAG WDT up=140.31 watchdog0=active/30/? trace=on pings_ok=[watchdog0@131.010747] fail=[]
+3559:11,5266,141256440,-;TB371FC_DIAG PROC up=140.31 zy= ss= sf= ba=
+3561:11,5268,141639428,-;TB371FC_DIAG USB up=140.31 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+3566:11,5273,142020748,-;TB371FC_DIAG FRAME up=140.31 boot_completed= phase=? zygote=restarting bootanim=
+3570:11,5277,142050896,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+3585:11,5292,142175991,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+3614:11,5321,142369757,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+3630:11,5337,142431502,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+3653:11,5360,142527573,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+3672:11,5379,144293837,-;TB371FC_DIAG BEACON up=144.15 boot=0556da12 tag=android link=ok tf=off trace=on
+3674:11,5381,144647227,-;TB371FC_DIAG WDT up=144.15 watchdog0=active/30/? trace=on pings_ok=[watchdog0@141.010853] fail=[]
+3685:11,5392,144819425,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+3702:11,5409,144909580,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+3733:11,5440,144995242,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+3753:11,5460,145054037,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+3771:11,5478,145223679,-;TB371FC_DIAG PROC up=144.15 zy= ss= sf= ba=
+3775:11,5482,145246590,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+3788:11,5495,145358587,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+3804:11,5511,145446997,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+3825:11,5532,145607331,-;init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+3835:14,5542,145645029,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+3836:14,5543,145645340,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+3838:11,5545,145651063,-;TB371FC_DIAG USB up=144.15 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+3847:14,5554,145680212,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+3858:14,5565,145696942,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+3859:14,5566,145696989,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+3860:14,5567,145697022,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+3861:14,5568,145697050,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+3902:11,5609,145995782,-;TB371FC_DIAG FRAME up=144.15 boot_completed= phase=? zygote=restarting bootanim=
+3911:11,5618,147035697,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+3926:11,5633,147175656,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+3955:11,5662,147371857,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+3971:11,5678,147450195,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+3994:11,5701,147536992,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+4009:11,5716,148246128,-;TB371FC_DIAG BEACON up=148.12 boot=0556da12 tag=android link=ok tf=off trace=on
+4011:11,5718,148580378,-;TB371FC_DIAG WDT up=148.12 watchdog0=active/30/? trace=on pings_ok=[watchdog0@141.010853] fail=[]
+4015:11,5722,149041401,-;TB371FC_DIAG PROC up=148.12 zy= ss= sf= ba=
+4016:11,5723,149415627,-;TB371FC_DIAG USB up=148.12 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+4022:11,5729,149777539,-;TB371FC_DIAG FRAME up=148.12 boot_completed= phase=? zygote=restarting bootanim=
+4029:11,5736,149820934,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+4046:11,5753,149920236,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+4056:11,5763,149945416,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+4100:11,5807,150090060,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+4115:11,5822,150233939,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+4130:11,5837,150295796,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+4150:11,5857,150391665,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+4158:11,5865,150425837,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+4183:11,5890,150609245,-;init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+4193:14,5900,150653230,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+4194:14,5901,150653604,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+4204:14,5911,150680238,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+4215:14,5922,150691080,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+4216:14,5923,150691115,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+4217:14,5924,150691140,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+4218:14,5925,150691162,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+4262:11,5969,152015878,-;TB371FC_DIAG BEACON up=151.89 boot=0556da12 tag=android link=ok tf=off trace=on
+4266:11,5973,152046202,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+4281:11,5988,152190036,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+4307:11,6014,152371528,-;TB371FC_DIAG WDT up=151.89 watchdog0=active/30/? trace=on pings_ok=[watchdog0@151.010948] fail=[]
+4311:11,6018,152376563,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+4327:11,6034,152450751,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+4350:11,6057,152539149,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+4365:11,6072,152847622,-;TB371FC_DIAG PROC up=151.89 zy= ss= sf= ba=
+4366:11,6073,153201905,-;TB371FC_DIAG USB up=151.89 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+4367:11,6074,153551762,-;TB371FC_DIAG FRAME up=151.89 boot_completed= phase=? zygote=restarting bootanim=
+4383:11,6090,154833486,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+4400:11,6107,154938040,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+4433:11,6140,155025363,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+4452:11,6159,155080697,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+4474:11,6181,155302430,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+4491:11,6198,155373333,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+4501:11,6208,155404577,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+4525:11,6232,155653577,-;init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+4534:14,6241,155692837,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+4535:14,6242,155693112,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+4545:14,6252,155732983,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+4556:14,6263,155748034,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+4557:14,6264,155748072,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+4558:14,6265,155748122,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+4559:14,6266,155748146,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+4593:11,6300,155798814,-;TB371FC_DIAG BEACON up=155.66 boot=0556da12 tag=android link=ok tf=off trace=on
+4599:11,6306,156166885,-;TB371FC_DIAG WDT up=155.66 watchdog0=active/30/? trace=on pings_ok=[watchdog0@151.010948] fail=[]
+4601:11,6308,156612778,-;TB371FC_DIAG PROC up=155.66 zy= ss= sf= ba=
+4606:11,6313,157012977,-;TB371FC_DIAG USB up=155.66 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+4610:11,6317,157034676,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+4625:11,6332,157210837,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+4657:11,6364,157382407,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+4662:11,6369,157392569,-;TB371FC_DIAG FRAME up=155.66 boot_completed= phase=? zygote=restarting bootanim=
+4673:11,6380,157439851,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+4695:11,6402,157563882,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+4709:11,6416,157844172,-;TB371FC_DIAG GFX up=155.66 allocator=missing composer=found sf=missing drm=
+4725:11,6432,159838088,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+4742:11,6449,159930602,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+4752:11,6459,159962769,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+4793:11,6500,160103525,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+4808:11,6515,160251621,-;TB371FC_DIAG BEACON up=160.02 boot=0556da12 tag=android link=ok tf=off trace=on
+4817:11,6524,160295175,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+4834:11,6541,160407899,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+4849:11,6556,160508295,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+4865:11,6572,160613159,-;init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+4874:14,6581,160661271,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+4875:14,6582,160661604,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+4877:11,6584,160664009,-;TB371FC_DIAG WDT up=160.02 watchdog0=active/30/? trace=on pings_ok=[watchdog0@151.010948] fail=[]
+4887:14,6594,160696216,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+4898:14,6605,160708012,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+4899:14,6606,160708052,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+4900:14,6607,160708074,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+4901:14,6608,160708144,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+4942:11,6649,161105707,-;TB371FC_DIAG PROC up=160.02 zy= ss= sf= ba=
+4943:11,6650,161500017,-;TB371FC_DIAG USB up=160.02 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+4946:11,6653,161891411,-;TB371FC_DIAG FRAME up=160.02 boot_completed= phase=? zygote=restarting bootanim=
+4953:11,6660,162042292,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+4970:11,6677,162223520,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+5000:11,6707,162393014,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+5015:11,6722,162459105,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+5037:11,6744,162551670,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+5055:11,6762,164147844,-;TB371FC_DIAG BEACON up=164.02 boot=0556da12 tag=android link=ok tf=off trace=on
+5056:11,6763,164493867,-;TB371FC_DIAG WDT up=164.02 watchdog0=active/30/? trace=on pings_ok=[watchdog0@161.011045] fail=[]
+5068:11,6775,164844771,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+5085:11,6792,164928462,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+5095:11,6802,164957668,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+5096:11,6803,164966479,-;TB371FC_DIAG PROC up=164.02 zy= ss= sf= ba=
+5146:11,6853,165222485,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+5165:11,6872,165355751,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+5174:11,6881,165426666,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+5186:11,6893,165483291,-;TB371FC_DIAG USB up=164.02 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+5197:11,6904,165557596,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+5217:11,6924,165721614,-;init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+5227:14,6934,165764870,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+5228:14,6935,165765152,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+5238:14,6945,165797492,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+5249:14,6956,165807042,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+5250:14,6957,165807086,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+5251:14,6958,165807117,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+5252:14,6959,165807147,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+5290:11,6997,165879400,-;TB371FC_DIAG FRAME up=164.02 boot_completed= phase=? zygote=running bootanim=
+5304:11,7011,167054528,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+5319:11,7026,167193375,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+5351:11,7058,167387634,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+5364:11,7071,167455628,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+5387:11,7094,167554248,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+5402:11,7109,168132386,-;TB371FC_DIAG BEACON up=168.00 boot=0556da12 tag=android link=ok tf=off trace=on
+5403:11,7110,168469467,-;TB371FC_DIAG WDT up=168.00 watchdog0=active/30/? trace=on pings_ok=[watchdog0@161.011045] fail=[]
+5408:11,7115,168920050,-;TB371FC_DIAG PROC up=168.00 zy= ss= sf= ba=
+5409:11,7116,169294651,-;TB371FC_DIAG USB up=168.00 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+5411:11,7118,169686693,-;TB371FC_DIAG FRAME up=168.00 boot_completed= phase=? zygote=restarting bootanim=
+5422:11,7129,169837142,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+5437:11,7144,169944884,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+5443:11,7150,169946958,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+5493:11,7200,170127463,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+5517:11,7224,170321340,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+5525:11,7232,170365930,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+5538:11,7245,170427981,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+5561:11,7268,170692943,-;init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+5570:14,7277,170721087,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+5571:14,7278,170721437,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+5578:14,7285,170742041,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+5589:14,7296,170749014,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+5590:14,7297,170749058,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+5591:14,7298,170749085,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+5592:14,7299,170749106,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+5641:11,7348,171957394,-;TB371FC_DIAG BEACON up=171.82 boot=0556da12 tag=android link=ok tf=off trace=on
+5647:11,7354,172045779,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+5662:11,7369,172218842,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+5674:11,7381,172305740,-;TB371FC_DIAG WDT up=171.82 watchdog0=active/30/? trace=on pings_ok=[watchdog0@171.011143] fail=[]
+5695:11,7402,172405947,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+5708:11,7415,172476805,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+5731:11,7438,172557468,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+5746:11,7453,172770493,-;TB371FC_DIAG PROC up=171.82 zy= ss= sf= ba=
+5747:11,7454,173146988,-;TB371FC_DIAG USB up=171.82 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+5748:11,7455,173528927,-;TB371FC_DIAG FRAME up=171.82 boot_completed= phase=? zygote=restarting bootanim=
+5764:11,7471,174848141,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+5781:11,7488,174942037,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+5791:11,7498,174971075,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+5834:11,7541,175090640,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+5856:11,7563,175374636,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+5866:11,7573,175411035,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+5883:11,7590,175504807,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+5906:11,7613,175651719,-;init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+5916:14,7623,175721370,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+5917:14,7624,175721748,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+5924:14,7631,175745948,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+5938:14,7645,175761276,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+5939:14,7646,175761313,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+5940:14,7647,175761336,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+5941:14,7648,175761357,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+5973:11,7680,175790444,-;TB371FC_DIAG BEACON up=175.66 boot=0556da12 tag=android link=ok tf=off trace=on
+5981:11,7688,176132237,-;TB371FC_DIAG WDT up=175.66 watchdog0=active/30/? trace=on pings_ok=[watchdog0@171.011143] fail=[]
+5983:11,7690,176594303,-;TB371FC_DIAG PROC up=175.66 zy= ss= sf= ba=
+5986:11,7693,176973315,-;TB371FC_DIAG USB up=175.66 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+5992:11,7699,177050634,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+6007:11,7714,177213851,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+6020:11,7727,177355967,-;TB371FC_DIAG FRAME up=175.66 boot_completed= phase=? zygote=restarting bootanim=
+6040:11,7747,177410182,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+6052:11,7759,177458508,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+6074:11,7781,177561614,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+6091:11,7798,177812973,-;TB371FC_DIAG GFX up=175.66 allocator=missing composer=found sf=missing drm=
+6107:11,7814,179854979,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+6124:11,7831,179954677,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+6134:11,7841,179981574,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+6180:11,7887,180162281,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+6186:11,7893,180248800,-;TB371FC_DIAG BEACON up=180.00 boot=0556da12 tag=android link=ok tf=off trace=on
+6198:11,7905,180350326,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+6208:11,7915,180416971,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+6227:11,7934,180528176,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+6250:11,7957,180675611,-;init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+6258:11,7965,180714458,-;TB371FC_DIAG WDT up=180.00 watchdog0=active/30/? trace=on pings_ok=[watchdog0@171.011143] fail=[]
+6260:14,7967,180733398,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+6261:14,7968,180733794,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+6272:14,7979,180771251,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+6283:14,7990,180783953,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+6284:14,7991,180783999,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+6285:14,7992,180784030,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+6286:14,7993,180784059,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+6325:11,8032,181189939,-;TB371FC_DIAG PROC up=180.00 zy= ss= sf= ba=
+6326:11,8033,181579757,-;TB371FC_DIAG USB up=180.00 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+6330:11,8037,181945696,-;TB371FC_DIAG FRAME up=180.00 boot_completed= phase=? zygote=restarting bootanim=
+6336:11,8043,182082712,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+6351:11,8058,182218430,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+6380:11,8087,182407020,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+6398:11,8105,182481517,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+6414:11,8121,182556765,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+6438:11,8145,184192057,-;TB371FC_DIAG BEACON up=184.06 boot=0556da12 tag=android link=ok tf=off trace=on
+6439:11,8146,184527610,-;TB371FC_DIAG WDT up=184.06 watchdog0=active/30/? trace=on pings_ok=[watchdog0@181.011235] fail=[]
+6451:11,8158,184862501,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+6468:11,8175,184945852,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+6475:11,8182,184954096,-;TB371FC_DIAG PROC up=184.06 zy= ss= sf= ba=
+6479:11,8186,184977784,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+6523:11,8230,185123131,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+6583:11,8272,185366721,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+6591:11,8280,185402088,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+6610:11,8299,185475257,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+6618:11,8307,185509182,-;TB371FC_DIAG USB up=184.06 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+6810:11,8499,185706451,-;init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+6819:14,8508,185752954,-;init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+6820:14,8509,185753267,-;init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+6830:14,8519,185789773,-;init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+6841:14,8530,185800109,-;init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+6842:14,8531,185800147,-;init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+6843:14,8532,185800169,-;init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+6844:14,8533,185800188,-;init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+6888:11,8577,185924865,-;TB371FC_DIAG FRAME up=184.06 boot_completed= phase=? zygote=stopping bootanim=
+6900:11,8587,187070389,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+6915:11,8602,187221702,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+6945:11,8632,187412895,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+6961:11,8648,187475103,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+6984:11,8671,187563495,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+6999:11,8686,188171366,-;TB371FC_DIAG BEACON up=188.04 boot=0556da12 tag=android link=ok tf=off trace=on
+7000:11,8687,188511745,-;TB371FC_DIAG WDT up=188.04 watchdog0=active/30/? trace=on pings_ok=[watchdog0@181.011235] fail=[]
+7005:11,8692,188949606,-;TB371FC_DIAG PROC up=188.04 zy= ss= sf= ba=
+7006:11,8693,189312002,-;TB371FC_DIAG USB up=188.04 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+7009:11,8696,189680249,-;TB371FC_DIAG FRAME up=188.04 boot_completed= phase=? zygote=restarting bootanim=
+7020:11,8707,189854665,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+7037:11,8724,189964249,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+7047:11,8734,189989320,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+7091:11,8778,190124765,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+7110:11,8797,190341113,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+7120:11,8807,190385702,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+7142:11,8829,190493294,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+7175:11,8862,191948606,-;TB371FC_DIAG BEACON up=191.80 boot=0556da12 tag=android link=ok tf=off trace=on
+7190:11,8877,192082605,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+7293:11,8980,192226660,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+7305:11,8992,192301360,-;TB371FC_DIAG WDT up=191.80 watchdog0=active/30/? trace=on pings_ok=[watchdog0@191.011326] fail=[]
+7319:11,9006,192418548,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+7332:11,9019,192493695,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+7349:11,9036,192571411,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+7368:11,9055,192766819,-;TB371FC_DIAG PROC up=191.80 zy=8152 ss= sf=8157 ba=
+7369:11,9056,193160247,-;TB371FC_DIAG USB up=191.80 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+7375:11,9062,193580832,-;TB371FC_DIAG FRAME up=191.80 boot_completed= phase=? zygote=running bootanim=running
+7392:11,9079,194871170,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+7409:11,9096,194966200,-;init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+7419:11,9106,195021930,-;init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+7439:11,9126,195124600,-;init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+7458:11,9145,195332143,-;init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+7468:11,9155,195377137,-;init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+7484:11,9171,195440476,-;init: process with updatable components 'sxrd' exited 4 times before boot completed
+7501:11,9188,195845251,-;TB371FC_DIAG BEACON up=195.71 boot=0556da12 tag=android link=ok tf=off trace=on
+7502:11,9189,196190787,-;TB371FC_DIAG WDT up=195.71 watchdog0=active/30/? trace=on pings_ok=[watchdog0@191.011326] fail=[]
+7504:11,9191,196691184,-;TB371FC_DIAG PROC up=195.71 zy=8152 ss= sf=8157 ba=
+7513:11,9200,197086886,-;init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+7518:11,9205,197103964,-;TB371FC_DIAG USB up=195.71 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+7529:11,9216,197230768,-;init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+7550:11,9237,197433636,-;init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+7567:11,9254,197477292,-;init: process with updatable components 'qspmhal' exited 4 times before boot completed
+7576:11,9263,197510663,-;TB371FC_DIAG FRAME up=195.71 boot_completed= phase=? zygote=running bootanim=running
+7585:11,9272,197599183,-;init: process with updatable components 'hwdiag' exited 4 times before boot completed
+7597:11,9284,197987781,-;TB371FC_DIAG GFX up=195.71 allocator=found composer=found sf=found drm=card0,renderD128,
+7625:11,9312,199876834,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed

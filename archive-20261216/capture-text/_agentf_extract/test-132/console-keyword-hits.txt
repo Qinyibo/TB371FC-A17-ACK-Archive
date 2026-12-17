@@ -1,0 +1,841 @@
+﻿L2:TB371FC-R108-STAGE1
+L258:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L259:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L344:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L372:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L449:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L501:[    0.005846] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L502:[    0.005852] scm_mem_protection_init_do_qrks: SCM call failed
+L503:[    0.005988] scm_mem_protection_init: SCM call failed
+L681:[    0.513283] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L682:[    0.513312] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L683:[    0.513554] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L686:[    0.514223] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L984:[    1.359570] register_client_adhoc:Client handle 29 scm_pas
+L1133:[    1.427273] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L1392:[    1.849530] ### Bayhub debug: degrade count is 0 ###
+L1586:[    1.960400] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L1599:[    1.992290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L1610:[    2.024374] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L1621:[    2.056290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L1624:[    2.065887] ### Bayhub debug: degrade count is 0 ###
+L2334:[    2.266780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L2420:[    2.354382] TB371FC-R108-STAGE1: entered initramfs
+L2438:[    2.358880] TB371FC-R108-STAGE1: debugfs unavailable
+L2439:[    2.363099] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L3073:[    4.894347] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L3081:TB371FC-R108-STAGE1 END
+L3083:TB371FC-R108-STAGE1
+L3339:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L3340:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L3425:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L3453:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L3530:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L3582:[    0.005846] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L3583:[    0.005852] scm_mem_protection_init_do_qrks: SCM call failed
+L3584:[    0.005988] scm_mem_protection_init: SCM call failed
+L3762:[    0.513283] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L3763:[    0.513312] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L3764:[    0.513554] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L3767:[    0.514223] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L4065:[    1.359570] register_client_adhoc:Client handle 29 scm_pas
+L4214:[    1.427273] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L4473:[    1.849530] ### Bayhub debug: degrade count is 0 ###
+L4667:[    1.960400] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L4680:[    1.992290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L4691:[    2.024374] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L4702:[    2.056290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L4705:[    2.065887] ### Bayhub debug: degrade count is 0 ###
+L5415:[    2.266780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L5501:[    2.354382] TB371FC-R108-STAGE1: entered initramfs
+L5519:[    2.358880] TB371FC-R108-STAGE1: debugfs unavailable
+L5520:[    2.363099] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L6154:[    4.894347] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L6164:[    7.902479] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L6177:TB371FC-R108-STAGE1 END
+L6179:TB371FC-R108-STAGE1
+L6435:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L6436:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L6521:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L6549:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L6626:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L6678:[    0.005846] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L6679:[    0.005852] scm_mem_protection_init_do_qrks: SCM call failed
+L6680:[    0.005988] scm_mem_protection_init: SCM call failed
+L6858:[    0.513283] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L6859:[    0.513312] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L6860:[    0.513554] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L6863:[    0.514223] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L7161:[    1.359570] register_client_adhoc:Client handle 29 scm_pas
+L7310:[    1.427273] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L7569:[    1.849530] ### Bayhub debug: degrade count is 0 ###
+L7763:[    1.960400] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L7776:[    1.992290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L7787:[    2.024374] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L7798:[    2.056290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L7801:[    2.065887] ### Bayhub debug: degrade count is 0 ###
+L8511:[    2.266780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L8597:[    2.354382] TB371FC-R108-STAGE1: entered initramfs
+L8615:[    2.358880] TB371FC-R108-STAGE1: debugfs unavailable
+L8616:[    2.363099] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L9250:[    4.894347] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L9260:[    7.902479] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L9292:TB371FC-R108-STAGE1 END
+L9294:TB371FC-R108-STAGE1
+L9550:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L9551:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L9637:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L9665:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L9742:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L9794:[    0.005846] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L9795:[    0.005852] scm_mem_protection_init_do_qrks: SCM call failed
+L9796:[    0.005988] scm_mem_protection_init: SCM call failed
+L9974:[    0.513283] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L9975:[    0.513312] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L9976:[    0.513554] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L9979:[    0.514223] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L10277:[    1.359570] register_client_adhoc:Client handle 29 scm_pas
+L10426:[    1.427273] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L10685:[    1.849530] ### Bayhub debug: degrade count is 0 ###
+L10879:[    1.960400] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L10892:[    1.992290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L10903:[    2.024374] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L10914:[    2.056290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L10917:[    2.065887] ### Bayhub debug: degrade count is 0 ###
+L11627:[    2.266780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L11713:[    2.354382] TB371FC-R108-STAGE1: entered initramfs
+L11731:[    2.358880] TB371FC-R108-STAGE1: debugfs unavailable
+L11732:[    2.363099] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L12366:[    4.894347] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L12376:[    7.902479] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L12424:TB371FC-R108-STAGE1 END
+L12426:TB371FC-R108-STAGE1
+L12682:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L12683:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L12768:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L12796:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L12873:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L12925:[    0.005846] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L12926:[    0.005852] scm_mem_protection_init_do_qrks: SCM call failed
+L12927:[    0.005988] scm_mem_protection_init: SCM call failed
+L13105:[    0.513283] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L13106:[    0.513312] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L13107:[    0.513554] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L13110:[    0.514223] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L13408:[    1.359570] register_client_adhoc:Client handle 29 scm_pas
+L13557:[    1.427273] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L13816:[    1.849530] ### Bayhub debug: degrade count is 0 ###
+L14010:[    1.960400] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L14023:[    1.992290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L14034:[    2.024374] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L14045:[    2.056290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L14048:[    2.065887] ### Bayhub debug: degrade count is 0 ###
+L14758:[    2.266780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L14844:[    2.354382] TB371FC-R108-STAGE1: entered initramfs
+L14862:[    2.358880] TB371FC-R108-STAGE1: debugfs unavailable
+L14863:[    2.363099] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L15497:[    4.894347] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L15507:[    7.902479] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L15554:[   22.824704] TB371FC R108 source handoff: 6.18 handoff armed: kernel shutdown without explicit UDC unbind
+L15572:TB371FC-R108-STAGE1 END
+L15574:TB371FC-R108-STAGE1
+L15830:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L15831:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L15916:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L15944:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L16021:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L16073:[    0.005846] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L16074:[    0.005852] scm_mem_protection_init_do_qrks: SCM call failed
+L16075:[    0.005988] scm_mem_protection_init: SCM call failed
+L16253:[    0.513283] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L16254:[    0.513312] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L16255:[    0.513554] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L16258:[    0.514223] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L16556:[    1.359570] register_client_adhoc:Client handle 29 scm_pas
+L16705:[    1.427273] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L16964:[    1.849530] ### Bayhub debug: degrade count is 0 ###
+L17158:[    1.960400] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L17171:[    1.992290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L17182:[    2.024374] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L17193:[    2.056290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L17196:[    2.065887] ### Bayhub debug: degrade count is 0 ###
+L17906:[    2.266780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L17992:[    2.354382] TB371FC-R108-STAGE1: entered initramfs
+L18010:[    2.358880] TB371FC-R108-STAGE1: debugfs unavailable
+L18011:[    2.363099] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L18645:[    4.894347] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L18655:[    7.902479] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L18702:[   22.824704] TB371FC R108 source handoff: 6.18 handoff armed: kernel shutdown without explicit UDC unbind
+L18728:TB371FC-R108-STAGE1 END
+L18743:[    0.045447] ramoops: using 0x100000@0x9e400000, ecc: 0
+L18754:[    2.980567] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb37
+L18760:TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloa
+L18777:[    4.056627] TB371FC_NATIVE_SD health phase=before-data uptime=4.04 timeleft=unavailable watchdog_timeout=30 watchdog_state=inactive tmpfs_free_kib=4710400 available_kib=7054264 sd_sectors_read=99
+L18780:TB371FC_NATIVE_SD health phase=before-data uptime=4.04 timeleft=unavailable watchdog_timeout=30 watchdog_state=inactive tmpfs_free_kib=4710400 available_kib=7054264 sd_sectors_read=99
+L18809:[   35.436249] TB371FC_NATIVE_SD health phase=hashing-data uptime=35.42 timeleft=unavailable watchdog_timeout=30 watchdog_state=inactive tmpfs_free_kib=4382924 available_kib=6632016 sd_sectors_read=308884
+L18810:TB371FC_NATIVE_SD health phase=hashing-data uptime=35.42 timeleft=unavailable watchdog_timeout=30 watchdog_state=inactive tmpfs_free_kib=4382924 available_kib=6632016 sd_sectors_read=308884
+L18815:[   73.339679] TB371FC_NATIVE_SD health phase=before-system uptime=73.33 timeleft=unavailable watchdog_timeout=30 watchdog_state=inactive tmpfs_free_kib=4382924 available_kib=6670504 sd_sectors_read=308884
+L18816:TB371FC_NATIVE_SD health phase=before-system uptime=73.33 timeleft=unavailable watchdog_timeout=30 watchdog_state=inactive tmpfs_free_kib=4382924 available_kib=6670504 sd_sectors_read=308884
+L18819:[   74.291482] TB371FC_NATIVE_SD health phase=before-vendor uptime=74.28 timeleft=unavailable watchdog_timeout=30 watchdog_state=inactive tmpfs_free_kib=4382924 available_kib=6659412 sd_sectors_read=320662
+L18820:TB371FC_NATIVE_SD health phase=before-vendor uptime=74.28 timeleft=unavailable watchdog_timeout=30 watchdog_state=inactive tmpfs_free_kib=4382924 available_kib=6659412 sd_sectors_read=320662
+L18823:[   74.647047] TB371FC_NATIVE_SD health phase=all-images-verified uptime=74.63 timeleft=unavailable watchdog_timeout=30 watchdog_state=inactive tmpfs_free_kib=4382924 available_kib=6656412 sd_sectors_read=329751
+L18824:TB371FC_NATIVE_SD health phase=all-images-verified uptime=74.63 timeleft=unavailable watchdog_timeout=30 watchdog_state=inactive tmpfs_free_kib=4382924 available_kib=6656412 sd_sectors_read=329751
+L18841:[   86.834308] TB371FC_NATIVE_WATCHDOG_KERNEL
+L18844:TB371FC_NATIVE_WATCHDOG_KERNEL
+L19210:[   88.213295] init: No user specified for service 'watchdogd-gsi', so it is root.
+L19222:init: No user specified for service 'watchdogd-gsi', so it is root.
+L19892:init: Command 'mkdir /metadata/watchdog 0770 root system' action=post-fs (/system/etc/init/hw/init.rc:651) took 0ms and failed: mkdir() failed on /metadata/watchdog: Read-only file system
+L19908:[   90.495156] init: Command 'mkdir /metadata/watchdog 0770 root system' action=post-fs (/system/etc/init/hw/init.rc:651) took 0ms and failed: mkdir() failed on /metadata/watchdog: Read-only file system
+L19982:[   90.976163] init: starting service 'watchdogd-gsi'...
+L19983:init: starting service 'watchdogd-gsi'...
+L19984:[   91.000989] init: ... started service 'watchdogd-gsi' has pid 432
+L19985:init: ... started service 'watchdogd-gsi' has pid 432
+L19988:[   91.010285] watchdogd: watchdogd started (interval 10, margin 20)!
+L20099:[   96.547103] SELinux: avc:  denied  { add } for pid=438 uid=9999 name=android.hardware.security.keymint.IRemotelyProvisionedComponent/default scontext=u:r:hal_keymaster_default:s0 tcontext=u:object_r:hal_remotelyprovisionedcomponent_service:s0 tclass=service_manager permissive=1
+L20100:[   96.547373] servicemanager: Caller(pid=438,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+L20700:[   99.188967] TB371FC_AUTOCONFIG: START mode=apply cmdline=console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidbo
+L20739:WDT up=100.92 watchdog0=active/30/? trace=on pings_ok=[watchdog0@101.010471] fail=[]
+L20740:[  101.336009] TB371FC_DIAG WDT up=100.92 watchdog0=active/30/? trace=on pings_ok=[watchdog0@101.010471] fail=[]
+L20913:init: service 'watchdogd-gsi' requested start, but it is already running (flags: 134)
+L20993:[  103.388798] TB371FC_AUTOCONFIG: START mode=verify cmdline=console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidb
+L21257:WDT up=108.60 watchdog0=active/30/? trace=on pings_ok=[watchdog0@101.010471] fail=[]
+L21258:[  109.055627] TB371FC_DIAG WDT up=108.60 watchdog0=active/30/? trace=on pings_ok=[watchdog0@101.010471] fail=[]
+L21299:WDT up=112.39 watchdog0=active/30/? trace=on pings_ok=[watchdog0@111.010564] fail=[]
+L21300:[  112.903190] TB371FC_DIAG WDT up=112.39 watchdog0=active/30/? trace=on pings_ok=[watchdog0@111.010564] fail=[]
+L21333:WDT up=116.24 watchdog0=active/30/? trace=on pings_ok=[watchdog0@111.010564] fail=[]
+L21334:[  116.695417] TB371FC_DIAG WDT up=116.24 watchdog0=active/30/? trace=on pings_ok=[watchdog0@111.010564] fail=[]
+L21349:[  120.181084] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21372:WDT up=120.45 watchdog0=active/30/? trace=on pings_ok=[watchdog0@111.010564] fail=[]
+L21373:[  120.906676] TB371FC_DIAG WDT up=120.45 watchdog0=active/30/? trace=on pings_ok=[watchdog0@111.010564] fail=[]
+L21379:[  122.025589] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L21382:[  122.158346] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L21383:[  122.357118] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L21384:[  122.422530] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L21385:[  122.517055] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L21394:WDT up=124.24 watchdog0=active/30/? trace=on pings_ok=[watchdog0@121.010658] fail=[]
+L21395:[  124.734988] TB371FC_DIAG WDT up=124.24 watchdog0=active/30/? trace=on pings_ok=[watchdog0@121.010658] fail=[]
+L21396:[  124.809302] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L21397:[  124.829313] init: process with updatable components 'wfdhdcphalservice' exited 4 times before boot completed
+L21398:[  124.852326] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L21399:[  124.896523] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L21400:[  125.031043] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L21401:[  125.195387] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21402:[  125.239171] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L21405:[  125.353385] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L21406:[  125.377622] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21407:[  125.484452] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+L21431:[  127.001418] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L21432:[  127.182185] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L21433:[  127.366111] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L21434:[  127.440908] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L21435:[  127.519279] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L21441:WDT up=128.22 watchdog0=active/30/? trace=on pings_ok=[watchdog0@121.010658] fail=[]
+L21443:[  128.717327] TB371FC_DIAG WDT up=128.22 watchdog0=active/30/? trace=on pings_ok=[watchdog0@121.010658] fail=[]
+L21450:[  129.831754] init: process with updatable components 'wfdhdcphalservice' exited 4 times before boot completed
+L21451:[  129.839615] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L21452:[  129.909955] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L21453:[  129.911697] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L21456:[  130.045151] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L21457:[  130.269701] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L21458:[  130.349937] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21459:[  130.389255] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L21460:[  130.538952] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+L21480:[  132.026147] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L21481:[  132.171973] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L21484:[  132.369979] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L21485:[  132.432359] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L21486:[  132.522940] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L21488:WDT up=132.16 watchdog0=active/30/? trace=on pings_ok=[watchdog0@131.010747] fail=[]
+L21489:[  132.670056] TB371FC_DIAG WDT up=132.16 watchdog0=active/30/? trace=on pings_ok=[watchdog0@131.010747] fail=[]
+L21501:[  134.822042] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L21502:[  134.881368] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L21503:[  134.915563] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L21504:[  135.023920] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L21505:[  135.239704] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L21506:[  135.291624] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21507:[  135.355767] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L21509:[  135.598364] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+L21529:WDT up=136.03 watchdog0=active/30/? trace=on pings_ok=[watchdog0@131.010747] fail=[]
+L21530:[  136.512817] TB371FC_DIAG WDT up=136.03 watchdog0=active/30/? trace=on pings_ok=[watchdog0@131.010747] fail=[]
+L21534:[  137.037511] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L21535:[  137.177042] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L21538:[  137.368069] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L21539:[  137.433989] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L21540:[  137.529158] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L21551:[  139.823568] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L21552:[  139.957295] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L21553:[  139.959126] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L21554:[  140.075856] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L21555:[  140.262931] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21556:[  140.289721] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L21557:[  140.393744] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L21560:[  140.533756] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+L21579:WDT up=140.31 watchdog0=active/30/? trace=on pings_ok=[watchdog0@131.010747] fail=[]
+L21580:[  140.819073] TB371FC_DIAG WDT up=140.31 watchdog0=active/30/? trace=on pings_ok=[watchdog0@131.010747] fail=[]
+L21588:[  142.050896] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L21589:[  142.175991] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L21590:[  142.369757] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L21591:[  142.431502] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L21592:[  142.527573] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L21600:WDT up=144.15 watchdog0=active/30/? trace=on pings_ok=[watchdog0@141.010853] fail=[]
+L21601:[  144.647227] TB371FC_DIAG WDT up=144.15 watchdog0=active/30/? trace=on pings_ok=[watchdog0@141.010853] fail=[]
+L21603:[  144.819425] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L21604:[  144.909580] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L21605:[  144.995242] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L21606:[  145.054037] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L21609:[  145.246590] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21610:[  145.358587] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L21611:[  145.446997] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L21613:[  145.607331] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+L21636:[  147.035697] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L21637:[  147.175656] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L21638:[  147.371857] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L21639:[  147.450195] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L21640:[  147.536992] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L21645:WDT up=148.12 watchdog0=active/30/? trace=on pings_ok=[watchdog0@141.010853] fail=[]
+L21647:[  148.580378] TB371FC_DIAG WDT up=148.12 watchdog0=active/30/? trace=on pings_ok=[watchdog0@141.010853] fail=[]
+L21657:[  149.820934] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L21658:[  149.920236] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L21659:[  149.945416] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L21660:[  150.090060] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L21661:[  150.233939] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21662:[  150.295796] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L21663:[  150.391665] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21664:[  150.425837] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L21666:[  150.609245] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+L21687:[  152.046202] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L21688:[  152.190036] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L21689:WDT up=151.89 watchdog0=active/30/? trace=on pings_ok=[watchdog0@151.010948] fail=[]
+L21690:[  152.371528] TB371FC_DIAG WDT up=151.89 watchdog0=active/30/? trace=on pings_ok=[watchdog0@151.010948] fail=[]
+L21691:[  152.376563] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L21692:[  152.450751] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L21693:[  152.539149] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L21706:[  154.833486] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L21707:[  154.938040] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L21708:[  155.025363] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L21709:[  155.080697] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L21710:[  155.302430] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L21711:[  155.373333] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21712:[  155.404577] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L21714:[  155.653577] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+L21734:WDT up=155.66 watchdog0=active/30/? trace=on pings_ok=[watchdog0@151.010948] fail=[]
+L21735:[  156.166885] TB371FC_DIAG WDT up=155.66 watchdog0=active/30/? trace=on pings_ok=[watchdog0@151.010948] fail=[]
+L21741:[  157.034676] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L21742:[  157.210837] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L21744:[  157.382407] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L21746:[  157.439851] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L21747:[  157.563882] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L21756:[  159.838088] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L21757:[  159.930602] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L21758:[  159.962769] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L21759:[  160.103525] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L21762:[  160.295175] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L21763:[  160.407899] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21764:[  160.508295] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L21766:[  160.613159] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+L21769:WDT up=160.02 watchdog0=active/30/? trace=on pings_ok=[watchdog0@151.010948] fail=[]
+L21770:[  160.664009] TB371FC_DIAG WDT up=160.02 watchdog0=active/30/? trace=on pings_ok=[watchdog0@151.010948] fail=[]
+L21793:[  162.042292] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L21794:[  162.223520] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L21795:[  162.393014] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L21796:[  162.459105] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L21797:[  162.551670] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L21804:WDT up=164.02 watchdog0=active/30/? trace=on pings_ok=[watchdog0@161.011045] fail=[]
+L21805:[  164.493867] TB371FC_DIAG WDT up=164.02 watchdog0=active/30/? trace=on pings_ok=[watchdog0@161.011045] fail=[]
+L21808:[  164.844771] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L21809:[  164.928462] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L21811:[  164.957668] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L21813:[  165.222485] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L21814:[  165.355751] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21815:[  165.426666] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L21818:[  165.557596] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L21820:[  165.721614] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+L21842:[  167.054528] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L21843:[  167.193375] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L21844:[  167.387634] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L21845:[  167.455628] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L21846:[  167.554248] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L21851:WDT up=168.00 watchdog0=active/30/? trace=on pings_ok=[watchdog0@161.011045] fail=[]
+L21852:[  168.469467] TB371FC_DIAG WDT up=168.00 watchdog0=active/30/? trace=on pings_ok=[watchdog0@161.011045] fail=[]
+L21863:[  169.837142] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L21864:[  169.944884] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L21865:[  169.946958] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L21866:[  170.127463] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L21867:[  170.321340] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L21868:[  170.365930] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21869:[  170.427981] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L21871:[  170.692943] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+L21892:[  172.045779] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L21893:[  172.218842] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L21894:WDT up=171.82 watchdog0=active/30/? trace=on pings_ok=[watchdog0@171.011143] fail=[]
+L21895:[  172.305740] TB371FC_DIAG WDT up=171.82 watchdog0=active/30/? trace=on pings_ok=[watchdog0@171.011143] fail=[]
+L21896:[  172.405947] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L21897:[  172.476805] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L21898:[  172.557468] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L21911:[  174.848141] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L21912:[  174.942037] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L21913:[  174.971075] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L21914:[  175.090640] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L21915:[  175.374636] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21916:[  175.411035] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L21917:[  175.504807] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L21919:[  175.651719] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+L21939:WDT up=175.66 watchdog0=active/30/? trace=on pings_ok=[watchdog0@171.011143] fail=[]
+L21940:[  176.132237] TB371FC_DIAG WDT up=175.66 watchdog0=active/30/? trace=on pings_ok=[watchdog0@171.011143] fail=[]
+L21946:[  177.050634] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L21947:[  177.213851] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L21950:[  177.410182] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L21951:[  177.458508] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L21952:[  177.561614] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L21961:[  179.854979] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L21962:[  179.954677] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L21963:[  179.981574] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L21964:[  180.162281] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L21967:[  180.350326] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L21968:[  180.416971] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L21969:[  180.528176] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L21971:[  180.675611] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+L21972:WDT up=180.00 watchdog0=active/30/? trace=on pings_ok=[watchdog0@171.011143] fail=[]
+L21975:[  180.714458] TB371FC_DIAG WDT up=180.00 watchdog0=active/30/? trace=on pings_ok=[watchdog0@171.011143] fail=[]
+L21998:[  182.082712] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L21999:[  182.218430] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L22000:[  182.407020] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L22001:[  182.481517] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L22002:[  182.556765] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L22009:WDT up=184.06 watchdog0=active/30/? trace=on pings_ok=[watchdog0@181.011235] fail=[]
+L22010:[  184.527610] TB371FC_DIAG WDT up=184.06 watchdog0=active/30/? trace=on pings_ok=[watchdog0@181.011235] fail=[]
+L22013:[  184.862501] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L22015:[  184.945852] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L22017:[  184.977784] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L22018:[  185.123131] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L22027:[  185.366721] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L22028:[  185.402088] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L22029:[  185.475257] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L22098:[  185.706451] init: process with updatable components 'surfaceflinger' exited 4 times before boot completed
+L22114:[  187.070389] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L22115:[  187.221702] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L22116:[  187.412895] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L22117:[  187.475103] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L22118:[  187.563495] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L22123:WDT up=188.04 watchdog0=active/30/? trace=on pings_ok=[watchdog0@181.011235] fail=[]
+L22124:[  188.511745] TB371FC_DIAG WDT up=188.04 watchdog0=active/30/? trace=on pings_ok=[watchdog0@181.011235] fail=[]
+L22135:[  189.854665] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L22136:[  189.964249] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L22137:[  189.989320] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L22138:[  190.124765] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L22139:[  190.341113] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L22140:[  190.385702] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L22141:[  190.493294] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L22160:[  192.082605] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L22249:[  192.226660] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L22250:WDT up=191.80 watchdog0=active/30/? trace=on pings_ok=[watchdog0@191.011326] fail=[]
+L22251:[  192.301360] TB371FC_DIAG WDT up=191.80 watchdog0=active/30/? trace=on pings_ok=[watchdog0@191.011326] fail=[]
+L22253:[  192.418548] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L22254:[  192.493695] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L22255:[  192.571411] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L22270:[  194.871170] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L22271:[  194.966200] init: process with updatable components 'vendor.ims_rtp_daemon' exited 4 times before boot completed
+L22272:[  195.021930] init: process with updatable components 'vendor.netmgrd' exited 4 times before boot completed
+L22273:[  195.124600] init: process with updatable components 'feature_enabler_client' exited 4 times before boot completed
+L22274:[  195.332143] init: process with updatable components 'qvrd_vndr' exited 4 times before boot completed
+L22275:[  195.377137] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times before boot completed
+L22276:[  195.440476] init: process with updatable components 'sxrd' exited 4 times before boot completed
+L22281:WDT up=195.71 watchdog0=active/30/? trace=on pings_ok=[watchdog0@191.011326] fail=[]
+L22282:[  196.190787] TB371FC_DIAG WDT up=195.71 watchdog0=active/30/? trace=on pings_ok=[watchdog0@191.011326] fail=[]
+L22288:[  197.086886] init: process with updatable components 'display-color-hal-1-0' exited 4 times before boot completed
+L22290:[  197.230768] init: process with updatable components 'vendor.dspservice' exited 4 times before boot completed
+L22291:[  197.433636] init: process with updatable components 'vendor.tftp_server' exited 4 times before boot completed
+L22292:[  197.477292] init: process with updatable components 'qspmhal' exited 4 times before boot completed
+L22295:[  197.599183] init: process with updatable components 'hwdiag' exited 4 times before boot completed
+L22304:[  199.876834] init: process with updatable components 'time_daemon' exited 4 times before boot completed
+L22306:TB371FC-R108-STAGE1
+L22562:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L22563:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L22648:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L22676:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L22753:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L22805:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L22806:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L22807:[    0.005944] scm_mem_protection_init: SCM call failed
+L22985:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L22986:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L22987:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L22990:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L23288:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L23437:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L23696:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L23890:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L23903:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L23914:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L23925:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L23928:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L24638:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L24724:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L24725:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L24726:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L25377:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L25388:TB371FC-R108-STAGE1 END
+L25390:TB371FC-R108-STAGE1
+L25646:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L25647:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L25732:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L25760:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L25837:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L25889:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L25890:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L25891:[    0.005944] scm_mem_protection_init: SCM call failed
+L26069:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L26070:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L26071:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L26074:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L26372:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L26521:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L26780:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L26974:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L26987:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L26998:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L27009:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L27012:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L27722:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L27808:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L27809:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L27810:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L28461:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L28471:[    7.982622] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L28484:TB371FC-R108-STAGE1 END
+L28486:TB371FC-R108-STAGE1
+L28742:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L28743:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L28828:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L28856:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L28933:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L28985:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L28986:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L28987:[    0.005944] scm_mem_protection_init: SCM call failed
+L29165:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L29166:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L29167:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L29170:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L29468:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L29617:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L29876:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L30070:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L30083:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L30094:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L30105:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L30108:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L30818:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L30904:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L30905:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L30906:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L31557:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L31567:[    7.982622] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L31599:TB371FC-R108-STAGE1 END
+L31601:TB371FC-R108-STAGE1
+L31857:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L31858:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L31943:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L31971:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L32048:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L32100:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L32101:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L32102:[    0.005944] scm_mem_protection_init: SCM call failed
+L32280:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L32281:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L32282:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L32285:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L32583:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L32732:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L32991:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L33185:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L33198:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L33209:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L33220:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L33223:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L33933:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L34019:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L34020:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L34021:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L34672:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L34682:[    7.982622] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L34730:TB371FC-R108-STAGE1 END
+L34732:TB371FC-R108-STAGE1
+L34988:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L34989:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L35074:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L35102:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L35179:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L35231:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L35232:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L35233:[    0.005944] scm_mem_protection_init: SCM call failed
+L35411:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L35412:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L35413:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L35416:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L35714:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L35863:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L36122:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L36316:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L36329:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L36340:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L36351:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L36354:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L37064:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L37150:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L37151:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L37152:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L37803:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L37813:[    7.982622] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L37877:TB371FC-R108-STAGE1 END
+L37879:TB371FC-R108-STAGE1
+L38135:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L38136:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L38221:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L38249:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L38326:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L38378:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L38379:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L38380:[    0.005944] scm_mem_protection_init: SCM call failed
+L38558:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L38559:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L38560:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L38563:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L38861:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L39010:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L39269:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L39463:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L39476:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L39487:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L39498:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L39501:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L40211:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L40297:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L40298:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L40299:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L40950:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L40960:[    7.982622] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L41032:TB371FC-R108-STAGE1 END
+L41034:TB371FC-R108-STAGE1
+L41290:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L41291:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L41376:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L41404:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L41481:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L41533:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L41534:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L41535:[    0.005944] scm_mem_protection_init: SCM call failed
+L41713:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L41714:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L41715:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L41718:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L42016:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L42165:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L42424:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L42618:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L42631:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L42642:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L42653:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L42656:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L43366:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L43452:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L43453:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L43454:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L44105:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L44115:[    7.982622] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L44204:TB371FC-R108-STAGE1 END
+L44206:TB371FC-R108-STAGE1
+L44462:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L44463:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L44548:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L44576:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L44653:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L44705:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L44706:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L44707:[    0.005944] scm_mem_protection_init: SCM call failed
+L44885:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L44886:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L44887:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L44890:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L45188:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L45337:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L45596:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L45790:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L45803:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L45814:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L45825:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L45828:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L46538:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L46624:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L46625:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L46626:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L47277:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L47287:[    7.982622] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L47390:TB371FC-R108-STAGE1 END
+L47392:TB371FC-R108-STAGE1
+L47648:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L47649:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L47734:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L47762:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L47839:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L47891:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L47892:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L47893:[    0.005944] scm_mem_protection_init: SCM call failed
+L48071:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L48072:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L48073:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L48076:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L48374:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L48523:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L48782:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L48976:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L48989:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L49000:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L49011:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L49014:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L49724:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L49810:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L49811:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L49812:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L50463:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L50473:[    7.982622] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L50580:TB371FC-R108-STAGE1 END
+L50582:TB371FC-R108-STAGE1
+L50838:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L50839:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L50924:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L50952:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L51029:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L51081:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L51082:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L51083:[    0.005944] scm_mem_protection_init: SCM call failed
+L51261:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L51262:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L51263:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L51266:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L51564:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L51713:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L51972:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L52166:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L52179:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L52190:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L52201:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L52204:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L52914:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L53000:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L53001:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L53002:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L53653:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L53663:[    7.982622] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L53783:TB371FC-R108-STAGE1 END
+L53785:TB371FC-R108-STAGE1
+L54041:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L54042:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L54127:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L54155:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L54232:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L54284:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L54285:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L54286:[    0.005944] scm_mem_protection_init: SCM call failed
+L54464:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L54465:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L54466:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L54469:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L54767:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L54916:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L55175:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L55369:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L55382:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L55393:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L55404:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L55407:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L56117:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L56203:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L56204:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L56205:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L56856:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L56866:[    7.982622] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L56996:TB371FC-R108-STAGE1 END
+L56998:TB371FC-R108-STAGE1
+L57254:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L57255:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L57340:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L57368:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L57445:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L57497:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L57498:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L57499:[    0.005944] scm_mem_protection_init: SCM call failed
+L57677:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L57678:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L57679:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L57682:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L57980:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L58129:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L58388:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L58582:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L58595:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L58606:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L58617:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L58620:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L59330:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L59416:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L59417:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L59418:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L60069:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L60079:[    7.982622] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L60217:TB371FC-R108-STAGE1 END
+L60219:TB371FC-R108-STAGE1
+L60475:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L60476:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L60561:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L60589:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L60666:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L60718:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L60719:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L60720:[    0.005944] scm_mem_protection_init: SCM call failed
+L60898:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L60899:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L60900:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L60903:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L61201:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L61350:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L61609:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L61803:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L61816:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L61827:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L61838:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L61841:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L62551:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L62637:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L62638:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L62639:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L63290:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L63300:[    7.982622] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L63452:TB371FC-R108-STAGE1 END
+L63454:TB371FC-R108-STAGE1
+L63710:348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+L63711:349:          0  pmic_arb 8454157 Edge      pon_resin_status
+L63796:477:          0  pmic_arb 558235682 Edge      dcin-pon
+L63824:[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+L63901:[    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 android
+L63953:[    0.005804] scm_call failed: func id 0x42001907, ret: -1, syscall returns: 0x0, 0x0, 0x0
+L63954:[    0.005809] scm_mem_protection_init_do_qrks: SCM call failed
+L63955:[    0.005944] scm_mem_protection_init: SCM call failed
+L64133:[    0.607014] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+L64134:[    0.607043] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+L64135:[    0.607285] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+L64138:[    0.607952] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+L64436:[    1.454127] register_client_adhoc:Client handle 29 scm_pas
+L64585:[    1.519210] spmi_pmic_arb_debug 6b0f000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+L64844:[    1.938206] ### Bayhub debug: degrade count is 0 ###
+L65038:[    2.040330] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L65051:[    2.072290] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L65062:[    2.104320] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L65073:[    2.136288] [TFA9874] tfa98xx_i2c_probe(): p245: register_component rc=0
+L65076:[    2.157885] ### Bayhub debug: degrade count is 0 ###
+L65786:[    2.346780] [drm:sde_dbg_init:4764] evtlog_status: enable:11, panic:1, dump:2
+L65872:[    2.434708] TB371FC-R108-STAGE1: entered initramfs
+L65873:[    2.438916] TB371FC-R108-STAGE1: debugfs unavailable
+L65874:[    2.443222] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+L66525:[    4.974495] TB371FC R108 source handoff: 6.18 diagnostic kexec_loaded=1
+L66535:[    7.982622] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+L66696:TB371FC-R108-STAGE1 END

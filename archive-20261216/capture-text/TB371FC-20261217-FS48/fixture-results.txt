@@ -1,0 +1,3 @@
+clean auto_rc 0 footer 0 -> 0 same_data_segment True verify_rc 0
+bad_only auto_rc 0 footer 120 -> 120 same_data_segment True verify_rc 1
+with_stop auto_rc 1 footer 120 -> 0 same_data_segment True verify_rc 0

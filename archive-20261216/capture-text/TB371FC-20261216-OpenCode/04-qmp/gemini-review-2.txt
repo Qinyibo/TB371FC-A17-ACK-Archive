@@ -1,0 +1,51 @@
+
+
+最终结论：可刷（已满足构建 boot-qmp 并单变量刷入 boot_a 验证的标准）。
+
+1. 上一轮高风险点与代码逐项复核
+Runtime PM 竞态/语义错配：已解决
+
+完全移除 PM 回调改动，且确认 probe 默认 pm_runtime_forbid(dev)，不再引入 phy_mutex 死锁或唤醒误开 pipe_clk 的风险。
+
+com_init(force=true) 失败后二次关闭 common 资源：已解决
+
+新增 com_resources_on 在 com_init 成功置 true、com_exit 关停后置 false，拦截了 com_init(true) 失败后的重复 clk_bulk_disable_unprepare / regulator_bulk_disable。
+
+锁保护核对：usb_pipe_clk_on 与 com_resources_on 的所有读写路径（usb_init/exit、typec_switch_set、typec_mux_set）均在 qmp->phy_mutex 保护下；switch_set 错误路径正确 mutex_unlock，mux_set 使用 guard(mutex) 自动释放，无锁泄漏。
+
+ABI / 符号一致性：已通过
+
+vermagic、depends、.modinfo 哈希、60/60 未定义符号及 __versions CRC 逐项匹配（VERSIONS_MATCH_OK），替换进 boot-kb01 ramdisk 不会触发 Invalid module format 或符号版本不匹配。
+
+遗留的一个理论边界（非本次阻断项，知晓即可）
+
+若未来极端情况下 com_init(true) 失败（com_resources_on=false 但 init_count > 0），此时若有新消费者（如 DP）调用 com_init(false)，入口 if (!force && qmp->init_count++) return 0 会直接返回而不重新开钟，可能引发无时钟访问寄存器。
+
+为何不阻断本次刷入：你现场复现的真实故障是 com_init(true) 成功之后 的 usb_power_on（PHYSTATUS 超时），此时 com_resources_on 为 true，不会触发该分支。本轮验证无需为此返工，后续正式合入前可顺手在 com_init 入口增加 && qmp->com_resources_on 判断。
+
+2. 是否达到刷入 boot_a 做单变量验证的标准？
+达到。 按你列出的流程执行即可：
+
+仅替换 boot-kb01.img ramdisk 中的 /lib/modules/phy-qcom-qmp-combo.ko，核对打包后仅该条目变化；手边保留已验证的 boot-kb01.img（12738a66...）作回退。
+
+刷入 boot_a 并回读哈希，先在不带坞状态下启动，确认：
+
+lsmod 含 phy_qcom_qmp_combo，dmesg 无模块加载/符号报错，无 dwc3 deferred probe 卡住；
+
+键盘、无线 ADB、直连电脑 USB 枚举均正常。
+
+再做安全条件下的带坞/DP 验证（不做带坞合盖/息屏），本轮核心验收判据：
+
+通过：即使再次出现首次 phy initialization timed-out，dmesg 中不再出现 gcc_usb3_prim_phy_pipe_clk already disabled/unprepared，且无新的 common 时钟/稳压器重复关闭告警。
+
+失败回退：出现任何模块加载失败、phy_mutex 卡死/hung task、或直连电脑无 USB 枚举，立即刷回 boot-kb01.img。
+
+
+
+
+
+
+
+Gemini 是一款 AI 工具，其回答未必正确无误。
+
+Analyzing driver state synchronization

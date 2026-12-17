@@ -1,0 +1,106 @@
+9ed91c0c-dd58-4085-9600-94da22d2e1b5
+192.23 1319.00
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:5
+   Current: 2 (speaker): 5, 80 (bt_a2dp): 2, 100 (bt_a2dp_hp): 2, 4000000 (usb_headset): 3, 20000000 (ble_headset): 2, 20000002 (ble_broadcast): 2, 40000000 (default): 5
+   Devices: speaker(2)
+Bluetooth latency modes are enabled
+Output thread 0xb400e27de8209790, name AudioOut_D, tid 629, type 0 (MIXER):
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 4096
+  Timestamp stats: n=43 disc=3 cold=0 nRdy=0 err=349 rate=1.00001 jitterMs(ave=-0.521975 std=6.68764 min=-22.1006 max=18.9324) localSR(48000.4, 7.60807e-11) correctedJitterMs(ave=-0.494609 std=4.51118 min=-18.9079 max=11.8074)
+  Hal write jitter ms stats: ave=0.0280554 std=10.7641 min=-27.7314 max=7.19167
+  Threadloop write latency stats: ave=171.994 std=21.8319 min=101.988 max=203.961
+  Normal frame count: 4096
+  Delayed writes: 0
+  Standby delay ns=3000000000
+  Frames written: 1249280
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { }
+  Normal mixer raw underrun counters: partial=0 empty=0
+    Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate x ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+             55     no    2172/  10211      65       8 P  0x600 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      false 000F7280   7534       0 A         0        0      false        false  145.57 k
+             57     no    2172/  10211      81      10 A  0x009 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      false 00000000   7534       0 f     94175        0      false        false  178.97 k
+  0 Effect Chains
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate x ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+   02-13 02:44:26.661 threadLoop_standby
+   12-13 13:24:02.840 AT::add       (0xb400e27d02e01620)          55     no    2172/  10211      65       8 A  0x000 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -40      false 00000000   7534       0 f         0        0      false        false       new
+   12-13 13:24:03.003 AT::add       (0xb400e27d02e070b0)          56     no    2172/  10211      73       9 A  0x000 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -40      false 00000000   7534       0 f         0        0      false        false       new
+   12-13 13:24:05.058 AT::remove    (0xb400e27d02e070b0)          56     no    2172/  10211      73       9 A  0x009 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      false 00000000   7534       0 f     90408        0      false        false  169.21 k
+   12-13 13:24:05.466 AT::add       (0xb400e27d02e070b0)          57     no    2172/  10211      81      10 A  0x000 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      false 00000000   7534       0 f         0        0      false        false       new
+   12-13 13:24:07.607 AT::remove    (0xb400e27d02e070b0)          57     no    2172/  10211      81      10 A  0x009 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      false 00000000   7534       0 f     90408        0      false        false  178.97 k
+   12-13 13:24:25.988 AT::remove    (0xb400e27d02e01620)          55     no    2172/  10211      65       8 P  0x600 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      false 000F7280   7534       0 A         0        0      false        false  145.57 k
+   12-13 13:24:28.807 threadLoop_standby
+[    5.566427] type=1400 audit(3764663.943:152): avc:  denied  { module_load } for  comm="init" path="/vendor/lib/modules/snd-soc-tfa98xx.ko" dev="dm-4" ino=2435927 scontext=u:r:vendor_init:s0 tco
+[    5.579321] TFA98XX driver version v6.7.14
+[    5.580778] TFA9894 detected
+[    5.580825] tfa98xx_i2c_probe Probe completed successfully!
+[    5.582059] TFA9894 detected
+[    5.582103] tfa98xx_i2c_probe Probe completed successfully!
+[    5.583201] TFA9894 detected
+[    5.583236] tfa98xx_i2c_probe Probe completed successfully!
+[    5.584447] TFA9894 detected
+[    5.584486] tfa98xx_i2c_probe Probe completed successfully!
+[    5.612847] type=1400 audit(3764663.991:157): avc:  denied  { read } for  comm="kworker/u32:8" name="tfa98xx_QS.cnt" dev="dm-4" ino=1996099 scontext=u:r:kernel:s0 tcontext=u:object_r:vendor_tb_
+[    5.612950] type=1400 audit(3764663.991:158): avc:  denied  { open } for  comm="kworker/u32:8" path="/vendor/firmware/tfa98xx_QS.cnt" dev="dm-4" ino=1996099 scontext=u:r:kernel:s0 tcontext=u:ob
+[    5.613037] type=1400 audit(3764663.991:159): avc:  denied  { firmware_load } for  comm="kworker/u32:8" path="/vendor/firmware/tfa98xx_QS.cnt" dev="dm-4" ino=1996099 scontext=u:r:kernel:s0 tcon
+[    5.613776] tfa98xx 15-0034: TB371FC_SEQ: QS_INDEX_OK idx=0
+[    5.614718] tfa98xx 15-0035: TB371FC_SEQ: QS_INDEX_OK idx=3
+[    5.615658] tfa98xx 15-0036: TB371FC_SEQ: QS_INDEX_OK idx=2
+[    5.620759] tfa98xx 15-0037: TB371FC_SEQ: QS_INDEX_OK idx=1
+[    5.644684] tb371fc-firstcard tb371fc-firstcard: ASoC: driver name too long 'tb371fc-firsttfa' -> 'tb371fc-firsttf'
+[    5.670914] TB371FC_QS_CARD: registered TB371FCFirstTFA links=5 codecs=4 qs_group=1 android_media=1
+[   42.821235] tfa98xx 15-0034: TB371FC: factory music profile=0 rate=48000 width=16
+[   42.821254] tfa98xx 15-0035: TB371FC: factory music profile=0 rate=48000 width=16
+[   42.821260] tfa98xx 15-0036: TB371FC: factory music profile=0 rate=48000 width=16
+[   42.821266] tfa98xx 15-0037: TB371FC: factory music profile=0 rate=48000 width=16
+[   42.829314] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=0 direction=0
+[   42.829385] tfa98xx 15-0035: TB371FC_TRACE: mute_stream=0 direction=0
+[   42.829391] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=0 direction=0
+[   42.829398] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=0 direction=0
+[   42.829404] tfa98xx 15-0034: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[   42.829466] tfa98xx 15-0036: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[   42.829634] tfa98xx 15-0037: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[   42.829642] tfa98xx 15-0035: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[   42.834424] tfa98xx 15-0034: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6593
+[   42.834526] tfa98xx 15-0034: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[   42.939777] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=0 direction=0
+[   42.939793] tfa98xx 15-0035: TB371FC_TRACE: mute_stream=0 direction=0
+[   42.939797] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=0 direction=0
+[   42.939800] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=0 direction=0
+[   43.097399] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=0 direction=0
+[   43.097412] tfa98xx 15-0035: TB371FC_TRACE: mute_stream=0 direction=0
+[   43.097415] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=0 direction=0
+[   43.097419] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=0 direction=0
+[   43.172558] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=0 direction=0
+[   43.172589] tfa98xx 15-0035: TB371FC_TRACE: mute_stream=0 direction=0
+[   43.172593] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=0 direction=0
+[   43.172614] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=0 direction=0
+[   43.260578] tfa98xx 15-0034: TB371FC_TRACE: DSP start returned 0
+[   43.264550] tfa98xx 15-0036: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6815
+[   43.264566] tfa98xx 15-0036: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[   43.682191] tfa98xx 15-0036: TB371FC_TRACE: DSP start returned 0
+[   43.687840] tfa98xx 15-0037: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6955
+[   43.687918] tfa98xx 15-0037: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[   44.125622] tfa98xx 15-0037: TB371FC_TRACE: DSP start returned 0
+[   44.130525] tfa98xx 15-0035: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=7028
+[   44.130546] tfa98xx 15-0035: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[   44.539784] tfa98xx 15-0035: TB371FC_TRACE: DSP start returned 0
+[   44.552347] tfa98xx 15-0034: TB371FC_GROUP: UNMUTE rc=0
+[   44.554468] tfa98xx 15-0035: TB371FC_GROUP: UNMUTE rc=0
+[   44.556602] tfa98xx 15-0036: TB371FC_GROUP: UNMUTE rc=0
+[   44.558731] tfa98xx 15-0037: TB371FC_GROUP: UNMUTE rc=0
+[   68.773705] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=1 direction=0
+[   68.779737] tfa98xx 15-0034: TB371FC: supervised stream stopped; mute requested
+[   68.779749] tfa98xx 15-0035: TB371FC_TRACE: mute_stream=1 direction=0
+[   68.785430] tfa98xx 15-0035: TB371FC: supervised stream stopped; mute requested
+[   68.785468] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=1 direction=0
+[   68.791396] tfa98xx 15-0036: TB371FC: supervised stream stopped; mute requested
+[   68.791428] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=1 direction=0
+[   68.797419] tfa98xx 15-0037: TB371FC: supervised stream stopped; mute requested

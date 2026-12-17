@@ -1,0 +1,13 @@
+--------- beginning of main
+   402.597  1269  1345 D AHAL_Stream: cycle: writing reply Reply{status: 0, fmqByteCount: 0, observable: Position{frames: 2877824, timeNs: 402565383022}, hardware: Position{frames: -1, timeNs: -1}, latencyMs: 0, xrunFrames: 0, state: STANDBY, flushFromPosition: 0}
+   407.089  1269  1310 D AHAL_Stream: updateMetadataCommon
+   407.090  1269  1345 D AHAL_Stream: cycle: received command Command{start: Void{}} in writer
+   407.090  1269  1345 D audio_route: Apply path: speaker
+   407.090  1269  1345 D AHAL_StreamAlsaNonBlock: start
+   407.090  1269  1345 D alsa_device_proxy: proxy_prepare_from_default_config(c:0, d:0)
+   407.090  1269  1345 D alsa_device_proxy: proxy_open(card:0 device:0 PCM_OUT)
+   407.106  1269  1345 D AHAL_Stream: cycle: writing reply Reply{status: 0, fmqByteCount: 0, observable: Position{frames: 2883584, timeNs: 407106718646}, hardware: Position{frames: -1, timeNs: -1}, latencyMs: 0, xrunFrames: 0, state: IDLE, flushFromPosition: 0}
+   407.107  1269  1310 D AHAL_Stream: updateMetadataCommon
+   407.144  1269  1345 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   410.479  1269  1310 D AHAL_Stream: updateMetadataCommon
+   410.736  1269  1310 D AHAL_Stream: updateMetadataCommon

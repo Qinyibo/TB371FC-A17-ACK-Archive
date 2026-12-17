@@ -1,0 +1,71 @@
+start_ms,duration_ms,tid,thread,label
+-0.006,23.542,16363,droid.launcher3,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+0.007,23.525,16363,droid.launcher3,Choreographer#doFrame 320942
+0.116,23.413,16363,droid.launcher3,Choreographer#doFrame - resynced to 320943 in 6.2ms
+0.689,22.789,16363,droid.launcher3,draw-VRI[QuickstepLauncher]
+25.135,22.608,16363,droid.launcher3,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+25.145,22.591,16363,droid.launcher3,Choreographer#doFrame 321015
+25.215,22.517,16363,droid.launcher3,Choreographer#doFrame - resynced to 321017 in 8.8ms
+25.672,21.979,16363,droid.launcher3,draw-VRI[QuickstepLauncher]
+25.732,21.908,16363,droid.launcher3,postAndWait
+1.933,21.539,16363,droid.launcher3,postAndWait
+-1.779,19.407,16438,RenderThread,DrawFrames 320949
+-1.648,19.389,16415,TASKBAR_UI_THRE,Choreographer#doFrame 320971
+-1.409,19.109,16415,TASKBAR_UI_THRE,draw-VRI[Taskbar]
+-1.277,18.971,16415,TASKBAR_UI_THRE,postAndWait
+-1.736,18.187,16438,RenderThread,dequeueBuffer
+-1.733,18.173,16438,RenderThread,waitForBufferRelease
+2.071,14.514,15810,surfaceflinger,composite 320977
+2.184,13.51,15810,surfaceflinger,present
+24.994,12.983,16415,TASKBAR_UI_THRE,Choreographer#doFrame 321030
+24.826,12.973,16438,RenderThread,DrawFrames 320995
+25.282,12.615,16415,TASKBAR_UI_THRE,draw-VRI[Taskbar]
+25.424,12.459,16415,TASKBAR_UI_THRE,postAndWait
+24.884,11.822,16438,RenderThread,dequeueBuffer
+24.887,11.808,16438,RenderThread,waitForBufferRelease
+3.256,11.271,15810,surfaceflinger,finishFrame
+3.458,10.799,15823,RenderEngine,REThreaded::drawLayers
+3.463,10.792,15823,RenderEngine,drawLayersInternal for Primary display (0)
+3.69,10.489,15823,RenderEngine,flushGL
+3.7,10.428,15823,RenderEngine,st_context_flush
+3.702,10.426,15823,RenderEngine,st_flush
+3.705,10.329,15823,RenderEngine,tc_flush
+17.809,7.122,16415,TASKBAR_UI_THRE,Choreographer#doFrame 320993
+17.904,7.024,16415,TASKBAR_UI_THRE,Choreographer#doFrame - resynced to 320995 in 9.2ms
+18.108,6.786,16415,TASKBAR_UI_THRE,draw-VRI[Taskbar]
+18.241,6.649,16415,TASKBAR_UI_THRE,postAndWait
+17.646,5.706,16438,RenderThread,DrawFrames 320971
+17.693,4.89,16438,RenderThread,dequeueBuffer
+17.696,4.873,16438,RenderThread,waitForBufferRelease
+19.12,3.67,15810,surfaceflinger,composite 320999
+19.24,2.799,15810,surfaceflinger,present
+-0.533,2.578,15810,surfaceflinger,commit 320977
+16.744,2.354,15810,surfaceflinger,commit 320999
+23.355,1.441,16438,RenderThread,DrawFrames 320943
+0.703,1.223,16363,droid.launcher3,Record View#draw()
+14.534,1.13,15810,surfaceflinger,presentFrameAndReleaseLayers for Primary display (0)
+14.543,0.937,15810,surfaceflinger,presentAndGetReleaseFences
+16.746,0.881,16438,RenderThread,Drawing  0.00  0.00 1840.00 360.00
+20.287,0.866,15810,surfaceflinger,finishFrame
+21.158,0.851,15810,surfaceflinger,presentFrameAndReleaseLayers for Primary display (0)
+2.406,0.846,15810,surfaceflinger,prepareFrame
+19.457,0.825,15810,surfaceflinger,prepareFrame
+24.104,0.805,16363,droid.launcher3,binder transaction
+2.423,0.802,15810,surfaceflinger,NextFrameInterval 144_Hz
+19.475,0.782,15810,surfaceflinger,NextFrameInterval 144_Hz
+14.637,0.747,15810,surfaceflinger,binder transaction
+7.486,0.669,15926,android.anim,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+21.165,0.652,15810,surfaceflinger,presentAndGetReleaseFences
+7.505,0.647,15926,android.anim,Choreographer#doFrame 321001
+2.506,0.646,15810,surfaceflinger,binder transaction
+19.56,0.618,15810,surfaceflinger,binder transaction
+24.211,0.58,16438,RenderThread,Drawing  0.00  0.00 1840.00 2944.00
+22.794,0.557,16438,RenderThread,Drawing  0.00  0.00 1840.00 360.00
+21.208,0.512,15810,surfaceflinger,binder transaction
+0.522,0.482,16195,ndroid.systemui,Choreographer#doFrame 320986
+20.491,0.453,15823,RenderEngine,REThreaded::drawLayers
+20.496,0.446,15823,RenderEngine,drawLayersInternal for Primary display (0)
+16.807,0.414,16438,RenderThread,flush commands
+16.79,0.411,15810,surfaceflinger,TransactionHandler:flushTransactions
+17.245,0.335,16438,RenderThread,queueBuffer
+1.257,0.311,15810,surfaceflinger,LayerLifecycleManager:commitChanges

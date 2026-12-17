@@ -1,0 +1,96 @@
+**********************
+PowerShell transcript start
+Start time: 20261206122943
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop'; $a='E:\android-sdk\platform-tools\adb.exe'; $s='TB371FC-LINUX618-DIAG'; $path='D:\capture\TB371FC-video-probe\front-stock-hi1339';$log=Join-Path $path ('hi1339-vfe1-matched-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log');Start-Transcript -LiteralPath $log|Out-Null
+function A($q){& $a -s $s shell $q}; function Must($q){A $q;if($LASTEXITCODE -ne 0){throw "Device status $LASTEXITCODE"}}
+$paused=$false
+try{
+ $v=A 'getprop ro.boot.serialno; getprop sys.boot_completed; readlink /sys/bus/i2c/devices/22-0020/driver; timeout 5 dumpsys media.camera | grep -E "Number of camera devices|Client package name"'
+ if($v[0] -ne 'TB371FC-UNIT-A' -or $v[1] -ne '1' -or $v[2] -notmatch '/hi1339$' -or ($v -join ' ') -match 'Client package name'){throw 'Unexpected state or camera is active'}
+ $fn='tb371fc-front-probe-csid1';$p=Join-Path $path $fn;$h='74ba00488b561dfce54e461ec6670464d509714fa2389f52777d4bcf0b11270e';if((Get-FileHash -LiteralPath $p).Hash -ne $h){throw 'Host hash mismatch'}
+ & $a -s $s push $p "/dev/$fn";if($LASTEXITCODE -ne 0 -or (A "sha256sum /dev/$fn") -notmatch "^$h\s"){throw 'Device hash mismatch'}
+ Must "chmod 700 /dev/$fn"
+ Must 'stop vendor.camera-provider-2-4';$paused=$true;Start-Sleep 2
+ if((A 'getprop init.svc.vendor.camera-provider-2-4') -ne 'stopped'){throw 'Provider did not stop'}
+ $fds=A 'lsof 2>/dev/null | grep -E "/dev/(media[0-9]|v4l-subdev[0-9]|video[0-9])" | head -12'
+ if($fds){throw 'Found an open video file'}
+ $r=A "timeout 14 /dev/$fn /dev/media0 msm_vfe1_video0";$rc=$LASTEXITCODE;$r
+ Must 'timeout 12 sh -c "printf %s ac6a000.camss > /sys/bus/platform/drivers/qcom-camss/unbind"'
+ Must 'timeout 12 sh -c "printf %s ac6a000.camss > /sys/bus/platform/drivers/qcom-camss/bind"'
+ Must 'for f in /dev/media[0-9]* /dev/video[0-9]* /dev/v4l-subdev[0-9]*; do if [ -c "$f" ]; then chown root:camera "$f" && chmod 0660 "$f" || exit; fi; done'
+ if($rc -ne 0 -or ($r -join ' ') -notmatch 'FRONT_3_RAW10_FRAMES_OK'){throw 'No front frames on independent CSID1 to VFE1 path'}
+}finally{if($paused){A 'start vendor.camera-provider-2-4'};Stop-Transcript|Out-Null;"LOG=$log"}
+Process ID: 43076
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+
+entity 1 msm_csiphy0 81:14
+entity 4 msm_csiphy1 81:15
+entity 7 msm_csiphy2 81:16
+entity 10 msm_csiphy3 81:17
+entity 13 msm_csiphy4 81:18
+entity 16 msm_csiphy5 81:19
+entity 19 msm_csid0 81:20
+entity 25 msm_csid1 81:21
+entity 31 msm_csid2 81:22
+entity 37 msm_csid3 81:23
+entity 43 msm_vfe0_rdi0 81:24
+entity 46 msm_vfe0_video0 81:0
+entity 52 msm_vfe0_rdi1 81:25
+entity 55 msm_vfe0_video1 81:1
+entity 61 msm_vfe0_rdi2 81:26
+entity 64 msm_vfe0_video2 81:2
+entity 70 msm_vfe1_rdi0 81:27
+entity 73 msm_vfe1_video0 81:3
+entity 79 msm_vfe1_rdi1 81:28
+entity 82 msm_vfe1_video1 81:4
+entity 88 msm_vfe1_rdi2 81:29
+entity 91 msm_vfe1_video2 81:5
+entity 97 msm_vfe2_rdi0 81:30
+entity 100 msm_vfe2_video0 81:6
+entity 106 msm_vfe2_rdi1 81:31
+entity 109 msm_vfe2_video1 81:7
+entity 115 msm_vfe2_rdi2 81:32
+entity 118 msm_vfe2_video2 81:8
+entity 124 msm_vfe2_rdi3 81:33
+entity 127 msm_vfe2_video3 81:9
+entity 133 msm_vfe3_rdi0 81:34
+entity 136 msm_vfe3_video0 81:10
+entity 142 msm_vfe3_rdi1 81:35
+entity 145 msm_vfe3_video1 81:11
+entity 151 msm_vfe3_rdi2 81:36
+entity 154 msm_vfe3_video2 81:12
+entity 160 msm_vfe3_rdi3 81:37
+entity 163 msm_vfe3_video3 81:13
+entity 329 hi1339 22-0020 81:38
+entity 331 s5k4h7 20-0010 81:39
+route hi1339 22-0020:0 -> msm_csiphy1:0
+route msm_csiphy1:1 -> msm_csid1:0
+route msm_csid1:1 -> msm_vfe1_rdi0:0
+route msm_vfe1_rdi0:1 -> msm_vfe1_video0:0
+frame 0 bytes=16423680
+frame 1 bytes=16423680
+frame 2 bytes=16423680
+FRONT_3_RAW10_FRAMES_OK 4208x3120
+
+
+
+
+**********************
+PowerShell transcript end
+End time: 20261206122950
+**********************

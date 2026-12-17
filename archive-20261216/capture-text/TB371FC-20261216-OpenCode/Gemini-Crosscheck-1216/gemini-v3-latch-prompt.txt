@@ -1,0 +1,19 @@
+【TB371FC #10 锁存小修确认 · 仅离线复核，不请求刷机授权】
+
+按你上一轮复审要求，已修正 #10 SMB1396 v2 的 INIT_FAILED 重试策略，请只确认这一处小修是否闭合，其他 #36/#09/#03 维持上一轮结论：
+
+修改前问题：smb_poll_work 对 `hw_state != READY` 每个轮询周期都会重试 smb_hw_init，若 enable=true 且 I2C 持续失败会无限写寄存器/刷日志。
+修改后：
+- 结构体新增 `bool was_disabled`（probe 初始化 false）。
+- `smb_poll_work()` 在 `enable_lock + chip->lock` 下：
+  1. 若 `!enable`：置 `was_disabled=true`；若 state != CP_IDLE 则执行 disabled_by_param 停泵确认；返回重调度。
+  2. 若 `hw_state == INIT_FAILED && was_disabled`：把状态重置为 UNINIT（仅用于允许重试；发生在同一持锁 poll 内）。
+  3. `was_disabled=false`。
+  4. 仅当 `hw_state == UNINIT` 才调用 `smb_hw_init()`；失败时 wrapper 已置 INIT_FAILED 并 rollback，打限速错误日志后直接返回重调度。
+  5. 之后若 `hw_state != READY`（即 INIT_FAILED 锁存）直接返回重调度，不进入 CP 状态机，不写寄存器。
+- `remove/shutdown` 仍按 `hw_state != UNINIT`（含 INIT_FAILED）执行最多 3 次停泵确认，只对从未触碰硬件的 UNINIT 跳过。
+- 轮询间隔 1s（非 CP_ACTIVE）；需要一轮 enable=false 的 poll 被观察到后才重新允许重试（若用户 disable 后又立即在同一次 poll 间隔内 enable，锁存仍保持，需再 disable 至少一个 poll 周期）。
+- 夹具新增断言并全部通过（仍 25 个逻辑用例）：INIT_FAILED 在 enable=true 连续 run() 时 reads/updates 不增加；enable=false 一次 run() 不增加硬件访问且保留 INIT_FAILED；再次 enable=true 时重新触发 smb_hw_init、reads/updates 增加并仍因注入 -EIO 保持 INIT_FAILED；下一次 run() 再次锁存；`PASS 25 cases (incl v2 tri-state rollback/teardown/disabled); offline only`。
+- 重新隔离 Werror 编译成功：补丁 pps-skip-hw-when-disabled-v2.patch SHA256 d80d4b0478ccdaff27c1769047863d2deb9eb5a9999b78fd03dbcd13826a70c9；源 SHA256 85f54f97d77c403d7a36cdca36e066d815a7b98b6e89417968203b5257ca131b；模块 423,904 B SHA256 ce97c5e958e449b502ccc3a3c8af581ad2d58afb8dc1734924255e7bd573a90c。原树与旧候选未变，设备继续 enable=0。
+
+请只回答：这一锁存/重新武装策略是否可保留，#10 v2 是否还有阻塞性安全缺陷或需要明确记录的边界；不要输出刷机命令，不授权设备操作。

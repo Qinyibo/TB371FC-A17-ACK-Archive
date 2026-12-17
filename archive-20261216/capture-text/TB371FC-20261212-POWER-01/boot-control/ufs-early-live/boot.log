@@ -1,0 +1,67 @@
+--------- beginning of system
+     7.357   990   990 I vold    : Vold 3.0 (the awakening) firing up
+     7.357   990   990 D vold    : Detected support for: ext4 f2fs vfat
+     7.360   990   990 I vold    : [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+     7.371   990   990 D vold    : VoldNativeService::start() completed OK
+     7.374   990   990 D vold    : VendorVoldNativeService::try_start() completed OK
+     7.696   990   990 D vold    : fscrypt_mount_metadata_encrypted: /data encrypt: 0 format: 0 with null block device: /dev/block/by-name/userdata with zoned 0 length: 0
+     7.697   990   990 D vold    : metadata_key_dir/key: /metadata/vold/tb371fc/metadata_encryption/key
+     7.697   990   990 D vold    : Key exists, using: /metadata/vold/tb371fc/metadata_encryption/key
+--------- beginning of main
+     7.700  1020  1020 I BootControlTB371FC: registered android.hardware.boot.IBootControl/default
+     7.793   990   990 D vold    : Mounting metadata-encrypted filesystem:/data
+     7.793   990   990 I vold    : Using AIDL version of IBootControl
+     7.858   990   990 I vold    : [libfs_mgr] __mount(source=/dev/block/mapper/userdata,target=/data,type=f2fs)=0: Success
+     7.859   990   990 D vold    : Mounted /data
+     7.914   990   990 I vold    : fscrypt_initialize_systemwide_keys
+     7.915   990   990 D vold    : Key exists, using: /data/unencrypted/key
+     7.919   990   990 D vold    : Installed fscrypt key with ref 99f152a9ab9257b1d1662b8eacecdc63 to /data
+     7.921   990   990 I vold    : Wrote system DE key reference to:/data/unencrypted/ref
+     7.921   990   990 D vold    : Generating raw storage key
+     7.921   990   990 D vold    : Installed fscrypt key with ref a6764c2bbbba82b16585d647eca9f40c to /data
+     7.922   990   990 I vold    : Wrote per boot key reference to:/data/unencrypted/per_boot_ref
+     8.496   990   990 D vold    : fscrypt_init_user0
+     8.496   990   990 D vold    : Preparing: /data/misc/vold/user_keys
+     8.501   990   990 D vold    : Preparing: /data/misc/vold/user_keys/ce
+     8.502   990   990 D vold    : Preparing: /data/misc/vold/user_keys/de
+     8.508   990   990 D vold    : Installed fscrypt key with ref 94a05003729a1dcf95c29ac710c21f44 to /data
+     8.508   990   990 D vold    : Installed de key for user 0
+     8.509   990   990 D vold    : Preparing: /data/data
+     8.510   990   990 D vold    : Preparing: /data/user/0
+     8.510   990   990 D vold    : Preparing: /data/media/obb
+     8.514   990   990 D vold    : fscrypt_prepare_user_storage for volume null, user 0, flags 1
+     8.514   990   990 D vold    : Preparing: /data/system/users/0
+     8.515   990   990 D vold    : Preparing: /data/misc/profiles/cur/0
+     8.515   990   990 D vold    : Preparing: /data/system_de/0
+     8.516   990   990 I vold    : Verified that /data/system_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     8.516   990   990 D vold    : Preparing: /data/vendor_de/0
+     8.517   990   990 I vold    : Verified that /data/vendor_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     8.519   990   990 D vold    : Preparing: /data/misc_de/0
+     8.519   990   990 I vold    : Verified that /data/misc_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     8.519   990   990 D vold    : Preparing: /data/user_de/0
+     8.520   990   990 I vold    : Verified that /data/user_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     8.520   990   990 D vold    : /system/bin/vold_prepare_subdirs
+     8.520   990   990 D vold    :     prepare
+     8.520   990   990 D vold    :     
+     8.520   990   990 D vold    :     0
+     8.520   990   990 D vold    :     1
+    10.725  1494  1494 I update_engine: [INFO:main.cc(53)] Using temp dir /data/misc/update_engine/tmp
+    10.726  1494  1494 I update_engine: [INFO:main.cc(62)] A/B Update Engine starting
+    10.730  1494  1494 I update_engine: [INFO:BootControlClient.cpp(402)] Using AIDL version of IBootControl
+    10.731  1494  1494 I update_engine: [INFO:boot_control_android.cc(64)] Loaded boot control hal.
+    10.733  1494  1494 I update_engine: [INFO:daemon_state_android.cc(44)] Booted in dev mode.
+    10.733  1494  1494 I update_engine: [INFO:daemon_state_android.cc(45)] Booted non-official build.
+    10.738  1494  1494 I update_engine: [INFO:update_attempter_android.cc(1141)] No previous slot info, either OTA is never installed, or data is wiped.
+    10.739  1494  1494 I update_engine: [INFO:update_attempter_android.cc(230)] OTAResult::NOT_ATTEMPTED
+    10.742  1494  1494 I update_engine: [INFO:update_attempter_android.cc(1025)] Clearing update complete marker.
+    10.742  1494  1494 I update_engine: [INFO:update_attempter_android.cc(1590)] Scheduling CleanupPreviousUpdateAction.
+    10.743  1494  1494 I update_engine: [INFO:action_processor.cc(51)] ActionProcessor: starting CleanupPreviousUpdateAction
+    10.744  1494  1494 I update_engine: [INFO:cleanup_previous_update_action.cc(150)] Starting/resuming CleanupPreviousUpdateAction
+    11.428  1555  1662 D ActivityManager: BinderMonitor enabled
+    12.443  1555  1656 I ActivityManager: Connection with lmkd established
+    12.707  1555  1555 D ActivityManager: Freezer timeout set to 10000
+    12.707  1555  1555 D ActivityManager: Freezer exemption set to false
+    12.709  1555  1654 D ActivityManager: Freezer enabled
+    12.709  1555  1654 D ActivityManager: freezer override set to false
+1796893164.135  1555  1844 D StorageManagerService: Thinking about reset, mBootCompleted=false, mDaemonConnected=true
+1796893164.137  1555  1844 D StorageManagerService: Thinking about reset, mBootCompleted=false, mDaemonConnected=true

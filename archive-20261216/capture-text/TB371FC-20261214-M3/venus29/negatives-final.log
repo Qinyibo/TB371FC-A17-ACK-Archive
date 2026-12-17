@@ -1,0 +1,7 @@
+load order: boot 98 vendor rc 14 optional ['hi1339_raw.ko', 'tb371fc_gt9772.ko']
+vendor entries 44, unlabeled 0, matching modules 16
+ValueError: ('Venus inventory', 'missing', [PosixPath('firmware/qcom/tb371fc/venus.b19')], 'unexpected', [])
+ValueError: ('Venus inventory', 'missing', [], 'unexpected', [PosixPath('firmware/qcom/sm8250/venus.b19')])
+ValueError: ('firmware mismatch', PosixPath('firmware/qcom/tb371fc/venus.b19'))
+ValueError: ('firmware label mismatch', PosixPath('firmware/qcom/tb371fc/venus.b02'), b'u:object_r:vendor_firmware_file:s0')
+ValueError: ('module order/location', 'vendor', 'venus-dec.ko', {'venus_core'})

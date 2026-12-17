@@ -1,0 +1,14 @@
+1426.19 11160.72
+  mWakefulness=Asleep
+mWakefulness=0
+Wifi is enabled
+Active default network: none
+0
+12-12 11:58:15.552   713   713 I adbd    : adbd service requested 'shell,v2,raw:cat /proc/uptime; dumpsys power|grep mWakefulness=; cmd wifi status |grep -E "^(Wifi is enabled|Wifi is disabled|Wifi is connected)"|cut -c1-17; dumpsys connectivity |grep "Active default network:"; ip -4 -o addr show wlan0 |wc -l; dumpsys wifi |grep -E "PnoScanListener onFailure: reason: -3 description: not supported|Failed to successfully start PNO scan|mIsHwPnoScanSupported|mPnoScanSupported" |tail -10'
+2026-12-12T11:57:10.518192 - PnoScanListener onFailure: reason: -3 description: not supported
+2026-12-12T11:57:12.534279 - PnoScanListener onFailure: reason: -3 description: not supported
+2026-12-12T11:57:14.536619 - PnoScanListener onFailure: reason: -3 description: not supported
+2026-12-12T11:57:16.540876 - PnoScanListener onFailure: reason: -3 description: not supported
+2026-12-12T11:57:18.547651 - PnoScanListener onFailure: reason: -3 description: not supported
+2026-12-12T11:57:20.558906 - PnoScanListener onFailure: reason: -3 description: not supported
+2026-12-12T11:57:20.559002 - Failed to successfully start PNO scan for 5 times

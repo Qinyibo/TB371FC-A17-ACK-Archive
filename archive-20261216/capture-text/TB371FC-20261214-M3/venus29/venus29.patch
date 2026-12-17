@@ -1,0 +1,253 @@
+diff --git original/device/lenovo/tb371fc/device.mk revised/device/lenovo/tb371fc/device.mk
+index cdcbae2..8c65924 100644
+--- original/device/lenovo/tb371fc/device.mk
++++ revised/device/lenovo/tb371fc/device.mk
+@@ -71,7 +71,9 @@ tb371fc_inputs := $(filter vendor/firmware/% vendor/etc/sensors/%,$(file <device
+ tb371fc_data := $(patsubst vendor/%,%,$(foreach pin,$(tb371fc_inputs),$(firstword $(subst |, ,$(pin)))))
+ # ath11k probes before switch_root. MHI also requests the same QCA6390
+ # firmware when resuming from suspend, after the ramdisk is gone.
+-tb371fc_data += $(patsubst lib/%,%,$(filter lib/firmware/ath11k/QCA6390/hw2.0/%,$(file <device/lenovo/tb371fc/migration/first-stage/firmware.sha256)))
++# Venus probes after vendor is mounted and also needs its split files on recovery.
++tb371fc_data += $(patsubst lib/%,%,$(filter lib/firmware/ath11k/QCA6390/hw2.0/% \
++    lib/firmware/qcom/tb371fc/venus.%,$(file <device/lenovo/tb371fc/migration/first-stage/firmware.sha256)))
+ PRODUCT_COPY_FILES += $(foreach item,$(tb371fc_data),\
+     vendor/lenovo/tb371fc/proprietary/$(item):$(TARGET_COPY_OUT_VENDOR)/$(item))
+ 
+diff --git original/device/lenovo/tb371fc/rootdir/init.tb371fc.rc revised/device/lenovo/tb371fc/rootdir/init.tb371fc.rc
+index 3c3991f..6805a7c 100644
+--- original/device/lenovo/tb371fc/rootdir/init.tb371fc.rc
++++ revised/device/lenovo/tb371fc/rootdir/init.tb371fc.rc
+@@ -21,6 +21,9 @@ on early-init
+     insmod /vendor/lib/modules/qcom_pd_mapper.ko
+     # Both ADSP and SLPI need the split firmware on the mounted Vendor.
+     insmod /vendor/lib/modules/qcom_q6v5_pas.ko
++    # Keep the MDT and all ten split segments available across suspend.
++    insmod /vendor/lib/modules/venus-core.ko
++    insmod /vendor/lib/modules/venus-dec.ko
+ 
+ on init
+     insmod /vendor/lib/modules/camcc-sm8250.ko
+diff --git original/device/lenovo/tb371fc/sepolicy/file_contexts_test revised/device/lenovo/tb371fc/sepolicy/file_contexts_test
+index a084b65..543c5f2 100644
+--- original/device/lenovo/tb371fc/sepolicy/file_contexts_test
++++ revised/device/lenovo/tb371fc/sepolicy/file_contexts_test
+@@ -18,6 +18,19 @@
+ /vendor/firmware/ath11k/QCA6390/hw2.0/board-2.bin vendor_tb_ath11k_firmware
+ /vendor/firmware/ath11k/QCA6390/hw2.0/m3.bin vendor_tb_ath11k_firmware
+ /vendor/firmware/ath11k/QCA6390/hw2.0/extra.bin vendor_firmware_file
++/vendor/firmware/qcom/tb371fc/venus.b02 vendor_tb_venus_firmware
++/vendor/firmware/qcom/tb371fc/venus.b03 vendor_tb_venus_firmware
++/vendor/firmware/qcom/tb371fc/venus.b04 vendor_tb_venus_firmware
++/vendor/firmware/qcom/tb371fc/venus.b05 vendor_tb_venus_firmware
++/vendor/firmware/qcom/tb371fc/venus.b06 vendor_tb_venus_firmware
++/vendor/firmware/qcom/tb371fc/venus.b07 vendor_tb_venus_firmware
++/vendor/firmware/qcom/tb371fc/venus.b08 vendor_tb_venus_firmware
++/vendor/firmware/qcom/tb371fc/venus.b09 vendor_tb_venus_firmware
++/vendor/firmware/qcom/tb371fc/venus.b10 vendor_tb_venus_firmware
++/vendor/firmware/qcom/tb371fc/venus.b19 vendor_tb_venus_firmware
++/vendor/firmware/qcom/tb371fc/venus.mdt vendor_tb_venus_firmware
++/vendor/firmware/qcom/tb371fc/venus.b01 vendor_firmware_file
++/vendor/firmware/qcom/sm8250/venus.mdt vendor_firmware_file
+ /vendor/bt_firmware vendor_firmware_file
+ /vendor/firmware/tfa98xx_QS.cnt vendor_tb_tfa_firmware
+ /vendor/firmware/tfa98xx_YC.cnt vendor_firmware_file
+diff --git original/device/lenovo/tb371fc/sepolicy/vendor/file.te revised/device/lenovo/tb371fc/sepolicy/vendor/file.te
+index c7353eb..518b075 100644
+--- original/device/lenovo/tb371fc/sepolicy/vendor/file.te
++++ revised/device/lenovo/tb371fc/sepolicy/vendor/file.te
+@@ -9,6 +9,7 @@ type vendor_tb_power_config, file_type, vendor_file_type;
+ type vendor_tb_goodix_device, dev_type;
+ type vendor_firmware_file, file_type, vendor_file_type;
+ type vendor_tb_ath11k_firmware, file_type, vendor_file_type;
++type vendor_tb_venus_firmware, file_type, vendor_file_type;
+ type vendor_tb_tfa_firmware, file_type, vendor_file_type;
+ type vendor_tb_modem_fw, file_type, vendor_file_type, contextmount_type;
+ type vendor_tb_bt_fw, file_type, vendor_file_type, contextmount_type;
+diff --git original/device/lenovo/tb371fc/sepolicy/vendor/file_contexts revised/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
+index 93e1178..5d321fc 100644
+--- original/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
++++ revised/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
+@@ -15,6 +15,7 @@
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.usb-service\.tb371fc u:object_r:hal_usb_default_exec:s0
+ /vendor/firmware(/.*)? u:object_r:vendor_firmware_file:s0
+ /vendor/firmware/ath11k/QCA6390/hw2\.0/(amss|board-2|m3)\.bin u:object_r:vendor_tb_ath11k_firmware:s0
++/vendor/firmware/qcom/tb371fc/venus\.(mdt|b0[2-9]|b10|b19) u:object_r:vendor_tb_venus_firmware:s0
+ /vendor/bt_firmware u:object_r:vendor_firmware_file:s0
+ /vendor/firmware/tfa98xx_QS\.cnt u:object_r:vendor_tb_tfa_firmware:s0
+ /dev/block/by-name/frp u:object_r:frp_block_device:s0
+diff --git original/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te revised/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te
+index 9573f2f..fdb6b22 100644
+--- original/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te
++++ revised/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te
+@@ -20,6 +20,8 @@ r_dir_file(kernel, vendor_firmware_file)
+ # Firmware cache and MHI restore read the same three pinned QCA6390 files.
+ allow kernel vendor_tb_ath11k_firmware:file { getattr open read };
+ allow kernel vendor_tb_ath11k_firmware:system firmware_load;
++allow kernel vendor_tb_venus_firmware:file { getattr open read };
++allow kernel vendor_tb_venus_firmware:system firmware_load;
+ allow init vendor_firmware_file:dir mounton;
+ # The QS amplifier requests this container in vendor_init context.
+ allow vendor_init vendor_tb_tfa_firmware:system firmware_load;
+diff --git original/kernel/unified/boot.load revised/kernel/unified/boot.load
+index 12073b7..def8ab8 100644
+--- original/kernel/unified/boot.load
++++ revised/kernel/unified/boot.load
+@@ -57,8 +57,6 @@ videobuf2-v4l2.ko
+ videobuf2-memops.ko
+ videobuf2-dma-contig.ko
+ v4l2-mem2mem.ko
+-venus-core.ko
+-venus-dec.ko
+ qcom-vadc-common.ko
+ qcom-spmi-adc5.ko
+ qcom_usb_vbus-regulator.ko
+diff --git original/kernel/unified/check-vendor.py revised/kernel/unified/check-vendor.py
+index 783c222..078df8c 100644
+--- original/kernel/unified/check-vendor.py
++++ revised/kernel/unified/check-vendor.py
+@@ -43,8 +43,8 @@ def check_loads(candidate, gate):
+                 file = Path(fields[1]).name
+                 if not action or action[0] != "on" or fields[1] != "/vendor/lib/modules/" + file:
+                     raise ValueError(("invalid module action or path", rc, line))
+-                if file == "fuse.ko" and action != ["on", "early-init"]:
+-                    raise ValueError(("FUSE must precede fusectl and BpfLoader", rc, action))
++                if file in {"fuse.ko", "venus-core.ko", "venus-dec.ko"} and action != ["on", "early-init"]:
++                    raise ValueError(("expected early-init", rc, file, action))
+                 accept(file, "vendor", seen)
+                 vendor.add(file)
+     optional = {"hi1339_raw.ko", "tb371fc_gt9772.ko"}
+@@ -57,22 +57,32 @@ def verify(root, release):
+     board = Path(__file__).resolve().parents[2] / "device/lenovo/tb371fc"
+     pins = board / "migration/first-stage/firmware.sha256"
+     wifi = Path("firmware/ath11k/QCA6390/hw2.0")
+-    expected_wifi = {wifi / name for name in ("amss.bin", "board-2.bin", "m3.bin")}
++    venus = Path("firmware/qcom/tb371fc")
++    expected = {wifi / name: b"vendor_tb_ath11k_firmware"
++                for name in ("amss.bin", "board-2.bin", "m3.bin")}
++    # PT_LOAD entries with data in this board's split MDT.
++    parts = {"venus.mdt", "venus.b19"} | {f"venus.b{i:02}" for i in range(2, 11)}
++    expected.update({venus / x: b"vendor_tb_venus_firmware" for x in parts})
++    installed = {f.relative_to(root) for f in (root / "firmware/qcom").glob("*/venus.*")}
++    required = {venus / x for x in parts}
++    if installed != required:
++        raise ValueError(("Venus inventory", "missing", sorted(required - installed),
++                          "unexpected", sorted(installed - required)))
+     for line in pins.read_text().splitlines():
+         if not line or line.startswith("#"):
+             continue
+         sha, source = line.split()
+         item = Path(source).relative_to("lib")
+-        if item.parent != wifi:
++        if item.parent not in (wifi, venus):
+             continue
+-        if item not in expected_wifi or digest(root / item) != sha:
+-            raise ValueError(("QCA6390 resume firmware mismatch", item))
+-        label = os.getxattr(root / item, "security.selinux", follow_symlinks=False).rstrip(b"\0")
+-        if label != b"u:object_r:vendor_tb_ath11k_firmware:s0":
+-            raise ValueError(("QCA6390 firmware label mismatch", item, label))
+-        expected_wifi.remove(item)
+-    if expected_wifi:
+-        raise ValueError(("missing QCA6390 firmware pins", expected_wifi))
++        f = root / item
++        if f.is_symlink() or digest(f) != sha:
++            raise ValueError(("firmware mismatch", item))
++        label = os.getxattr(f, "security.selinux", follow_symlinks=False).rstrip(b"\0")
++        if label != b"u:object_r:" + expected.pop(item) + b":s0":
++            raise ValueError(("firmware label mismatch", item, label))
++    if expected:
++        raise ValueError(("missing firmware pins", sorted(expected)))
+     modules = release / "modules/vendor"
+     with (release / "gate/modules.tsv").open() as table:
+         pins = {row["filename"]: row["sha256"] for row in csv.DictReader(table, delimiter="\t")
+diff --git original/kernel/unified/code.sha256 revised/kernel/unified/code.sha256
+index 844ed97..5ddd021 100644
+--- original/kernel/unified/code.sha256
++++ revised/kernel/unified/code.sha256
+@@ -91,8 +91,6 @@ b96e695c1d79704f35400e04330c2abf1eeac29654d75135d13c7e3b407754c2  boot/tb371fc_t
+ a476db3bc80eea229684668ae71063393042529364d2a735f8e7c156a10f2cfc  boot/v4l2-cci.ko
+ 98f0a12fc5a33be1e0f8618f980b09ccb4e50f6baaad263dbc54495e9c8ee8e1  boot/v4l2-fwnode.ko
+ 1620dc7068a8140a54b7cb9d011dc7603a0a17bd06aaf153b7fd20f5dee976c3  boot/v4l2-mem2mem.ko
+-a457a2dfd43903255860f50929a83ce5505a3c1b916e793b3e7c7da23e032fc6  boot/venus-core.ko
+-e9427c4f1e5fe24b2aefe1a590b002d2da966e8d47d8f96799f1dede88b23052  boot/venus-dec.ko
+ 94075aca30b21daded815d93bb48b04fa282e4b65579d29447a3979e0710acf1  boot/videobuf2-common.ko
+ a1b7126dae52bac97df597cc3a8919f8f40943b6bec591118daf1fe0276352d1  boot/videobuf2-dma-contig.ko
+ 832dfb676157996d4e64b029d438ff4d174a461e200905976ec5364105340d55  boot/videobuf2-memops.ko
+@@ -111,4 +109,6 @@ c870baa34d14663726798df72080879e7c8f91a7a0344b55d66b45cb6d1dae79  vendor/qcom_q6
+ c577a10e140ef231affcd477cc27478ea0058ffe0c95a0b7ddeae0e8b7780e79  vendor/tb371fc_firstcard_listen.ko
+ 61435fcddd83d4807c3f71f50a8c2213b00134bce1073cc5fd1bcbfe8e6eb05b  vendor/tb371fc_gt9772.ko
+ f4ddc7889c62ef633a3816809a43a0b67dcd43ffff859cca2f56af9a6d9f168c  vendor/tb371fc_smb1396_pps.ko
++a457a2dfd43903255860f50929a83ce5505a3c1b916e793b3e7c7da23e032fc6  vendor/venus-core.ko
++e9427c4f1e5fe24b2aefe1a590b002d2da966e8d47d8f96799f1dede88b23052  vendor/venus-dec.ko
+ 2fe21887cde524023735311a176033ca151899180e4bad3227e77095e06c6c12  vendor/videobuf2-dma-sg.ko
+diff --git original/kernel/unified/pack-boot.py revised/kernel/unified/pack-boot.py
+index 8e38099..1d8f3fd 100644
+--- original/kernel/unified/pack-boot.py
++++ revised/kernel/unified/pack-boot.py
+@@ -28,7 +28,18 @@ def rebuild(data, modules):
+                                  "vendor/firmware/qcom/sm8250/slpi."))}
+     if len(moved) != 42:
+         raise ValueError("ADSP/SLPI split firmware inventory")
+-    moved.add("lib/modules/qcom_q6v5_pas.ko")
++    # Both old copies are in the locked input. Only the DT-selected set
++    # is installed, together with the Venus drivers, in physical vendor.
++    venus = {line.split()[1] for line in
++             (board / "migration/first-stage/firmware.sha256").read_text().splitlines()
++             if line and not line.startswith("#") and line.split()[1].startswith(
++                 ("lib/firmware/qcom/sm8250/venus.", "lib/firmware/qcom/tb371fc/venus."))}
++    if len(venus) != 24:
++        raise ValueError("Venus template inventory")
++    moved.update(venus)
++    moved.add("lib/firmware/qcom/tb371fc")
++    moved.update({"lib/modules/qcom_q6v5_pas.ko", "lib/modules/venus-core.ko",
++                  "lib/modules/venus-dec.ko"})
+     # FirstStageMain copies /system/etc/ramdisk/build.prop before mounting system.
+     ramdisk = Path(__file__).resolve().with_name("ramdisk")
+     expected = {"etc", "etc/ramdisk", "etc/ramdisk/build.prop"}
+@@ -46,7 +57,10 @@ def rebuild(data, modules):
+         name = data[pos+110:pos+109+length].decode()
+         content = data[start:start+size]
+         if name in moved:
+-            if not stat.S_ISREG(mode) or links != 1:
++            if name == "lib/firmware/qcom/tb371fc":
++                if not stat.S_ISDIR(mode) or size:
++                    raise ValueError(name)
++            elif not stat.S_ISREG(mode) or links != 1:
+                 raise ValueError(name)
+             moved.remove(name)
+             pos = (start + size + 3) & ~3
+diff --git original/kernel/unified/vendor.list revised/kernel/unified/vendor.list
+index 3532347..b089897 100644
+--- original/kernel/unified/vendor.list
++++ revised/kernel/unified/vendor.list
+@@ -11,4 +11,6 @@ tb371fc_ctn730.ko
+ tb371fc_firstcard_listen.ko
+ tb371fc_gt9772.ko
+ tb371fc_smb1396_pps.ko
++venus-core.ko
++venus-dec.ko
+ videobuf2-dma-sg.ko
+diff --git original/vendor/lenovo/tb371fc/README.md revised/vendor/lenovo/tb371fc/README.md
+index 4fbf6fe..3023b9c 100644
+--- original/vendor/lenovo/tb371fc/README.md
++++ revised/vendor/lenovo/tb371fc/README.md
+@@ -18,7 +18,7 @@ bash "$board_vendor/import-bootctrl.sh" "$CAF_CHECKOUT"
+ 
+ ## 同一内核构建的 Vendor 模块
+ 
+-在 lunch 前准备 14 个 Vendor 模块（含内核 PD Mapper 和负责 ADSP、SLPI 的 PAS）。以本项目 `aosp17/kernel/unified` 下的 `vendor.list` 为唯一列表。KERNEL_TOOLS 指向本项目 aosp17/kernel，MODULES 指向该版本 stage.py 的完整输出，包含 boot、vendor 和 sources.tsv。统一构建要求同一套配置、内核、符号及模块。使用 unified/README.md 指定的 LLVM，确保 llvm-strip、llvm-objcopy、depmod 在 PATH。已有经核验的 MODULES 可直接进入下方准备步骤。若从已完成的独立内核构建 WORK 开始，可指定尚不存在的 MODULES 路径执行以下步骤，保留与该批 boot 配套的完整输出。
++在 lunch 前准备 16 个 Vendor 模块（含内核 PD Mapper 和负责 ADSP、SLPI 的 PAS）。以本项目 `aosp17/kernel/unified` 下的 `vendor.list` 为唯一列表。KERNEL_TOOLS 指向本项目 aosp17/kernel，MODULES 指向该版本 stage.py 的完整输出，包含 boot、vendor 和 sources.tsv。统一构建要求同一套配置、内核、符号及模块。使用 unified/README.md 指定的 LLVM，确保 llvm-strip、llvm-objcopy、depmod 在 PATH。已有经核验的 MODULES 可直接进入下方准备步骤。若从已完成的独立内核构建 WORK 开始，可指定尚不存在的 MODULES 路径执行以下步骤，保留与该批 boot 配套的完整输出。
+ 
+ ```bash
+ set -euo pipefail
+@@ -58,9 +58,10 @@ python3 -B "$BOARD/tools/extract-inputs.py" "$RAMDISK" "$PHYSICAL_VENDOR" --outp
+ test ! -e "$board_vendor/proprietary"
+ cp -a "$INPUTS/vendor" "$board_vendor/proprietary"
+ cp -a "$INPUTS/ramdisk/lib/firmware/ath11k" "$board_vendor/proprietary/firmware/"
++install -Dm644 -t "$board_vendor/proprietary/firmware/qcom/tb371fc" "$INPUTS"/ramdisk/lib/firmware/qcom/tb371fc/venus.*
+ ```
+ 
+-QCA6390 在第一阶段探测，唤醒时 MHI 仍需从 `/vendor/firmware` 读取固件。两阶段共用 `migration/first-stage/firmware.sha256` 的同一组输入。不要将其他型号的固件混入此目录。
++QCA6390 在第一阶段探测，唤醒时 MHI 仍需从 `/vendor/firmware` 读取固件。两阶段共用 `migration/first-stage/firmware.sha256` 的同一组输入。不要将其他型号的固件混入此目录。Venus 的 MDT 与十个分段仅交付到设备树指定的 qcom/tb371fc 目录，驱动在 Vendor 挂载后由 early-init 加载。
+ 
+ HEXAGONRPC 为 linux-msm/hexagonrpc 的本地检出，PATCHES 为研究仓库的 patches/sensors。只导出 守护进程、库和头文件，使用 Bionic 的 misc/fastrpc.h。上游旧 Android.bp 所列接口源文件与此版本不符。
+ 

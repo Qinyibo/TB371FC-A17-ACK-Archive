@@ -1,0 +1,56 @@
+--- a/goodix_fp/gf_spi.c
++++ b/goodix_fp/gf_spi.c
+@@ -603,6 +603,7 @@
+ err_irq:
+ 	gf_cleanup(gf_dev);
+ err_parse_dt:
++	mutex_unlock(&device_list_lock);
+ 	return status;
+ }
+ 
+--- a/goodix_fp/platform.c
++++ b/goodix_fp/platform.c
+@@ -77,7 +77,7 @@
+ 		goto err_vdd;
+ 	}
+ 
+-	rc = devm_gpio_request_one(dev, gf_dev->reset_gpio,
++	rc = gpio_request_one(gf_dev->reset_gpio,
+ 				     gf_dry_run ? GPIOF_IN : GPIOF_OUT_INIT_LOW,
+ 				     "goodix_reset");
+ 	if (rc) {
+@@ -92,7 +92,7 @@
+ 		goto err_vdd;
+ 	}
+ 
+-	rc = devm_gpio_request_one(dev, gf_dev->irq_gpio, GPIOF_IN, "goodix_irq");
++	rc = gpio_request_one(gf_dev->irq_gpio, GPIOF_IN, "goodix_irq");
+ 	if (rc) {
+ 		dev_err(dev, "goodix_fp: failed to request irq gpio %d: %d\n", gf_dev->irq_gpio, rc);
+ 		goto err_vdd;
+@@ -103,6 +103,14 @@
+ 	return 0;
+ 
+ err_vdd:
++	if (gpio_is_valid(gf_dev->irq_gpio)) {
++		gpio_free(gf_dev->irq_gpio);
++		gf_dev->irq_gpio = -EINVAL;
++	}
++	if (gpio_is_valid(gf_dev->reset_gpio)) {
++		gpio_free(gf_dev->reset_gpio);
++		gf_dev->reset_gpio = -EINVAL;
++	}
+ 	if (gf_dev->vdd_enabled && gf_dev->vdd_supply) {
+ 		regulator_disable(gf_dev->vdd_supply);
+ 		gf_dev->vdd_enabled = false;
+@@ -115,6 +123,10 @@
+ 	struct device *dev = &gf_dev->spi->dev;
+ 
+ 	dev_info(dev, "goodix_fp: cleanup\n");
++	if (gpio_is_valid(gf_dev->irq_gpio))
++		gpio_free(gf_dev->irq_gpio);
++	if (gpio_is_valid(gf_dev->reset_gpio))
++		gpio_free(gf_dev->reset_gpio);
+ 	gf_dev->irq_gpio = -EINVAL;
+ 	gf_dev->reset_gpio = -EINVAL;
+ 	if (gf_dev->vdd_enabled && gf_dev->vdd_supply) {

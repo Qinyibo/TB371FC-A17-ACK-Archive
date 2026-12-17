@@ -1,0 +1,266 @@
+--- vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc
+
++++ active/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc
+
+@@ -1,5 +1,8 @@
+
++service tb371fc_qseecomd /vendor/bin/qseecomd
++    class core
++    user root
++    group root system drmrpc
++    disabled
++
+ service vendor.fps_hal /vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service
+-    # "class hal" causes a race condition on some devices due to files created
+-    # in /data. As a workaround, postpone startup until later in boot once
+-    # /data is mounted.
+     class late_start
+@@ -7,4 +10,2 @@
+
+     group system input uhid
+-    #writepid /dev/cpuset/system-background/tasks
+-
+     disabled
+--- vendor/etc/init/android.hardware.bluetooth-service.btlinux.rc
+
++++ active/etc/init/android.hardware.bluetooth-service.btlinux.rc
+
+@@ -3,3 +3,3 @@
+
+     user bluetooth
+-    group bluetooth system wakelock net_raw
++    group bluetooth system wakelock oem_2901 net_raw
+     capabilities BLOCK_SUSPEND NET_ADMIN SYS_NICE
+--- vendor/etc/init/hw/init.target.rc
+
++++ active/etc/init/hw/init.target.rc
+
+@@ -75,4 +75,4 @@
+
+     symlink /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+-    chown system system /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
+-    chmod 0660 /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
++    chown system system /sys/devices/platform/soc@0/1d84000.ufshc/auto_hibern8
++    chmod 0660 /sys/devices/platform/soc@0/1d84000.ufshc/auto_hibern8
+     start logd
+@@ -161,3 +161,3 @@
+
+     setprop vendor.usb.qdss.inst.name "qdss"
+-    setprop vendor.usb.controller a600000.dwc3
++    setprop vendor.usb.controller a600000.usb
+     #Spinel code for OSPINEL-12 by gucheng1 at 20230116 start
+@@ -205,3 +205,3 @@
+
+ on boot && property:persist.vendor.usb.controller.default=*
+-    setprop vendor.usb.controller ${persist.vendor.usb.controller.default}
++    setprop vendor.usb.controller a600000.usb
+ 
+--- vendor/etc/init/init.tb371fc.adsp.rc
+
++++ active/etc/init/init.tb371fc.adsp.rc
+
+@@ -7,3 +7,3 @@
+
+     mkdir /dev/sns_reg_rw/registry 0775 root system
+-    exec u:r:su:s0 root root -- /vendor/bin/sh -c 'if [ -x /vendor/bin/toybox_vendor ]; then /vendor/bin/toybox_vendor cp -a /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/; else /system/bin/cp -a /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/; fi'
++    exec u:r:su:s0 root root -- /vendor/bin/toybox_vendor cp -a /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/
+     start vendor.tb371fc_pd_mapper
+@@ -31,2 +31,3 @@
+
+     group root system
++    seclabel u:r:su:s0
+     disabled
+--- vendor/etc/init/init.tb371fc.camera.rc
+
++++ active/etc/init/init.tb371fc.camera.rc
+
+@@ -1,9 +1 @@
+
+-on early-boot
+-    insmod /vendor/lib/modules/s5k4h7.ko
+-    insmod /vendor/lib/modules/tb371fc_gt9772.ko
+-    insmod /vendor/lib/modules/hi1339_raw.ko
+-    insmod /vendor/lib/modules/led-class-flash.ko
+-    insmod /vendor/lib/modules/leds-qcom-flash.ko
+-    chown cameraserver camera /sys/class/leds/white:flash/brightness
+-    chmod 0664 /sys/class/leds/white:flash/brightness
+-    setprop debug.tb371fc.camera.rgb_preview 1
++# Camera initialization is owned by tb371fc-boot-media on this boot carrier.
+--- vendor/etc/init/init.tb371fc.stability.rc
+
++++ active/etc/init/init.tb371fc.stability.rc
+
+@@ -0,0 +1,40 @@
+
++on early-init
++    setprop ro.surface_flinger.use_content_detection_for_refresh_rate true
++
++on post-fs-data
++    write /proc/sys/vm/page-cluster 0
++    write /proc/sys/vm/swappiness 100
++    write /proc/sys/vm/vfs_cache_pressure 50
++    # SM8250 big.LITTLE cpuset isolation (4x Little 0-3, 3x Big 4-6, 1x Prime 7)
++    write /dev/cpuset/top-app/cpus 0-7
++    write /dev/cpuset/foreground/cpus 0-6
++    write /dev/cpuset/system-background/cpus 0-3
++    write /dev/cpuset/background/cpus 0-2
++    write /dev/cpuset/restricted/cpus 0-3
++    # Fast schedutil ramp on Big & Prime clusters
++    write /sys/devices/system/cpu/cpu4/cpufreq/schedutil/rate_limit_us 500
++    write /sys/devices/system/cpu/cpu7/cpufreq/schedutil/rate_limit_us 500
++
++on property:sys.boot_completed=1
++    # Lock UFS 3.1 + dm-* read_ahead_kb=128 & iostats=0 after init.qcom.rc boot_completed reset
++    write /sys/block/sda/queue/scheduler none
++    write /sys/block/sda/queue/read_ahead_kb 128
++    write /sys/block/sda/queue/iostats 0
++    write /sys/block/sde/queue/scheduler none
++    write /sys/block/sde/queue/read_ahead_kb 128
++    write /sys/block/sde/queue/iostats 0
++    write /sys/block/dm-0/queue/read_ahead_kb 128
++    write /sys/block/dm-0/queue/iostats 0
++    write /sys/block/dm-1/queue/read_ahead_kb 128
++    write /sys/block/dm-1/queue/iostats 0
++    write /sys/block/dm-2/queue/read_ahead_kb 128
++    write /sys/block/dm-2/queue/iostats 0
++    write /sys/block/dm-3/queue/read_ahead_kb 128
++    write /sys/block/dm-3/queue/iostats 0
++    write /sys/block/dm-4/queue/read_ahead_kb 128
++    write /sys/block/dm-4/queue/iostats 0
++    write /sys/block/dm-5/queue/read_ahead_kb 128
++    write /sys/block/dm-5/queue/iostats 0
++    # Fast GPU & UFS controller devfreq polling for 120Hz frame pacing & cold launches
++    write /sys/class/devfreq/3d00000.gpu/polling_interval 10
++    write /sys/class/devfreq/1d84000.ufshc/polling_interval 15
+--- vendor/etc/init/init.time_daemon.rc
+
++++ active/etc/init/init.time_daemon.rc
+
+@@ -1,14 +0,0 @@
+
+-#
+-# Copyright (c) 2019 Qualcomm Technologies, Inc.
+-# All Rights Reserved.
+-# Confidential and Proprietary - Qualcomm Technologies, Inc.
+-#
+-
+-on post-fs-data && property:ro.crypto.state=encrypted && property:ro.crypto.type=file
+-    start time_daemon
+-
+-service time_daemon /vendor/bin/time_daemon
+-    class main
+-    user system
+-    group system
+-    capabilities SYS_TIME
+--- vendor/etc/init/nvram.rc
+
++++ active/etc/init/nvram.rc
+
+@@ -1,26 +0,0 @@
+
+-on early-boot
+-    start nvram_cc
+-
+-service nvram_cc /system/vendor/bin/nvram_cc
+-    class main
+-    user root
+-    group system
+-    oneshot
+-
+-# Spinel code for OSPINEL-1673 by qiutong1 at 2023/04/14 start
+-on property:ro.serialno=*
+-    write /config/usb_gadget/g1/strings/0x409/serialnumber ${ro.serialno}
+-# Spinel code for OSPINEL-1673 by qiutong1 at 2023/04/14 end
+-
+-#on property:persist.sys.debug.getaplog=1
+-#    restart nvram_cc
+-
+-on property:sys.boot_completed=1
+-    start ifaa_check
+-
+-service ifaa_check vendor/bin/ifaa_product 2
+-    class main
+-    user system
+-    group system
+-    disabled
+-    oneshot
+--- vendor/etc/init/tb371fc-boot-media.rc
+
++++ active/etc/init/tb371fc-boot-media.rc
+
+@@ -0,0 +1,15 @@
+
++service tb371fc_boot_media /system/bin/sh /vendor/etc/tb371fc-boot-media/start.sh
++    class late_start
++    user root
++    group root camera audio
++    seclabel u:r:su:s0
++    disabled
++    oneshot
++
++on property:sys.boot_completed=1
++    start tb371fc_boot_media
++on early-init
++    setprop media.settings.xml /vendor/etc/media_profiles.xml
++    setprop debug.stagefright.c2inputsurface -1
++    setprop debug.stagefright.c2-poolmask 851968
++    insmod /vendor/etc/tb371fc-boot-media/fuse.ko
+--- vendor/etc/init/tb371fc-diag-beacon.rc
+
++++ active/etc/init/tb371fc-diag-beacon.rc
+
+@@ -1,41 +0,0 @@
+
+-# SPDX-License-Identifier: GPL-2.0
+-#
+-# DRAFT - Android init service for the low-rate diagnostic beacon.
+-# Target path in the vendor image: /vendor/etc/init/tb371fc-diag-beacon.rc
+-# Script target path:             /vendor/bin/los23-diag-beacon.sh
+-#
+-# Why this exists: the Stage-2 initramfs can spawn the same script before
+-# Android takes over, but that process is an orphan after /init execs Android
+-# init.  This service makes the beacon a first-class Android service so it is
+-# restarted and survives SELinux/zygote transitions.
+-#
+-# Both instances guard against double output with a pid file, so enabling this
+-# service does not duplicate the stream when the initramfs instance is alive.
+-
+-service tb371fc-diag-beacon /system/bin/sh /vendor/bin/los23-diag-beacon.sh
+-    class core
+-    user root
+-    group root system shell
+-    seclabel u:r:shell:s0
+-    setenv TB371FC_DIAG_STATE /data/vendor/tb371fc/diag
+-    setenv TB371FC_DIAG_TAG android
+-    setenv TB371FC_DIAG_FALLBACK /data/vendor/tb371fc/diag/beacon.log
+-    disabled
+-
+-on early-init
+-    mkdir /data/vendor/tb371fc 0770 root system
+-    mkdir /data/vendor/tb371fc/diag 0770 root system
+-
+-# post-fs-data is the earliest point where the service can run with /data
+-# mounted and properties live; it is well before boot_completed.
+-on post-fs-data
+-    start tb371fc-diag-beacon
+-
+-# ffs.ready fires when the diagnostic gadget has been re-enumerated as 0106,
+-# i.e. exactly the window in which test-081 R2 went silent.
+-on property:sys.usb.ffs.ready=1
+-    start tb371fc-diag-beacon
+-
+-# Belt and braces: if ffs never comes up (adbd never starts), still beacon.
+-on property:sys.boot_completed=1
+-    start tb371fc-diag-beacon
+--- vendor/etc/ueventd.rc
+
++++ active/etc/ueventd.rc
+
+@@ -487,2 +487,6 @@
+
+ 
++# The paired KTZ8866 driver registers the internal panel backlight under this class name.
+ /sys/class/backlight/panel0-backlight brightness 0664 root system
++
++# TB371FC torch synchronous hardware endpoint
++/sys/devices/platform/soc@0/c440000.spmi/spmi-0/0-05/c440000.spmi:pmic@5:led-controller@d300 tb371fc_torch_sync 0660 cameraserver camera

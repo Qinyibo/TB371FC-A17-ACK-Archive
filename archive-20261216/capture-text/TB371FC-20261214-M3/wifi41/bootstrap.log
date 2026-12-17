@@ -1,0 +1,14 @@
+service-configinfrastructure.jar: OK
+service-wifi.jar: OK
+[00ea50] com.android.server.deviceconfig.DeviceConfigBootstrapValues.processLine:(Ljava/lang/String;)V
+0021: const-string v2, "enabled" // string@0697
+0023: invoke-virtual {v2, v6}, Ljava/lang/Object;.equals:(Ljava/lang/Object;)Z // method@0939
+0027: if-eqz v2, 002c // +0005
+0029: const-string v6, "true" // string@097a
+002e: invoke-virtual {v2, v6}, Ljava/lang/Object;.equals:(Ljava/lang/Object;)Z // method@0939
+0032: if-eqz v2, 003a // +0008
+0036: invoke-direct {v5, v1, v0, v6}, Lcom/android/server/deviceconfig/DeviceConfigBootstrapValues;.writeToDeviceConfig:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V // method@0031
+[00eb04] com.android.server.deviceconfig.DeviceConfigBootstrapValues.writeToDeviceConfig:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    0x7f02007a -> 0x7f010000 (bool/config_wifiSwPnoEnabled -> bool/config_wifiSwPnoEnabled)
+2f714b82a77a5d2345210823921fe9ceec1b65c25d7f9b4207f5f66861fa238c  /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/peripherals33/graph34/upper/target/product/tb371fc/system/etc/device-config-defaults
+wifi:software_pno_enabled=enabled

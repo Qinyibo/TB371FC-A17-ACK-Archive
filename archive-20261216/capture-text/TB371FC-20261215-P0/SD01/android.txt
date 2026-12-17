@@ -1,0 +1,28 @@
+TB371FC-UNIT-A
+spinel
+_a
+1d84000.ufshc
+1
+RUNNING_UNLOCKED
+1
+Permissive
+54.69 347.43
+122138624
+0
+2048
+16777216
+      54        0    11099      448       19        2       42       57        0      276      506        0        0        0        0        0        0
+/sys/devices/platform/soc@0/8804000.mmc/mmc_host/mmc0/mmc0:59b4/block/mmcblk0
+disk:179,0
+private mounted
+public:179,1 mounted
+emulated;0 mounted
+[    5.110180] sdhci_msm 8804000.mmc: Got CD GPIO
+[    5.144874] mmc0: SDHCI controller on 8804000.mmc [8804000.mmc] using ADMA 64-bit
+[    5.306660] mmc0: new high speed SDXC card at address 59b4
+[    5.309566] mmcblk0: mmc0:59b4 SDU1 58.2 GiB
+[    5.318662] mmcblk0: p1
+[    8.421641] type=1400 audit(3883387.691:170): avc:  denied  { open } for  comm="storaged" path="/sys/devices/platform/soc@0/8804000.mmc/mmc_host/mmc0/mmc0:59b4/block/mmcblk0/stat" dev="sysfs" ino=60502 scontext=u:r:storaged:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[    8.421725] type=1400 audit(3883387.691:171): avc:  denied  { getattr } for  comm="storaged" path="/sys/devices/platform/soc@0/8804000.mmc/mmc_host/mmc0/mmc0:59b4/block/mmcblk0/stat" dev="sysfs" ino=60502 scontext=u:r:storaged:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[   38.613169] type=1400 audit(1797326558.084:1149): avc:  denied  { open } for  comm="Thread-4" path="/sys/devices/platform/soc@0/8804000.mmc/mmc_host/mmc0/mmc0:59b4/cid" dev="sysfs" ino=60459 scontext=u:r:untrusted_app:s0:c210,c256,c512,c768 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1 app=com.bytedance.android.doubaoime
+/dev/block/vold/public:179,1 /mnt/media_rw/8613-D218 vfat rw,dirsync,nosuid,nodev,noexec,noatime,gid=1077,fmask=0007,dmask

@@ -1,0 +1,31 @@
+**********************
+PowerShell transcript start
+Start time: 20261211190845
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1209-1414-0_26.1209.1414.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$d='D:/capture/TB371FC-20261211-CODEX-A17-WIFI'
+if (Test-Path -LiteralPath "$d/SHA256SUMS.aidlwifi") {
+  Get-Content -LiteralPath "$d/SHA256SUMS.aidlwifi","$d/remove-duplicate-supplicant.patch"
+  & "$d/run-aidlwifi.ps1"
+} else {Get-Item -LiteralPath "$d/vendor_a_RC19h-aidlwifi.img" | Select-Object Name,Length,LastWriteTime}
+Process ID: 38224
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is D:\capture\TB371FC-20261211-CODEX-A17-WIFI/flash-aidlwifi.log
+
+PS>TerminatingError(): "ADB returned -1"
+**********************
+PowerShell transcript end
+End time: 20261211191132
+**********************

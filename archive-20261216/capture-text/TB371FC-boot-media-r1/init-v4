@@ -1,0 +1,315 @@
+#!/bin/busybox sh
+
+bb=/bin/busybox
+/bin/busybox sh /bin/tb371fc-media-timeout &
+autoreturn=/bin/tb371fc-autoreturn
+if [ -r "$autoreturn" ]; then
+    . "$autoreturn"
+fi
+
+log()
+{
+    printf '<6>TB371FC-LINUX618-DIAG: %s\n' "$*" > /dev/kmsg
+}
+
+stop()
+{
+    log "$*"
+    while :; do
+        "$bb" sleep 60
+    done
+}
+
+write_attribute()
+{
+    printf '%s\n' "$2" > "$1" || stop "could not set $1"
+}
+
+log 'entered initramfs'
+"$bb" mount -t proc proc /proc || stop 'could not mount proc'
+"$bb" mount -t sysfs sysfs /sys || stop 'could not mount sysfs'
+
+"$bb" mkdir -p /sys/fs/pstore
+if "$bb" mount -t pstore pstore /sys/fs/pstore; then
+    pstore_status=mounted
+else
+    pstore_status=unavailable
+fi
+abort_transfer()
+{
+    log "$*"
+    /bin/tb371fc-reboot
+    "$bb" reboot -f
+}
+
+if ! "$bb" grep -qw 'tb371fc.pon-bootloader=1' /proc/cmdline ||
+    [ ! -r /sys/firmware/devicetree/base/soc@0/spmi@c440000/pmic@0/pon@800/mode-bootloader ]; then
+    stop 'missing the measured PON return path'
+fi
+
+"$bb" mount -t configfs configfs /sys/kernel/config || stop 'could not mount configfs'
+
+remaining=30
+udc=
+while [ "$remaining" -gt 0 ]; do
+    for entry in /sys/class/udc/a600000.*; do
+        [ -e "$entry" ] || continue
+        [ -z "$udc" ] || stop 'found more than one primary UDC'
+        udc=$entry
+    done
+    [ -z "$udc" ] || break
+    "$bb" sleep 1
+    remaining=$((remaining - 1))
+done
+[ -n "$udc" ] || stop 'primary UDC did not register within 30 seconds'
+
+gadget=/sys/kernel/config/usb_gadget/tb371fc-diag
+config=$gadget/configs/c.1
+acm_function=$gadget/functions/acm.usb0
+"$bb" mkdir -p "$gadget/strings/0x409" "$config/strings/0x409" "$acm_function" ||
+    stop 'could not create CDC ACM gadget'
+write_attribute "$gadget/idVendor" 0x1d6b
+write_attribute "$gadget/idProduct" 0x0104
+write_attribute "$gadget/bDeviceClass" 0xef
+write_attribute "$gadget/bDeviceSubClass" 0x02
+write_attribute "$gadget/bDeviceProtocol" 0x01
+write_attribute "$gadget/strings/0x409/manufacturer" 'TB371FC Kernel Evolution'
+write_attribute "$gadget/strings/0x409/product" 'TB371FC LINUX618 diagnostics'
+write_attribute "$gadget/strings/0x409/serialnumber" 'TB371FC-LINUX618-DIAG'
+write_attribute "$config/strings/0x409/configuration" 'Diagnostics'
+"$bb" ln -s "$acm_function" "$config/acm.usb0" || stop 'could not link CDC ACM function'
+# Leave UDC unbound until Android FunctionFS is ready.
+if [ -x /bin/los23-diag-beacon.sh ]; then
+    TB371FC_DIAG_STATE=/tmp TB371FC_DIAG_FALLBACK=/tmp/tb371fc-diag-beacon.log \
+        /bin/los23-diag-beacon.sh >/dev/null 2>&1 &
+    printf '<3>TB371FC_DIAG_BEACON_STARTED pid=%s\n' "$!" > /dev/kmsg
+else
+    printf '<3>TB371FC_DIAG_BEACON_MISSING\n' > /dev/kmsg
+fi
+log "CDC ACM staged for Android FunctionFS"
+
+create_serial_node()
+{
+    [ -c /dev/ttyGS0 ] && return 0
+    read -r device_number < /sys/class/tty/ttyGS0/dev || return 1
+    case "$device_number" in *:*) ;; *) return 1 ;; esac
+    major=${device_number%:*}
+    minor=${device_number#*:}
+    case "$major" in ''|*[!0-9]*) return 1 ;; esac
+    case "$minor" in ''|*[!0-9]*) return 1 ;; esac
+    "$bb" mknod -m 0600 /dev/ttyGS0 c "$major" "$minor"
+}
+
+# CDC capture is diagnostic and never gates native UFS boot.
+(
+    remaining=35
+    while [ "$remaining" -gt 0 ]; do
+        if read -r state < "$udc/state" && [ "$state" = configured ] && create_serial_node; then
+            break
+        fi
+        "$bb" sleep 1
+        remaining=$((remaining - 1))
+    done
+    [ "$remaining" -gt 0 ] || { log "CDC host absent; continuing native UFS boot"; exit 0; }
+    "$bb" stty -F /dev/ttyGS0 raw -echo -ixon -ixoff || { log 'CDC raw mode failed'; exit 0; }
+
+    printf 'TB371FC_PSTORE_BEGIN status=%s\n' "$pstore_status" > /dev/ttyGS0
+    printf 'TB371FC_PSTORE_DRIVER_LOG_BEGIN\n' > /dev/ttyGS0
+    "$bb" dmesg | "$bb" grep -iE 'ramoops|pstore|persistent RAM' > /dev/ttyGS0 || :
+    printf 'TB371FC_PSTORE_DRIVER_LOG_END\n' > /dev/ttyGS0
+    if [ "$pstore_status" = mounted ]; then
+        for record in /sys/fs/pstore/*; do
+            [ -f "$record" ] || continue
+            printf 'TB371FC_PSTORE_RECORD=%s\n' "${record##*/}" > /dev/ttyGS0
+            "$bb" wc -c < "$record" | "$bb" tr -d '\n' | "$bb" sed 's/^/TB371FC_PSTORE_BYTES=/' > /dev/ttyGS0
+            printf '\n' > /dev/ttyGS0
+            "$bb" cat "$record" > /dev/ttyGS0
+        done
+    fi
+    printf 'TB371FC_PSTORE_END\n' > /dev/ttyGS0
+    exec /bin/tb371fc-android-guard relay
+) &
+
+tb371fc_cpufreq_probe() {
+    read -r cpus < /sys/devices/system/cpu/online || cpus=unavailable
+    printf '<6>TB371FC_NATIVE_CPUFREQ %s online=%s\n' "$1" "$cpus" > /dev/kmsg
+    for policy in 0 4 7; do
+        directory=/sys/devices/system/cpu/cpufreq/policy$policy
+        if [ -r "$directory/scaling_driver" ]; then
+            read -r driver < "$directory/scaling_driver" || driver=unavailable
+            read -r related < "$directory/related_cpus" || related=unavailable
+            printf '<6>TB371FC_NATIVE_CPUFREQ %s policy%s driver=%s related=%s\n'                 "$1" "$policy" "$driver" "$related" > /dev/kmsg
+        else
+            printf '<6>TB371FC_NATIVE_CPUFREQ %s policy%s unavailable\n' "$1" "$policy" > /dev/kmsg
+        fi
+    done
+    "$bb" dmesg | "$bb" grep -iE 'cpufreq|osm-l3|epss-l3|icc paths' |
+    while IFS= read -r line; do
+        printf '<6>TB371FC_NATIVE_CPUFREQ %s %s\n' "$1" "$line" > /dev/kmsg
+    done
+}
+tb371fc_cpufreq_probe before-transfer
+remaining=20
+while [ ! -r /sys/class/block/sdf/dev ] && [ "$remaining" -gt 0 ]; do
+    "$bb" sleep 1
+    remaining=$((remaining - 1))
+done
+/bin/tb371fc-android-guard prepare-persistent > /dev/kmsg 2>&1 || abort_transfer 'physical data guard refused the layout'
+overlay_loop=/sys/class/block/loop5
+[ ! -e "$overlay_loop/loop/backing_file" ] || abort_transfer 'vendor overlay loop already in use'
+IFS=: read -r overlay_major overlay_minor < "$overlay_loop/dev" || abort_transfer 'vendor overlay loop missing'
+[ "$overlay_major" = 7 ] || abort_transfer 'vendor overlay loop identity mismatch'
+"$bb" mknod -m 0600 /dev/tb371fc-vendor-loop b "$overlay_major" "$overlay_minor" || abort_transfer 'vendor overlay mknod failed'
+"$bb" losetup -r /dev/tb371fc-vendor-loop /bin/vendor-overlay.erofs || abort_transfer 'vendor overlay loop setup failed'
+read -r overlay_ro < "$overlay_loop/ro" || abort_transfer 'vendor overlay cannot confirm read-only state'
+[ "$overlay_ro" = 1 ] || abort_transfer 'vendor overlay loop is writable'
+"$bb" mkdir -p /postinstall || abort_transfer 'vendor overlay mountpoint failed'
+"$bb" mount -t erofs -o ro,nosuid,nodev,noexec /dev/tb371fc-vendor-loop /postinstall || abort_transfer 'vendor overlay staging mount failed'
+"$bb" timeout -s KILL 4 "$bb" insmod /bin/overlay.ko || abort_transfer 'overlayfs module load failed'
+log 'TB371FC_NATIVE_VENDOR_RAM_LAYER_MOUNTED'
+
+scratch_misc=/tb371fc-test-misc.img
+misc_loop=/sys/class/block/loop3
+[ -r "$misc_loop/dev" ] || stop 'scratch misc loop unavailable'
+[ ! -e "$misc_loop/loop/backing_file" ] || stop 'scratch misc loop busy'
+IFS=: read -r misc_major misc_minor < "$misc_loop/dev" || stop 'scratch misc dev number unavailable'
+[ "$misc_major" = 7 ] || stop 'scratch misc device is not in loop major'
+"$bb" mknod -m 0600 /dev/tb371fc-misc-loop b "$misc_major" "$misc_minor" || stop 'scratch misc mknod failed'
+"$bb" losetup /dev/tb371fc-misc-loop "$scratch_misc" || stop 'scratch misc attach failed'
+read -r misc_backing < "$misc_loop/loop/backing_file" || stop 'scratch misc backing unavailable'
+read -r misc_ro < "$misc_loop/ro" || stop 'scratch misc mode unavailable'
+read -r misc_sectors < "$misc_loop/size" || stop 'scratch misc capacity unavailable'
+[ "$misc_backing" = "$scratch_misc" ] && [ "$misc_ro" = 0 ] && [ "$misc_sectors" = 128 ] || stop 'scratch misc identity mismatch'
+log "TB371FC_NATIVE_SCRATCH_MISC dev=loop3 backing=$misc_backing ro=$misc_ro sectors=$misc_sectors"
+
+
+# Keep firmware requests in the initramfs namespace until QCA6390 probes.
+wlan_loaded=1
+while read -r wlan_module; do
+    if ! "$bb" timeout -s KILL 6 "$bb" insmod "/bin/tb371fc-wlan/$wlan_module" 2>/dev/kmsg; then
+        log "WARN: QCA6390 module failed: $wlan_module"
+        wlan_loaded=0
+        break
+    fi
+done < /bin/tb371fc-wlan/modules.load
+if [ "$wlan_loaded" = 1 ]; then
+    wlan_remaining=12
+    while [ ! -d /sys/class/ieee80211/phy0 ] && [ "$wlan_remaining" -gt 0 ]; do
+        "$bb" sleep 1
+        wlan_remaining=$((wlan_remaining - 1))
+    done
+    if [ -d /sys/class/ieee80211/phy0 ]; then
+        log 'QCA6390 mac80211 phy0 ready before Android handoff'
+    else
+        log 'WARN: QCA6390 phy0 absent at Android handoff'
+    fi
+fi
+
+log "native first-stage device=$("$bb" readlink -f /sys/class/block/sda)"
+if "$bb" timeout -s KILL 4 "$bb" insmod /bin/tb371fc-ktz8866.ko &&
+    "$bb" timeout -s KILL 4 "$bb" insmod /bin/panel-novatek-nt36523.ko; then
+    log 'TB371FC_NATIVE_PANEL_MODULES_LOADED'
+    if "$bb" timeout -s KILL 4 "$bb" insmod /bin/nt36523_ts.ko; then
+        log 'TB371FC_NATIVE_TOUCH_MODULE_LOADED'
+    else
+        log 'TB371FC_NATIVE_TOUCH_MODULE_FAILED'
+    fi
+    display_found=no
+    for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+        for connector in /sys/class/drm/card*-DSI-*/status; do
+            [ -f "$connector" ] || continue
+            read -r status < "$connector" || continue
+            [ "$status" = connected ] || continue
+            mode_file=$(dirname "$connector")/modes
+            read -r mode < "$mode_file" || continue
+            log "TB371FC_NATIVE_PANEL_READY connector=$connector mode=$mode"
+            display_found=yes
+            break
+        done
+        [ "$display_found" = yes ] && break
+        "$bb" sleep 1
+    done
+    [ "$display_found" = yes ] || log 'TB371FC_NATIVE_PANEL_STATUS unavailable before Android init'
+else
+    log 'TB371FC_NATIVE_PANEL_MODULES_FAILED'
+fi
+if "$bb" timeout -s KILL 4 "$bb" insmod /bin/mm8013.ko; then
+    log 'TB371FC_NATIVE_FUEL_GAUGE_MODULE_LOADED'
+else
+    log 'TB371FC_NATIVE_FUEL_GAUGE_MODULE_FAILED'
+fi
+log 'TB371FC_NATIVE_FIRSTSTAGE_HANDOFF Android init with physical userdata and metadata'
+# TB371FC_ADSP_EARLY_PROBE: one bounded PAS-only experiment, no amps.
+log 'TB371FC_ADSP_EARLY_PROBE begin'
+adsp_probe_ok=1
+if [ ! -r /lib/firmware/adsp.mdt ]; then
+    log 'TB371FC_ADSP_EARLY_PROBE adsp.mdt absent'
+    adsp_probe_ok=0
+fi
+log 'TB371FC_ADSP_EARLY_MODULE qmi_helpers builtin'
+if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_sysmon ' /proc/modules; then
+    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_sysmon.ko" 2>/dev/kmsg; then
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_sysmon ok'
+    else
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_sysmon failed'
+        adsp_probe_ok=0
+    fi
+fi
+if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_q6v5 ' /proc/modules; then
+    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_q6v5.ko" 2>/dev/kmsg; then
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_q6v5 ok'
+    else
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_q6v5 failed'
+        adsp_probe_ok=0
+    fi
+fi
+if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_glink_smem ' /proc/modules; then
+    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_glink_smem.ko" 2>/dev/kmsg; then
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_glink_smem ok'
+    else
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_glink_smem failed'
+        adsp_probe_ok=0
+    fi
+fi
+if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_common ' /proc/modules; then
+    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_common.ko" 2>/dev/kmsg; then
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_common ok'
+    else
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_common failed'
+        adsp_probe_ok=0
+    fi
+fi
+if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_pil_info ' /proc/modules; then
+    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_pil_info.ko" 2>/dev/kmsg; then
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_pil_info ok'
+    else
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_pil_info failed'
+        adsp_probe_ok=0
+    fi
+fi
+if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_q6v5_pas ' /proc/modules; then
+    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_q6v5_pas.ko" 2>/dev/kmsg; then
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_q6v5_pas ok'
+    else
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_q6v5_pas failed'
+        adsp_probe_ok=0
+    fi
+fi
+if [ "$adsp_probe_ok" = 1 ]; then
+    adsp_probe_ticks=0
+    while [ "$adsp_probe_ticks" -lt 5 ]; do
+        for remote in /sys/class/remoteproc/remoteproc*; do
+            [ -r "$remote/name" ] && [ -r "$remote/state" ] || continue
+            read -r adsp_probe_name < "$remote/name" || continue
+            [ "$adsp_probe_name" = adsp ] || continue
+            read -r adsp_probe_state < "$remote/state" || continue
+            log "TB371FC_ADSP_EARLY_STATE $adsp_probe_state"
+            [ "$adsp_probe_state" != running ] || adsp_probe_ticks=5
+        done
+        [ "$adsp_probe_ticks" -lt 5 ] || break
+        "$bb" sleep 1
+        adsp_probe_ticks=$((adsp_probe_ticks+1))
+    done
+fi
+log 'TB371FC_ADSP_EARLY_PROBE handing off'
+exec /bin/tb371fc-android-guard handoff

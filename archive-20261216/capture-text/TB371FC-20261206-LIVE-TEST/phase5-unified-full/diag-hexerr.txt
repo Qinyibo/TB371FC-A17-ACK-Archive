@@ -1,0 +1,77 @@
+﻿=== EARLY SNAPSHOT ===
+18.21 116.87
+ls: /dev/hexagonrpcd.err: No such file or directory
+wc: /dev/hexagonrpcd.err: No such file or directory
+--- head -n 60 /dev/hexagonrpcd.err ---
+head: /dev/hexagonrpcd.err: No such file or directory
+--- tail -n 40 /dev/hexagonrpcd.err ---
+tail: /dev/hexagonrpcd.err: No such file or directory
+--- logcat sensors-hal:V ---
+--------- beginning of main
+12-31 13:00:15.508 I/sensors-hal( 1188): get_system_config:71, log_level: 2
+12-31 13:00:15.508 I/sensors-hal( 1188): is_rt_thread_enabled:90, ssc_enable_rt_task : true
+12-31 13:00:15.508 I/sensors-hal( 1188): get_sync_request_config:131, enable sync_request : true
+12-31 13:00:15.508 I/sensors-hal( 1188): sensors_hal:180, initializing sensors_hal
+12-31 13:00:15.509 I/sensors-hal( 1188): get_sns_settings:198, settings 0
+12-31 13:00:15.509 I/sensors-hal( 1188): get_qmi_debug_flag:241, support_qmi_debug : false
+12-31 13:00:15.513 I/sensors-hal( 1188): is_registry_up:298, Remote SensorService UpTime from hal_service start = 0.004334s
+--- sensors-hal pid logs ---
+HAL_PID=1188
+--------- beginning of events
+12-31 13:00:15.455 I/auditd  ( 1188): type=1400 audit(0.0:2675): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+--------- beginning of main
+12-31 13:00:15.455 I/android.hardwar( 1188): type=1400 audit(0.0:2675): avc:  denied  { search } for  name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/auditd  ( 1188): type=1400 audit(0.0:2678): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/android.hardwar( 1188): type=1400 audit(0.0:2678): avc:  denied  { search } for  name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/auditd  ( 1188): type=1400 audit(0.0:2680): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/android.hardwar( 1188): type=1400 audit(0.0:2680): avc:  denied  { search } for  name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/auditd  ( 1188): type=1400 audit(0.0:2681): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/android.hardwar( 1188): type=1400 audit(0.0:2681): avc:  denied  { search } for  name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/auditd  ( 1188): type=1400 audit(0.0:2682): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/android.hardwar( 1188): type=1400 audit(0.0:2682): avc:  denied  { search } for  name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/auditd  ( 1188): type=1400 audit(0.0:2684): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/android.hardwar( 1188): type=1400 audit(0.0:2684): avc:  denied  { search } for  name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/auditd  ( 1188): type=1400 audit(0.0:2685): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/android.hardwar( 1188): type=1400 audit(0.0:2685): avc:  denied  { search } for  name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/auditd  ( 1188): type=1400 audit(0.0:2686): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/android.hardwar( 1188): type=1400 audit(0.0:2686): avc:  denied  { search } for  name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/auditd  ( 1188): type=1400 audit(0.0:2687): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/android.hardwar( 1188): type=1400 audit(0.0:2687): avc:  denied  { search } for  name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/auditd  ( 1188): type=1400 audit(0.0:2689): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/android.hardwar( 1188): type=1400 audit(0.0:2689): avc:  denied  { search } for  name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/auditd  ( 1188): type=1400 audit(0.0:2690): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/android.hardwar( 1188): type=1400 audit(0.0:2690): avc:  denied  { search } for  name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/auditd  ( 1188): type=1400 audit(0.0:2691): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="overlay" ino=2 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/android.hardwar( 1188): type=1400 audit(0.0:2691): avc:  denied  { search } for  name="/" dev="overlay" ino=2 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/auditd  ( 1188): type=1400 audit(0.0:2706): avc:  denied  { getattr } for  comm="android.hardwar" path="/vendor/lib64" dev="overlay" ino=3 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.455 I/android.hardwar( 1188): type=1400 audit(0.0:2706): avc:  denied  { getattr } for  path="/vendor/lib64" dev="overlay" ino=3 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.479 I/auditd  ( 1188): type=1400 audit(0.0:2770): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="overlay" ino=2 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.479 I/android.hardwar( 1188): type=1400 audit(0.0:2770): avc:  denied  { search } for  name="/" dev="overlay" ino=2 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.487 I/auditd  ( 1188): type=1400 audit(0.0:2786): avc:  denied  { search } for  comm="android.hardwar" name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.487 I/android.hardwar( 1188): type=1400 audit(0.0:2786): avc:  denied  { search } for  name="/" dev="dm-2" ino=81 scontext=u:r:hal_sensors_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:00:15.508 I/sensors ( 1188): sensors_hw_module:139, create sensors sub-hal instance
+12-31 13:00:15.508 I/sensors-hal( 1188): get_system_config:71, log_level: 2
+12-31 13:00:15.508 I/sensors-hal( 1188): is_rt_thread_enabled:90, ssc_enable_rt_task : true
+12-31 13:00:15.508 I/sensors-hal( 1188): get_sync_request_config:131, enable sync_request : true
+12-31 13:00:15.508 I/sensors-hal( 1188): sensors_hal:180, initializing sensors_hal
+12-31 13:00:15.509 I/sensors-hal( 1188): get_sns_settings:198, settings 0
+12-31 13:00:15.509 I/sensors-hal( 1188): get_qmi_debug_flag:241, support_qmi_debug : false
+12-31 13:00:15.513 I/sensors-hal( 1188): is_registry_up:298, Remote SensorService UpTime from hal_service start = 0.004334s
+=== LATE SNAPSHOT ===
+73.90 460.55
+wc: /dev/hexagonrpcd.err: No such file or directory
+--- top 40 unique error patterns ---
+--- tail -n 60 /dev/hexagonrpcd.err ---
+tail: /dev/hexagonrpcd.err: No such file or directory
+--- hexagonrpcd io ---
+rchar: 395351
+wchar: 240681
+syscr: 851
+syscw: 2833
+read_bytes: 1990656
+write_bytes: 0
+cancelled_write_bytes: 0
+--- sensors-hal:V tail ---
+--- dumpsys sensorservice head ---
+No Sensors on the device
+devInitCheck : 0

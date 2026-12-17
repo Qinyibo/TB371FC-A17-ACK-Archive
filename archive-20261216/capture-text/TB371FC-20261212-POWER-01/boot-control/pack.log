@@ -1,0 +1,12 @@
+/mnt/d/capture/TB371FC-20261212-POWER-01/music02/vendor-rot.img: OK
+/var/tmp/tb371fc-power-1212a/boot-control/src/tb371fc-aidl: OK
+orig/vendor/lib64/libboot_control_qti.so: OK
+orig/vendor/lib64/librecovery_updater.so: OK
+entries=3212 unlabeled=0
+entries=3212 unlabeled=0
+bin/hw/android.hardware.boot-service.tb371fc (33261, 0, 2000, 0, {'security.selinux': b'u:object_r:hal_bootctl_default_exec:s0'}, 'c34bea20e9225f6b4a83b8c421abffd1197c4fcca84a2d8aa6e268461b80477b')
+etc/init/bootctrl.rc (33188, 0, 0, 0, {'security.selinux': b'u:object_r:vendor_configs_file:s0'}, '9c35da50c6c4950c2201e3c19a4c8f5f221da292e3ba2cbbdd4d9596bf56e77b')
+etc/vintf/manifest/bootctrl.xml (33188, 0, 0, 0, {'security.selinux': b'u:object_r:vendor_configs_file:s0'}, 'b49c28a208965a31f79585a909a223b3ac5c4f18d13b00863bd4548ef2e91443')
+removed ['bin/hw/android.hardware.boot@1.1-service', 'etc/init/android.hardware.boot@1.1-service.rc', 'etc/vintf/manifest/android.hardware.boot@1.1.xml', 'lib64/hw/android.hardware.boot@1.0-impl-1.1-qti.so'] only changed etc/selinux/vendor_file_contexts entries 3212
+555274240 bytes
+735cfc248d6a6b80068319d32c23c94845825324cbdad0777e7aa03a18c9917c  vendor-bootctl.img

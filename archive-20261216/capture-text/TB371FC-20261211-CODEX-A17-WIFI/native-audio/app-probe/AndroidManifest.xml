@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.tb371fc.audioprobe" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <application android:label="TB371FC Audio Probe">
+        <activity android:name=".ProbeActivity" android:exported="true"/>
+    </application>
+</manifest>

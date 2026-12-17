@@ -1,0 +1,25 @@
+Subject: [PATCH] tb371fc: register the USB supplier before the fuel gauge
+
+Register the observer first so the gauge can read its supplier
+on initial notification.
+
+---
+diff --git a/aosp17/kernel/unified/boot.load b/aosp17/kernel/unified/boot.load
+--- a/aosp17/kernel/unified/boot.load
++++ b/aosp17/kernel/unified/boot.load
+@@ -19,7 +19,6 @@
+ tb371fc-ktz8866.ko
+ panel-novatek-nt36523.ko
+ nt36523_ts.ko
+-mm8013.ko
+ rtc-pm8xxx.ko
+ qcom_sysmon.ko
+ qcom_q6v5.ko
+@@ -71,6 +70,7 @@
+ qcom_stats.ko
+ icc-bwmon.ko
+ tb371fc_charge_report.ko
++mm8013.ko
+ tb371fc_qseecom_compat.ko
+ tb371fc_goodix_fp.ko
+ pinctrl-lpass-lpi.ko

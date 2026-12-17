@@ -1,0 +1,846 @@
+[1/2175] //external/abseil-cpp:absl_algorithm_container_hdrs raw genrule.sbox.textproto
+[2/2175] //external/abseil-cpp:absl_base_base_internal_hdrs raw genrule.sbox.textproto
+[3/2175] //external/abseil-cpp:absl_algorithm_hdrs raw genrule.sbox.textproto
+[4/2175] //external/abseil-cpp:absl_base_atomic_hook_hdrs raw genrule.sbox.textproto
+[5/2175] //external/abseil-cpp:absl_base_atomic_hook_hdrs generate atomic_hook.h
+[6/2175] //external/abseil-cpp:absl_algorithm_container_hdrs generate container.h
+[7/2175] //external/abseil-cpp:absl_base_base_internal_hdrs generate
+[8/2175] //external/abseil-cpp:absl_algorithm_hdrs generate algorithm.h
+[9/2175] //external/abseil-cpp:absl_base_cycleclock_internal_hdrs raw genrule.sbox.textproto
+[10/2175] //external/abseil-cpp:absl_base_config_hdrs raw genrule.sbox.textproto
+[11/2175] //external/abseil-cpp:absl_base_core_headers_hdrs raw genrule.sbox.textproto
+[12/2175] //external/abseil-cpp:absl_base_cycleclock_internal_hdrs generate
+[13/2175] //external/abseil-cpp:absl_base_config_hdrs generate
+[14/2175] //external/abseil-cpp:absl_base_config static link absl_base_config.a [linux_glibc]
+[15/2175] //external/abseil-cpp:absl_base_endian_hdrs raw genrule.sbox.textproto
+[16/2175] //external/abseil-cpp:absl_base_core_headers static link absl_base_core_headers.a [linux_glibc]
+[17/2175] //external/abseil-cpp:absl_base_dynamic_annotations_hdrs raw genrule.sbox.textproto
+[18/2175] //external/abseil-cpp:absl_base_core_headers_hdrs generate
+[19/2175] //external/abseil-cpp:absl_base_atomic_hook static link absl_base_atomic_hook.a [linux_glibc]
+[20/2175] //external/abseil-cpp:absl_base_endian_hdrs generate
+[21/2175] //external/abseil-cpp:absl_algorithm static link absl_algorithm.a [linux_glibc]
+[22/2175] //external/abseil-cpp:absl_base_dynamic_annotations static link absl_base_dynamic_annotations.a [linux_glibc]
+[23/2175] //external/abseil-cpp:absl_base_errno_saver static link absl_base_errno_saver.a [linux_glibc]
+[24/2175] //external/abseil-cpp:absl_base_hardening static link absl_base_hardening.a [linux_glibc]
+[25/2175] //external/abseil-cpp:absl_base_errno_saver_hdrs raw genrule.sbox.textproto
+[26/2175] //external/abseil-cpp:absl_base_dynamic_annotations_hdrs generate
+[27/2175] //external/abseil-cpp:absl_base_hdrs raw genrule.sbox.textproto
+[28/2175] //external/abseil-cpp:absl_base_hardening_hdrs raw genrule.sbox.textproto
+[29/2175] //external/abseil-cpp:absl_base_iterator_traits_internal_hdrs raw genrule.sbox.textproto
+[30/2175] //external/abseil-cpp:absl_base_errno_saver_hdrs generate errno_saver.h
+[31/2175] //external/abseil-cpp:absl_base_hardening_hdrs generate hardening.h
+[32/2175] //external/abseil-cpp:absl_base_log_severity_hdrs raw genrule.sbox.textproto
+[33/2175] //external/abseil-cpp:absl_base_hdrs generate
+[34/2175] //external/abseil-cpp:absl_base_iterator_traits_internal_hdrs generate iterator_traits.h
+[35/2175] //external/abseil-cpp:absl_base_no_destructor_hdrs raw genrule.sbox.textproto
+[36/2175] //external/abseil-cpp:absl_base_malloc_internal_hdrs raw genrule.sbox.textproto
+[37/2175] //external/abseil-cpp:absl_base_nullability static link absl_base_nullability.a [linux_glibc]
+[38/2175] //external/abseil-cpp:absl_base_log_severity_hdrs generate log_severity.h
+[39/2175] //external/abseil-cpp:absl_base_no_destructor static link absl_base_no_destructor.a [linux_glibc]
+[40/2175] //external/abseil-cpp:absl_base_no_destructor_hdrs generate no_destructor.h
+[41/2175] //external/abseil-cpp:absl_base_malloc_internal_hdrs generate
+[42/2175] //external/abseil-cpp:absl_base_nullability_traits_internal static link absl_base_nullability_traits_internal.a [linux_glibc]
+[43/2175] //external/abseil-cpp:absl_base_nullability_hdrs raw genrule.sbox.textproto
+[44/2175] //external/abseil-cpp:absl_base_prefetch static link absl_base_prefetch.a [linux_glibc]
+[45/2175] //external/abseil-cpp:absl_base_prefetch_hdrs raw genrule.sbox.textproto
+[46/2175] //external/abseil-cpp:absl_base_nullability_traits_internal_hdrs raw genrule.sbox.textproto
+[47/2175] //external/abseil-cpp:absl_base_nullability_hdrs generate nullability.h
+[48/2175] //external/abseil-cpp:absl_base_prefetch_hdrs generate prefetch.h
+[49/2175] //external/abseil-cpp:absl_base_nullability_traits_internal_hdrs generate nullability_traits.h
+[50/2175] //external/abseil-cpp:absl_base_raw_logging_internal_hdrs raw genrule.sbox.textproto
+[51/2175] //external/abseil-cpp:absl_base_raw_logging_internal_hdrs generate raw_logging.h
+[52/2175] //external/abseil-cpp:absl_base_spinlock_wait_hdrs raw genrule.sbox.textproto
+[53/2175] //external/abseil-cpp:absl_base_strerror_hdrs raw genrule.sbox.textproto
+[54/2175] //external/abseil-cpp:absl_base_spinlock_wait_hdrs generate
+[55/2175] //external/abseil-cpp:absl_base_strerror_hdrs generate strerror.h
+[56/2175] //external/abseil-cpp:absl_base_throw_delegate_hdrs raw genrule.sbox.textproto
+[57/2175] //external/abseil-cpp:absl_base_throw_delegate_hdrs generate throw_delegate.h
+[58/2175] //external/abseil-cpp:absl_base_strerror clang++ absl/base/internal/strerror.cc [linux_glibc]
+[59/2175] //external/abseil-cpp:absl_base_raw_logging_internal clang++ absl/base/internal/raw_logging.cc [linux_glibc]
+[60/2175] //external/abseil-cpp:absl_base_log_severity clang++ absl/base/log_severity.cc [linux_glibc]
+[61/2175] //external/abseil-cpp:absl_base_tracing_internal_hdrs raw genrule.sbox.textproto
+[62/2175] //external/abseil-cpp:absl_cleanup_hdrs raw genrule.sbox.textproto
+[63/2175] //external/abseil-cpp:absl_base_throw_delegate clang++ absl/base/throw_delegate.cc [linux_glibc]
+[64/2175] //external/abseil-cpp:absl_base_tracing_internal_hdrs generate tracing.h
+[65/2175] //external/abseil-cpp:absl_cleanup_hdrs generate cleanup.h
+[66/2175] //external/abseil-cpp:absl_cleanup_cleanup_internal_hdrs raw genrule.sbox.textproto
+[67/2175] //external/abseil-cpp:absl_container_btree_hdrs raw genrule.sbox.textproto
+[68/2175] //external/abseil-cpp:absl_container_common_hdrs raw genrule.sbox.textproto
+[69/2175] //external/abseil-cpp:absl_cleanup_cleanup_internal_hdrs generate cleanup.h
+[70/2175] //external/abseil-cpp:absl_container_common_policy_traits_hdrs raw genrule.sbox.textproto
+[71/2175] //external/abseil-cpp:absl_container_common_hdrs generate common.h
+[72/2175] //external/abseil-cpp:absl_container_compressed_tuple_hdrs raw genrule.sbox.textproto
+[73/2175] //external/abseil-cpp:absl_container_common_policy_traits_hdrs generate common_policy_traits.h
+[74/2175] //external/abseil-cpp:absl_container_btree_hdrs generate
+[75/2175] //external/abseil-cpp:absl_container_compressed_tuple_hdrs generate compressed_tuple.h
+[76/2175] //external/abseil-cpp:absl_container_container_memory_hdrs raw genrule.sbox.textproto
+[77/2175] //external/abseil-cpp:absl_container_fixed_array_hdrs raw genrule.sbox.textproto
+[78/2175] //external/abseil-cpp:absl_container_flat_hash_map_hdrs raw genrule.sbox.textproto
+[79/2175] //external/abseil-cpp:absl_base_tracing_internal clang++ absl/base/internal/tracing.cc [linux_glibc]
+[80/2175] //external/abseil-cpp:absl_container_container_memory_hdrs generate container_memory.h
+[81/2175] //external/abseil-cpp:absl_container_flat_hash_set_hdrs raw genrule.sbox.textproto
+[82/2175] //external/abseil-cpp:absl_container_hash_container_defaults_hdrs raw genrule.sbox.textproto
+[83/2175] //external/abseil-cpp:absl_container_flat_hash_map_hdrs generate flat_hash_map.h
+[84/2175] //external/abseil-cpp:absl_container_fixed_array_hdrs generate fixed_array.h
+[85/2175] //external/abseil-cpp:absl_container_hash_function_defaults_hdrs raw genrule.sbox.textproto
+[86/2175] //external/abseil-cpp:absl_container_flat_hash_set_hdrs generate flat_hash_set.h
+[87/2175] //external/abseil-cpp:absl_container_hash_container_defaults_hdrs generate hash_container_defaults.h
+[88/2175] //external/abseil-cpp:absl_container_hash_policy_traits_hdrs raw genrule.sbox.textproto
+[89/2175] //external/abseil-cpp:absl_container_hashtable_control_bytes_hdrs raw genrule.sbox.textproto
+[90/2175] //external/abseil-cpp:absl_container_hash_function_defaults_hdrs generate hash_function_defaults.h
+[91/2175] //external/abseil-cpp:absl_container_hashtable_debug_hooks static link absl_container_hashtable_debug_hooks.a [linux_glibc]
+[92/2175] //external/abseil-cpp:absl_container_hashtable_debug_hooks_hdrs raw genrule.sbox.textproto
+[93/2175] //external/abseil-cpp:absl_container_hashtablez_sampler_hdrs raw genrule.sbox.textproto
+[94/2175] //external/abseil-cpp:absl_container_hash_policy_traits_hdrs generate hash_policy_traits.h
+[95/2175] //external/abseil-cpp:absl_container_hashtable_control_bytes_hdrs generate hashtable_control_bytes.h
+[96/2175] //external/abseil-cpp:absl_container_inlined_vector_hdrs raw genrule.sbox.textproto
+[97/2175] //external/abseil-cpp:absl_container_inlined_vector_internal_hdrs raw genrule.sbox.textproto
+[98/2175] //external/abseil-cpp:absl_container_hashtable_debug_hooks_hdrs generate hashtable_debug_hooks.h
+[99/2175] //external/abseil-cpp:absl_container_hashtablez_sampler_hdrs generate hashtablez_sampler.h
+[100/2175] //external/abseil-cpp:absl_container_inlined_vector_hdrs generate inlined_vector.h
+[101/2175] //external/abseil-cpp:absl_container_layout_hdrs raw genrule.sbox.textproto
+[102/2175] //external/abseil-cpp:absl_container_raw_hash_map_hdrs raw genrule.sbox.textproto
+[103/2175] //external/abseil-cpp:absl_container_raw_hash_set_hdrs raw genrule.sbox.textproto
+[104/2175] //external/abseil-cpp:absl_container_inlined_vector_internal_hdrs generate inlined_vector.h
+[105/2175] //external/abseil-cpp:absl_container_raw_hash_set_resize_impl static link absl_container_raw_hash_set_resize_impl.a [linux_glibc]
+[106/2175] //external/abseil-cpp:absl_container_raw_hash_set_resize_impl_hdrs raw genrule.sbox.textproto
+[107/2175] //external/abseil-cpp:absl_container_layout_hdrs generate layout.h
+[108/2175] //external/abseil-cpp:absl_container_raw_hash_map_hdrs generate raw_hash_map.h
+[109/2175] //external/abseil-cpp:absl_crc_cpu_detect_hdrs raw genrule.sbox.textproto
+[110/2175] //external/abseil-cpp:absl_crc_crc32c_hdrs raw genrule.sbox.textproto
+[111/2175] //external/abseil-cpp:absl_container_raw_hash_set_resize_impl_hdrs generate raw_hash_set_resize_impl.h
+[112/2175] //external/abseil-cpp:absl_container_raw_hash_set_hdrs generate raw_hash_set.h
+[113/2175] //external/abseil-cpp:absl_crc_crc_internal_hdrs raw genrule.sbox.textproto
+[114/2175] //external/abseil-cpp:absl_crc_crc_cord_state_hdrs raw genrule.sbox.textproto
+[115/2175] //external/abseil-cpp:absl_crc_cpu_detect_hdrs generate cpu_detect.h
+[116/2175] //external/abseil-cpp:absl_crc_crc32c_hdrs generate
+[117/2175] //external/abseil-cpp:absl_crc_non_temporal_arm_intrinsics static link absl_crc_non_temporal_arm_intrinsics.a [linux_glibc]
+[118/2175] //external/abseil-cpp:absl_crc_non_temporal_memcpy static link absl_crc_non_temporal_memcpy.a [linux_glibc]
+[119/2175] //external/abseil-cpp:absl_crc_non_temporal_arm_intrinsics_hdrs raw genrule.sbox.textproto
+[120/2175] //external/abseil-cpp:absl_crc_non_temporal_memcpy_hdrs raw genrule.sbox.textproto
+[121/2175] //external/abseil-cpp:absl_crc_crc_internal_hdrs generate
+[122/2175] //external/abseil-cpp:absl_crc_crc_cord_state_hdrs generate crc_cord_state.h
+[123/2175] //external/abseil-cpp:absl_debugging_bounded_utf8_length_sequence_hdrs raw genrule.sbox.textproto
+[124/2175] //external/abseil-cpp:absl_crc_non_temporal_arm_intrinsics_hdrs generate non_temporal_arm_intrinsics.h
+[125/2175] //external/abseil-cpp:absl_crc_non_temporal_memcpy_hdrs generate non_temporal_memcpy.h
+[126/2175] //external/abseil-cpp:absl_debugging_decode_rust_punycode_hdrs raw genrule.sbox.textproto
+[127/2175] //external/abseil-cpp:absl_debugging_debugging_internal_hdrs raw genrule.sbox.textproto
+[128/2175] //external/abseil-cpp:absl_debugging_bounded_utf8_length_sequence_hdrs generate bounded_utf8_length_sequence.h
+[129/2175] //external/abseil-cpp:absl_debugging_demangle_internal_hdrs raw genrule.sbox.textproto
+[130/2175] //external/abseil-cpp:absl_debugging_demangle_rust_hdrs raw genrule.sbox.textproto
+[131/2175] //external/abseil-cpp:absl_debugging_decode_rust_punycode_hdrs generate decode_rust_punycode.h
+[132/2175] //external/abseil-cpp:absl_debugging_examine_stack_hdrs raw genrule.sbox.textproto
+[133/2175] //external/abseil-cpp:absl_debugging_debugging_internal_hdrs generate
+[134/2175] //external/abseil-cpp:absl_debugging_demangle_internal_hdrs generate demangle.h
+[135/2175] //external/abseil-cpp:absl_debugging_demangle_rust_hdrs generate demangle_rust.h
+[136/2175] //external/abseil-cpp:absl_debugging_examine_stack_hdrs generate examine_stack.h
+[137/2175] //external/abseil-cpp:absl_debugging_leak_check_hdrs raw genrule.sbox.textproto
+[138/2175] //external/abseil-cpp:absl_debugging_leak_check_hdrs generate leak_check.h
+[139/2175] //external/abseil-cpp:absl_debugging_leak_check clang++ absl/debugging/leak_check.cc [linux_glibc]
+[140/2175] //external/abseil-cpp:absl_debugging_stacktrace_hdrs raw genrule.sbox.textproto
+[141/2175] //external/abseil-cpp:absl_debugging_debugging_internal clang++ absl/debugging/internal/address_is_readable.cc [linux_glibc]
+[142/2175] //external/abseil-cpp:absl_debugging_stacktrace_hdrs generate
+[143/2175] //external/abseil-cpp:absl_debugging_debugging_internal clang++ absl/debugging/internal/vdso_support.cc [linux_glibc]
+[144/2175] //external/abseil-cpp:absl_functional_any_invocable_hdrs raw genrule.sbox.textproto
+[145/2175] //external/abseil-cpp:absl_debugging_symbolize_hdrs raw genrule.sbox.textproto
+[146/2175] //external/abseil-cpp:absl_debugging_utf8_for_code_point_hdrs raw genrule.sbox.textproto
+[147/2175] //external/abseil-cpp:absl_functional_any_invocable_hdrs generate
+[148/2175] //external/abseil-cpp:absl_functional_function_ref_hdrs raw genrule.sbox.textproto
+[149/2175] //external/abseil-cpp:absl_debugging_utf8_for_code_point_hdrs generate utf8_for_code_point.h
+[150/2175] //external/abseil-cpp:absl_debugging_debugging_internal clang++ absl/debugging/internal/elf_mem_image.cc [linux_glibc]
+[151/2175] //external/abseil-cpp:absl_debugging_utf8_for_code_point clang++ absl/debugging/internal/utf8_for_code_point.cc [linux_glibc]
+[152/2175] //external/abseil-cpp:absl_functional_overload_hdrs raw genrule.sbox.textproto
+[153/2175] //external/abseil-cpp:absl_hash_city_hdrs raw genrule.sbox.textproto
+[154/2175] //external/abseil-cpp:absl_debugging_symbolize_hdrs generate
+[155/2175] //external/abseil-cpp:absl_functional_function_ref_hdrs generate
+[156/2175] //external/abseil-cpp:absl_functional_overload_hdrs generate overload.h
+[157/2175] //external/abseil-cpp:absl_hash_weakly_mixed_integer static link absl_hash_weakly_mixed_integer.a [linux_glibc]
+[158/2175] //external/abseil-cpp:absl_hash_hdrs raw genrule.sbox.textproto
+[159/2175] //external/abseil-cpp:absl_hash_city_hdrs generate city.h
+[160/2175] //external/abseil-cpp:absl_log_absl_log_hdrs raw genrule.sbox.textproto
+[161/2175] //external/abseil-cpp:absl_log_absl_check_hdrs raw genrule.sbox.textproto
+[162/2175] //external/abseil-cpp:absl_hash_weakly_mixed_integer_hdrs raw genrule.sbox.textproto
+[163/2175] //external/abseil-cpp:absl_hash_hdrs generate
+[164/2175] //external/abseil-cpp:absl_log_absl_log_hdrs generate absl_log.h
+[165/2175] //external/abseil-cpp:absl_log_absl_check_hdrs generate absl_check.h
+[166/2175] //external/abseil-cpp:absl_hash_weakly_mixed_integer_hdrs generate weakly_mixed_integer.h
+[167/2175] //external/abseil-cpp:absl_log_absl_vlog_is_on_hdrs raw genrule.sbox.textproto
+[168/2175] //external/abseil-cpp:absl_log_die_if_null_hdrs raw genrule.sbox.textproto
+[169/2175] //external/abseil-cpp:absl_log_globals_hdrs raw genrule.sbox.textproto
+[170/2175] //external/abseil-cpp:absl_log_hdrs raw genrule.sbox.textproto
+[171/2175] //external/abseil-cpp:absl_log_absl_vlog_is_on_hdrs generate absl_vlog_is_on.h
+[172/2175] //external/abseil-cpp:absl_log_globals_hdrs generate globals.h
+[173/2175] //external/abseil-cpp:absl_log_die_if_null_hdrs generate die_if_null.h
+[174/2175] //external/abseil-cpp:absl_log_hdrs generate log.h
+[175/2175] //external/abseil-cpp:absl_log_internal_append_truncated_hdrs raw genrule.sbox.textproto
+[176/2175] //external/abseil-cpp:absl_log_internal_check_op_hdrs raw genrule.sbox.textproto
+[177/2175] //external/abseil-cpp:absl_log_initialize_hdrs raw genrule.sbox.textproto
+[178/2175] //external/abseil-cpp:absl_log_internal_check_impl_hdrs raw genrule.sbox.textproto
+[179/2175] //external/abseil-cpp:absl_log_internal_append_truncated_hdrs generate append_truncated.h
+[180/2175] //external/abseil-cpp:absl_log_internal_conditions_hdrs raw genrule.sbox.textproto
+[181/2175] //external/abseil-cpp:absl_log_internal_check_op_hdrs generate check_op.h
+[182/2175] //external/abseil-cpp:absl_log_initialize_hdrs generate initialize.h
+[183/2175] //external/abseil-cpp:absl_log_internal_check_impl_hdrs generate check_impl.h
+[184/2175] //external/abseil-cpp:absl_log_internal_config_hdrs raw genrule.sbox.textproto
+[185/2175] //external/abseil-cpp:absl_log_internal_config static link absl_log_internal_config.a [linux_glibc]
+[186/2175] //external/abseil-cpp:absl_log_internal_fnmatch_hdrs raw genrule.sbox.textproto
+[187/2175] //external/abseil-cpp:absl_log_internal_format_hdrs raw genrule.sbox.textproto
+[188/2175] //external/abseil-cpp:absl_log_internal_conditions_hdrs generate conditions.h
+[189/2175] //external/abseil-cpp:absl_log_internal_globals_hdrs raw genrule.sbox.textproto
+[190/2175] //external/abseil-cpp:absl_log_internal_config_hdrs generate config.h
+[191/2175] //external/abseil-cpp:absl_log_internal_log_impl_hdrs raw genrule.sbox.textproto
+[192/2175] //external/abseil-cpp:absl_log_internal_fnmatch_hdrs generate fnmatch.h
+[193/2175] //external/abseil-cpp:absl_log_internal_format_hdrs generate log_format.h
+[194/2175] //external/abseil-cpp:absl_log_internal_globals_hdrs generate globals.h
+[195/2175] //external/abseil-cpp:absl_log_internal_log_sink_set_hdrs raw genrule.sbox.textproto
+[196/2175] //external/abseil-cpp:absl_log_internal_log_message_hdrs raw genrule.sbox.textproto
+[197/2175] //external/abseil-cpp:absl_log_internal_nullguard_hdrs raw genrule.sbox.textproto
+[198/2175] //external/abseil-cpp:absl_log_internal_log_impl_hdrs generate log_impl.h
+[199/2175] //external/abseil-cpp:absl_log_internal_nullstream_hdrs raw genrule.sbox.textproto
+[200/2175] //external/abseil-cpp:absl_log_internal_log_sink_set_hdrs generate log_sink_set.h
+[201/2175] //external/abseil-cpp:absl_log_internal_log_message_hdrs generate log_message.h
+[202/2175] //external/abseil-cpp:absl_log_internal_proto_hdrs raw genrule.sbox.textproto
+[203/2175] //external/abseil-cpp:absl_log_internal_nullguard_hdrs generate nullguard.h
+[204/2175] //external/abseil-cpp:absl_log_internal_nullstream_hdrs generate nullstream.h
+[205/2175] //external/abseil-cpp:absl_log_internal_strip_hdrs raw genrule.sbox.textproto
+[206/2175] //external/abseil-cpp:absl_log_internal_structured_proto_hdrs raw genrule.sbox.textproto
+[207/2175] //external/abseil-cpp:absl_log_internal_proto_hdrs generate proto.h
+[208/2175] //external/abseil-cpp:absl_log_internal_vlog_config_hdrs raw genrule.sbox.textproto
+[209/2175] //external/abseil-cpp:absl_log_internal_structured_proto_hdrs generate structured_proto.h
+[210/2175] //external/abseil-cpp:absl_log_internal_strip_hdrs generate strip.h
+[211/2175] //external/abseil-cpp:absl_log_internal_voidify static link absl_log_internal_voidify.a [linux_glibc]
+[212/2175] //external/abseil-cpp:absl_log_log_entry_hdrs raw genrule.sbox.textproto
+[213/2175] //external/abseil-cpp:absl_log_internal_voidify_hdrs raw genrule.sbox.textproto
+[214/2175] //external/abseil-cpp:absl_log_internal_vlog_config_hdrs generate vlog_config.h
+[215/2175] //external/abseil-cpp:absl_log_log_sink_hdrs raw genrule.sbox.textproto
+[216/2175] //external/abseil-cpp:absl_log_internal_voidify_hdrs generate voidify.h
+[217/2175] //external/abseil-cpp:absl_log_log_entry_hdrs generate log_entry.h
+[218/2175] //external/abseil-cpp:absl_log_internal_nullguard clang++ absl/log/internal/nullguard.cc [linux_glibc]
+[219/2175] //external/abseil-cpp:absl_log_log_sink_registry_hdrs raw genrule.sbox.textproto
+[220/2175] //external/abseil-cpp:absl_log_vlog_is_on_hdrs raw genrule.sbox.textproto
+[221/2175] //external/abseil-cpp:absl_memory_hdrs raw genrule.sbox.textproto
+[222/2175] //external/abseil-cpp:absl_log_log_sink_hdrs generate log_sink.h
+[223/2175] //external/abseil-cpp:absl_meta_type_traits static link absl_meta_type_traits.a [linux_glibc]
+[224/2175] //external/abseil-cpp:absl_log_log_sink_registry_hdrs generate log_sink_registry.h
+[225/2175] //external/abseil-cpp:absl_log_vlog_is_on_hdrs generate vlog_is_on.h
+[226/2175] //external/abseil-cpp:absl_memory_hdrs generate memory.h
+[227/2175] //external/abseil-cpp:absl_base_base_internal static link absl_base_base_internal.a [linux_glibc]
+[228/2175] //external/abseil-cpp:absl_base_iterator_traits_internal static link absl_base_iterator_traits_internal.a [linux_glibc]
+[229/2175] //external/abseil-cpp:absl_container_common_policy_traits static link absl_container_common_policy_traits.a [linux_glibc]
+[230/2175] //external/abseil-cpp:absl_functional_overload static link absl_functional_overload.a [linux_glibc]
+[231/2175] //external/abseil-cpp:absl_base_cycleclock_internal static link absl_base_cycleclock_internal.a [linux_glibc]
+[232/2175] //external/abseil-cpp:absl_algorithm_container static link absl_algorithm_container.a [linux_glibc]
+[233/2175] //external/abseil-cpp:absl_meta_type_traits_hdrs raw genrule.sbox.textproto
+[234/2175] //external/abseil-cpp:absl_memory static link absl_memory.a [linux_glibc]
+[235/2175] //external/abseil-cpp:absl_numeric_representation static link absl_numeric_representation.a [linux_glibc]
+[236/2175] //external/abseil-cpp:absl_numeric_representation_hdrs raw genrule.sbox.textproto
+[237/2175] //external/abseil-cpp:absl_numeric_bits_hdrs raw genrule.sbox.textproto
+[238/2175] //external/abseil-cpp:absl_numeric_int128_hdrs raw genrule.sbox.textproto
+[239/2175] //external/abseil-cpp:absl_meta_type_traits_hdrs generate type_traits.h
+[240/2175] //external/abseil-cpp:absl_numeric_representation_hdrs generate representation.h
+[241/2175] //external/abseil-cpp:absl_numeric_bits_hdrs generate
+[242/2175] //external/abseil-cpp:absl_numeric_int128_hdrs generate
+[243/2175] //external/abseil-cpp:absl_base clang++ absl/base/internal/cycleclock.cc [linux_glibc]
+[244/2175] //external/abseil-cpp:absl_base clang++ absl/base/casts.cc [linux_glibc]
+[245/2175] //external/abseil-cpp:absl_base clang++ absl/base/internal/unscaledcycleclock.cc [linux_glibc]
+[246/2175] //external/abseil-cpp:absl_base clang++ absl/base/internal/thread_identity.cc [linux_glibc]
+[247/2175] //external/abseil-cpp:absl_base clang++ absl/base/internal/spinlock.cc [linux_glibc]
+[248/2175] //external/abseil-cpp:absl_base clang++ absl/base/internal/sysinfo.cc [linux_glibc]
+[249/2175] //external/abseil-cpp:absl_crc_crc_internal clang++ absl/crc/internal/crc.cc [linux_glibc]
+[250/2175] //external/abseil-cpp:absl_base_malloc_internal clang++ absl/base/internal/low_level_alloc.cc [linux_glibc]
+[251/2175] //external/abseil-cpp:absl_debugging_decode_rust_punycode clang++ absl/debugging/internal/decode_rust_punycode.cc [linux_glibc]
+[252/2175] //external/abseil-cpp:absl_base_spinlock_wait clang++ absl/base/internal/spinlock_wait.cc [linux_glibc]
+[253/2175] //external/abseil-cpp:absl_debugging_demangle_rust clang++ absl/debugging/internal/demangle_rust.cc [linux_glibc]
+[254/2175] //external/abseil-cpp:absl_crc_crc_internal clang++ absl/crc/internal/crc_x86_arm_combined.cc [linux_glibc]
+[255/2175] //external/abseil-cpp:absl_debugging_demangle_internal clang++ absl/debugging/internal/demangle.cc [linux_glibc]
+[256/2175] //external/abseil-cpp:absl_hash_city clang++ absl/hash/internal/city.cc [linux_glibc]
+[257/2175] //external/abseil-cpp:absl_profiling_exponential_biased_hdrs raw genrule.sbox.textproto
+[258/2175] //external/abseil-cpp:absl_debugging_stacktrace clang++ absl/debugging/stacktrace.cc [linux_glibc]
+[259/2175] //external/abseil-cpp:absl_profiling_exponential_biased_hdrs generate exponential_biased.h
+[260/2175] //external/abseil-cpp:absl_profiling_sample_recorder_hdrs raw genrule.sbox.textproto
+[261/2175] //external/abseil-cpp:absl_log_internal_conditions clang++ absl/log/internal/conditions.cc [linux_glibc]
+[262/2175] //external/abseil-cpp:absl_profiling_sample_recorder_hdrs generate sample_recorder.h
+[263/2175] //external/abseil-cpp:absl_status_hdrs raw genrule.sbox.textproto
+[264/2175] //external/abseil-cpp:absl_status_statusor_hdrs raw genrule.sbox.textproto
+[265/2175] //external/abseil-cpp:absl_profiling_exponential_biased clang++ absl/profiling/internal/exponential_biased.cc [linux_glibc]
+[266/2175] //external/abseil-cpp:absl_crc_cpu_detect clang++ absl/crc/internal/cpu_detect.cc [linux_glibc]
+[267/2175] //external/abseil-cpp:absl_strings_append_and_overwrite_hdrs raw genrule.sbox.textproto
+[268/2175] //external/abseil-cpp:absl_strings_charset_hdrs raw genrule.sbox.textproto
+[269/2175] //external/abseil-cpp:absl_status_statusor_hdrs generate
+[270/2175] //external/abseil-cpp:absl_strings_append_and_overwrite_hdrs generate append_and_overwrite.h
+[271/2175] //external/abseil-cpp:absl_status_hdrs generate
+[272/2175] //external/abseil-cpp:absl_strings_charset_hdrs generate charset.h
+[273/2175] //external/abseil-cpp:absl_strings_cord_hdrs raw genrule.sbox.textproto
+[274/2175] //external/abseil-cpp:absl_strings_cordz_functions_hdrs raw genrule.sbox.textproto
+[275/2175] //external/abseil-cpp:absl_strings_cordz_handle_hdrs raw genrule.sbox.textproto
+[276/2175] //external/abseil-cpp:absl_strings_cord_internal_hdrs raw genrule.sbox.textproto
+[277/2175] //external/abseil-cpp:absl_strings_cordz_functions_hdrs generate cordz_functions.h
+[278/2175] //external/abseil-cpp:absl_strings_cordz_handle_hdrs generate cordz_handle.h
+[279/2175] //external/abseil-cpp:absl_strings_cord_hdrs generate
+[280/2175] //external/abseil-cpp:absl_strings_cordz_info_hdrs raw genrule.sbox.textproto
+[281/2175] //external/abseil-cpp:absl_strings_cord_internal_hdrs generate
+[282/2175] //external/abseil-cpp:absl_strings_cordz_statistics_hdrs raw genrule.sbox.textproto
+[283/2175] //external/abseil-cpp:absl_strings_cordz_update_scope_hdrs raw genrule.sbox.textproto
+[284/2175] //external/abseil-cpp:absl_strings_cordz_info_hdrs generate cordz_info.h
+[285/2175] //external/abseil-cpp:absl_strings_cordz_update_tracker static link absl_strings_cordz_update_tracker.a [linux_glibc]
+[286/2175] //external/abseil-cpp:absl_strings_cordz_functions clang++ absl/strings/internal/cordz_functions.cc [linux_glibc]
+[287/2175] //external/abseil-cpp:absl_strings_cordz_statistics_hdrs generate cordz_statistics.h
+[288/2175] //external/abseil-cpp:absl_strings_cordz_update_scope_hdrs generate cordz_update_scope.h
+[289/2175] //external/abseil-cpp:absl_strings_cordz_statistics static link absl_strings_cordz_statistics.a [linux_glibc]
+[290/2175] //external/abseil-cpp:absl_strings_has_ostream_operator static link absl_strings_has_ostream_operator.a [linux_glibc]
+[291/2175] //external/abseil-cpp:absl_strings_has_ostream_operator_hdrs raw genrule.sbox.textproto
+[292/2175] //external/abseil-cpp:absl_strings_hdrs raw genrule.sbox.textproto
+[293/2175] //external/abseil-cpp:absl_strings_internal_hdrs raw genrule.sbox.textproto
+[294/2175] //external/abseil-cpp:absl_strings_cordz_update_tracker_hdrs raw genrule.sbox.textproto
+[295/2175] //external/abseil-cpp:absl_strings_has_ostream_operator_hdrs generate has_ostream_operator.h
+[296/2175] //external/abseil-cpp:absl_strings_resize_and_overwrite_hdrs raw genrule.sbox.textproto
+[297/2175] //external/abseil-cpp:absl_strings_internal_hdrs generate
+[298/2175] //external/abseil-cpp:absl_strings_cordz_update_tracker_hdrs generate cordz_update_tracker.h
+[299/2175] //external/abseil-cpp:absl_strings_str_format_hdrs raw genrule.sbox.textproto
+[300/2175] //external/abseil-cpp:absl_strings_str_format_internal_hdrs raw genrule.sbox.textproto
+[301/2175] //external/abseil-cpp:absl_strings_hdrs generate
+[302/2175] //external/abseil-cpp:absl_strings_string_view static link absl_strings_string_view.a [linux_glibc]
+[303/2175] //external/abseil-cpp:absl_strings_resize_and_overwrite_hdrs generate resize_and_overwrite.h
+[304/2175] //external/abseil-cpp:absl_strings_charset static link absl_strings_charset.a [linux_glibc]
+[305/2175] //external/abseil-cpp:absl_strings_str_format_hdrs generate str_format.h
+[306/2175] //external/abseil-cpp:absl_strings_str_format_internal_hdrs generate
+[307/2175] //external/abseil-cpp:absl_strings_internal clang++ absl/strings/internal/escaping.cc [linux_glibc]
+[308/2175] //external/abseil-cpp:absl_synchronization_graphcycles_internal_hdrs raw genrule.sbox.textproto
+[309/2175] //external/abseil-cpp:absl_strings_internal clang++ absl/strings/internal/utf8.cc [linux_glibc]
+[310/2175] //external/abseil-cpp:absl_synchronization_hdrs raw genrule.sbox.textproto
+[311/2175] //external/abseil-cpp:absl_strings_internal clang++ absl/strings/internal/ostringstream.cc [linux_glibc]
+[312/2175] //external/abseil-cpp:absl_strings_string_view_hdrs raw genrule.sbox.textproto
+[313/2175] //external/abseil-cpp:absl_synchronization_graphcycles_internal_hdrs generate graphcycles.h
+[314/2175] //external/abseil-cpp:absl_synchronization_kernel_timeout_internal_hdrs raw genrule.sbox.textproto
+[315/2175] //external/abseil-cpp:absl_synchronization_hdrs generate
+[316/2175] //external/abseil-cpp:absl_strings_string_view_hdrs generate string_view.h
+[317/2175] //external/abseil-cpp:absl_synchronization_kernel_timeout_internal_hdrs generate kernel_timeout.h
+[318/2175] //external/abseil-cpp:absl_time_hdrs raw genrule.sbox.textproto
+[319/2175] //external/abseil-cpp:absl_time_internal_cctz_time_zone_hdrs raw genrule.sbox.textproto
+[320/2175] //external/abseil-cpp:absl_time_internal_cctz_civil_time_hdrs raw genrule.sbox.textproto
+[321/2175] //external/abseil-cpp:absl_synchronization_graphcycles_internal clang++ absl/synchronization/internal/graphcycles.cc [linux_glibc]
+[322/2175] //external/abseil-cpp:absl_time_internal_cctz_time_zone_hdrs generate
+[323/2175] //external/abseil-cpp:absl_types_compare static link absl_types_compare.a [linux_glibc]
+[324/2175] //external/abseil-cpp:absl_time_internal_cctz_civil_time_hdrs generate
+[325/2175] //external/abseil-cpp:absl_types_compare_hdrs raw genrule.sbox.textproto
+[326/2175] //external/abseil-cpp:absl_types_optional_hdrs raw genrule.sbox.textproto
+[327/2175] //external/abseil-cpp:absl_time_hdrs generate
+[328/2175] //external/abseil-cpp:absl_time_internal_cctz_civil_time clang++ absl/time/internal/cctz/src/civil_time_detail.cc [linux_glibc]
+[329/2175] //external/abseil-cpp:absl_time_internal_cctz_time_zone clang++ absl/time/internal/cctz/src/time_zone_if.cc [linux_glibc]
+[330/2175] //external/abseil-cpp:absl_time_internal_cctz_time_zone clang++ absl/time/internal/cctz/src/time_zone_format.cc [linux_glibc]
+[331/2175] //external/abseil-cpp:absl_time_internal_cctz_time_zone clang++ absl/time/internal/cctz/src/time_zone_libc.cc [linux_glibc]
+[332/2175] //external/abseil-cpp:absl_time_internal_cctz_time_zone clang++ absl/time/internal/cctz/src/time_zone_fixed.cc [linux_glibc]
+[333/2175] //external/abseil-cpp:absl_time_internal_cctz_time_zone clang++ absl/time/internal/cctz/src/time_zone_impl.cc [linux_glibc]
+[334/2175] //external/abseil-cpp:absl_time_internal_cctz_time_zone clang++ absl/time/internal/cctz/src/time_zone_posix.cc [linux_glibc]
+[335/2175] //external/abseil-cpp:absl_time_internal_cctz_time_zone clang++ absl/time/internal/cctz/src/zone_info_source.cc [linux_glibc]
+[336/2175] //external/abseil-cpp:absl_time_internal_cctz_time_zone clang++ absl/time/internal/cctz/src/time_zone_lookup.cc [linux_glibc]
+[337/2175] //external/abseil-cpp:absl_time_internal_cctz_time_zone clang++ absl/time/internal/cctz/src/time_zone_info.cc [linux_glibc]
+[338/2175] //external/abseil-cpp:absl_types_optional_ref static link absl_types_optional_ref.a [linux_glibc]
+[339/2175] //external/abseil-cpp:absl_types_optional_ref_hdrs raw genrule.sbox.textproto
+[340/2175] //external/abseil-cpp:absl_types_compare_hdrs generate compare.h
+[341/2175] //external/abseil-cpp:absl_types_optional_hdrs generate optional.h
+[342/2175] //external/abseil-cpp:absl_time_internal_cctz_time_zone clang++ absl/time/internal/cctz/src/time_zone_name_win.cc [linux_glibc]
+[343/2175] //external/abseil-cpp:absl_types_optional_ref_hdrs generate optional_ref.h
+[344/2175] //external/abseil-cpp:absl_types_source_location_hdrs raw genrule.sbox.textproto
+[345/2175] //external/abseil-cpp:absl_types_span_hdrs raw genrule.sbox.textproto
+[346/2175] //external/abseil-cpp:absl_numeric_int128 clang++ absl/numeric/int128.cc [linux_glibc]
+[347/2175] //external/abseil-cpp:absl_types_span static link absl_types_span.a [linux_glibc]
+[348/2175] //external/abseil-cpp:absl_utility static link absl_utility.a [linux_glibc]
+[349/2175] //external/abseil-cpp:absl_types_variant_hdrs raw genrule.sbox.textproto
+[350/2175] //external/abseil-cpp:absl_cleanup_cleanup_internal static link absl_cleanup_cleanup_internal.a [linux_glibc]
+[351/2175] //external/abseil-cpp:absl_types_source_location_hdrs generate source_location.h
+[352/2175] //external/abseil-cpp:absl_types_span_hdrs generate
+[353/2175] //external/abseil-cpp:absl_container_compressed_tuple static link absl_container_compressed_tuple.a [linux_glibc]
+[354/2175] //external/abseil-cpp:absl_cleanup static link absl_cleanup.a [linux_glibc]
+[355/2175] //external/abseil-cpp:absl_functional_any_invocable static link absl_functional_any_invocable.a [linux_glibc]
+[356/2175] //external/abseil-cpp:absl_functional_function_ref static link absl_functional_function_ref.a [linux_glibc]
+[357/2175] //external/abseil-cpp:absl_log_internal_fnmatch clang++ absl/log/internal/fnmatch.cc [linux_glibc]
+[358/2175] //external/abseil-cpp:absl_debugging_examine_stack clang++ absl/debugging/internal/examine_stack.cc [linux_glibc]
+[359/2175] //external/abseil-cpp:absl_debugging_symbolize clang++ absl/debugging/symbolize.cc [linux_glibc]
+[360/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/ascii.cc [linux_glibc]
+[361/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/internal/charconv_bigint.cc [linux_glibc]
+[362/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/escaping.cc [linux_glibc]
+[363/2175] //external/abseil-cpp:absl_log_internal_proto clang++ absl/log/internal/proto.cc [linux_glibc]
+[364/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/charconv.cc [linux_glibc]
+[365/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/internal/charconv_parse.cc [linux_glibc]
+[366/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/internal/damerau_levenshtein_distance.cc [linux_glibc]
+[367/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/internal/memutil.cc [linux_glibc]
+[368/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/match.cc [linux_glibc]
+[369/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/internal/stringify_sink.cc [linux_glibc]
+[370/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/str_cat.cc [linux_glibc]
+[371/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/str_replace.cc [linux_glibc]
+[372/2175] //external/abseil-cpp:absl_types_optional static link absl_types_optional.a [linux_glibc]
+[373/2175] //external/abseil-cpp:absl_container_common static link absl_container_common.a [linux_glibc]
+[374/2175] //external/abseil-cpp:absl_types_source_location clang++ absl/types/source_location.cc [linux_glibc]
+[375/2175] //external/abseil-cpp:absl_types_variant static link absl_types_variant.a [linux_glibc]
+[376/2175] //external/abseil-cpp:absl_types_variant_hdrs generate variant.h
+[377/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/numbers.cc [linux_glibc]
+[378/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/substitute.cc [linux_glibc]
+[379/2175] //external/abseil-cpp:absl_strings clang++ absl/strings/str_split.cc [linux_glibc]
+[380/2175] //external/abseil-cpp:absl_utility_hdrs raw genrule.sbox.textproto
+[381/2175] //build/make/tools/aconfig/aconfig:aconfig raw aconfig.soong_deps [linux_glibc]
+[382/2175] //external/abseil-cpp:absl_strings static link absl_strings.a [linux_glibc]
+[383/2175] create out/soong/.intermediates/hardware/interfaces/common/aidl/android.hardware.common-V2-ndk-source/gen/timestamp
+[384/2175] //external/abseil-cpp:absl_utility_hdrs generate utility.h
+[385/2175] //hardware/interfaces/common/aidl:android.hardware.common-V2-ndk-source raw android.hardware.common.h
+[386/2175] //external/abseil-cpp:absl_container_hashtablez_sampler clang++ absl/container/internal/hashtablez_sampler.cc [linux_glibc]
+[387/2175] //external/abseil-cpp:absl_container_hashtablez_sampler clang++ absl/container/internal/hashtablez_sampler_force_weak_definition.cc [linux_glibc]
+[388/2175] //external/abseil-cpp:absl_crc_crc32c clang++ absl/crc/crc32c.cc [linux_glibc]
+[389/2175] //external/abseil-cpp:absl_crc_crc32c clang++ absl/crc/internal/crc_memcpy_fallback.cc [linux_glibc]
+[390/2175] //external/abseil-cpp:absl_crc_crc32c clang++ absl/crc/internal/crc_memcpy_x86_arm_combined.cc [linux_glibc]
+[391/2175] //external/abseil-cpp:absl_container_raw_hash_set clang++ absl/container/internal/raw_hash_set.cc [linux_glibc]
+[392/2175] AIDL ndk hardware/interfaces/common/aidl/aidl_api/android.hardware.common/2/android/hardware/common/Ashmem.aidl
+[393/2175] //external/abseil-cpp:absl_hash clang++ absl/hash/internal/hash.cc [linux_glibc]
+[394/2175] //external/abseil-cpp:absl_crc_crc_cord_state clang++ absl/crc/internal/crc_cord_state.cc [linux_glibc]
+[395/2175] //external/abseil-cpp:absl_log_die_if_null clang++ absl/log/die_if_null.cc [linux_glibc]
+[396/2175] //external/abseil-cpp:absl_log_globals clang++ absl/log/globals.cc [linux_glibc]
+[397/2175] //external/abseil-cpp:absl_log_initialize clang++ absl/log/initialize.cc [linux_glibc]
+[398/2175] //external/abseil-cpp:absl_log_internal_format clang++ absl/log/internal/log_format.cc [linux_glibc]
+[399/2175] //external/abseil-cpp:absl_log_internal_check_op clang++ absl/log/internal/check_op.cc [linux_glibc]
+[400/2175] //external/abseil-cpp:absl_log_internal_globals clang++ absl/log/internal/globals.cc [linux_glibc]
+[401/2175] //external/abseil-cpp:absl_log_internal_log_sink_set clang++ absl/log/internal/log_sink_set.cc [linux_glibc]
+[402/2175] //external/abseil-cpp:absl_log_internal_structured_proto clang++ absl/log/internal/structured_proto.cc [linux_glibc]
+[403/2175] //external/abseil-cpp:absl_log_internal_log_message clang++ absl/log/internal/log_message.cc [linux_glibc]
+[404/2175] //external/abseil-cpp:absl_log_internal_vlog_config clang++ absl/log/internal/vlog_config.cc [linux_glibc]
+[405/2175] //external/abseil-cpp:absl_log_log_entry clang++ absl/log/log_entry.cc [linux_glibc]
+[406/2175] //external/abseil-cpp:absl_log_log_sink clang++ absl/log/log_sink.cc [linux_glibc]
+[407/2175] //external/abseil-cpp:absl_status clang++ absl/status/status.cc [linux_glibc]
+[408/2175] //system/tools/aidl:aidl-cpp clang++ main.cpp [linux_glibc]
+[409/2175] //external/abseil-cpp:absl_status clang++ absl/status/status_payload_printer.cc [linux_glibc]
+[410/2175] //external/abseil-cpp:absl_status_statusor clang++ absl/status/statusor.cc [linux_glibc]
+[411/2175] //external/abseil-cpp:absl_status clang++ absl/status/internal/status_internal.cc [linux_glibc]
+[412/2175] //external/abseil-cpp:absl_strings_cord clang++ absl/strings/cord_analysis.cc [linux_glibc]
+[413/2175] //external/abseil-cpp:absl_strings_cord clang++ absl/strings/cord.cc [linux_glibc]
+[414/2175] //external/abseil-cpp:absl_strings_cord_internal clang++ absl/strings/internal/cord_rep_btree.cc [linux_glibc]
+[415/2175] //external/abseil-cpp:absl_strings_cord_internal clang++ absl/strings/internal/cord_internal.cc [linux_glibc]
+[416/2175] //external/abseil-cpp:absl_strings_cord_internal clang++ absl/strings/internal/cord_rep_btree_navigator.cc [linux_glibc]
+[417/2175] //external/abseil-cpp:absl_crc_crc32c clang++ absl/crc/internal/crc_non_temporal_memcpy.cc [linux_glibc]
+[418/2175] //external/abseil-cpp:absl_strings_cord_internal clang++ absl/strings/internal/cord_rep_crc.cc [linux_glibc]
+[419/2175] //external/abseil-cpp:absl_strings_cord_internal clang++ absl/strings/internal/cord_rep_btree_reader.cc [linux_glibc]
+[420/2175] //external/abseil-cpp:absl_strings_cordz_handle clang++ absl/strings/internal/cordz_handle.cc [linux_glibc]
+[421/2175] //external/abseil-cpp:absl_strings_cord_internal clang++ absl/strings/internal/cord_rep_consume.cc [linux_glibc]
+[422/2175] //external/abseil-cpp:absl_strings_str_format_internal clang++ absl/strings/internal/str_format/bind.cc [linux_glibc]
+[423/2175] //external/abseil-cpp:absl_strings_str_format_internal clang++ absl/strings/internal/str_format/arg.cc [linux_glibc]
+[424/2175] //external/abseil-cpp:absl_strings_str_format_internal clang++ absl/strings/internal/str_format/extension.cc [linux_glibc]
+[425/2175] //external/abseil-cpp:absl_strings_cordz_info clang++ absl/strings/internal/cordz_info.cc [linux_glibc]
+[426/2175] //external/abseil-cpp:absl_strings_str_format_internal clang++ absl/strings/internal/str_format/float_conversion.cc [linux_glibc]
+[427/2175] //external/abseil-cpp:absl_strings_str_format_internal clang++ absl/strings/internal/str_format/output.cc [linux_glibc]
+[428/2175] //external/abseil-cpp:absl_synchronization clang++ absl/synchronization/blocking_counter.cc [linux_glibc]
+[429/2175] //external/abseil-cpp:absl_strings_str_format_internal clang++ absl/strings/internal/str_format/parser.cc [linux_glibc]
+[430/2175] //external/abseil-cpp:absl_strings_str_format static link absl_strings_str_format.a [linux_glibc]
+[431/2175] //external/abseil-cpp:absl_synchronization clang++ absl/synchronization/barrier.cc [linux_glibc]
+[432/2175] //external/abseil-cpp:absl_synchronization clang++ absl/synchronization/internal/pthread_waiter.cc [linux_glibc]
+[433/2175] //external/abseil-cpp:absl_synchronization clang++ absl/synchronization/internal/per_thread_sem.cc [linux_glibc]
+[434/2175] //external/abseil-cpp:absl_synchronization clang++ absl/synchronization/internal/futex_waiter.cc [linux_glibc]
+[435/2175] //external/abseil-cpp:absl_synchronization clang++ absl/synchronization/internal/stdcpp_waiter.cc [linux_glibc]
+[436/2175] //external/abseil-cpp:absl_synchronization clang++ absl/synchronization/internal/create_thread_identity.cc [linux_glibc]
+[437/2175] //external/abseil-cpp:absl_synchronization clang++ absl/synchronization/internal/waiter_base.cc [linux_glibc]
+[438/2175] //external/abseil-cpp:absl_synchronization clang++ absl/synchronization/internal/win32_waiter.cc [linux_glibc]
+[439/2175] //external/abseil-cpp:absl_synchronization clang++ absl/synchronization/internal/sem_waiter.cc [linux_glibc]
+[440/2175] //external/abseil-cpp:absl_synchronization_kernel_timeout_internal clang++ absl/synchronization/internal/kernel_timeout.cc [linux_glibc]
+[441/2175] //external/abseil-cpp:absl_time clang++ absl/time/civil_time.cc [linux_glibc]
+[442/2175] //external/abseil-cpp:absl_synchronization clang++ absl/synchronization/mutex.cc [linux_glibc]
+[443/2175] //external/abseil-cpp:absl_synchronization clang++ absl/synchronization/notification.cc [linux_glibc]
+[444/2175] //external/abseil-cpp:absl_time clang++ absl/time/duration.cc [linux_glibc]
+[445/2175] //external/abseil-cpp:absl_time clang++ absl/time/time.cc [linux_glibc]
+[446/2175] //external/abseil-cpp:absl_time clang++ absl/time/clock.cc [linux_glibc]
+[447/2175] //external/abseil-cpp:absl_time clang++ absl/time/format.cc [linux_glibc]
+[448/2175] //external/abseil-cpp:absl_container_btree static link absl_container_btree.a [linux_glibc]
+[449/2175] //external/abseil-cpp:absl_container_flat_hash_map static link absl_container_flat_hash_map.a [linux_glibc]
+[450/2175] //external/abseil-cpp:absl_container_flat_hash_set static link absl_container_flat_hash_set.a [linux_glibc]
+[451/2175] AIDL ndk hardware/interfaces/common/aidl/aidl_api/android.hardware.common/2/android/hardware/common/MappableFile.aidl
+[452/2175] AIDL ndk hardware/interfaces/common/aidl/aidl_api/android.hardware.common/2/android/hardware/common/NativeHandle.aidl
+[453/2175] //external/abseil-cpp:absl_log_absl_check static link absl_log_absl_check.a [linux_glibc]
+[454/2175] //external/abseil-cpp:absl_log_initialize static link absl_log_initialize.a [linux_glibc]
+[455/2175] //external/abseil-cpp:absl_log_die_if_null static link absl_log_die_if_null.a [linux_glibc]
+[456/2175] //external/abseil-cpp:absl_log_absl_log static link absl_log_absl_log.a [linux_glibc]
+[457/2175] //external/abseil-cpp:absl_strings_cord static link absl_strings_cord.a [linux_glibc]
+[458/2175] //external/abseil-cpp:absl_synchronization static link absl_synchronization.a [linux_glibc]
+[459/2175] //external/abseil-cpp:absl_time static link absl_time.a [linux_glibc]
+[460/2175] //hardware/interfaces/common/aidl:android.hardware.common-V2-ndk clang++ android/hardware/common/MappableFile.cpp
+[461/2175] //hardware/interfaces/common/aidl:android.hardware.common-V2-ndk clang++ android/hardware/common/Ashmem.cpp
+[462/2175] create out/soong/.intermediates/hardware/interfaces/common/fmq/aidl/android.hardware.common.fmq-V1-ndk-source/gen/timestamp
+[463/2175] //hardware/interfaces/common/fmq/aidl:android.hardware.common.fmq-V1-ndk-source raw android.hardware.common.fmq.h
+[464/2175] //hardware/interfaces/common/aidl:android.hardware.common-V2-ndk clang++ android/hardware/common/NativeHandle.cpp
+[465/2175] AIDL ndk hardware/interfaces/common/fmq/aidl/aidl_api/android.hardware.common.fmq/1/android/hardware/common/fmq/GrantorDescriptor.aidl
+[466/2175] AIDL ndk hardware/interfaces/common/fmq/aidl/aidl_api/android.hardware.common.fmq/1/android/hardware/common/fmq/MQDescriptor.aidl
+[467/2175] AIDL ndk hardware/interfaces/common/fmq/aidl/aidl_api/android.hardware.common.fmq/1/android/hardware/common/fmq/UnsynchronizedWrite.aidl
+[468/2175] AIDL ndk hardware/interfaces/common/fmq/aidl/aidl_api/android.hardware.common.fmq/1/android/hardware/common/fmq/SynchronizedReadWrite.aidl
+[469/2175] //hardware/interfaces/graphics/allocator/aidl:android.hardware.graphics.allocator-V2-ndk-source raw android.hardware.graphics.allocator.h
+[470/2175] //hardware/interfaces/common/fmq/aidl:android.hardware.common.fmq-V1-ndk clang++ android/hardware/common/fmq/GrantorDescriptor.cpp
+[471/2175] //hardware/interfaces/common/fmq/aidl:android.hardware.common.fmq-V1-ndk clang++ android/hardware/common/fmq/MQDescriptor.cpp
+[472/2175] //hardware/interfaces/common/fmq/aidl:android.hardware.common.fmq-V1-ndk clang++ android/hardware/common/fmq/SynchronizedReadWrite.cpp
+[473/2175] create out/soong/.intermediates/hardware/interfaces/graphics/allocator/aidl/android.hardware.graphics.allocator-V2-ndk-source/gen/timestamp
+[474/2175] //hardware/interfaces/common/fmq/aidl:android.hardware.common.fmq-V1-ndk clang++ android/hardware/common/fmq/UnsynchronizedWrite.cpp
+[475/2175] //hardware/interfaces/common/aidl:android.hardware.common-V2-ndk link android.hardware.common-V2-ndk.so
+[476/2175] HIDL c++-sources: hardware/interfaces/graphics/allocator/2.0/IAllocator.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/allocator/2.0/android.hardware.graphics.allocator@2.0_genc++/gen/android/hardware/graphics/allocator/2.0/AllocatorAll.cpp'
+[477/2175] HIDL c++-headers: hardware/interfaces/graphics/allocator/2.0/IAllocator.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/allocator/2.0/android.hardware.graphics.allocator@2.0_genc++_headers/gen/android/hardware/graphics/allocator/2.0/IAllocator.h'
+[478/2175] HIDL c++-sources: hardware/interfaces/graphics/allocator/3.0/IAllocator.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/allocator/3.0/android.hardware.graphics.allocator@3.0_genc++/gen/android/hardware/graphics/allocator/3.0/AllocatorAll.cpp'
+[479/2175] HIDL c++-headers: hardware/interfaces/graphics/allocator/3.0/IAllocator.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/allocator/3.0/android.hardware.graphics.allocator@3.0_genc++_headers/gen/android/hardware/graphics/allocator/3.0/IAllocator.h'
+[480/2175] //hardware/interfaces/common/aidl:android.hardware.common-V2-ndk strip android.hardware.common-V2-ndk.so
+[481/2175] HIDL c++-sources: hardware/interfaces/graphics/allocator/4.0/IAllocator.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/allocator/4.0/android.hardware.graphics.allocator@4.0_genc++/gen/android/hardware/graphics/allocator/4.0/AllocatorAll.cpp'
+[482/2175] HIDL c++-headers: hardware/interfaces/graphics/allocator/4.0/IAllocator.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/allocator/4.0/android.hardware.graphics.allocator@4.0_genc++_headers/gen/android/hardware/graphics/allocator/4.0/IAllocator.h'
+[483/2175] //system/tools/aidl:aidl-cpp link aidl-cpp [linux_glibc]
+[484/2175] //hardware/interfaces/common/aidl:android.hardware.common-V2-ndk copy android.hardware.common-V2-ndk.so
+[485/2175] export JAVA_HOME=prebuilts/jdk/jdk25/linux-x86; prebuilts/build-tools/path/linux-x86/sed  s/%s/android.hardware.graphics.allocator/g  system/tools/aidl/build/message_check_equality_frozen.txt  >  out/soong/.intermediates/hardware/interfaces/graphics/allocator/aidl/android.hardware.graphics.allocator_interface/message_check_equality.txt # hash of input list: 59fcdaae73664ad06c5a36cda0085df8a4c845c26f9725096ceee755ca874b26
+[486/2175] Verify hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/1 files have not been modified
+[487/2175] Verify hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/2 files have not been modified
+[488/2175] Install: out/host/linux-x86/bin/aidl-cpp
+[489/2175] AIDL CHECK API: hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/2 against hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/1
+[490/2175] Verify hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/3 files have not been modified
+[491/2175] AIDL CHECK API: hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/3 against hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/2
+[492/2175] AIDL CHECK API: hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/current against hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/3
+[493/2175] AIDL CHECK API: out/soong/.intermediates/hardware/interfaces/graphics/allocator/aidl/android.hardware.graphics.allocator_interface/dump against hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/current
+[494/2175] //hardware/interfaces/common/aidl:android.hardware.common-V2-ndk generate toc android.hardware.common-V2-ndk.so
+[495/2175] AIDL ndk hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/2/android/hardware/graphics/allocator/AllocationError.aidl
+[496/2175] HIDL c++-sources: hardware/interfaces/graphics/bufferqueue/1.0/IGraphicBufferProducer.hal hardware/interfaces/graphics/bufferqueue/1.0/IProducerListener.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/bufferqueue/1.0/android.hardware.graphics.bufferqueue@1.0_genc++/gen/android/hardware/graphics/bufferqueue/1.0/GraphicBufferProducerAll.cpp'
+[497/2175] HIDL c++-headers: hardware/interfaces/graphics/bufferqueue/1.0/IGraphicBufferProducer.hal hardware/interfaces/graphics/bufferqueue/1.0/IProducerListener.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/bufferqueue/1.0/android.hardware.graphics.bufferqueue@1.0_genc++_headers/gen/android/hardware/graphics/bufferqueue/1.0/IGraphicBufferProducer.h'
+[498/2175] AIDL ndk hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/2/android/hardware/graphics/allocator/AllocationResult.aidl
+[499/2175] AIDL ndk hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/2/android/hardware/graphics/allocator/IAllocator.aidl
+[500/2175] AIDL ndk hardware/interfaces/graphics/allocator/aidl/aidl_api/android.hardware.graphics.allocator/2/android/hardware/graphics/allocator/BufferDescriptorInfo.aidl
+[501/2175] //hardware/interfaces/common/fmq/aidl:android.hardware.common.fmq-V1-ndk link android.hardware.common.fmq-V1-ndk.so
+[502/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk-source raw android.hardware.graphics.common.h
+[503/2175] create out/soong/.intermediates/hardware/interfaces/graphics/common/aidl/android.hardware.graphics.common-V7-ndk-source/gen/timestamp
+[504/2175] //hardware/interfaces/common/fmq/aidl:android.hardware.common.fmq-V1-ndk strip android.hardware.common.fmq-V1-ndk.so
+[505/2175] HIDL c++-headers: hardware/interfaces/graphics/bufferqueue/2.0/types.hal hardware/interfaces/graphics/bufferqueue/2.0/IGraphicBufferProducer.hal hardware/interfaces/graphics/bufferqueue/2.0/IProducerListener.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/bufferqueue/2.0/android.hardware.graphics.bufferqueue@2.0_genc++_headers/gen/android/hardware/graphics/bufferqueue/2.0/IGraphicBufferProducer.h'
+[506/2175] HIDL c++-sources: hardware/interfaces/graphics/bufferqueue/2.0/types.hal hardware/interfaces/graphics/bufferqueue/2.0/IGraphicBufferProducer.hal hardware/interfaces/graphics/bufferqueue/2.0/IProducerListener.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/bufferqueue/2.0/android.hardware.graphics.bufferqueue@2.0_genc++/gen/android/hardware/graphics/bufferqueue/2.0/GraphicBufferProducerAll.cpp'
+[507/2175] //hardware/interfaces/common/fmq/aidl:android.hardware.common.fmq-V1-ndk copy android.hardware.common.fmq-V1-ndk.so
+[508/2175] //hardware/interfaces/common/fmq/aidl:android.hardware.common.fmq-V1-ndk generate toc android.hardware.common.fmq-V1-ndk.so
+[509/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/AlphaInterpretation.aidl
+[510/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/BlendMode.aidl
+[511/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/BufferUsage.aidl
+[512/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/ChromaSiting.aidl
+[513/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/ColorTransform.aidl
+[514/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/Compression.aidl
+[515/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/Dataspace.aidl
+[516/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/Cta861_3.aidl
+[517/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/DisplayDecorationSupport.aidl
+[518/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/DisplayHotplugEvent.aidl
+[519/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/FRect.aidl
+[520/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/ExtendableType.aidl
+[521/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/HardwareBufferDescription.aidl
+[522/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/HardwareBuffer.aidl
+[523/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/Hdr.aidl
+[524/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/HdrConversionCapability.aidl
+[525/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/HdrConversionStrategy.aidl
+[526/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/Interlaced.aidl
+[527/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/PixelFormat.aidl
+[528/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/PlaneLayout.aidl
+[529/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/PlaneLayoutComponent.aidl
+[530/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/PlaneLayoutComponentType.aidl
+[531/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/Point.aidl
+[532/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/Rect.aidl
+[533/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/Smpte2086.aidl
+[534/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/StandardMetadataType.aidl
+[535/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/XyColor.aidl
+[536/2175] AIDL ndk hardware/interfaces/graphics/common/aidl/aidl_api/android.hardware.graphics.common/7/android/hardware/graphics/common/Transform.aidl
+[537/2175] HIDL c++-sources: hardware/interfaces/graphics/common/1.0/types.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/common/1.0/android.hardware.graphics.common@1.0_genc++/gen/android/hardware/graphics/common/1.0/types.cpp'
+[538/2175] HIDL c++-sources: hardware/interfaces/graphics/common/1.1/types.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/common/1.1/android.hardware.graphics.common@1.1_genc++/gen/android/hardware/graphics/common/1.1/types.cpp'
+[539/2175] HIDL c++-headers: hardware/interfaces/graphics/common/1.0/types.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/common/1.0/android.hardware.graphics.common@1.0_genc++_headers/gen/android/hardware/graphics/common/1.0/types.h'
+[540/2175] //hardware/interfaces/graphics/allocator/aidl:android.hardware.graphics.allocator-V2-ndk clang++ android/hardware/graphics/allocator/AllocationError.cpp
+[541/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/AlphaInterpretation.cpp
+[542/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/BlendMode.cpp
+[543/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/BufferUsage.cpp
+[544/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/ChromaSiting.cpp
+[545/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/ColorTransform.cpp
+[546/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/Compression.cpp
+[547/2175] //hardware/interfaces/graphics/allocator/aidl:android.hardware.graphics.allocator-V2-ndk clang++ android/hardware/graphics/allocator/AllocationResult.cpp
+[548/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/Dataspace.cpp
+[549/2175] //hardware/interfaces/graphics/allocator/aidl:android.hardware.graphics.allocator-V2-ndk clang++ android/hardware/graphics/allocator/BufferDescriptorInfo.cpp
+[550/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/DisplayHotplugEvent.cpp
+[551/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/Cta861_3.cpp
+[552/2175] //hardware/interfaces/graphics/allocator/aidl:android.hardware.graphics.allocator-V2-ndk clang++ android/hardware/graphics/allocator/IAllocator.cpp
+[553/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/ExtendableType.cpp
+[554/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/DisplayDecorationSupport.cpp
+[555/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/FRect.cpp
+[556/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/Hdr.cpp
+[557/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/HardwareBuffer.cpp
+[558/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/Interlaced.cpp
+[559/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/PixelFormat.cpp
+[560/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/HardwareBufferDescription.cpp
+[561/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/HdrConversionCapability.cpp
+[562/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/PlaneLayoutComponentType.cpp
+[563/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/HdrConversionStrategy.cpp
+[564/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/PlaneLayout.cpp
+[565/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/PlaneLayoutComponent.cpp
+[566/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/StandardMetadataType.cpp
+[567/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/Point.cpp
+[568/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/Transform.cpp
+[569/2175] HIDL c++-headers: hardware/interfaces/graphics/common/1.1/types.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/common/1.1/android.hardware.graphics.common@1.1_genc++_headers/gen/android/hardware/graphics/common/1.1/types.h'
+[570/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/Rect.cpp
+[571/2175] HIDL c++-sources: hardware/interfaces/graphics/common/1.2/types.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/common/1.2/android.hardware.graphics.common@1.2_genc++/gen/android/hardware/graphics/common/1.2/types.cpp'
+[572/2175] HIDL c++-headers: hardware/interfaces/graphics/common/1.2/types.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/common/1.2/android.hardware.graphics.common@1.2_genc++_headers/gen/android/hardware/graphics/common/1.2/types.h'
+[573/2175] HIDL c++-sources: hardware/interfaces/graphics/mapper/2.0/types.hal hardware/interfaces/graphics/mapper/2.0/IMapper.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/mapper/2.0/android.hardware.graphics.mapper@2.0_genc++/gen/android/hardware/graphics/mapper/2.0/MapperAll.cpp'
+[574/2175] HIDL c++-headers: hardware/interfaces/graphics/mapper/2.0/types.hal hardware/interfaces/graphics/mapper/2.0/IMapper.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/mapper/2.0/android.hardware.graphics.mapper@2.0_genc++_headers/gen/android/hardware/graphics/mapper/2.0/IMapper.h'
+[575/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/Smpte2086.cpp
+[576/2175] HIDL c++-sources: hardware/interfaces/graphics/mapper/2.1/IMapper.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/mapper/2.1/android.hardware.graphics.mapper@2.1_genc++/gen/android/hardware/graphics/mapper/2.1/MapperAll.cpp'
+[577/2175] HIDL c++-headers: hardware/interfaces/graphics/mapper/2.1/IMapper.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/mapper/2.1/android.hardware.graphics.mapper@2.1_genc++_headers/gen/android/hardware/graphics/mapper/2.1/IMapper.h'
+[578/2175] HIDL c++-sources: hardware/interfaces/graphics/mapper/3.0/types.hal hardware/interfaces/graphics/mapper/3.0/IMapper.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/mapper/3.0/android.hardware.graphics.mapper@3.0_genc++/gen/android/hardware/graphics/mapper/3.0/MapperAll.cpp'
+[579/2175] HIDL c++-headers: hardware/interfaces/graphics/mapper/3.0/types.hal hardware/interfaces/graphics/mapper/3.0/IMapper.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/mapper/3.0/android.hardware.graphics.mapper@3.0_genc++_headers/gen/android/hardware/graphics/mapper/3.0/IMapper.h'
+[580/2175] //hardware/interfaces/media/bufferpool/aidl:android.hardware.media.bufferpool2-V2-ndk-source raw android.hardware.media.bufferpool2.h
+[581/2175] create out/soong/.intermediates/hardware/interfaces/media/bufferpool/aidl/android.hardware.media.bufferpool2-V2-ndk-source/gen/timestamp
+[582/2175] HIDL c++-sources: hardware/interfaces/graphics/mapper/4.0/types.hal hardware/interfaces/graphics/mapper/4.0/IMapper.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/mapper/4.0/android.hardware.graphics.mapper@4.0_genc++/gen/android/hardware/graphics/mapper/4.0/MapperAll.cpp'
+[583/2175] HIDL c++-headers: hardware/interfaces/graphics/mapper/4.0/types.hal hardware/interfaces/graphics/mapper/4.0/IMapper.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/graphics/mapper/4.0/android.hardware.graphics.mapper@4.0_genc++_headers/gen/android/hardware/graphics/mapper/4.0/IMapper.h'
+[584/2175] AIDL ndk hardware/interfaces/media/bufferpool/aidl/aidl_api/android.hardware.media.bufferpool2/2/android/hardware/media/bufferpool2/BufferInvalidationMessage.aidl
+[585/2175] AIDL ndk hardware/interfaces/media/bufferpool/aidl/aidl_api/android.hardware.media.bufferpool2/2/android/hardware/media/bufferpool2/Buffer.aidl
+[586/2175] AIDL ndk hardware/interfaces/media/bufferpool/aidl/aidl_api/android.hardware.media.bufferpool2/2/android/hardware/media/bufferpool2/BufferStatus.aidl
+[587/2175] AIDL ndk hardware/interfaces/media/bufferpool/aidl/aidl_api/android.hardware.media.bufferpool2/2/android/hardware/media/bufferpool2/BufferStatusMessage.aidl
+[588/2175] AIDL ndk hardware/interfaces/media/bufferpool/aidl/aidl_api/android.hardware.media.bufferpool2/2/android/hardware/media/bufferpool2/IAccessor.aidl
+[589/2175] AIDL ndk hardware/interfaces/media/bufferpool/aidl/aidl_api/android.hardware.media.bufferpool2/2/android/hardware/media/bufferpool2/IClientManager.aidl
+[590/2175] AIDL ndk hardware/interfaces/media/bufferpool/aidl/aidl_api/android.hardware.media.bufferpool2/2/android/hardware/media/bufferpool2/IConnection.aidl
+[591/2175] AIDL ndk hardware/interfaces/media/bufferpool/aidl/aidl_api/android.hardware.media.bufferpool2/2/android/hardware/media/bufferpool2/IObserver.aidl
+[592/2175] AIDL ndk hardware/interfaces/media/bufferpool/aidl/aidl_api/android.hardware.media.bufferpool2/2/android/hardware/media/bufferpool2/ResultStatus.aidl
+[593/2175] HIDL c++-sources: hardware/interfaces/media/bufferpool/1.0/types.hal hardware/interfaces/media/bufferpool/1.0/IAccessor.hal hardware/interfaces/media/bufferpool/1.0/IClientManager.hal hardware/interfaces/media/bufferpool/1.0/IConnection.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/bufferpool/1.0/android.hardware.media.bufferpool@1.0_genc++/gen/android/hardware/media/bufferpool/1.0/AccessorAll.cpp'
+[594/2175] HIDL c++-headers: hardware/interfaces/media/bufferpool/1.0/types.hal hardware/interfaces/media/bufferpool/1.0/IAccessor.hal hardware/interfaces/media/bufferpool/1.0/IClientManager.hal hardware/interfaces/media/bufferpool/1.0/IConnection.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/bufferpool/1.0/android.hardware.media.bufferpool@1.0_genc++_headers/gen/android/hardware/media/bufferpool/1.0/IAccessor.h'
+[595/2175] //hardware/interfaces/media/bufferpool/aidl:android.hardware.media.bufferpool2-V2-ndk clang++ android/hardware/media/bufferpool2/BufferStatus.cpp
+[596/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk clang++ android/hardware/graphics/common/XyColor.cpp
+[597/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk link android.hardware.graphics.common-V7-ndk.so
+[598/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk strip android.hardware.graphics.common-V7-ndk.so
+[599/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk generate toc android.hardware.graphics.common-V7-ndk.so
+[600/2175] //hardware/interfaces/graphics/common/aidl:android.hardware.graphics.common-V7-ndk copy android.hardware.graphics.common-V7-ndk.so
+[601/2175] //hardware/interfaces/graphics/allocator/aidl:android.hardware.graphics.allocator-V2-ndk link android.hardware.graphics.allocator-V2-ndk.so
+[602/2175] //hardware/interfaces/graphics/allocator/aidl:android.hardware.graphics.allocator-V2-ndk strip android.hardware.graphics.allocator-V2-ndk.so
+[603/2175] //hardware/interfaces/graphics/allocator/aidl:android.hardware.graphics.allocator-V2-ndk generate toc android.hardware.graphics.allocator-V2-ndk.so
+[604/2175] //hardware/interfaces/graphics/allocator/aidl:android.hardware.graphics.allocator-V2-ndk copy android.hardware.graphics.allocator-V2-ndk.so
+[605/2175] //hardware/interfaces/media/bufferpool/aidl:android.hardware.media.bufferpool2-V2-ndk clang++ android/hardware/media/bufferpool2/BufferInvalidationMessage.cpp
+[606/2175] //hardware/interfaces/media/bufferpool/aidl:android.hardware.media.bufferpool2-V2-ndk clang++ android/hardware/media/bufferpool2/Buffer.cpp
+[607/2175] //hardware/interfaces/media/bufferpool/aidl:android.hardware.media.bufferpool2-V2-ndk clang++ android/hardware/media/bufferpool2/BufferStatusMessage.cpp
+[608/2175] //hardware/interfaces/media/bufferpool/aidl:android.hardware.media.bufferpool2-V2-ndk clang++ android/hardware/media/bufferpool2/IAccessor.cpp
+[609/2175] //hardware/interfaces/media/bufferpool/aidl:android.hardware.media.bufferpool2-V2-ndk clang++ android/hardware/media/bufferpool2/IObserver.cpp
+[610/2175] //hardware/interfaces/media/bufferpool/aidl:android.hardware.media.bufferpool2-V2-ndk clang++ android/hardware/media/bufferpool2/IClientManager.cpp
+[611/2175] HIDL c++-sources: hardware/interfaces/media/bufferpool/2.0/types.hal hardware/interfaces/media/bufferpool/2.0/IAccessor.hal hardware/interfaces/media/bufferpool/2.0/IClientManager.hal hardware/interfaces/media/bufferpool/2.0/IConnection.hal hardware/interfaces/media/bufferpool/2.0/IObserver.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/bufferpool/2.0/android.hardware.media.bufferpool@2.0_genc++/gen/android/hardware/media/bufferpool/2.0/AccessorAll.cpp'
+[612/2175] HIDL c++-headers: hardware/interfaces/media/bufferpool/2.0/types.hal hardware/interfaces/media/bufferpool/2.0/IAccessor.hal hardware/interfaces/media/bufferpool/2.0/IClientManager.hal hardware/interfaces/media/bufferpool/2.0/IConnection.hal hardware/interfaces/media/bufferpool/2.0/IObserver.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/bufferpool/2.0/android.hardware.media.bufferpool@2.0_genc++_headers/gen/android/hardware/media/bufferpool/2.0/IAccessor.h'
+[613/2175] //hardware/interfaces/media/bufferpool/aidl:android.hardware.media.bufferpool2-V2-ndk clang++ android/hardware/media/bufferpool2/IConnection.cpp
+[614/2175] HIDL c++-sources: hardware/interfaces/media/c2/1.0/types.hal hardware/interfaces/media/c2/1.0/IComponent.hal hardware/interfaces/media/c2/1.0/IComponentInterface.hal hardware/interfaces/media/c2/1.0/IComponentListener.hal hardware/interfaces/media/c2/1.0/IComponentStore.hal hardware/interfaces/media/c2/1.0/IConfigurable.hal hardware/interfaces/media/c2/1.0/IInputSink.hal hardware/interfaces/media/c2/1.0/IInputSurface.hal hardware/interfaces/media/c2/1.0/IInputSurfaceConnection.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/c2/1.0/android.hardware.media.c2@1.0_genc++/gen/android/hardware/media/c2/1.0/ComponentAll.cpp'
+[615/2175] HIDL c++-headers: hardware/interfaces/media/c2/1.0/types.hal hardware/interfaces/media/c2/1.0/IComponent.hal hardware/interfaces/media/c2/1.0/IComponentInterface.hal hardware/interfaces/media/c2/1.0/IComponentListener.hal hardware/interfaces/media/c2/1.0/IComponentStore.hal hardware/interfaces/media/c2/1.0/IConfigurable.hal hardware/interfaces/media/c2/1.0/IInputSink.hal hardware/interfaces/media/c2/1.0/IInputSurface.hal hardware/interfaces/media/c2/1.0/IInputSurfaceConnection.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/c2/1.0/android.hardware.media.c2@1.0_genc++_headers/gen/android/hardware/media/c2/1.0/IComponent.h'
+[616/2175] HIDL c++-sources: hardware/interfaces/media/c2/1.1/IComponent.hal hardware/interfaces/media/c2/1.1/IComponentStore.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/c2/1.1/android.hardware.media.c2@1.1_genc++/gen/android/hardware/media/c2/1.1/ComponentAll.cpp'
+[617/2175] HIDL c++-headers: hardware/interfaces/media/c2/1.1/IComponent.hal hardware/interfaces/media/c2/1.1/IComponentStore.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/c2/1.1/android.hardware.media.c2@1.1_genc++_headers/gen/android/hardware/media/c2/1.1/IComponent.h'
+[618/2175] HIDL c++-sources: hardware/interfaces/media/c2/1.2/types.hal hardware/interfaces/media/c2/1.2/IComponent.hal hardware/interfaces/media/c2/1.2/IComponentStore.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/c2/1.2/android.hardware.media.c2@1.2_genc++/gen/android/hardware/media/c2/1.2/ComponentAll.cpp'
+[619/2175] HIDL c++-headers: hardware/interfaces/media/c2/1.2/types.hal hardware/interfaces/media/c2/1.2/IComponent.hal hardware/interfaces/media/c2/1.2/IComponentStore.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/c2/1.2/android.hardware.media.c2@1.2_genc++_headers/gen/android/hardware/media/c2/1.2/IComponent.h'
+[620/2175] HIDL c++-sources: hardware/interfaces/media/omx/1.0/types.hal hardware/interfaces/media/omx/1.0/IGraphicBufferSource.hal hardware/interfaces/media/omx/1.0/IOmx.hal hardware/interfaces/media/omx/1.0/IOmxBufferSource.hal hardware/interfaces/media/omx/1.0/IOmxNode.hal hardware/interfaces/media/omx/1.0/IOmxObserver.hal hardware/interfaces/media/omx/1.0/IOmxStore.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/omx/1.0/android.hardware.media.omx@1.0_genc++/gen/android/hardware/media/omx/1.0/GraphicBufferSourceAll.cpp'
+[621/2175] HIDL c++-headers: hardware/interfaces/media/omx/1.0/types.hal hardware/interfaces/media/omx/1.0/IGraphicBufferSource.hal hardware/interfaces/media/omx/1.0/IOmx.hal hardware/interfaces/media/omx/1.0/IOmxBufferSource.hal hardware/interfaces/media/omx/1.0/IOmxNode.hal hardware/interfaces/media/omx/1.0/IOmxObserver.hal hardware/interfaces/media/omx/1.0/IOmxStore.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/omx/1.0/android.hardware.media.omx@1.0_genc++_headers/gen/android/hardware/media/omx/1.0/IGraphicBufferSource.h'
+[622/2175] HIDL c++-sources: system/libhidl/transport/base/1.0/types.hal system/libhidl/transport/base/1.0/IBase.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/base/1.0/android.hidl.base@1.0_genc++/gen/android/hidl/base/1.0/BaseAll.cpp'
+[623/2175] HIDL c++-headers: system/libhidl/transport/base/1.0/types.hal system/libhidl/transport/base/1.0/IBase.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/base/1.0/android.hidl.base@1.0_genc++_headers/gen/android/hidl/base/1.0/IBase.h'
+[624/2175] HIDL c++-sources: system/libhidl/transport/manager/1.0/IServiceManager.hal system/libhidl/transport/manager/1.0/IServiceNotification.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/manager/1.0/android.hidl.manager@1.0_genc++/gen/android/hidl/manager/1.0/ServiceManagerAll.cpp'
+[625/2175] HIDL c++-headers: system/libhidl/transport/manager/1.0/IServiceManager.hal system/libhidl/transport/manager/1.0/IServiceNotification.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/manager/1.0/android.hidl.manager@1.0_genc++_headers/gen/android/hidl/manager/1.0/IServiceManager.h'
+[626/2175] HIDL c++-sources: hardware/interfaces/media/1.0/types.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/1.0/android.hardware.media@1.0_genc++/gen/android/hardware/media/1.0/types.cpp'
+[627/2175] HIDL c++-sources: system/libhidl/transport/manager/1.1/IServiceManager.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/manager/1.1/android.hidl.manager@1.1_genc++/gen/android/hidl/manager/1.1/ServiceManagerAll.cpp'
+[628/2175] HIDL c++-headers: hardware/interfaces/media/1.0/types.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/media/1.0/android.hardware.media@1.0_genc++_headers/gen/android/hardware/media/1.0/types.h'
+[629/2175] HIDL c++-sources: system/libhidl/transport/manager/1.2/IClientCallback.hal system/libhidl/transport/manager/1.2/IServiceManager.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/manager/1.2/android.hidl.manager@1.2_genc++/gen/android/hidl/manager/1.2/ClientCallbackAll.cpp'
+[630/2175] HIDL c++-headers: system/libhidl/transport/manager/1.2/IClientCallback.hal system/libhidl/transport/manager/1.2/IServiceManager.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/manager/1.2/android.hidl.manager@1.2_genc++_headers/gen/android/hidl/manager/1.2/IClientCallback.h'
+[631/2175] HIDL c++-headers: system/libhidl/transport/manager/1.1/IServiceManager.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/manager/1.1/android.hidl.manager@1.1_genc++_headers/gen/android/hidl/manager/1.1/IServiceManager.h'
+[632/2175] HIDL c++-sources: system/libhidl/transport/memory/token/1.0/IMemoryToken.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/memory/token/1.0/android.hidl.memory.token@1.0_genc++/gen/android/hidl/memory/token/1.0/MemoryTokenAll.cpp'
+[633/2175] //hardware/interfaces/media/bufferpool/aidl:android.hardware.media.bufferpool2-V2-ndk clang++ android/hardware/media/bufferpool2/ResultStatus.cpp
+[634/2175] HIDL c++-headers: system/libhidl/transport/memory/token/1.0/IMemoryToken.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/memory/token/1.0/android.hidl.memory.token@1.0_genc++_headers/gen/android/hidl/memory/token/1.0/IMemoryToken.h'
+[635/2175] //hardware/interfaces/graphics/allocator/4.0:android.hardware.graphics.allocator@4.0 clang++ android/hardware/graphics/allocator/4.0/AllocatorAll.cpp
+[636/2175] //hardware/interfaces/graphics/allocator/2.0:android.hardware.graphics.allocator@2.0 clang++ android/hardware/graphics/allocator/2.0/AllocatorAll.cpp
+[637/2175] //hardware/interfaces/graphics/allocator/3.0:android.hardware.graphics.allocator@3.0 clang++ android/hardware/graphics/allocator/3.0/AllocatorAll.cpp
+[638/2175] //hardware/interfaces/graphics/bufferqueue/1.0:android.hardware.graphics.bufferqueue@1.0 clang++ android/hardware/graphics/bufferqueue/1.0/GraphicBufferProducerAll.cpp
+[639/2175] //hardware/interfaces/graphics/bufferqueue/1.0:android.hardware.graphics.bufferqueue@1.0 clang++ android/hardware/graphics/bufferqueue/1.0/ProducerListenerAll.cpp
+[640/2175] //hardware/interfaces/graphics/bufferqueue/2.0:android.hardware.graphics.bufferqueue@2.0 clang++ android/hardware/graphics/bufferqueue/2.0/ProducerListenerAll.cpp
+[641/2175] //hardware/interfaces/graphics/bufferqueue/2.0:android.hardware.graphics.bufferqueue@2.0 clang++ android/hardware/graphics/bufferqueue/2.0/types.cpp
+[642/2175] //hardware/interfaces/graphics/bufferqueue/2.0:android.hardware.graphics.bufferqueue@2.0 clang++ android/hardware/graphics/bufferqueue/2.0/GraphicBufferProducerAll.cpp
+[643/2175] //hardware/interfaces/graphics/common/1.0:android.hardware.graphics.common@1.0 clang++ android/hardware/graphics/common/1.0/types.cpp
+[644/2175] //hardware/interfaces/graphics/common/1.1:android.hardware.graphics.common@1.1 clang++ android/hardware/graphics/common/1.1/types.cpp
+[645/2175] //hardware/interfaces/graphics/common/1.2:android.hardware.graphics.common@1.2 clang++ android/hardware/graphics/common/1.2/types.cpp
+[646/2175] //hardware/interfaces/graphics/mapper/2.0:android.hardware.graphics.mapper@2.0 clang++ android/hardware/graphics/mapper/2.0/types.cpp
+[647/2175] //hardware/interfaces/graphics/mapper/2.0:android.hardware.graphics.mapper@2.0 clang++ android/hardware/graphics/mapper/2.0/MapperAll.cpp
+[648/2175] //hardware/interfaces/graphics/mapper/2.1:android.hardware.graphics.mapper@2.1 clang++ android/hardware/graphics/mapper/2.1/MapperAll.cpp
+[649/2175] //hardware/interfaces/graphics/mapper/3.0:android.hardware.graphics.mapper@3.0 clang++ android/hardware/graphics/mapper/3.0/types.cpp
+[650/2175] //hardware/interfaces/graphics/mapper/3.0:android.hardware.graphics.mapper@3.0 clang++ android/hardware/graphics/mapper/3.0/MapperAll.cpp
+[651/2175] //hardware/interfaces/graphics/mapper/4.0:android.hardware.graphics.mapper@4.0 clang++ android/hardware/graphics/mapper/4.0/types.cpp
+[652/2175] //hardware/interfaces/media/bufferpool/1.0:android.hardware.media.bufferpool@1.0 clang++ android/hardware/media/bufferpool/1.0/AccessorAll.cpp
+[653/2175] //hardware/interfaces/graphics/mapper/4.0:android.hardware.graphics.mapper@4.0 clang++ android/hardware/graphics/mapper/4.0/MapperAll.cpp
+[654/2175] //hardware/interfaces/media/bufferpool/1.0:android.hardware.media.bufferpool@1.0 clang++ android/hardware/media/bufferpool/1.0/ClientManagerAll.cpp
+[655/2175] //hardware/interfaces/media/bufferpool/1.0:android.hardware.media.bufferpool@1.0 clang++ android/hardware/media/bufferpool/1.0/ConnectionAll.cpp
+[656/2175] //hardware/interfaces/media/bufferpool/1.0:android.hardware.media.bufferpool@1.0 clang++ android/hardware/media/bufferpool/1.0/types.cpp
+[657/2175] //hardware/interfaces/media/bufferpool/2.0:android.hardware.media.bufferpool@2.0 clang++ android/hardware/media/bufferpool/2.0/AccessorAll.cpp
+[658/2175] //hardware/interfaces/media/bufferpool/2.0:android.hardware.media.bufferpool@2.0 clang++ android/hardware/media/bufferpool/2.0/ClientManagerAll.cpp
+[659/2175] //hardware/interfaces/media/bufferpool/2.0:android.hardware.media.bufferpool@2.0 clang++ android/hardware/media/bufferpool/2.0/ConnectionAll.cpp
+[660/2175] //hardware/interfaces/media/bufferpool/2.0:android.hardware.media.bufferpool@2.0 clang++ android/hardware/media/bufferpool/2.0/ObserverAll.cpp
+[661/2175] //hardware/interfaces/media/bufferpool/2.0:android.hardware.media.bufferpool@2.0 clang++ android/hardware/media/bufferpool/2.0/types.cpp
+[662/2175] //hardware/interfaces/media/omx/1.0:android.hardware.media.omx@1.0 clang++ android/hardware/media/omx/1.0/GraphicBufferSourceAll.cpp
+[663/2175] //hardware/interfaces/media/omx/1.0:android.hardware.media.omx@1.0 clang++ android/hardware/media/omx/1.0/OmxBufferSourceAll.cpp
+[664/2175] //hardware/interfaces/media/omx/1.0:android.hardware.media.omx@1.0 clang++ android/hardware/media/omx/1.0/OmxAll.cpp
+[665/2175] //hardware/interfaces/media/omx/1.0:android.hardware.media.omx@1.0 clang++ android/hardware/media/omx/1.0/OmxNodeAll.cpp
+[666/2175] //hardware/interfaces/media/omx/1.0:android.hardware.media.omx@1.0 clang++ android/hardware/media/omx/1.0/OmxObserverAll.cpp
+[667/2175] //hardware/interfaces/media/omx/1.0:android.hardware.media.omx@1.0 clang++ android/hardware/media/omx/1.0/types.cpp
+[668/2175] HIDL c++-sources: system/libhidl/transport/memory/1.0/IMapper.hal system/libhidl/transport/memory/1.0/IMemory.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/memory/1.0/android.hidl.memory@1.0_genc++/gen/android/hidl/memory/1.0/MapperAll.cpp'
+[669/2175] HIDL c++-headers: system/libhidl/transport/memory/1.0/IMapper.hal system/libhidl/transport/memory/1.0/IMemory.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/memory/1.0/android.hidl.memory@1.0_genc++_headers/gen/android/hidl/memory/1.0/IMapper.h'
+[670/2175] //hardware/interfaces/media/1.0:android.hardware.media@1.0 clang++ android/hardware/media/1.0/types.cpp
+[671/2175] //hardware/interfaces/media/omx/1.0:android.hardware.media.omx@1.0 clang++ android/hardware/media/omx/1.0/OmxStoreAll.cpp
+[672/2175] HIDL c++-sources: system/libhidl/transport/safe_union/1.0/types.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/safe_union/1.0/android.hidl.safe_union@1.0_genc++/gen/android/hidl/safe_union/1.0/types.cpp'
+[673/2175] HIDL c++-headers: system/libhidl/transport/safe_union/1.0/types.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/safe_union/1.0/android.hidl.safe_union@1.0_genc++_headers/gen/android/hidl/safe_union/1.0/types.h'
+[674/2175] //system/libhidl/transport/memory/token/1.0:android.hidl.memory.token@1.0 clang++ android/hidl/memory/token/1.0/MemoryTokenAll.cpp
+[675/2175] //system/libhidl/transport/memory/1.0:android.hidl.memory@1.0 clang++ android/hidl/memory/1.0/MapperAll.cpp
+[676/2175] //system/libhidl/transport/memory/1.0:android.hidl.memory@1.0 clang++ android/hidl/memory/1.0/MemoryAll.cpp
+[677/2175] //hardware/interfaces/media/c2/1.0:android.hardware.media.c2@1.0 clang++ android/hardware/media/c2/1.0/ComponentAll.cpp
+[678/2175] //hardware/interfaces/media/c2/1.0:android.hardware.media.c2@1.0 clang++ android/hardware/media/c2/1.0/ComponentInterfaceAll.cpp
+[679/2175] //hardware/interfaces/media/c2/1.0:android.hardware.media.c2@1.0 clang++ android/hardware/media/c2/1.0/ComponentListenerAll.cpp
+[680/2175] //hardware/interfaces/media/c2/1.0:android.hardware.media.c2@1.0 clang++ android/hardware/media/c2/1.0/ComponentStoreAll.cpp
+[681/2175] //hardware/interfaces/media/c2/1.0:android.hardware.media.c2@1.0 clang++ android/hardware/media/c2/1.0/InputSinkAll.cpp
+[682/2175] //hardware/interfaces/media/c2/1.0:android.hardware.media.c2@1.0 clang++ android/hardware/media/c2/1.0/ConfigurableAll.cpp
+[683/2175] //hardware/interfaces/media/c2/1.0:android.hardware.media.c2@1.0 clang++ android/hardware/media/c2/1.0/InputSurfaceAll.cpp
+[684/2175] //hardware/interfaces/media/c2/1.0:android.hardware.media.c2@1.0 clang++ android/hardware/media/c2/1.0/types.cpp
+[685/2175] //hardware/interfaces/media/c2/1.0:android.hardware.media.c2@1.0 clang++ android/hardware/media/c2/1.0/InputSurfaceConnectionAll.cpp
+[686/2175] //hardware/interfaces/media/c2/1.1:android.hardware.media.c2@1.1 clang++ android/hardware/media/c2/1.1/ComponentAll.cpp
+[687/2175] //hardware/interfaces/media/c2/1.1:android.hardware.media.c2@1.1 clang++ android/hardware/media/c2/1.1/ComponentStoreAll.cpp
+[688/2175] //hardware/interfaces/media/c2/1.2:android.hardware.media.c2@1.2 clang++ android/hardware/media/c2/1.2/types.cpp
+[689/2175] HIDL c++-sources: system/libhidl/transport/token/1.0/ITokenManager.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/token/1.0/android.hidl.token@1.0_genc++/gen/android/hidl/token/1.0/TokenManagerAll.cpp'
+[690/2175] HIDL c++-headers: system/libhidl/transport/token/1.0/ITokenManager.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/token/1.0/android.hidl.token@1.0_genc++_headers/gen/android/hidl/token/1.0/ITokenManager.h'
+[691/2175] //hardware/interfaces/media/c2/1.2:android.hardware.media.c2@1.2 clang++ android/hardware/media/c2/1.2/ComponentAll.cpp
+[692/2175] //hardware/interfaces/media/c2/1.2:android.hardware.media.c2@1.2 clang++ android/hardware/media/c2/1.2/ComponentStoreAll.cpp
+[693/2175] //system/libhidl/transport/safe_union/1.0:android.hidl.safe_union@1.0 clang++ android/hidl/safe_union/1.0/types.cpp
+[694/2175] //build/make/tools/aconfig/convert_finalized_flags:convert_finalized_flags raw convert_finalized_flags.soong_deps [linux_glibc]
+[695/2175] //external/rust/android-crates-io/crates/protobuf:copy_protobuf_build_out raw genrule.sbox.textproto
+[696/2175] //external/rust/android-crates-io/crates/protobuf:copy_protobuf_build_out generate version.rs
+[697/2175] //external/rust/android-crates-io/crates/serde:copy_serde_build_out raw genrule.sbox.textproto
+[698/2175] //external/rust/android-crates-io/crates/serde:copy_serde_build_out generate private.rs
+[699/2175] //external/protobuf:aprotoc clang++ src/google/protobuf/compiler/main.cc [linux_glibc]
+[700/2175] //external/rust/android-crates-io/crates/serde_core:copy_serde_core_build_out raw genrule.sbox.textproto
+[701/2175] //system/libhidl/transport/token/1.0/utils:android.hidl.token@1.0-utils clang++ HybridInterface.cpp
+[702/2175] //external/rust/android-crates-io/crates/thiserror:copy_thiserror_build_out raw genrule.sbox.textproto
+[703/2175] //external/rust/android-crates-io/crates/serde_core:copy_serde_core_build_out generate private.rs
+[704/2175] //external/rust/cxx/gen/cmd:cxxbridge raw cxxbridge.soong_deps [linux_glibc]
+[705/2175] //external/rust/cxx:cxx-bridge-header raw genrule.sbox.textproto
+[706/2175] write out/soong/.intermediates/build/soong/cmd/dep_fixer/dep_fixer/linux_glibc_x86_64/dep_fixer.a.importcfg.without_stdlib
+[707/2175] write out/soong/.intermediates/build/soong/cmd/dep_fixer/dep_fixer/linux_glibc_x86_64/go_package_metadata.json
+[708/2175] write out/soong/.intermediates/build/soong/cmd/dep_fixer/dep_fixer/linux_glibc_x86_64/dep_fixer.importcfg.without_stdlib
+[709/2175] //external/rust/android-crates-io/crates/thiserror:copy_thiserror_build_out generate private.rs
+[710/2175] //build/make/tools/aconfig/convert_finalized_flags:finalized_flags_record.json raw genrule.sbox.textproto
+[711/2175] concatenate files to out/soong/.intermediates/build/soong/cmd/dep_fixer/dep_fixer/linux_glibc_x86_64/dep_fixer.a.importcfg
+[712/2175] concatenate files to out/soong/.intermediates/build/soong/cmd/dep_fixer/dep_fixer/linux_glibc_x86_64/dep_fixer.importcfg
+[713/2175] create out/soong/.intermediates/frameworks/native/libs/input/inputconstants-cpp-source/gen/timestamp
+[714/2175] //system/libhidl/transport/token/1.0:android.hidl.token@1.0 clang++ android/hidl/token/1.0/TokenManagerAll.cpp
+[715/2175] AIDL cpp frameworks/native/libs/input/android/os/FocusDirection.aidl
+[716/2175] AIDL cpp frameworks/native/libs/input/android/os/IInputConstants.aidl
+WARNING: frameworks/native/libs/input/android/os/IInputConstants.aidl:41.14-37: The constant 'INVALID_INPUT_EVENT_ID' has a redundant substring 'INPUT' being defined in 'IInputConstants' [-Wredundant-name]
+WARNING: frameworks/native/libs/input/android/os/IInputConstants.aidl:49.14-38: The constant 'INVALID_INPUT_DEVICE_ID' has a redundant substring 'INPUT' being defined in 'IInputConstants' [-Wredundant-name]
+WARNING: frameworks/native/libs/input/android/os/IInputConstants.aidl:77.14-40: The constant 'INPUT_EVENT_FLAG_CANCELED' has a redundant substring 'INPUT' being defined in 'IInputConstants' [-Wredundant-name]
+WARNING: frameworks/native/libs/input/android/os/IInputConstants.aidl:83.14-54: The constant 'INPUT_EVENT_FLAG_IS_ACCESSIBILITY_EVENT' has a redundant substring 'INPUT' being defined in 'IInputConstants' [-Wredundant-name]
+WARNING: frameworks/native/libs/input/android/os/IInputConstants.aidl:89.14-64: The constant 'INPUT_EVENT_FLAG_INJECTED_FROM_ACCESSIBILITY_TOOL' has a redundant substring 'INPUT' being defined in 'IInputConstants' [-Wredundant-name]
+WARNING: frameworks/native/libs/input/android/os/IInputConstants.aidl:96.14-39: The constant 'INPUT_EVENT_FLAG_TAINTED' has a redundant substring 'INPUT' being defined in 'IInputConstants' [-Wredundant-name]
+[717/2175] AIDL cpp frameworks/native/libs/input/android/os/InputConfig.aidl
+WARNING: frameworks/native/libs/input/android/os/InputConfig.aidl:25.5-17: The enumerator 'NO_INPUT_CHANNEL' has a redundant substring 'INPUT' being defined in 'InputConfig' [-Wredundant-name]
+WARNING: frameworks/native/libs/input/android/os/InputConfig.aidl:25.5-17: The enumerator 'DROP_INPUT' has a redundant substring 'INPUT' being defined in 'InputConfig' [-Wredundant-name]
+WARNING: frameworks/native/libs/input/android/os/InputConfig.aidl:25.5-17: The enumerator 'DROP_INPUT_IF_OBSCURED' has a redundant substring 'INPUT' being defined in 'InputConfig' [-Wredundant-name]
+[718/2175] AIDL cpp frameworks/native/libs/input/android/os/InputEventInjectionResult.aidl
+WARNING: frameworks/native/libs/input/android/os/InputEventInjectionResult.aidl:41.1-14: Enum values should be named in upper case: ftl_first [-Wconst-name]
+WARNING: frameworks/native/libs/input/android/os/InputEventInjectionResult.aidl:42.1-13: Enum values should be named in upper case: ftl_last [-Wconst-name]
+[719/2175] AIDL cpp frameworks/native/libs/input/android/os/MotionEventFlag.aidl
+WARNING: frameworks/native/libs/input/android/os/MotionEventFlag.aidl:26.5-21: The enumerator 'PRIVATE_FLAG_SUPPORTS_ORIENTATION' has a redundant substring 'FLAG' being defined in 'MotionEventFlag' [-Wredundant-name]
+WARNING: frameworks/native/libs/input/android/os/MotionEventFlag.aidl:26.5-21: The enumerator 'PRIVATE_FLAG_SUPPORTS_DIRECTIONAL_ORIENTATION' has a redundant substring 'FLAG' being defined in 'MotionEventFlag' [-Wredundant-name]
+WARNING: frameworks/native/libs/input/android/os/MotionEventFlag.aidl:26.5-21: The enumerator 'IS_ACCESSIBILITY_EVENT' has a redundant substring 'EVENT' being defined in 'MotionEventFlag' [-Wredundant-name]
+[720/2175] AIDL cpp frameworks/native/libs/input/android/os/InputEventInjectionSync.aidl
+WARNING: frameworks/native/libs/input/android/os/InputEventInjectionSync.aidl:37.1-14: Enum values should be named in upper case: ftl_first [-Wconst-name]
+WARNING: frameworks/native/libs/input/android/os/InputEventInjectionSync.aidl:38.1-13: Enum values should be named in upper case: ftl_last [-Wconst-name]
+[721/2175] AIDL cpp frameworks/native/libs/input/android/os/PointerCaptureMode.aidl
+[722/2175] AIDL cpp frameworks/native/libs/input/android/os/PointerIconType.aidl
+WARNING: frameworks/native/libs/input/android/os/PointerIconType.aidl:26.5-21: The enumerator 'TYPE_NULL' has a redundant substring 'TYPE' being defined in 'PointerIconType' [-Wredundant-name]
+[723/2175] //external/libchrome:jni_generator python library archive [linux_glibc]
+[724/2175] //external/libchrome:jni_registration_generator python library archive [linux_glibc]
+[725/2175] compile out/soong/.intermediates/build/soong/cmd/dep_fixer/dep_fixer/linux_glibc_x86_64/dep_fixer.a
+[726/2175] //external/fmtlib:fmtlib clang++ src/format.cc
+[727/2175] //frameworks/native/opengl/libs:libEGL generate stubs libEGL.map.txt
+[728/2175] //external/libchrome:jni_generator Precompile the python sources of jni_generator [linux_glibc]
+base/android/jni_generator/jni_generator.py:441: SyntaxWarning: invalid escape sequence '\('
+base/android/jni_generator/jni_generator.py:688: SyntaxWarning: invalid escape sequence '\S'
+base/android/jni_generator/jni_generator.py:701: SyntaxWarning: invalid escape sequence '\S'
+base/android/jni_generator/jni_generator.py:702: SyntaxWarning: invalid escape sequence '\('
+base/android/jni_generator/jni_generator.py:719: SyntaxWarning: invalid escape sequence '\('
+build/android/gyp/util/build_utils.py:515: SyntaxWarning: invalid escape sequence '\('
+build/landmines.py:43: SyntaxWarning: invalid escape sequence '\s'
+build/vs_toolchain.py:223: SyntaxWarning: invalid escape sequence '\.'
+[729/2175] //external/libchrome:jni_registration_generator Precompile the python sources of jni_registration_generator [linux_glibc]
+base/android/jni_generator/jni_generator.py:441: SyntaxWarning: invalid escape sequence '\('
+base/android/jni_generator/jni_generator.py:688: SyntaxWarning: invalid escape sequence '\S'
+base/android/jni_generator/jni_generator.py:701: SyntaxWarning: invalid escape sequence '\S'
+base/android/jni_generator/jni_generator.py:702: SyntaxWarning: invalid escape sequence '\('
+base/android/jni_generator/jni_generator.py:719: SyntaxWarning: invalid escape sequence '\('
+build/android/gyp/util/build_utils.py:515: SyntaxWarning: invalid escape sequence '\('
+build/landmines.py:43: SyntaxWarning: invalid escape sequence '\s'
+build/vs_toolchain.py:223: SyntaxWarning: invalid escape sequence '\.'
+[730/2175] //frameworks/native/opengl/libs:libEGL clang stub.c
+[731/2175] //frameworks/native/opengl/libs:libEGL link libEGL.so
+[732/2175] //frameworks/native/opengl/libs:libEGL generate toc libEGL.so
+[733/2175] //frameworks/native/opengl/libs:libEGL copy libEGL.so
+[734/2175] //build/make/tools/aconfig/aconfig_protos:libaconfig_protos raw libaconfig_protos.rlib.soong_deps [linux_glibc]
+[735/2175] //build/make/tools/aconfig/aconfig_protos:libaconfig_rust_proto raw libaconfig_rust_proto.rlib.soong_deps [linux_glibc]
+[736/2175] //external/libchrome:jni_generator embedded python archive [linux_glibc]
+[737/2175] //build/make/tools/aconfig/aconfig_protos:libaconfig_rust_proto raw mod_aconfig_rust_proto.rs [linux_glibc]
+[738/2175] //build/make/tools/aconfig/aconfig_storage_file:libaconfig_storage_file raw libaconfig_storage_file.rlib.soong_deps
+[739/2175] //build/make/tools/aconfig/aconfig_storage_file:libaconfig_storage_file raw libaconfig_storage_file.rlib.soong_deps [linux_glibc]
+[740/2175] //build/make/tools/aconfig/aconfig_storage_file:libaconfig_storage_protos raw mod_aconfig_storage_protos.rs
+[741/2175] //build/make/tools/aconfig/aconfig_storage_file:libaconfig_storage_protos raw libaconfig_storage_protos.rlib.soong_deps
+[742/2175] //external/libchrome:jni_registration_generator embedded python archive [linux_glibc]
+[743/2175] //build/make/tools/aconfig/aconfig_storage_file:libaconfig_storage_protos raw mod_aconfig_storage_protos.rs [linux_glibc]
+[744/2175] //build/make/tools/aconfig/aconfig_storage_file:libaconfig_storage_protos raw libaconfig_storage_protos.rlib.soong_deps [linux_glibc]
+[745/2175] //build/make/tools/aconfig/aconfig_storage_read_api:libaconfig_storage_read_api_cxx_bridge raw libaconfig_storage_read_api_cxx_bridge.rlib.soong_deps
+[746/2175] //build/make/tools/aconfig/aconfig_storage_read_api:libaconfig_storage_read_api_cc raw librustlibs.a.soong_deps
+[747/2175] //build/make/tools/aconfig/aconfig_storage_read_api:libaconfig_storage_read_api_cc raw librustlibs.rs
+[748/2175] //external/rust/android-crates-io/crates/anstyle:libanstyle raw libanstyle.rlib.soong_deps
+[749/2175] //external/rust/android-crates-io/crates/anyhow:libanyhow raw libanyhow.rlib.soong_deps
+[750/2175] //external/rust/android-crates-io/crates/anyhow:libanyhow raw libanyhow.rlib.soong_deps [linux_glibc]
+[751/2175] link out/soong/.intermediates/build/soong/cmd/dep_fixer/dep_fixer/linux_glibc_x86_64/dep_fixer
+[752/2175] Install: out/host/linux-x86/bin/dep_fixer
+[753/2175] //frameworks/native/libs/arect:libarect static link libarect.a
+[754/2175] //frameworks/native/libs/arect:libarect static link libarect.a
+[755/2175] //hardware/interfaces/common/support:libaidlcommonsupport clang++ NativeHandle.cpp
+[756/2175] //hardware/interfaces/common/support:libaidlcommonsupport static link libaidlcommonsupport.a
+[757/2175] //system/libbase:libbase static link libbase.a
+[758/2175] //hardware/interfaces/common/support:libaidlcommonsupport clang++ NativeHandle.cpp
+[759/2175] //hardware/interfaces/common/support:libaidlcommonsupport static link libaidlcommonsupport.a
+[760/2175] //system/libbase:libbase clang++ chrono_utils.cpp
+[761/2175] //system/libbase:libbase clang++ cmsg.cpp
+[762/2175] //system/libbase:libbase clang++ file.cpp
+[763/2175] //system/libbase:libbase clang++ mapped_file.cpp
+[764/2175] //system/libbase:libbase clang++ hex.cpp
+[765/2175] //system/libbase:libbase clang++ parsebool.cpp
+[766/2175] //system/libbase:libbase clang++ posix_strerror_r.cpp
+[767/2175] //system/libbase:libbase clang++ process.cpp
+[768/2175] //system/libbase:libbase clang++ parsenetaddress.cpp
+[769/2175] //system/libbase:libbase clang++ logging.cpp
+[770/2175] //system/libbase:libbase clang++ stringprintf.cpp
+[771/2175] //external/rust/android-crates-io/crates/anyhow:libanyhow rustc src/lib.rs [linux_glibc]
+[772/2175] //system/libbase:libbase clang++ threads.cpp
+[773/2175] //system/libbase:libbase clang++ properties.cpp
+[774/2175] //system/libbase:libbase clang++ errors_unix.cpp
+[775/2175] //frameworks/native/libs/binder:libbinder raw aidl.sbox.textproto
+[776/2175] //system/libbase:libbase clang++ result.cpp
+[777/2175] //system/libbase:libbase clang++ strings.cpp
+[778/2175] //external/rust/android-crates-io/crates/bytes:libbytes raw libbytes.rlib.soong_deps
+[779/2175] //external/rust/android-crates-io/crates/bytes:libbytes raw libbytes.rlib.soong_deps [linux_glibc]
+[780/2175] //external/libchrome:libchrome-include raw genrule_0.sbox.textproto
+[781/2175] //external/libchrome:libchrome-include raw genrule_1.sbox.textproto
+[782/2175] //system/libbase:libbase clang++ test_utils.cpp
+[783/2175] //system/libbase:libbase static link libbase.a
+[784/2175] //external/libchrome:libchrome-include raw genrule_2.sbox.textproto
+[785/2175] //external/libchrome:libchrome-include generate 0
+FAILED: out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/allocator/allocator_extension.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/allocator/allocator_shim.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/allocator/allocator_shim_internals.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/allocator/allocator_shim_override_cpp_symbols.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/allocator/allocator_shim_override_libc_symbols.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/allocator/allocator_shim_override_linker_wrapped_symbols.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/allocator/buildflags.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/android/android_hardware_buffer_compat.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/android/build_info.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/android/content_uri_utils.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/android/java_exception_reporter.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/android/jni_android.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/android/jni_array.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/android/jni_string.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/android/path_utils.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/android/scoped_hardware_buffer_handle.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/android/scoped_java_ref.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/android/sys_utils.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/at_exit.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/atomic_ref_count.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/atomic_sequence_num.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/atomicops.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/atomicops_internals_atomicword_compat.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/atomicops_internals_portable.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/atomicops_internals_x86_msvc.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/auto_reset.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/barrier_closure.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/base64.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/base64url.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/base_export.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/base_paths.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/base_paths_android.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/base_paths_posix.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/base_switches.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/big_endian.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/bind.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/bind_helpers.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/bind_internal.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/bit_cast.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/bits.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/build_time.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/callback.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/callback_forward.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/callback_helpers.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/callback_internal.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/callback_list.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/cancelable_callback.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/cfi_buildflags.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/command_line.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/0/external/libchrome/base/compiler_specific.h 
+out/host/linux-x86/bin/sbox --sandbox-path out/soong/.temp --output-dir out/soong/.intermediates/external/libchrome/libchrome-include/gen/0 --manifest out/soong/.intermediates/external/libchrome/libchrome-include/genrule_0.sbox.textproto
+The failing command was run inside an sbox sandbox in temporary directory
+out/soong/.temp/sbox/fffc56dfdd7bcb4bf9fd22f02bfb84789b220196
+The failing command line can be found in
+out/soong/.temp/sbox/fffc56dfdd7bcb4bf9fd22f02bfb84789b220196/sbox_command.0.bash
+/usr/bin/env: 'python': No such file or directory
+exit status 127
+[786/2175] //external/libchrome:libchrome-include generate 1
+FAILED: out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/component_export.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/adapters.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/checked_iterators.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/circular_deque.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/flat_map.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/flat_set.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/flat_tree.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/hash_tables.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/linked_list.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/mru_cache.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/queue.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/ring_buffer.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/small_map.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/span.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/stack.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/stack_container.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/containers/vector_buffer.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/cpu.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/critical_closure.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/activity_tracker.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/alias.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/crash_logging.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/debugger.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/debugging_buildflags.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/dump_without_crashing.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/elf_reader_linux.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/leak_annotations.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/leak_tracker.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/proc_maps_linux.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/profiler.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/stack_trace.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/task_annotator.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/debug/thread_heap_usage_tracker.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/environment.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/export_template.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/feature_list.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/file_descriptor_posix.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/file_version_info.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/files/dir_reader_fallback.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/files/dir_reader_linux.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/files/dir_reader_posix.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/files/file.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/files/file_descriptor_watcher_posix.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/files/file_enumerator.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/files/file_path.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/files/file_path_watcher.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/files/file_tracing.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/files/file_util.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/files/important_file_writer.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/1/external/libchrome/base/files/memory_mapped_file.h 
+out/host/linux-x86/bin/sbox --sandbox-path out/soong/.temp --output-dir out/soong/.intermediates/external/libchrome/libchrome-include/gen/1 --manifest out/soong/.intermediates/external/libchrome/libchrome-include/genrule_1.sbox.textproto
+The failing command was run inside an sbox sandbox in temporary directory
+out/soong/.temp/sbox/5e4b827020583b63cb070f0d8800b626caa7c67c
+The failing command line can be found in
+out/soong/.temp/sbox/5e4b827020583b63cb070f0d8800b626caa7c67c/sbox_command.0.bash
+/usr/bin/env: 'python': No such file or directory
+exit status 127
+[787/2175] //external/libchrome:libchrome-include generate 2
+FAILED: out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/files/platform_file.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/files/scoped_file.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/files/scoped_temp_dir.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/format_macros.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/functional/bind.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/functional/callback.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/functional/callback_forward.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/functional/callback_helpers.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/gtest_prod_util.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/guid.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/hash.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/i18n/base_i18n_export.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/i18n/rtl.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/json/json_file_value_serializer.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/json/json_parser.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/json/json_reader.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/json/json_string_value_serializer.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/json/json_value_converter.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/json/json_writer.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/json/string_escape.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/lazy_instance.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/lazy_instance_helpers.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/location.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/logging.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/macros.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/md5.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/aligned_memory.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/free_deleter.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/linked_ptr.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/platform_shared_memory_region.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/protected_memory.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/protected_memory_buildflags.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/protected_memory_cfi.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/ptr_util.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/raw_scoped_refptr_mismatch_checker.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/read_only_shared_memory_region.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/ref_counted.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/ref_counted_delete_on_sequence.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/ref_counted_memory.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/scoped_policy.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/scoped_refptr.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/shared_memory.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/shared_memory_handle.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/shared_memory_helper.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/shared_memory_mapping.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/singleton.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/unsafe_shared_memory_region.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/weak_ptr.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/memory/writable_shared_memory_region.h out/soong/.intermediates/external/libchrome/libchrome-include/gen/2/external/libchrome/base/message_loop/message_loop.h 
+out/host/linux-x86/bin/sbox --sandbox-path out/soong/.temp --output-dir out/soong/.intermediates/external/libchrome/libchrome-include/gen/2 --manifest out/soong/.intermediates/external/libchrome/libchrome-include/genrule_2.sbox.textproto
+The failing command was run inside an sbox sandbox in temporary directory
+out/soong/.temp/sbox/f42353ff3bc9c4ea0b69a6da4dd7d7b5eeb00fdd
+The failing command line can be found in
+out/soong/.temp/sbox/f42353ff3bc9c4ea0b69a6da4dd7d7b5eeb00fdd/sbox_command.0.bash
+/usr/bin/env: 'python': No such file or directory
+exit status 127
+[788/2175] //frameworks/native/libs/binder:libbinder gen aidl
+ninja: build stopped: subcommand failed.

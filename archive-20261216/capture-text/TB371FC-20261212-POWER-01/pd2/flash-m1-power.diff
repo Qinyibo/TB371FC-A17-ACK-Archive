@@ -1,0 +1,22 @@
+--- /mnt/d/capture/TB371FC-20261212-LIVE-VERIFY-01/flash-vendor.sh	2026-12-12 12:42:35.024387200 +0800
++++ flash-m1-power.sh	2026-12-12 22:11:47.318303000 +0800
+@@ -7,7 +7,7 @@
+ sha=$2
+ oldsize=$3
+ oldsha=$4
+-img=/tmp/vendor-m1.img
++img=/tmp/vendor-pwr.img
+ dev=/dev/block/mapper/vendor_a
+ test "$(id -u)" = 0
+ test "$(getprop ro.serialno)" = TB371FC-UNIT-A
+@@ -30,7 +30,9 @@
+ prior=$(head -c "$oldsize" "$dev" | sha256sum)
+ test "${prior%% *}" = "$oldsha"
+ echo "vendor_a before: $prior"
+-bat=/sys/class/power_supply/battery
++bat=/sys/class/power_supply/bms
++test "$(cat /sys/bus/i2c/devices/1-0055/name)" = mm8013c06
++test "$(readlink -f "$bat")" = "$(readlink -f /sys/bus/i2c/devices/1-0055/power_supply/bms)"
+ soc=$(cat "$bat/capacity")
+ uv=$(cat "$bat/voltage_now")
+ echo "battery: $soc% $uv uV"

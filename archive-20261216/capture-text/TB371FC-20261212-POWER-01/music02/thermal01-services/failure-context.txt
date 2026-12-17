@@ -1,0 +1,48 @@
+cpustatsd 33
+   846.369 16608 16608 E cpustatsd: main: Failed to get ringbuf handle for cpu 0: No such file or directory (os error 2)
+   846.369 16608 16608 E cpustatsd: main: Failed to get ringbuf handle for cpu 1: No such file or directory (os error 2)
+   846.369 16608 16608 E cpustatsd: main: Failed to get ringbuf handle for cpu 2: No such file or directory (os error 2)
+   846.369 16608 16608 E cpustatsd: main: Failed to get ringbuf handle for cpu 3: No such file or directory (os error 2)
+   846.369 16608 16608 E cpustatsd: main: Failed to get ringbuf handle for cpu 4: No such file or directory (os error 2)
+   846.369 16608 16608 E cpustatsd: main: Failed to get ringbuf handle for cpu 5: No such file or directory (os error 2)
+   846.369 16608 16608 E cpustatsd: main: Failed to get ringbuf handle for cpu 6: No such file or directory (os error 2)
+   846.369 16608 16608 E cpustatsd: main: Failed to get ringbuf handle for cpu 7: No such file or directory (os error 2)
+display-color-hal-1-0 33
+   846.004 16587 16587 E HidlServiceManagement: Service vendor.display.color@1.5::IDisplayColor/default must be in VINTF manifest in order to register/get.
+   846.004 16587 16587 E vendor.display.color@1.0-service: Cannot register DisplayColor HAL service
+feature_enabler_client 33
+   846.793 16619 16619 E SmcInvoke_TZCom: TZCom_getRootEnvObject ret=1
+   846.793 16619 16619 E FEATURE_ENABLER_CLIENT: : TZCom_getClientEnvObject failed ret -1
+   846.793 16619 16619 D FEATURE_ENABLER_CLIENT: : Unable to open PFM object
+   846.793 16619 16619 E FEATURE_ENABLER_CLIENT: : Failed opening PFM object
+   846.793 16619 16619 D FEATURE_ENABLER_CLIENT: : ShutdownTrustedApp: start
+   846.793 16619 16619 D QSEECOMAPI: QSEECom_dealloc_memory 
+   846.793 16619 16619 D QSEECOMAPI: QSEECom_shutdown_app, app_id = 173
+   846.794 16619 16619 D FEATURE_ENABLER_CLIENT: : shutdown app: pass
+hqkitservice 33
+   846.044 16593 16593 I auditd  : type=1400 audit(0.0:2635): avc:  denied  { open } for  comm="vendor.stc.hard" path="/dev/__properties__/u:object_r:hwservicemanager_prop:s0" dev="tmpfs" ino=239 scontext=u:r:hal_hqkitservice_default:s0 tcontext=u:ob
+   846.044 16593 16593 I vendor.stc.hard: type=1400 audit(0.0:2635): avc:  denied  { open } for  path="/dev/__properties__/u:object_r:hwservicemanager_prop:s0" dev="tmpfs" ino=239 scontext=u:r:hal_hqkitservice_default:s0 tcontext=u:object_r:hwservice
+   846.044 16593 16593 I auditd  : type=1400 audit(0.0:2636): avc:  denied  { getattr } for  comm="vendor.stc.hard" path="/dev/__properties__/u:object_r:hwservicemanager_prop:s0" dev="tmpfs" ino=239 scontext=u:r:hal_hqkitservice_default:s0 tcontext=u
+   846.044 16593 16593 I vendor.stc.hard: type=1400 audit(0.0:2636): avc:  denied  { getattr } for  path="/dev/__properties__/u:object_r:hwservicemanager_prop:s0" dev="tmpfs" ino=239 scontext=u:r:hal_hqkitservice_default:s0 tcontext=u:object_r:hwserv
+   846.044 16593 16593 I auditd  : type=1400 audit(0.0:2637): avc:  denied  { map } for  comm="vendor.stc.hard" path="/dev/__properties__/u:object_r:hwservicemanager_prop:s0" dev="tmpfs" ino=239 scontext=u:r:hal_hqkitservice_default:s0 tcontext=u:obj
+   846.044 16593 16593 I vendor.stc.hard: type=1400 audit(0.0:2637): avc:  denied  { map } for  path="/dev/__properties__/u:object_r:hwservicemanager_prop:s0" dev="tmpfs" ino=239 scontext=u:r:hal_hqkitservice_default:s0 tcontext=u:object_r:hwservicem
+   846.044 16593 16593 I auditd  : type=1400 audit(0.0:2638): avc:  denied  { call } for  comm="vendor.stc.hard" scontext=u:r:hal_hqkitservice_default:s0 tcontext=u:r:hwservicemanager:s0 tclass=binder permissive=1
+   846.044 16593 16593 I vendor.stc.hard: type=1400 audit(0.0:2638): avc:  denied  { call } for  scontext=u:r:hal_hqkitservice_default:s0 tcontext=u:r:hwservicemanager:s0 tclass=binder permissive=1
+hwdiag 33
+   846.062 16595 16595 E Diag_Lib: diag:failed to connect to diag socket
+   846.062 16595 16595 E Diag_Lib:  Diag_LSM_Init: Failed to open handle to diag driver, error = 111
+qteeconnector-hal-1-0 33
+   846.042 16592 16592 E vndksupport: Could not load /vendor/lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so from default namespace: dlopen failed: library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+   846.042 16592 16592 E HidlServiceManagement: Failed to dlopen vendor.qti.hardware.qteeconnector@1.0-impl.so: unknown error
+   846.042 16592 16592 E vendor.qti.hardware.qteeconnector@1.0-service: getService() failed
+traced 33
+   846.756 16618 16618 E perfetto:        host_impl.cc:163 Failed to create vsock://-1:2010 (errno: 97, Address family not supported by protocol)
+   846.757 16618 16618 E perfetto:          service.cc:262 Failed to start the traced service
+vendor.per_mgr 33
+   846.082 16598 16598 E libmdmdetect: Failed to open SSR root dir: No such file or directory
+   846.082 16598 16598 E PerMgrSrv: Failed to get system information
+vendor.per_proxy 44
+   846.311 16604 16604 E PerMgrProxy: Starting pm-proxy service
+   846.311 16604 16604 E libmdmdetect: Failed to open SSR root dir: No such file or directory
+   846.311 16604 16604 E PerMgrProxy: Failed to get device configuration
+vendor.qrtr-ns 33

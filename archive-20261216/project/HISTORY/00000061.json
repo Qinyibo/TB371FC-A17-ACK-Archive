@@ -1,0 +1,10 @@
+{
+  "rev": 61,
+  "time": "2026-12-16T15:45:16+08:00",
+  "id": "10",
+  "action": "note",
+  "status": "active",
+  "result": "离线审计完成：MM8013 设计容量10Ah/满充9.012Ah/cycles139；PM8150B SMB5 有16s看门狗/80C过温/热降额/JEITA/step/fcc stepping，SMB1396 有VIN OVLO/UVLO/DIV2窗口/IREV/CFLY/VOUT/TEMP锁存；产品 rc enable=0 关泵；发现 PPS 把 mm8013 旧符号(充入为负)当正电流做CC/CV判断，当前未激活但启泵前必须先统一符号契约；实际电芯规格/保护板与参考DTBO 3650mAh档不匹配，不能当本机10Ah规格",
+  "next": "保持 enable=0 不启泵提压；等待电芯规格/热边界与PPS专项授权；后续如需可在隔离副本清理 enable=0 时无条件 smb_hw_init 写入问题并统一电流符号",
+  "git": null
+}

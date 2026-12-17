@@ -1,0 +1,9 @@
+# TB371FC native A16 torch: independent offline review
+
+The earlier board and HAL candidate is still deliberately dormant. This addendum is a source-review patch against the exact unified 6.18 tree; no kernel configuration, partition, shared working tree, or tablet was changed.
+
+Fixed here: preserve the first thermal I/O failure; attempt restoration of every saved thermal threshold; allocate no new current until every required restore succeeds; fix V4L2 cleanup off-by-one on normal/remove and failed-probe paths. A successful restore must not convert an earlier error into a permitted torch request. Exact Android clang r596125 ARM64 kernel-object compile succeeded against the existing unified output without changing its config. Git apply --check and nine mocked regmap fault cases passed. This is not a linked module build or runtime evidence.
+
+Before a real flashlight candidate: program clamp before publishing a control interface; if any threshold restoration fails, inhibit further enable until reconciled; provide synchronous hardware-state readback, safe bounded on-time, and force off on teardown/suspend/owner death and any partial enable failure. Hardware readback must check module/channel/fault state, and is still not a photometric measurement. Restrict DAC/SELinux to the actual vendor camera domain. Do not use asynchronous generic LED brightness as a substitute. Keep photo strobe disabled. Previous HAL preview polls the gated node per rear frame; move to transition-/bounded event-driven updates before distribution. Test QS only first, plus camera-open arbitration, and confirm OFF physically.
+
+The stock-vs-native exact board delta described in the original pack remains useful: PM8150L SID4/SID5, 0xd300, wired channel 0, 50mA cap for bring-up; no unverified board or hardware support claimed.

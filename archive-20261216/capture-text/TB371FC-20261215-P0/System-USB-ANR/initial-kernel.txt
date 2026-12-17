@@ -1,0 +1,111 @@
+[    0.917067] platform a600000.usb: Adding to iommu group 14
+[    3.222652] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[    3.242267] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[    3.489122] [NVT-ts-spi] nvt_ts_resume 1831: end
+[    3.489136] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[    3.614076] init: Loading module /lib/modules/fastrpc.ko with args ''
+[    3.616317] init: Loaded kernel module /lib/modules/fastrpc.ko
+[    4.781929] init: Parsing file /system/etc/init/android.system.suspend-service.rc...
+[    5.116797] remoteproc remoteproc0: slpi is available
+[    5.118032] remoteproc remoteproc0: powering up slpi
+[    5.118044] remoteproc remoteproc0: Booting fw image qcom/sm8250/slpi.mdt, size 8380
+[    5.120363] remoteproc remoteproc1: adsp is available
+[    5.121139] remoteproc remoteproc1: powering up adsp
+[    5.121155] remoteproc remoteproc1: Booting fw image qcom/sm8250/adsp.mdt, size 8220
+[    5.313224] remoteproc remoteproc0: remote processor slpi is now up
+[    5.317923] qcom,fastrpc 5c00000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+[    5.318099] audit: type=1400 audit(3879540.583:88): avc:  denied  { add_name } for  pid=56 comm="kdevtmpfs" name="fastrpc-sdsp" scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+[    5.318121] audit: type=1400 audit(3879540.583:89): avc:  denied  { create } for  pid=56 comm="kdevtmpfs" name="fastrpc-sdsp" scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+[    5.318511] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@1: Adding to iommu group 16
+[    5.320441] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@2: Adding to iommu group 17
+[    5.322869] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 18
+[    5.332456] type=1400 audit(3879540.583:90): avc:  denied  { setattr } for  comm="kdevtmpfs" name="fastrpc-sdsp" dev="devtmpfs" ino=381 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+[    5.353548] remoteproc remoteproc1: remote processor adsp is now up
+[    5.360824] qcom,fastrpc 17300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+[    5.361304] platform 17300000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 19
+[    5.362767] platform 17300000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 20
+[    5.364611] platform 17300000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 21
+[    5.382921] qcom,apr 17300000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:3
+[    5.383104] qcom,apr 17300000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:4
+[    5.392370] qcom,apr 17300000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:7
+[    5.392853] platform 17300000.remoteproc:glink-edge:apr:service@7:dais: Adding to iommu group 22
+[    5.395117] qcom,apr 17300000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:8
+[    5.604063] init: starting service 'system_suspend'...
+[    5.610753] init: ... started service 'system_suspend' has pid 373
+[    5.640059] servicemanager: Caller(pid=373,uid=1000,sid=u:r:system_suspend:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+[    8.308090] servicemanager: Caller(pid=581,uid=1041,sid=u:r:audioserver:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+[    8.694323] [NVT-ts-spi] nvt_panel_disabling 1885: panel_disabling: suspending touch before display disable
+[    8.694342] [NVT-ts-spi] nvt_ts_suspend 1714: suspend start
+[    8.694345] [NVT-ts-spi] nvt_ts_suspend 1717: if enable pen,will close it
+[    8.788891] [NVT-ts-spi] nvt_ts_suspend 1766: end
+[    9.299759] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[    9.299766] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[    9.544985] [NVT-ts-spi] nvt_ts_resume 1831: end
+[    9.544988] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[   10.028291] servicemanager: Caller(pid=769,uid=1000,sid=u:r:system_server:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+[   26.265190] [NVT-ts-spi] nvt_panel_disabling 1885: panel_disabling: suspending touch before display disable
+[   26.265212] [NVT-ts-spi] nvt_ts_suspend 1714: suspend start
+[   26.265214] [NVT-ts-spi] nvt_ts_suspend 1717: if enable pen,will close it
+[   26.360890] [NVT-ts-spi] nvt_ts_suspend 1766: end
+[   37.901233] SELinux: avc:  denied  { find } for pid=1963 uid=2000 name=suspend_control scontext=u:r:shell:s0 tcontext=u:object_r:system_suspend_control_service:s0 tclass=service_manager permissive=1
+[   37.901516] SELinux: avc:  denied  { find } for pid=1963 uid=2000 name=suspend_control_internal scontext=u:r:shell:s0 tcontext=u:object_r:system_suspend_control_internal_service:s0 tclass=service_manager permissive=1
+[  883.783396] PM: suspend entry (s2idle)
+[  883.809882] Freezing user space processes
+[  883.811537] PM: PM: Pending Wakeup Sources: a600000.usb 
+[  883.811547] Freezing user space processes aborted after 0.001 seconds (28 tasks refusing to freeze, wq_busy=0):
+[  883.812588] Abort: Pending Wakeup Sources: a600000.usb 
+[  883.812638] PM: suspend exit
+[  883.813138] PDM: service 'sensor_process' crash: 'EX:sensor_process:0x1:frpc_dsp:0x74:PC=0xb2062bec'
+[  883.869955] qcom_q6v5_pas 5c00000.remoteproc: fatal error received: err_qdi.c:1038:EX:sensor_process:0x1:frpc_dsp:0x74:PC=0xb2062bec
+[  883.869979] remoteproc remoteproc0: crash detected in slpi: type fatal error
+[  883.870015] remoteproc remoteproc0: handling crash #1 in slpi
+[  883.870030] remoteproc remoteproc0: recovering slpi
+[  883.872266] type=1400 audit(1797323559.239:946): avc:  denied  { setattr } for  comm="kdevtmpfs" name="fastrpc-sdsp" dev="devtmpfs" ino=381 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+[  883.873156] type=1400 audit(1797323559.239:948): avc:  denied  { remove_name } for  comm="kdevtmpfs" name="fastrpc-sdsp" dev="devtmpfs" ino=381 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+[  883.873261] type=1400 audit(1797323559.239:949): avc:  denied  { unlink } for  comm="kdevtmpfs" name="fastrpc-sdsp" dev="devtmpfs" ino=381 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+[  883.888283] remoteproc remoteproc0: stopped remote processor slpi
+[  883.968855] dwc3 a600000.usb: request 0000000068d7055e was not queued to ep0out
+[  884.002851] remoteproc remoteproc0: remote processor slpi is now up
+[  884.010331] qcom,fastrpc 5c00000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+[  884.011217] type=1400 audit(1797323559.379:951): avc:  denied  { add_name } for  comm="kdevtmpfs" name="fastrpc-sdsp" scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+[  884.012263] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@1: Adding to iommu group 16
+[  884.017518] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@2: Adding to iommu group 17
+[  884.021871] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 18
+[  884.897383] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[  884.897392] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[  885.153457] [NVT-ts-spi] nvt_ts_resume 1831: end
+[  885.153475] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[ 1325.493499] [NVT-ts-spi] nvt_panel_disabling 1885: panel_disabling: suspending touch before display disable
+[ 1325.493525] [NVT-ts-spi] nvt_ts_suspend 1714: suspend start
+[ 1325.493529] [NVT-ts-spi] nvt_ts_suspend 1717: if enable pen,will close it
+[ 1325.592922] [NVT-ts-spi] nvt_ts_suspend 1766: end
+[ 1446.914312] type=1400 audit(1797324122.283:1897): avc:  denied  { getattr } for  comm="sh" path="/sys/devices/platform/soc@0/a6f8800.usb/a600000.usb/udc/a600000.usb/state" dev="sysfs" ino=39238 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[ 1909.469031] PM: suspend entry (s2idle)
+[ 1909.479538] Freezing user space processes
+[ 1909.483459] Freezing user space processes completed (elapsed 0.003 seconds)
+[ 1909.483479] Freezing remaining freezable tasks
+[ 1909.485237] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[ 1909.485255] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1909.579688] [NVT-ts-spi] nvt_ts_suspend 1692: Touch is already suspend
+[ 1910.398779] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[ 1911.248249] NVT-ts-spi spi14.0: error -EPERM: touch firmware did not resume
+[ 1911.248257] NVT-ts-spi spi14.0: PM: dpm_run_callback(): nvt_pm_resume [nt36523_ts] returns -1
+[ 1911.248291] NVT-ts-spi spi14.0: PM: failed to resume: error -1
+[ 1911.382574] Resume caused by IRQ 229, pm8xxx_rtc_alarm
+[ 1911.386830] PM: suspend exit
+[ 1911.437823] qcom_q6v5_pas 5c00000.remoteproc: fatal error received: err_qdi.c:1038:EX:sensor_process:0x1:frpc_dsp:0x73:PC=0xb2062bec
+[ 1911.437878] remoteproc remoteproc0: crash detected in slpi: type fatal error
+[ 1911.437982] remoteproc remoteproc0: handling crash #2 in slpi
+[ 1911.438017] remoteproc remoteproc0: recovering slpi
+[ 1911.439929] type=1400 audit(1797324595.125:1935): avc:  denied  { setattr } for  comm="kdevtmpfs" name="fastrpc-sdsp" dev="devtmpfs" ino=434 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+[ 1911.440112] type=1400 audit(1797324595.125:1937): avc:  denied  { remove_name } for  comm="kdevtmpfs" name="fastrpc-sdsp" dev="devtmpfs" ino=434 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+[ 1911.440189] type=1400 audit(1797324595.125:1938): avc:  denied  { unlink } for  comm="kdevtmpfs" name="fastrpc-sdsp" dev="devtmpfs" ino=434 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+[ 1911.461644] remoteproc remoteproc0: stopped remote processor slpi
+[ 1911.462962] dwc3 a600000.usb: request 00000000dc6b61ed was not queued to ep0out
+[ 1911.584412] remoteproc remoteproc0: remote processor slpi is now up
+[ 1911.591645] qcom,fastrpc 5c00000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+[ 1911.592319] type=1400 audit(1797324595.277:1940): avc:  denied  { add_name } for  comm="kdevtmpfs" name="fastrpc-sdsp" scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+[ 1911.592409] type=1400 audit(1797324595.277:1941): avc:  denied  { create } for  comm="kdevtmpfs" name="fastrpc-sdsp" scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+[ 1911.592672] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@1: Adding to iommu group 16
+[ 1911.596228] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@2: Adding to iommu group 17
+[ 1911.598669] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 18

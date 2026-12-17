@@ -1,0 +1,20 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 8/8   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+ atchdog.monitor-792     [002] d..3.  1900.035725: wakeup_source_activate:  state=0x23670002
+     InputReader-879     [007] d..1.  1900.036530: wakeup_source_activate: eventpoll state=0x23670003
+     InputReader-879     [007] d..1.  1900.036535: wakeup_source_deactivate:  state=0x23680002
+     InputReader-879     [007] d..1.  1900.036537: wakeup_source_activate:  state=0x23680003
+     InputReader-879     [007] d..2.  1900.036538: wakeup_source_deactivate: eventpoll state=0x23690002
+     InputReader-879     [007] d..1.  1900.036585: wakeup_source_activate: eventpoll state=0x23690003
+     InputReader-879     [007] d..1.  1900.036586: wakeup_source_deactivate:  state=0x236a0002
+     InputReader-879     [007] d..2.  1900.036586: wakeup_source_deactivate: eventpoll state=0x236b0001

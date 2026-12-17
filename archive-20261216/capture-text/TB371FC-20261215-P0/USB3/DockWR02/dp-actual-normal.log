@@ -1,0 +1,106 @@
+7429 7418 0:27 / /sys rw,relatime - sysfs sysfs rw,seclabel
+[  607.700834] state change SNK_READY -> SNK_UNATTACHED [rev3 NONE_AMS]
+[  611.651317] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[  611.651323] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[  611.851620] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[  611.851629] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[  611.868230] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[  611.868250] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[  611.868395] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[  611.868996] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[  611.942968] PD RX, header: 0x51a1 [1]
+[  611.943131] state change SNK_WAIT_CAPABILITIES -> SNK_NEGOTIATE_CAPABILITIES [rev3 POWER_NEGOTIATION]
+[  611.943147] PD TX, header: 0x1082
+[  611.944540] pending state change SNK_NEGOTIATE_CAPABILITIES -> HARD_RESET_SEND @ 60 ms [rev3 POWER_NEGOTIATION]
+[  611.945884] PD RX, header: 0x3a3 [1]
+[  611.945887] state change SNK_NEGOTIATE_CAPABILITIES -> SNK_TRANSITION_SINK [rev3 POWER_NEGOTIATION]
+[  611.946006] pending state change SNK_TRANSITION_SINK -> HARD_RESET_SEND @ 500 ms [rev3 POWER_NEGOTIATION]
+[  612.251448] PD RX, header: 0x5a6 [1]
+[  612.251623] state change SNK_TRANSITION_SINK -> SNK_READY [rev3 POWER_NEGOTIATION]
+[  612.251744] AMS POWER_NEGOTIATION finished
+[  612.251747] AMS DISCOVER_IDENTITY start
+[  612.265802] CC1: 4 -> 5, CC2: 0 -> 0 [state SNK_READY, polarity 0, connected]
+[  612.351776] AMS DISCOVER_IDENTITY start
+[  612.351781] PD TX, header: 0x128f
+[  612.355342] PD RX, header: 0x57af [1]
+[  612.355345] Rx VDM cmd 0xff00a041 type 1 cmd 1 len 5
+[  612.355348] AMS DISCOVER_IDENTITY finished
+[  612.355449] AMS DISCOVER_SVIDS start
+[  612.355451] PD TX, header: 0x148f
+[  612.358674] PD RX, header: 0x39af [1]
+[  612.358693] Rx VDM cmd 0xff00a042 type 1 cmd 2 len 3
+[  612.358698] AMS DISCOVER_SVIDS finished
+[  612.358706] AMS DISCOVER_MODES start
+[  612.358709] PD TX, header: 0x168f
+[  612.361732] PD RX, header: 0x2baf [1]
+[  612.361736] Rx VDM cmd 0x57ea043 type 1 cmd 3 len 2
+[  612.361741] AMS DISCOVER_MODES finished
+[  612.361758] AMS DISCOVER_MODES start
+[  612.361761] PD TX, header: 0x188f
+[  612.364897] PD RX, header: 0x2daf [1]
+[  612.364901] Rx VDM cmd 0xff01a043 type 1 cmd 3 len 2
+[  612.364906] AMS DISCOVER_MODES finished
+[  612.371217] AMS DFP_TO_UFP_ENTER_MODE start
+[  612.371220] PD TX, header: 0x1a8f
+[  612.374152] PD RX, header: 0x1faf [1]
+[  612.374155] Rx VDM cmd 0xff01a144 type 1 cmd 4 len 1
+[  612.374158] AMS DFP_TO_UFP_ENTER_MODE finished
+[  612.374359] AMS STRUCTURED_VDMS start
+[  612.374363] PD TX, header: 0x2c8f
+[  612.377566] PD RX, header: 0x21af [1]
+[  612.377572] Rx VDM cmd 0xff01a150 type 1 cmd 16 len 2
+[  612.377578] AMS STRUCTURED_VDMS finished
+[  612.377615] AMS STRUCTURED_VDMS start
+[  612.377617] PD TX, header: 0x2e8f
+[  612.380792] PD RX, header: 0x13af [1]
+[  612.380795] Rx VDM cmd 0xff01a151 type 1 cmd 17 len 1
+[  612.380799] AMS STRUCTURED_VDMS finished
+[  612.646504] PD RX, header: 0x5a8 [1]
+[  612.646511] PD TX, header: 0x4084
+[  612.648467] AMS GET_SINK_CAPABILITIES finished
+[  612.650480] PD RX, header: 0x7a9 [1]
+[  612.650483] state change SNK_READY -> DR_SWAP_ACCEPT [rev3 DATA_ROLE_SWAP]
+[  612.650487] PD TX, header: 0x283
+[  612.651974] state change DR_SWAP_ACCEPT -> DR_SWAP_CHANGE_DR [rev3 DATA_ROLE_SWAP]
+[  612.666172] AMS DATA_ROLE_SWAP finished
+[  612.666177] state change DR_SWAP_CHANGE_DR -> SNK_READY [rev3 NONE_AMS]
+[  612.666193] PD RX, header: 0x298f [1]
+[  612.666199] Rx VDM cmd 0xff01a106 type 0 cmd 6 len 2
+[  612.666213] AMS DISCOVER_IDENTITY start
+[  612.666218] PD TX, header: 0x14af
+[  612.670046] PD RX, header: 0x5b8f [1]
+[  612.670056] Rx VDM cmd 0xff00a041 type 1 cmd 1 len 5
+[  612.670067] AMS DISCOVER_IDENTITY finished
+[  612.670276] AMS DISCOVER_SVIDS start
+[  612.670281] PD TX, header: 0x16af
+[  612.673544] PD RX, header: 0x3d8f [1]
+[  612.673551] Rx VDM cmd 0xff00a042 type 1 cmd 2 len 3
+[  612.673559] AMS DISCOVER_SVIDS finished
+[  612.673575] AMS DISCOVER_MODES start
+[  612.673577] PD TX, header: 0x18af
+[  612.676717] PD RX, header: 0x2f8f [1]
+[  612.676723] Rx VDM cmd 0x57ea043 type 1 cmd 3 len 2
+[  612.676731] AMS DISCOVER_MODES finished
+[  612.676747] AMS DISCOVER_MODES start
+[  612.676752] PD TX, header: 0x1aaf
+[  612.679830] PD RX, header: 0x218f [1]
+[  612.679839] Rx VDM cmd 0xff01a043 type 1 cmd 3 len 2
+[  612.679848] AMS DISCOVER_MODES finished
+[  612.695597] AMS DFP_TO_UFP_ENTER_MODE start
+[  612.695598] PD TX, header: 0x1caf
+[  612.698822] PD RX, header: 0x138f [1]
+[  612.698831] Rx VDM cmd 0xff01a144 type 1 cmd 4 len 1
+[  612.698839] AMS DFP_TO_UFP_ENTER_MODE finished
+[  612.699068] AMS STRUCTURED_VDMS start
+[  612.699070] PD TX, header: 0x2eaf
+[  612.702308] PD RX, header: 0x258f [1]
+[  612.702317] Rx VDM cmd 0xff01a150 type 1 cmd 16 len 2
+[  612.702326] AMS STRUCTURED_VDMS finished
+[  612.702380] AMS STRUCTURED_VDMS start
+[  612.702384] PD TX, header: 0x20af
+[  612.705665] PD RX, header: 0x178f [1]
+[  612.705668] Rx VDM cmd 0xff01a151 type 1 cmd 17 len 1
+[  612.705670] AMS STRUCTURED_VDMS finished
+[  620.777667] PD RX, header: 0x298f [1]
+[  620.777672] Rx VDM cmd 0xff01a106 type 0 cmd 6 len 2
+632.19 4874.19

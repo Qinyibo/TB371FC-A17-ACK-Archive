@@ -1,0 +1,245 @@
+{
+  "qrtr": {
+    "file": "qrtr.ko",
+    "sha": "414273e8fe123c229b55f416a38c4fbfea3d208db6b43dcb1baab38bb39a77a4",
+    "depends": [],
+    "imports": 112
+  },
+  "qrtr_smd": {
+    "file": "qrtr-smd.ko",
+    "sha": "1044e3a587ceac0f9f7cf766e5d25305cc8aa2dc58724ddbc81ceb530f93d441",
+    "depends": [
+      "qrtr"
+    ],
+    "imports": 12
+  },
+  "qmi_helpers": {
+    "file": "qmi_helpers.ko",
+    "sha": "1fdd59e9df49aa382ece2d02ec4ddbf1d8ddbef3c4d140ac7f5ff35373ac39a6",
+    "depends": [],
+    "imports": 33
+  },
+  "qcom_pdr_msg": {
+    "file": "qcom_pdr_msg.ko",
+    "sha": "d482a6ae44d9f301920b9f6e1dc33d181e9837081985622097bdf20c6dc6666b",
+    "depends": [
+      "qmi_helpers"
+    ],
+    "imports": 2
+  },
+  "pdr_interface": {
+    "file": "pdr_interface.ko",
+    "sha": "8a9550fbbd25a9ddb1b5f24494fb8a568eb10b99d6bd0fe66fd87c197bc45348",
+    "depends": [
+      "qcom_pdr_msg",
+      "qmi_helpers"
+    ],
+    "imports": 34
+  },
+  "apr": {
+    "file": "apr.ko",
+    "sha": "e1ddf77ead52d8471dd9e87006e696e1ca8dd2787f7d799851120259f61cff3e",
+    "depends": [
+      "pdr_interface"
+    ],
+    "imports": 48
+  },
+  "qcom_pd_mapper": {
+    "file": "qcom_pd_mapper.ko",
+    "sha": "23e9ae47ba7d48dcdb323b5e8db1174cd15069c1c54a5b817c0382e880780d1f",
+    "depends": [
+      "qmi_helpers",
+      "qcom_pdr_msg"
+    ],
+    "imports": 27
+  },
+  "q6core": {
+    "file": "q6core.ko",
+    "sha": "d899699f86436eb8dcee9e188ff0b4aec0358ceff23a0917054d71ffa8752f32",
+    "depends": [
+      "apr"
+    ],
+    "imports": 20
+  },
+  "q6afe": {
+    "file": "q6afe.ko",
+    "sha": "603c76c254e8593413711e20ac740449d7307915314ff60bd2bd82066898b2f1",
+    "depends": [
+      "apr",
+      "q6core"
+    ],
+    "imports": 29
+  },
+  "snd_q6dsp_common": {
+    "file": "snd-q6dsp-common.ko",
+    "sha": "6448ac5201683e66656ae583a98f4781dd4b13823a40db14f1ddb124f36ac9bf",
+    "depends": [],
+    "imports": 8
+  },
+  "q6afe_clocks": {
+    "file": "q6afe-clocks.ko",
+    "sha": "88d55e3c4c7cb1ce82548e088db91e9cbd5d9bbcbd59f683566ddfe8f5bfcf7a",
+    "depends": [
+      "q6afe",
+      "snd_q6dsp_common"
+    ],
+    "imports": 7
+  },
+  "soundcore": {
+    "file": "soundcore.ko",
+    "sha": "34af1a67bd8d8fca00e017b60be989a568951997c68de41ea59bbabe428d0c19",
+    "depends": [],
+    "imports": 4
+  },
+  "snd": {
+    "file": "snd.ko",
+    "sha": "6a370c60732ccb28fd5612020843287d776f95c8e0120ffaac6744a21df59b46",
+    "depends": [
+      "soundcore"
+    ],
+    "imports": 132
+  },
+  "snd_timer": {
+    "file": "snd-timer.ko",
+    "sha": "5cb0470c60fe34bce976f3ae5ca972ac3414871dfa387f49a6c9c7b769a77050",
+    "depends": [
+      "snd"
+    ],
+    "imports": 63
+  },
+  "snd_pcm": {
+    "file": "snd-pcm.ko",
+    "sha": "7a6945659bbef475e0c14d6862cc1cf613ff76c8551acbd2a5941f772ec3f5a0",
+    "depends": [
+      "snd",
+      "snd_timer"
+    ],
+    "imports": 147
+  },
+  "snd_compress": {
+    "file": "snd-compress.ko",
+    "sha": "9b7533ab768d706b11e3fcd7fe7337f5ec15326f669202538870ca3041e2d165",
+    "depends": [
+      "snd_pcm",
+      "snd"
+    ],
+    "imports": 48
+  },
+  "snd_pcm_dmaengine": {
+    "file": "snd-pcm-dmaengine.ko",
+    "sha": "93147a24f3e1c1a43d1ba4a80b8089d35a3fdd4acef54b24047174721f7e3f9a",
+    "depends": [
+      "snd_pcm"
+    ],
+    "imports": 12
+  },
+  "snd_soc_core": {
+    "file": "snd-soc-core.ko",
+    "sha": "394303fe0823a4add062fbbfa8d833f084493f2cdd4b87daaf1aa5f810b5d95b",
+    "depends": [
+      "snd",
+      "snd_pcm",
+      "snd_compress",
+      "snd_pcm_dmaengine"
+    ],
+    "imports": 207
+  },
+  "q6afe_dai": {
+    "file": "q6afe-dai.ko",
+    "sha": "4baababaaef1c6c85f589fdce1d595b41af2e4c5b9d0755fa5a32f98481b17c6",
+    "depends": [
+      "snd_q6dsp_common",
+      "snd_soc_core",
+      "q6afe",
+      "snd_pcm"
+    ],
+    "imports": 26
+  },
+  "q6asm": {
+    "file": "q6asm.ko",
+    "sha": "edfa946ee32632198c18d72c80ad80cd324d29b220204f8df0eac4ef988653b1",
+    "depends": [
+      "apr",
+      "snd_q6dsp_common",
+      "q6core"
+    ],
+    "imports": 28
+  },
+  "q6adm": {
+    "file": "q6adm.ko",
+    "sha": "68600ec712ad83c0e1bbe53eee20b0f6dac415a9dbb773c4f46ae15f00050f98",
+    "depends": [
+      "q6afe",
+      "snd_q6dsp_common",
+      "apr",
+      "q6core"
+    ],
+    "imports": 28
+  },
+  "q6routing": {
+    "file": "q6routing.ko",
+    "sha": "ce0fa6858cf691d8b8de0e0305cd56523b67f87414a5a64b73f52ab0e7bfc290",
+    "depends": [
+      "q6adm",
+      "snd_soc_core"
+    ],
+    "imports": 21
+  },
+  "q6asm_dai": {
+    "file": "q6asm-dai.ko",
+    "sha": "3451881954e51df739bd67b3b80806af6bc4533b10bffe6ca6f55fb5ebe62b6b",
+    "depends": [
+      "snd_soc_core",
+      "snd_pcm",
+      "q6asm",
+      "q6routing"
+    ],
+    "imports": 53
+  },
+  "lpass_gfm_sm8250": {
+    "file": "lpass-gfm-sm8250.ko",
+    "sha": "94528dade07ac22f257525f4c17329398e60955fb98fe2a2154aad0e4381439a",
+    "depends": [],
+    "imports": 15
+  },
+  "pinctrl_lpass_lpi": {
+    "file": "pinctrl-lpass-lpi.ko",
+    "sha": "7a7da55f8fc0d36dcfe2cd4618b4463e396d8d5409c5b1c0cba8007dc8e51971",
+    "depends": [],
+    "imports": 32
+  },
+  "pinctrl_sm8250_lpass_lpi": {
+    "file": "pinctrl-sm8250-lpass-lpi.ko",
+    "sha": "d912e5f6195a9f4f818c0dde42282f5f7d8663134f2e141efcb9b8e0bbf20f71",
+    "depends": [
+      "pinctrl_lpass_lpi"
+    ],
+    "imports": 5
+  },
+  "snd_soc_spdif_tx": {
+    "file": "snd-soc-spdif-tx.ko",
+    "sha": "8b0d292f1e54ca641e5516a03aa6a0396165006f69d815f7724754b24a3afc48",
+    "depends": [
+      "snd_soc_core"
+    ],
+    "imports": 4
+  },
+  "snd_soc_qcom_common": {
+    "file": "snd-soc-qcom-common.ko",
+    "sha": "88bc8ffc8918ee275a4e10d2119ac2f3da3544c74bf17018937ea19bcaef0545",
+    "depends": [
+      "snd_soc_core",
+      "snd"
+    ],
+    "imports": 25
+  },
+  "tb371fc_tdm_diag": {
+    "file": "tb371fc-tdm-diag.OFFLINE.ko",
+    "sha": "cc6b2be707ba5755a1a7e37113cd5dd06b06fcdf217e76d78ad9fafdd042c5e8",
+    "depends": [
+      "snd_soc_qcom_common",
+      "snd_soc_core"
+    ],
+    "imports": 12
+  }
+}

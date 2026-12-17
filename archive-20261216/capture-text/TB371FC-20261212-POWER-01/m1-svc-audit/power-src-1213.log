@@ -1,0 +1,64 @@
+0728b018b0e307ec32ee32ce094464b5141eee2ba7414936efd24a2234677500  modules/pps/tb371fc_smb1396_pps.c
+623c000b2a19db794b4b3b2bfc226e596214faeee6ac96bd1fb4e84f1457618b  pm8150b-chg-mod/qcom_pm8150b_charger.c
+104:#define SAFE_VBUS_MIN_MV		7000
+105:#define SAFE_VBUS_MAX_MV		10800
+112:static int target_ibat_ma = 5800;
+113:module_param(target_ibat_ma, int, 0644);
+114:MODULE_PARM_DESC(target_ibat_ma, "Target battery charge current in mA (max 6000)");
+154:	int last_ibat_ma;
+399:static int smb_stop_cp(struct tb371fc_smb1396 *chip,
+443:	int vbat_mv, ibat_ma, vbus_mv;
+458:			smb_stop_cp(chip, tcpm_psy, "tcpm_read_err", 10);
+463:	usb_psy = power_supply_get_by_name("pm8150b-usb");
+470:			smb_stop_cp(chip, tcpm_psy, "unplugged", 0);
+476:			smb_stop_cp(chip, tcpm_psy, "disabled_by_param", 0);
+482:		smb_stop_cp(chip, tcpm_psy, "pps_contract_lost", 10);
+487:	    psy_get_int(bat_psy, POWER_SUPPLY_PROP_CURRENT_NOW, &ibat_ua) < 0 ||
+490:			smb_stop_cp(chip, tcpm_psy, "fg_read_err", 10);
+497:	ibat_ma = ibat_ua / 1000;
+500:	chip->last_ibat_ma = ibat_ma;
+513:			smb_stop_cp(chip, tcpm_psy, "smb1396_status_read_err", 10);
+545:		vmax_mv = src_vmax_uv > 0 ? min(src_vmax_uv / 1000, SAFE_VBUS_MAX_MV)
+546:					  : SAFE_VBUS_MAX_MV;
+552:		new_vbus = clamp(2 * vbat_mv + 400, SAFE_VBUS_MIN_MV, vmax_mv);
+555:		rc = psy_set_int(tcpm_psy, POWER_SUPPLY_PROP_CURRENT_NOW,
+564:			smb_stop_cp(chip, tcpm_psy, "pps_init_volt_failed", 20);
+584:			 temp_dc / 10, abs(temp_dc % 10));
+590:		smb_stop_cp(chip, tcpm_psy, "vbat_cutoff", 60);
+594:		smb_stop_cp(chip, tcpm_psy, "temp_out_of_range", 40);
+599:		smb_stop_cp(chip, tcpm_psy, "smb1396_hw_fault", 40);
+603:		smb_stop_cp(chip, tcpm_psy, "smb1396_vin_ovlo", 20);
+608:		/* Verify VBUS settled in 2*VBAT window before enabling switcher */
+609:		if (vbus_mv > 0 && vbus_mv < 2 * vbat_mv - 100) {
+611:			new_vbus = min(chip->req_vbus_mv + 200, SAFE_VBUS_MAX_MV);
+619:			smb_stop_cp(chip, tcpm_psy, "switcher_en_failed", 20);
+632:	if (vbus_mv > 0 && vbus_mv < 6000) {
+634:			smb_stop_cp(chip, tcpm_psy, "vbus_dropped_below_6v", 4);
+642:	vmax_mv = src_vmax_uv > 0 ? min(src_vmax_uv / 1000, SAFE_VBUS_MAX_MV)
+643:				  : SAFE_VBUS_MAX_MV;
+644:	tgt_ibat = clamp(target_ibat_ma, 1500, 6000);
+648:		if (ibat_ma < 1200) {
+649:			smb_stop_cp(chip, tcpm_psy, "cv_taper_complete", 120);
+652:		new_vbus = max(chip->req_vbus_mv - PPS_STEP_MV, SAFE_VBUS_MIN_MV);
+655:		if ((chip->last_win_sts & DIV2_WIN_OV) || ibat_ma > tgt_ibat + 150) {
+660:			   ibat_ma < tgt_ibat - 200) {
+661:			int step = (tgt_ibat - ibat_ma > 1000) ?
+665:		new_vbus = clamp(new_vbus, SAFE_VBUS_MIN_MV, vmax_mv);
+676:			smb_stop_cp(chip, tcpm_psy, "pps_tx_failed", 6);
+682:		int pwr_mw = (vbat_mv * max(ibat_ma, 0)) / 1000;
+687:			 chip->req_vbus_mv, vbus_mv, vbat_mv, ibat_ma,
+689:			 temp_dc / 10, abs(temp_dc % 10),
+787:		 target_ibat_ma, max_iin_ma);
+800:		rc = smb_stop_cp(chip, tcpm_psy, "driver_teardown", 0);
+152:	if (!power_supply_get_property(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_MAX, &val) && val.intval > 0)
+246:	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
+249:		ret = iio_read_channel_processed(chg->usbin_v, &v);
+257:		ret = iio_read_channel_processed(chg->usbin_i, &v);
+269:	case POWER_SUPPLY_PROP_VOLTAGE_MAX:
+278:	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX:
+322:	POWER_SUPPLY_PROP_VOLTAGE_NOW,
+324:	POWER_SUPPLY_PROP_VOLTAGE_MAX,
+328:	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX,
+332:	.name = "pm8150b-usb",
+78:	POWER_SUPPLY_PROP_CURRENT_NOW,
+133:	case POWER_SUPPLY_PROP_CURRENT_NOW:

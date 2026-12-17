@@ -1,0 +1,13 @@
+/mnt/d/capture/TB371FC-20261212-POWER-01/boot-control/vendor-bootctl.img: OK
+/mnt/d/capture/TB371FC-20261212-POWER-01/m1-svc-audit/usb-v4-01: OK
+orig/vendor/bin/hw/android.hardware.usb@1.2-service-qti: OK
+orig/vendor/etc/init/android.hardware.usb@1.2-service-qti.rc: OK
+orig/vendor/etc/selinux/vendor_file_contexts: OK
+entries=3213 unlabeled=0
+entries=3213 unlabeled=0
+bin/hw/android.hardware.usb-service.tb371fc (33261, 0, 2000, 0, 1, {'security.selinux': b'u:object_r:hal_usb_default_exec:s0'}, 'ef0217388e096c4b810033be16a3b69e0ac257bbf891bb96bceadf816f07027e')
+etc/init/usb-tb371fc.rc (33188, 0, 0, 0, 1, {'security.selinux': b'u:object_r:vendor_configs_file:s0'}, '00297cc44cb2b2980a91a3e494a82d6da42831aae575e5ad1f58e2f77c52947f')
+etc/vintf/manifest/usb-tb371fc.xml (33188, 0, 0, 0, 1, {'security.selinux': b'u:object_r:vendor_configs_file:s0'}, '43d7626e9fecea418b47b7ac17001b04eb4856f0d8f5f8388e26f4e65265beef')
+Removed ['bin/hw/android.hardware.usb@1.2-service-qti', 'etc/init/android.hardware.usb@1.2-service-qti.rc'] updated etc/selinux/vendor_file_contexts entries 3213
+556662784 bytes
+4cb83a37125a94c56c31a08ca86378552d1b35e3e9262b6fd4684a76dcbfa573  vendor-usb.img

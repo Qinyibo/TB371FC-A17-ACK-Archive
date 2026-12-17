@@ -1,0 +1,5 @@
+baseline PASS {('keep', 'match'): 223, ('m3', 'review'): 13, ('review', 'review'): 51} blocking mismatches: 0
+m3-required PASS {('keep', 'match'): 223, ('m3', 'fail'): 13, ('review', 'review'): 51} blocking mismatches: 13
+no-btf PASS {('keep', 'match'): 222, ('keep', 'fail'): 1, ('m3', 'review'): 13, ('review', 'review'): 51} blocking mismatches: 1
+no-wifi-module PASS {('keep', 'match'): 222, ('m3', 'review'): 13, ('review', 'review'): 51, ('keep', 'fail'): 1} blocking mismatches: 1
+bad-crc PASS {('keep', 'match'): 223, ('m3', 'review'): 13, ('review', 'review'): 51} blocking mismatches: 1

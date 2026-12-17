@@ -1,0 +1,40 @@
+
+$ cat /proc/sys/kernel/random/boot_id /proc/uptime
+e6685a1e-6bb1-4990-ba84-d12f71deb861
+14902.91 116706.64
+
+
+$ cmd overlay lookup com.android.settings com.android.settings:bool/config_show_smooth_display
+false
+
+
+$ settings get system min_refresh_rate; settings get system peak_refresh_rate
+144.0
+144.0
+
+
+$ dumpsys power | grep mWakefulness=
+  mWakefulness=Asleep
+mWakefulness=0
+
+
+$ dumpsys display | grep -F 'DisplayDeviceInfo{'|cut -c1-1320 |head -1
+  DisplayDeviceInfo{"内置屏幕": uniqueId="local:0", 1840 x 2944, modeId 1, modeIdForSizeOverride -1, renderFrameRate 144.00002, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [144.00002, 120.00001, 72.00001, 60.0], defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=1840, height=2944, fps=144.00002, vsync=144.00002, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, parentModeId=-1, sfModeId=1, flags=, width=1840, height=2944, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=3, parentModeId=-1, sfModeId=2, flags=, width=1840, height=2944, fps=60.0, vsync=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, allmSupported false, gameContentTypeSupported false, density 340, 272.91095 x 272.91095 dpi, appVsyncOff 1000000, presDeadline 10944444, touch INTERNAL, rotation 0, type INTERNAL, address StablePhysical{id=0, port=0}, deviceProductInfo null, state OFF, committedState OFF, frameRateOverride , brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, 
+
+
+$ dumpsys SurfaceFlinger |grep 'activeMode='|head -2
+    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SYSTEM}
+    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SYSTEM}
+
+
+$ dumpsys SurfaceFlinger --latency |head -1
+6944444
+
+
+$ cat /sys/kernel/debug/dri/0/state |grep -E 'mode:|active=|enable=' |head -5
+	enable=1
+	active=0
+	self_refresh_active=0
+	mode: "2944x1840": 144 1030248 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0
+	enable=0
+

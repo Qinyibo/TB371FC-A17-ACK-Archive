@@ -1,0 +1,14 @@
+make: Entering directory '/var/tmp/tb371fc-222-fbe-quota.kgMWlt'
+make[1]: Entering directory '/var/tmp/tb371fc-hi1339-pattern.OtTBRU'
+  CC [M]  hi1339-stock-pattern.o
+hi1339-stock-pattern.c:2422:2: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+ 2422 |         if (!ret)
+      |         ^
+hi1339-stock-pattern.c:2420:5: note: previous statement is here
+ 2420 |     if (!ret)
+      |     ^
+1 warning generated.
+  MODPOST Module.symvers
+  LD [M]  hi1339-stock-pattern.ko
+make[1]: Leaving directory '/var/tmp/tb371fc-hi1339-pattern.OtTBRU'
+make: Leaving directory '/var/tmp/tb371fc-222-fbe-quota.kgMWlt'

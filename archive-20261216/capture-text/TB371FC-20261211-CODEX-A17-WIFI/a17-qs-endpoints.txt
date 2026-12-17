@@ -1,0 +1,36 @@
+Info for card 0, device 0:
+
+PCM out:
+      Access:	0x000009
+   Format[0]:	0x000044
+   Format[1]:	00000000
+ Format Name:	S16_LE, S24_LE
+   Subformat:	0x000003
+        Rate:	min=48000Hz	max=48000Hz
+    Channels:	min=1		max=8
+ Sample bits:	min=16		max=32
+ Period size:	min=480		max=32640
+Period count:	min=2		max=8
+
+PCM in:
+pcm_hw_open: cannot open device '/dev/snd/pcmC0D0c'Device does not exist.
+Mixer name: 'TB371FCFirstTFA'
+112	BOOL	1	PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1 On
+113	BOOL	1	PRIMARY_TDM_RX_0 Audio Mixer MultiMedia2 Off
+114	BOOL	1	PRIMARY_TDM_RX_0 Audio Mixer MultiMedia3 Off
+115	BOOL	1	PRIMARY_TDM_RX_0 Audio Mixer MultiMedia4 Off
+116	BOOL	1	PRIMARY_TDM_RX_0 Audio Mixer MultiMedia5 Off
+117	BOOL	1	PRIMARY_TDM_RX_0 Audio Mixer MultiMedia6 Off
+118	BOOL	1	PRIMARY_TDM_RX_0 Audio Mixer MultiMedia7 Off
+119	BOOL	1	PRIMARY_TDM_RX_0 Audio Mixer MultiMedia8 Off
+/sys/bus/i2c/devices/15-0034 ../../../../../../../bus/i2c/drivers/tfa98xx
+/sys/bus/i2c/devices/15-0035 ../../../../../../../bus/i2c/drivers/tfa98xx
+/sys/bus/i2c/devices/15-0036 ../../../../../../../bus/i2c/drivers/tfa98xx
+/sys/bus/i2c/devices/15-0037 ../../../../../../../bus/i2c/drivers/tfa98xx
+/sys/bus/i2c/devices/16-0034 ../../../../../../../bus/i2c/drivers/tb371fc_smb1396_pps
+/sys/kernel/debug/asoc/TB371FCFirstTFA
+/sys/kernel/debug/asoc/TB371FCFirstTFA/tfa98xx.15-0037
+/sys/kernel/debug/asoc/TB371FCFirstTFA/tfa98xx.15-0036
+/sys/kernel/debug/asoc/TB371FCFirstTFA/tfa98xx.15-0035
+/sys/kernel/debug/asoc/TB371FCFirstTFA/tfa98xx.15-0034
+/sys/kernel/debug/regmap/sdw:3:0:0217:010d:00:3-wcd938x_csr

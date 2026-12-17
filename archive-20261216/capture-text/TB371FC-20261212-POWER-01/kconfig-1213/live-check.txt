@@ -1,0 +1,164 @@
+
+$ cat /proc/uptime
+12549.52 98187.04
+
+
+$ cat /sys/kernel/security/lsm
+capability,selinux
+
+$ getenforce
+Permissive
+
+
+$ cat /proc/cmdline | tr ' ' '\n' | grep -E '^(lsm|security|selinux|androidboot.selinux)='
+lsm=landlock,selinux,ipe,bpf
+androidboot.selinux=permissive
+
+
+$ cat /sys/kernel/mm/transparent_hugepage/enabled
+[always] madvise never
+
+
+$ cat /sys/devices/system/cpu/{possible,present,online}
+0-7
+0-7
+0-7
+
+
+$ cat /sys/devices/system/node/online
+0
+
+
+$ cat /proc/self/mountinfo|grep -E 'cgroup| /vendor '
+51 41 252:4 / /vendor ro,relatime shared:9 - erofs /dev/block/dm-4 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+57 42 0:33 / /dev/blkio rw,nosuid,nodev,noexec,relatime shared:13 - cgroup none rw,blkio
+59 45 0:34 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime shared:14 - cgroup2 none rw,memory_recursiveprot
+61 42 0:35 / /dev/cpuctl rw,nosuid,nodev,noexec,relatime shared:15 - cgroup none rw,cpu
+63 42 0:36 / /dev/cpuset rw,nosuid,nodev,noexec,relatime shared:16 - cgroup none rw,cpuset,noprefix,cpuset_v2_mode
+
+
+$ cat /sys/fs/cgroup/cgroup.controllers /sys/fs/cgroup/cgroup.subtree_control
+memory hugetlb pids
+memory
+
+
+$ cat /proc/pressure/memory
+some avg10=0.00 avg60=0.00 avg300=0.00 total=398805
+full avg10=0.00 avg60=0.00 avg300=0.00 total=354773
+
+
+$ cat /sys/power/state /sys/power/mem_sleep /sys/power/suspend_stats/{success,fail,last_failed_dev}
+freeze mem disk
+[s2idle]
+0
+0
+
+
+
+$ ls /sys/power
+disk                pm_async           resume_offset    wakeup_count
+freeze_filesystems  pm_freeze_timeout  state
+image_size          reserved_size      suspend_stats
+mem_sleep           resume             sync_on_suspend
+
+
+$ getprop init.svc.system_suspend
+running
+
+
+$ ls -l /proc/$(pidof android.system.suspend-service)/fd | grep /sys/power/
+lrwx------ 1 system system 64 1970-02-12 00:55 3 -> /sys/power/wakeup_count
+lrwx------ 1 system system 64 1970-02-12 00:55 4 -> /sys/power/state
+lr-x------ 1 system system 64 1970-02-12 00:55 6 -> /sys/power/suspend_stats
+
+
+$ getprop init.svc.cpustatsd
+running
+
+
+$ ls /sys/fs/bpf/cpustats
+map_cpustats_cpu_stat_events_percpu
+map_cpustats_cpustats_enabled_map
+map_cpustats_cpustats_ringbuf_0
+map_cpustats_cpustats_ringbuf_1
+map_cpustats_cpustats_ringbuf_10
+map_cpustats_cpustats_ringbuf_11
+map_cpustats_cpustats_ringbuf_12
+map_cpustats_cpustats_ringbuf_13
+map_cpustats_cpustats_ringbuf_14
+map_cpustats_cpustats_ringbuf_15
+map_cpustats_cpustats_ringbuf_2
+map_cpustats_cpustats_ringbuf_3
+map_cpustats_cpustats_ringbuf_4
+map_cpustats_cpustats_ringbuf_5
+map_cpustats_cpustats_ringbuf_6
+map_cpustats_cpustats_ringbuf_7
+map_cpustats_cpustats_ringbuf_8
+map_cpustats_cpustats_ringbuf_9
+map_cpustats_cpustats_ringbuf_reserve_failures_map
+prog_cpustats_bpf_prog_cpu_frequency
+prog_cpustats_bpf_prog_sched_process_free
+prog_cpustats_bpf_prog_sched_switch_arm64
+prog_cpustats_bpf_prog_test_inject
+
+
+$ ls /sys/fs/bpf/wakeupsources
+map_wakeupsourcesIter_rb  prog_wakeupsourcesIter_iterate_wakeupsources
+
+
+$ cat /sys/block/zram0/comp_algorithm /proc/swaps
+[lzo-rle] lzo 
+Filename				Type		Size		Used		Priority
+/dev/block/zram0                        partition	4194300		139344		-2
+
+
+$ for p in /dev/uhid /dev/uinput /sys/kernel/mm/lru_gen/enabled /sys/module/suspend/parameters/pm_fs_abort /dev/cpuctl/cpu.uclamp.min /sys/fs/cgroup/cpu.uclamp.min /sys/power/wake_lock /sys/power/wake_unlock /sys/class/android_usb/android0/state /sys/fs/pstore /dev/pmsg0; do if test -e $p; then echo present $p; else echo absent $p; fi; done
+absent /dev/uhid
+present /dev/uinput
+absent /sys/kernel/mm/lru_gen/enabled
+absent /sys/module/suspend/parameters/pm_fs_abort
+absent /dev/cpuctl/cpu.uclamp.min
+absent /sys/fs/cgroup/cpu.uclamp.min
+absent /sys/power/wake_lock
+absent /sys/power/wake_unlock
+absent /sys/class/android_usb/android0/state
+present /sys/fs/pstore
+absent /dev/pmsg0
+
+
+$ cat /proc/meminfo |grep -E '^(MemTotal|AnonHugePages|HugePages_Total|SwapTotal|CmaTotal)'
+MemTotal:        7637860 kB
+SwapTotal:       4194300 kB
+AnonHugePages:    299008 kB
+CmaTotal:          32768 kB
+HugePages_Total:       0
+
+
+$ getprop init.svc.vendor.camera-provider-2-4
+restarting
+
+
+$ getprop|grep 'init.svc.'|grep 'restarting'
+[init.svc.vendor.camera-provider-2-4]: [restarting]
+
+
+$ find /vendor/lib/modules -name '*.ko' -exec sha256sum {} +
+b9b074e5726ac9903bacf983b26e753fba0b6e153dac5c4742373d436186a979  /vendor/lib/modules/camcc-sm8250.ko
+9794c55a2777bd271c9de6c08c9f2c11320e1b59a86a0dee33a49408bd547d4c  /vendor/lib/modules/fuse.ko
+4e7a9bd61a7b67ac9dc6bf16315b34ab97381aeb84d03ea828686debfd795029  /vendor/lib/modules/hi1339_raw.ko
+a41cc1e7a611310e9ef1b7c9a86676e0bd300a7f7cadb2dedbfff2a8c0e25ab8  /vendor/lib/modules/i2c-qcom-cci.ko
+5063ac2479a37f2434c581d42bba0565a29bc8171d7b7d7c28684f0afc09b131  /vendor/lib/modules/led-class-flash.ko
+303baa78f834a1f68ddc582dde667d74e7648cee339d3666ba6d6ec0d799517d  /vendor/lib/modules/leds-qcom-flash.ko
+115c857d0137c413c710530047f5aac6bc138a2777f1de760d8c75abe65277c0  /vendor/lib/modules/qcom-camss.ko
+e4bb4ecb4820d3d3387b631dc79f896efe1601ce63e6467dfba5609d9dbc28a1  /vendor/lib/modules/qcom_q6v5_pas.ko
+a1eb927248eb6f558fa9c835b5687412000fb0cf79a67bddd60581cdba3df91e  /vendor/lib/modules/s5k4h7.ko
+01e9d10a53ba24c61434a507de94134cc12193f4c6d1ae733fc59d42537c0170  /vendor/lib/modules/sg.ko
+2656500b37c810a6ddbb100141b6b3bf76904f9d5f69ec06a5f243aecab3f20c  /vendor/lib/modules/snd-soc-tfa98xx.ko
+2809be1aecb243e3978d6a50428b16cedce10af4c2348cb69f503db0a11afb08  /vendor/lib/modules/tb371fc_ctn730.ko
+69274ca0299cebaeacb432a8aefb45ea9b13af476db9bb237c2ace6a82f4c6a8  /vendor/lib/modules/tb371fc_firstcard_listen.ko
+d6371f490847e442c96eaab2a9a57c4920ea0dd79e46481937299fb018adb78f  /vendor/lib/modules/tb371fc_goodix_fp.ko
+746a709d0ddd3258fb6812acee328c9b583b5a338ad7eb9e260fcc57d5a51d1b  /vendor/lib/modules/tb371fc_gt9772.ko
+ed7f3b4a72819f73c9480b27c1d6cee67b7f20a70203a2e46614ef7a96b9a4f1  /vendor/lib/modules/tb371fc_qseecom_compat.ko
+47c000cc47d044fdb4f473e49158ec8b1e912ea63f84bcba0b7f926cac169708  /vendor/lib/modules/tb371fc_smb1396_pps.ko
+8e7d863ff208bd288d45cad36bc9fdff8d6ace18fb521ae03fa3199947dbeb10  /vendor/lib/modules/videobuf2-dma-sg.ko
+

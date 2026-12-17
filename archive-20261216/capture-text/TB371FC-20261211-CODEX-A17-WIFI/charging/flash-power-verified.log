@@ -1,0 +1,47 @@
+**********************
+PowerShell transcript start
+Start time: 20261211193813
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1209-1414-0_26.1209.1414.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$ErrorActionPreference='Stop'
+$d='D:/capture/TB371FC-20261211-CODEX-A17-WIFI/charging'
+$f="$d/check-pm8150b-dt.sh"
+$s=[IO.File]::ReadAllText($f).Replace('node + "/" + str(p.parent)','"/".join((node, *p.parts[:-1]))').Replace('assert prop("/..", "#interrupt-cells") == "4"','assert check_output(["fdtget", "-t", "x", blob, node.rsplit("/", 1)[0], "#interrupt-cells"]).strip() == b"4"')
+[IO.File]::WriteAllText($f,$s,[Text.Encoding]::ASCII)
+wsl -d Ubuntu-24.04 -u root -- bash /mnt/d/capture/TB371FC-20261211-CODEX-A17-WIFI/charging/check-pm8150b-dt.sh
+if($LASTEXITCODE){throw 'DT preflight failed'}
+Get-Content "$d/SHA256SUMS"
+& "$d/flash-rc12-pmic.ps1"
+
+Process ID: 35980
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is D:\capture\TB371FC-20261211-CODEX-A17-WIFI\charging/flash-power-verified.log
+2026-12-11T19:38:13.7800462+08:00
+
+2026-12-11T19:38:23.3254372+08:00
+product=spinel
+serialno=TB371FC-UNIT-A
+current-slot=a
+unlocked=yes
+battery-soc-ok=yes
+
+
+2026-12-11T19:40:16.7528589+08:00
+boot_a readback bytes=66531328 sha=395a632504036b33b84c51045b99ddfa75b4bd83f3b05b7777dedeafb04dc3da  -
+
+**********************
+PowerShell transcript end
+End time: 20261211194016
+**********************

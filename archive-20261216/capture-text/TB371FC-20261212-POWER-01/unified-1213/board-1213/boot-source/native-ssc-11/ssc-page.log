@@ -1,0 +1,9 @@
+../vendor09/proprietary/lib64/sensors.ssc.so: error: Load segment has alignment 4096 but 16384 required.
+../vendor09/proprietary/lib64/sensors.ssc.so: note:
+../vendor09/proprietary/lib64/sensors.ssc.so: note: Fix suggestions:
+../vendor09/proprietary/lib64/sensors.ssc.so: note:   use linker flag "-Wl,-z,max-page-size=16384" when compiling this lib
+../vendor09/proprietary/lib64/sensors.ssc.so: note:
+../vendor09/proprietary/lib64/sensors.ssc.so: note: If the fix above doesn't work, bypass this check with:
+../vendor09/proprietary/lib64/sensors.ssc.so: note:   Android.bp: ignore_max_page_size: true,
+../vendor09/proprietary/lib64/sensors.ssc.so: note:   Android.mk: LOCAL_IGNORE_MAX_PAGE_SIZE := true
+../vendor09/proprietary/lib64/sensors.ssc.so: note:   Device mk: PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false

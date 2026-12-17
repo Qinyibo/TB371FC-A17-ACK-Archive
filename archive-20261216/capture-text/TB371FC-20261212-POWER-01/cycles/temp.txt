@@ -1,0 +1,47 @@
+1757.32 13280.95
+/sys/class/thermal/thermal_zone0 aoss0-thermal 27600
+/sys/class/thermal/thermal_zone1 cpu0-thermal 30300
+/sys/class/thermal/thermal_zone10 cpu7-top-thermal 29600
+/sys/class/thermal/thermal_zone11 cpu4-bottom-thermal 30300
+/sys/class/thermal/thermal_zone12 cpu5-bottom-thermal 29200
+/sys/class/thermal/thermal_zone13 cpu6-bottom-thermal 29600
+/sys/class/thermal/thermal_zone14 cpu7-bottom-thermal 28400
+/sys/class/thermal/thermal_zone15 gpu-top-thermal 26100
+/sys/class/thermal/thermal_zone16 aoss1-thermal 27100
+/sys/class/thermal/thermal_zone17 wlan-thermal 25900
+/sys/class/thermal/thermal_zone18 video-thermal 27500
+/sys/class/thermal/thermal_zone19 mem-thermal 27100
+/sys/class/thermal/thermal_zone2 cpu1-thermal 29200
+/sys/class/thermal/thermal_zone20 q6-hvx-thermal 26300
+/sys/class/thermal/thermal_zone21 camera-thermal 25200
+/sys/class/thermal/thermal_zone22 compute-thermal 26300
+/sys/class/thermal/thermal_zone23 npu-thermal 25600
+/sys/class/thermal/thermal_zone24 gpu-bottom-thermal 25600
+/sys/class/thermal/thermal_zone25 mm8013 19800
+/sys/class/thermal/thermal_zone3 cpu2-thermal 28400
+/sys/class/thermal/thermal_zone4 cpu3-thermal 29600
+/sys/class/thermal/thermal_zone5 cluster0-thermal 30300
+/sys/class/thermal/thermal_zone6 cluster1-thermal 30700
+/sys/class/thermal/thermal_zone7 cpu4-top-thermal 29600
+/sys/class/thermal/thermal_zone8 cpu5-top-thermal 29200
+/sys/class/thermal/thermal_zone9 cpu6-top-thermal 31500
+Tasks: 398 total,   1 running, 397 sleeping,   0 stopped,   0 zombie
+  Mem:  7646232K total,  6009252K used,  1636980K free,     4768K buffers
+ Swap:  4194300K total,    44412K used,  4149888K free,  4461784K cached
+800%cpu   0%user   0%nice   4%sys 792%idle   0%iow   4%irq   0%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+22603 root         20   0  10G 5.8M 4.8M R  3.8   0.0   0:00.01 top -b -n 1 -m 15
+22547 root         20   0  10G 4.0M 3.4M S  0.0   0.0   0:00.08 sh -c cat /proc/uptime;for d in /sys/class/thermal/thermal_zone*; do echo "$d $(cat "$d/type") $(cat "$d/temp")";done;top -b -n 1 -m 15
+22323 root         20   0    0    0    0 I  0.0   0.0   0:00.00 [kworker/6:0]
+20072 root          0 -20    0    0    0 I  0.0   0.0   0:00.00 [kworker/u33:0-ufs_clk_gating_0]
+19943 media        20   0  54M  24M  21M S  0.0   0.3   0:00.05 mediaserver
+18761 root         20   0    0    0    0 I  0.0   0.0   0:00.00 [kworker/7:3]
+18760 root         20   0    0    0    0 I  0.0   0.0   0:00.00 [kworker/7:0-cgroup_free]
+18429 root         20   0    0    0    0 I  0.0   0.0   0:00.00 [kworker/4:4]
+18428 root         20   0    0    0    0 I  0.0   0.0   0:00.00 [kworker/4:3-cgroup_free]
+18174 root         20   0    0    0    0 I  0.0   0.0   0:00.00 [kworker/2:4-cgroup_free]
+18083 root         20   0    0    0    0 I  0.0   0.0   0:00.06 [kworker/3:3-mm_percpu_wq]
+17895 root         20   0    0    0    0 I  0.0   0.0   0:00.04 [kworker/0:4-events]
+17761 root         20   0    0    0    0 I  0.0   0.0   0:00.12 [kworker/1:2-cgroup_offline]
+15796 root         20   0    0    0    0 I  0.0   0.0   0:00.27 [kworker/u32:1-kvfree_rcu_reclaim]
+15131 root         20   0    0    0    0 I  0.0   0.0   0:00.06 [kworker/4:1-cgroup_free]

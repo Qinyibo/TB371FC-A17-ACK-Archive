@@ -1,0 +1,10 @@
+{
+  "rev": 133,
+  "time": "2026-12-16T17:02:57+08:00",
+  "id": "18",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 #18：内核配置CGROUP/MEMCG/PSI/UCLAMP_TASK/group/LRU_GEN_ENABLED/ZRAM(lz4/lzo/zstd backends,默认lzo-rle)/SWAP/ZSMALLOC/PM_SLEEP/PM_WAKELOCKS/CPU_IDLE_MENU/SCHEDUTIL已核，ZRAM_WRITEBACK/MULTI_COMP未开；init memory.high=5.5GiB swap.high=3GiB THP64k always/shmem within_size/page-cluster0/zram0 comp=lz4；fstab /data f2fs FBE无swap分区；缺当前同启动zram/swapon/PSI/cgroup实际值/lmkd/压力曲线/s2idle统计与唤醒源，PM_WAKELOCKS=y不等于睡眠验收；保持配置不改，无离线确定缺陷",
+  "next": "设备在线只读采集swapon/zram0 mm_stat/PSI/cgroup meminfo；安全窗口做低风险内存压力；真机睡眠/功耗另需现场，带坞合盖禁测",
+  "git": null
+}

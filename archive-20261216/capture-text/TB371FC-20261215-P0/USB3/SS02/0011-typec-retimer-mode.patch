@@ -1,0 +1,30 @@
+Subject: [PATCH] usb: typec: forward USB and safe states to the port retimer
+
+The ordinary TCPM attach path sets orientation and then mode. Forward
+the mode to the retimer before the mux as in the altmode path, otherwise
+a PS5169 can stay in SAFE with its SuperSpeed lanes disabled. Keep the
+existing mux-only handling of accessory modes unsupported by the retimer.
+
+Link: https://lkml.iu.edu/2404.1/11350.html
+---
+diff --git a/drivers/usb/typec/class.c b/drivers/usb/typec/class.c
+--- a/drivers/usb/typec/class.c
++++ b/drivers/usb/typec/class.c
+@@ -2484 +2484 @@
+- * muxes needed for @mode.
++ * muxes and route USB and safe states through the port retimer.
+@@ -2488 +2488,10 @@ int typec_set_mode(struct typec_port *port, int mode)
+-	struct typec_mux_state state = { };
++	struct typec_mux_state state = { .mode = mode };
++
++	if (mode == TYPEC_STATE_USB || mode == TYPEC_STATE_SAFE) {
++		struct typec_retimer_state retimer = { .mode = mode };
++		int ret;
++
++		ret = typec_retimer_set(port->retimer, &retimer);
++		if (ret)
++			return ret;
++	}
+@@ -2490,2 +2499,0 @@
+-	state.mode = mode;
+-

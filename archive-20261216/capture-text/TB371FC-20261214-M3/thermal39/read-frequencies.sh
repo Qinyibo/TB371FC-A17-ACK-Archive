@@ -1,0 +1,2 @@
+#!/system/bin/sh
+set -eu; cat /proc/sys/kernel/random/boot_id /proc/uptime; cat /sys/class/drm/card0-DSI-1/dpms; for p in /sys/devices/system/cpu/cpufreq/policy*; do echo ${p##*/} $(cat "$p/scaling_governor" "$p/stats/total_trans"); cat "$p/stats/time_in_state"; done; cd /sys/class/devfreq/3d00000.gpu; echo gpu $(cat governor min_freq max_freq); cat available_frequencies trans_stat; readlink /sys/class/ieee80211/phy0/cooling_device; cat /proc/sys/kernel/random/boot_id /proc/uptime

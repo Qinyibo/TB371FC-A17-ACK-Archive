@@ -1,0 +1,126 @@
+diff --git a/device/lenovo/tb371fc/device.mk b/device/lenovo/tb371fc/device.mk
+--- a/device/lenovo/tb371fc/device.mk
++++ b/device/lenovo/tb371fc/device.mk
+@@ -34,7 +34,7 @@
+ # AOSP Health uses BatteryMonitor and the same service in charger mode.
+ # Retain the C++ software KeyMint backend for the existing FBE keys.
+ PRODUCT_PACKAGES += \
+-    android.hardware.health-service.example \
++    android.hardware.health-service.tb371fc \
+     android.hardware.security.keymint-service \
+     com.android.hardware.gatekeeper.nonsecure \
+     android.hardware.bluetooth-service.default \
+diff --git a/device/lenovo/tb371fc/health/Android.bp b/device/lenovo/tb371fc/health/Android.bp
+new file mode 100644
+--- /dev/null
++++ b/device/lenovo/tb371fc/health/Android.bp
+@@ -0,0 +1,16 @@
++// SPDX-License-Identifier: Apache-2.0
++cc_binary {
++    name: "android.hardware.health-service.tb371fc",
++    vendor: true,
++    relative_install_path: "hw",
++    compile_multilib: "64",
++    defaults: ["libhealth_aidl_impl_user"],
++    static_libs: ["libhealth_aidl_impl"],
++    srcs: ["main.cpp"],
++    init_rc: ["android.hardware.health-service.tb371fc.rc"],
++    vintf_fragments: ["android.hardware.health-service.tb371fc.xml"],
++    overrides: [
++        "android.hardware.health-service.example",
++        "charger",
++    ],
++}
+diff --git a/device/lenovo/tb371fc/health/android.hardware.health-service.tb371fc.rc b/device/lenovo/tb371fc/health/android.hardware.health-service.tb371fc.rc
+new file mode 100644
+--- /dev/null
++++ b/device/lenovo/tb371fc/health/android.hardware.health-service.tb371fc.rc
+@@ -0,0 +1,17 @@
++service vendor.health-default /vendor/bin/hw/android.hardware.health-service.tb371fc
++    class hal
++    user system
++    group system
++    capabilities WAKE_ALARM BLOCK_SUSPEND
++    file /dev/kmsg w
++
++service vendor.charger /vendor/bin/hw/android.hardware.health-service.tb371fc --charger
++    class charger
++    seclabel u:r:charger_vendor:s0
++    user system
++    group system wakelock input
++    capabilities SYS_BOOT
++    file /dev/kmsg w
++    file /sys/fs/pstore/console-ramoops-0 r
++    file /sys/fs/pstore/console-ramoops r
++    file /proc/last_kmsg r
+diff --git a/device/lenovo/tb371fc/health/android.hardware.health-service.tb371fc.xml b/device/lenovo/tb371fc/health/android.hardware.health-service.tb371fc.xml
+new file mode 100644
+--- /dev/null
++++ b/device/lenovo/tb371fc/health/android.hardware.health-service.tb371fc.xml
+@@ -0,0 +1,7 @@
++<manifest version="1.0" type="device">
++    <hal format="aidl">
++        <name>android.hardware.health</name>
++        <version>5</version>
++        <fqname>IHealth/default</fqname>
++    </hal>
++</manifest>
+diff --git a/device/lenovo/tb371fc/health/main.cpp b/device/lenovo/tb371fc/health/main.cpp
+new file mode 100644
+--- /dev/null
++++ b/device/lenovo/tb371fc/health/main.cpp
+@@ -0,0 +1,38 @@
++/*
++ * Copyright (C) 2021 The Android Open Source Project
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++#include <android/binder_interface_utils.h>
++#include <health-impl/ChargerUtils.h>
++#include <health-impl/Health.h>
++#include <health/utils.h>
++
++using aidl::android::hardware::health::HalHealthLoop;
++using aidl::android::hardware::health::Health;
++using aidl::android::hardware::health::charger::ChargerCallback;
++using aidl::android::hardware::health::charger::ChargerModeMain;
++
++int main(int argc, char** argv) {
++    auto config = std::make_unique<healthd_config>();
++    ::android::hardware::health::InitHealthdConfig(config.get());
++    // MM8013 exports remaining capacity in uAh, the unit used by IHealth.
++    config->batteryChargeCounterPath = android::String8("/sys/class/power_supply/mm8013/charge_now");
++    auto health = ndk::SharedRefBase::make<Health>("default", std::move(config));
++
++    if (argc == 2 && std::string_view(argv[1]) == "--charger") {
++        return ChargerModeMain(health, std::make_shared<ChargerCallback>(health));
++    }
++    return std::make_shared<HalHealthLoop>(health, health)->StartLoop();
++}
+diff --git a/device/lenovo/tb371fc/sepolicy/file_contexts_test b/device/lenovo/tb371fc/sepolicy/file_contexts_test
+--- a/device/lenovo/tb371fc/sepolicy/file_contexts_test
++++ b/device/lenovo/tb371fc/sepolicy/file_contexts_test
+@@ -39,3 +39,4 @@
+ /dev/block/by-name/frp frp_block_device
+ /vendor/firmware_mnt vendor_firmware_file
+ /vendor/dsp vendor_firmware_file
++/vendor/bin/hw/android.hardware.health-service.tb371fc hal_health_default_exec
+diff --git a/device/lenovo/tb371fc/sepolicy/vendor/file_contexts b/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
+--- a/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
++++ b/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
+@@ -32,3 +32,4 @@
+ /vendor/etc/hexagonrpcd-root(/.*)? u:object_r:vendor_tb_sensor_config:s0
+ /dev/fastrpc-sdsp u:object_r:vendor_tb_sdsp_device:s0
+ /dev/sns_reg_rw(/.*)? u:object_r:vendor_tb_sns_registry:s0
++/(vendor|system/vendor)/bin/hw/android\.hardware\.health-service\.tb371fc u:object_r:hal_health_default_exec:s0

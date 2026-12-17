@@ -1,0 +1,80 @@
+video/avc c2.v4l2.avc.decoder hardware=true software=false
+Creating c2.v4l2.avc.decoder resolution=1920x1080
+Output format {crop-right=1919, sar-width=1, color-format=2130708361, mime=video/raw, horizontal-flip=0, color-standard=1, color-transfer=3, sar-height=1, crop-bottom=1079, crop-left=0, width=1920, color-range=2, crop-top=0, rotation-degrees=0, height=1080}
+BUFFER 0 id=11647951306752 format=35
+PLANE 0 crop=Rect(0, 0 - 1920, 1080) rowStride=1920 pixelStride=1 remaining=2088960
+PLANE 1 crop=Rect(0, 0 - 1920, 1080) rowStride=1920 pixelStride=2 remaining=1044479
+PLANE 2 crop=Rect(0, 0 - 1920, 1080) rowStride=1920 pixelStride=2 remaining=1044479
+FRAME 0 0
+BUFFER 1 id=11647951306753 format=35
+FRAME 1 33333
+BUFFER 2 id=11647951306754 format=35
+FRAME 2 66667
+BUFFER 3 id=11647951306756 format=35
+FRAME 3 100000
+BUFFER 4 id=11647951306758 format=35
+FRAME 4 133333
+BUFFER 5 id=11647951306760 format=35
+FRAME 5 233333
+BUFFER 6 id=11647951306762 format=35
+FRAME 6 266667
+BUFFER 7 id=11647951306765 format=35
+FRAME 7 300000
+BUFFER 8 id=11647951306767 format=35
+FRAME 8 333333
+BUFFER 9 id=11647951306768 format=35
+FRAME 9 366667
+BUFFER 10 id=11647951306770 format=35
+FRAME 10 400000
+BUFFER 11 id=11647951306772 format=35
+FRAME 11 433333
+BUFFER 12 id=11647951306773 format=35
+FRAME 12 466667
+BUFFER 13 id=11647951306774 format=35
+FRAME 13 500000
+BUFFER 14 id=11647951306775 format=35
+FRAME 14 533333
+BUFFER 15 id=11647951306776 format=35
+FRAME 15 566667
+BUFFER 16 id=11647951306777 format=35
+FRAME 16 600000
+BUFFER 17 id=11647951306778 format=35
+FRAME 17 633333
+BUFFER 18 id=11647951306779 format=35
+FRAME 18 666667
+BUFFER 19 id=11647951306780 format=35
+FRAME 19 700000
+BUFFER 20 id=11647951306781 format=35
+FRAME 20 733333
+BUFFER 21 id=11647951306782 format=35
+FRAME 21 766667
+BUFFER 22 id=11647951306783 format=35
+FRAME 22 800000
+BUFFER 23 id=11647951306752 format=35
+FRAME 23 833333
+BUFFER 24 id=11647951306753 format=35
+FRAME 24 866667
+BUFFER 25 id=11647951306754 format=35
+FRAME 25 900000
+BUFFER 26 id=11647951306756 format=35
+FRAME 26 933333
+BUFFER 27 id=11647951306758 format=35
+FRAME 27 966667
+BUFFER 28 id=11647951306760 format=35
+FRAME 28 1000000
+BUFFER 29 id=11647951306762 format=35
+FRAME 29 1033333
+BUFFER 30 id=11647951306765 format=35
+FRAME 30 1066667
+BUFFER 31 id=11647951306767 format=35
+FRAME 31 1100000
+BUFFER 32 id=11647951306768 format=35
+FRAME 32 1133333
+BUFFER 33 id=11647951306770 format=35
+FRAME 33 1166667
+java.lang.IllegalStateException: Unexpected EOS, frames=34
+	at VenusMediaCodecProbe.decode(VenusMediaCodecProbe.java:259)
+	at VenusMediaCodecProbe.run(VenusMediaCodecProbe.java:59)
+	at VenusMediaCodecProbe.main(VenusMediaCodecProbe.java:31)
+	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)

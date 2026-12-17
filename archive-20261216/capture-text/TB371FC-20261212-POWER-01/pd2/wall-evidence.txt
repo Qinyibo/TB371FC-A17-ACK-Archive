@@ -1,0 +1,114 @@
+11784.34 89391.55
+DEVTYPE=power_supply
+OF_NAME=fuel-gauge
+OF_FULLNAME=/soc@0/geniqup@9c0000/i2c@98c000/fuel-gauge@55
+OF_COMPATIBLE_0=mitsumi,mm8013
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=mm8013
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_HEALTH=Good
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_CYCLE_COUNT=137
+POWER_SUPPLY_VOLTAGE_NOW=3818000
+POWER_SUPPLY_CURRENT_MAX=3444000
+POWER_SUPPLY_CURRENT_NOW=-334000
+POWER_SUPPLY_CHARGE_FULL_DESIGN=10000000
+POWER_SUPPLY_CHARGE_FULL=9012000
+POWER_SUPPLY_CHARGE_NOW=2423000
+POWER_SUPPLY_CAPACITY=28
+POWER_SUPPLY_TEMP=171
+POWER_SUPPLY_TYPE=Battery
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=pm8150b-usb-observed
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_TYPE=USB
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=smb1396-cp
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_STATUS=Not charging
+POWER_SUPPLY_ONLINE=0
+POWER_SUPPLY_VOLTAGE_NOW=0
+POWER_SUPPLY_CURRENT_MAX=0
+POWER_SUPPLY_TYPE=USB
+DEVTYPE=power_supply
+OF_NAME=typec
+OF_FULLNAME=/soc@0/spmi@c440000/pmic@2/typec@1500
+OF_COMPATIBLE_0=qcom,pm8150b-typec
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=tcpm-source-psy-c440000.spmi:pmic@2:typec@1500
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_VOLTAGE_MAX=5000000
+POWER_SUPPLY_VOLTAGE_MIN=5000000
+POWER_SUPPLY_VOLTAGE_NOW=5000000
+POWER_SUPPLY_CURRENT_MAX=0
+POWER_SUPPLY_CURRENT_NOW=0
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_USB_TYPE=[C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS
+default
+reverse
+1550: 07
+235:       5436          0          0          0          0          0          0          0 pmic_arb 559153187 Edge      vbus-change
+239:       2724          0          0          0          0          0          0          0 pmic_arb 560988197 Edge      sig-tx
+242:          0          0          0          0          0          0          0          0 pmic_arb 561184805 Edge      msg-rx
+243:       2729          0          0          0          0          0          0          0 pmic_arb 561250341 Edge      msg-tx-failed
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 0
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +2h30m19s199ms
+  Max charging voltage: 0
+  Charge counter: 0
+  status: 2
+  health: 2
+  present: true
+  level: 28
+  scale: 100
+  voltage: 3812
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +3h14m8s796ms
+ The last voltage value sent via the battery changed broadcast: 3812
+  temperature: 171
+  technology: 
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: -1
+      mLevel=28
+      mCharging=true
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/current_max
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/current_now
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/online
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/type
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/usb_type
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/voltage_max
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/voltage_min
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/voltage_now
+[11271.330386] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=0mA
+[11271.330520] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[11271.343770] healthd: battery l=27 v=3814 t=17.2 h=2 st=2 c=-340000 fc=9012000 cc=137 chg=
+[11271.389250] healthd: battery l=27 v=3814 t=17.2 h=2 st=2 c=-340000 fc=9012000 cc=137 chg=
+[11272.405298] healthd: battery l=27 v=3768 t=17.2 h=2 st=3 c=0 fc=9012000 cc=137 chg=
+[11275.947345] healthd: battery l=27 v=3775 t=17.2 h=2 st=3 c=172000 fc=9012000 cc=137 chg=
+[11277.313662] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[11277.326799] healthd: battery l=27 v=3743 t=17.2 h=2 st=3 c=716000 fc=9012000 cc=137 chg=u
+[11277.628840] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[11278.280187] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[11278.292169] healthd: battery l=27 v=3700 t=17.2 h=2 st=3 c=980000 fc=9012000 cc=137 chg=u
+[11278.452641] healthd: battery l=27 v=3722 t=17.2 h=2 st=3 c=997000 fc=9012000 cc=137 chg=u
+[11278.595076] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[11279.245929] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[11279.261229] healthd: battery l=27 v=3722 t=17.2 h=2 st=3 c=997000 fc=9012000 cc=137 chg=u
+[11279.575161] healthd: battery l=27 v=3722 t=17.2 h=2 st=3 c=949000 fc=9012000 cc=137 chg=u
+[11280.133579] healthd: battery l=27 v=3722 t=17.2 h=2 st=3 c=949000 fc=9012000 cc=137 chg=u
+[11282.483818] healthd: battery l=27 v=3798 t=17.2 h=2 st=2 c=0 fc=9012000 cc=137 chg=u
+[11290.375282] healthd: battery l=27 v=3811 t=17.2 h=2 st=2 c=-330000 fc=9012000 cc=137 chg=u
+[11582.866294] healthd: battery l=27 v=3808 t=17.1 h=2 st=3 c=-130000 fc=9012000 cc=137 chg=u
+[11584.881623] healthd: battery l=27 v=3816 t=17.1 h=2 st=2 c=-291000 fc=9012000 cc=137 chg=u
+[11592.944716] healthd: battery l=27 v=3810 t=17.1 h=2 st=3 c=-50000 fc=9012000 cc=137 chg=u
+[11594.962976] healthd: battery l=27 v=3816 t=17.1 h=2 st=2 c=-280000 fc=9012000 cc=137 chg=u
+[11597.573003] healthd: battery l=27 v=3812 t=17.1 h=2 st=3 c=-93000 fc=9012000 cc=137 chg=u
+[11607.811126] healthd: battery l=27 v=3815 t=17.1 h=2 st=2 c=-189000 fc=9012000 cc=137 chg=u
+[11648.782447] healthd: battery l=28 v=3812 t=17.1 h=2 st=2 c=-308000 fc=9012000 cc=137 chg=u

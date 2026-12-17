@@ -1,0 +1,242 @@
+diff --git a/aosp17/kernel/unified/0011-typec-retimer-mode.patch b/aosp17/kernel/unified/0011-typec-retimer-mode.patch
+new file mode 100644
+index 0000000..516b4d0
+--- /dev/null
++++ b/aosp17/kernel/unified/0011-typec-retimer-mode.patch
+@@ -0,0 +1,30 @@
++Subject: [PATCH] usb: typec: forward USB and safe states to the port retimer
++
++The ordinary TCPM attach path sets orientation and then mode. Forward
++the mode to the retimer before the mux as in the altmode path, otherwise
++a PS5169 can stay in SAFE with its SuperSpeed lanes disabled. Keep the
++existing mux-only handling of accessory modes unsupported by the retimer.
++
++Link: https://lkml.iu.edu/2404.1/11350.html
++---
++diff --git a/drivers/usb/typec/class.c b/drivers/usb/typec/class.c
++--- a/drivers/usb/typec/class.c
+++++ b/drivers/usb/typec/class.c
++@@ -2484 +2484 @@
++- * muxes needed for @mode.
+++ * muxes and route USB and safe states through the port retimer.
++@@ -2488 +2488,10 @@ int typec_set_mode(struct typec_port *port, int mode)
++-	struct typec_mux_state state = { };
+++	struct typec_mux_state state = { .mode = mode };
+++
+++	if (mode == TYPEC_STATE_USB || mode == TYPEC_STATE_SAFE) {
+++		struct typec_retimer_state retimer = { .mode = mode };
+++		int ret;
+++
+++		ret = typec_retimer_set(port->retimer, &retimer);
+++		if (ret)
+++			return ret;
+++	}
++@@ -2490,2 +2499,0 @@
++-	state.mode = mode;
++-
+diff --git a/aosp17/kernel/unified/board-series.sh b/aosp17/kernel/unified/board-series.sh
+index cfe7e0e..0b107eb 100755
+--- a/aosp17/kernel/unified/board-series.sh
++++ b/aosp17/kernel/unified/board-series.sh
+@@ -15,6 +15,7 @@ apply_board_patch "$here/0005-lpass-clock-vote.patch"
+ apply_board_patch "$here/0006-q6afe-tdm-timing.patch"
+ apply_board_patch "$here/0008-ath11k-scan-boottime.patch"
+ apply_board_patch "$here/0009-fastrpc-freezable-wait.patch"
++apply_board_patch "$here/0011-typec-retimer-mode.patch"
+ power="$a17/kernel/power"
+ apply_board_patch "$power/0001-power-supply-mm8013-notify.patch"
+ apply_board_patch "$power/m1/M1-base.diff"
+diff --git a/aosp17/kernel/unified/boot.load b/aosp17/kernel/unified/boot.load
+index a631c71..fc5f9ed 100755
+--- a/aosp17/kernel/unified/boot.load
++++ b/aosp17/kernel/unified/boot.load
+@@ -65,6 +65,9 @@ qcom-spmi-adc5.ko
+ qcom_usb_vbus-regulator.ko
+ aux-hpd-bridge.ko
+ typec.ko
++aux-bridge.ko
++phy-qcom-qmp-combo.ko
++ps5169.ko
+ tcpm.ko
+ qcom_pmic_tcpm.ko
+ tb371fc_torch.ko
+diff --git a/aosp17/kernel/unified/code.sha256 b/aosp17/kernel/unified/code.sha256
+index 2214789..532a608 100755
+--- a/aosp17/kernel/unified/code.sha256
++++ b/aosp17/kernel/unified/code.sha256
+@@ -1,6 +1,7 @@
+ b65a59615022c434513e933d86e6fde461fd0cff074ccd44b9ddefad6ac2055c  boot/apr.ko
+ 615cfe99b694b2903c4da8e873e4c3179c08f0ed0554431cd984585561533abb  boot/ath11k.ko
+ 097afcbf1b45d48ef5e15429ded6db524a91e44d7399d62b6f2b620c6b3f0ed6  boot/ath11k_pci.ko
++1ebcda46536b793437c13fc26f64144521d62410b0ad360cb85982f2b3b9fe81  boot/aux-bridge.ko
+ 4e496132af6612c3898b2e51e2262dbf7cdebc9581408a883760f5eb0c48c82c  boot/aux-hpd-bridge.ko
+ e5b74b56a3ad2b843e09722103aa97a08b6b2ecabdc57317983d62236d6ae9a3  boot/bluetooth.ko
+ 51c3951196fccf629f27fb3d3ee8a77cf03bd6e4ef990fff139ac6ac90913c7a  boot/btbcm.ko
+@@ -26,8 +27,10 @@ c1c6dee313d9b2d187909f77377acf28a183dfe3b7c6fa4f81a07b5834d13c08  boot/michael_m
+ 86cb6233a1f3f59313bef2d3506ee1bf3d0e72dd3c203c1130e1321d1488a43e  boot/panel-novatek-nt36523.ko
+ 3de0417212ae89cae3a3dac3a43b3af8755fe70a21f0d9cffefee8a7c4db1675  boot/pci-pwrctrl-pwrseq.ko
+ 4648314b89743783cb44fda0df9afe80b2a1fd3e46a8192eace6c3d6598886c1  boot/pdr_interface.ko
++dcc72e6e1dc5bbbac6d64b0b6636dabb4d60d6df0b8d5ab22c35f40b555e662f  boot/phy-qcom-qmp-combo.ko
+ a30d8778e94987b2bc470498cb5432b84e58e1ea208cb2928d1d19a200a5c1d6  boot/pinctrl-lpass-lpi.ko
+ b9f4ef71ae24b3bdf51745393a475114d18950284263a4f7d92f2a8153512a2d  boot/pinctrl-sm8250-lpass-lpi.ko
++c73406eebc410f772a186a83f17058e9c388b7fbc04c497a3ffb38f119444363  boot/ps5169.ko
+ 9118e92598106901f2b6d3e45b30976e3eb5f2b23f5a852d4874a1d0f122c1b2  boot/q6adm.ko
+ 3b64d94eb71ef4c3e1890099211c5463334b8bc630c966d1556e39bbf1206cde  boot/q6afe-clocks.ko
+ 13a8a6af29a24050f4827a6407c03ac7afe61c25b111fd4452042743c2e6f228  boot/q6afe-dai.ko
+@@ -86,7 +89,7 @@ b5156f8dc214bbc5bcffef57f6bdafc49d11511c6ca54c34219f1e027ef9c39b  boot/tb371fc_c
+ 417766dc302ff0aa029c6224f89967d13d9d22e3871297e08c6e23a28f74fc44  boot/tb371fc_qseecom_compat.ko
+ b96e695c1d79704f35400e04330c2abf1eeac29654d75135d13c7e3b407754c2  boot/tb371fc_torch.ko
+ 02e90a7c8a79a56914da6cec6f353305c171ff81f925894f70c3db70d57ad966  boot/tcpm.ko
+-619ee4e88baef65e1b38722d505c4e13f63ff45311ecefe5c042e67833ffe233  boot/typec.ko
++0e3cc33afb195bd026db27a56f1563e51e2cda2f09ef588a2f31bfacf17d2898  boot/typec.ko
+ 52217887137c16bfca5488b25c06c79adc4ab8e27e02460743e60af4cbfa0926  boot/v4l2-async.ko
+ a476db3bc80eea229684668ae71063393042529364d2a735f8e7c156a10f2cfc  boot/v4l2-cci.ko
+ 98f0a12fc5a33be1e0f8618f980b09ccb4e50f6baaad263dbc54495e9c8ee8e1  boot/v4l2-fwnode.ko
+diff --git a/aosp17/kernel/unified/pack-boot.py b/aosp17/kernel/unified/pack-boot.py
+index cf903f0..017bc1e 100755
+--- a/aosp17/kernel/unified/pack-boot.py
++++ b/aosp17/kernel/unified/pack-boot.py
+@@ -12,15 +12,25 @@ import sys
+ 
+ BASE = "a064b7f77b74c4be709573f227b17849f8c16ff8fa2eb2f9462c6aede5baf240"
+ BASE_DTB = "de030436163b669fc1e4854980c1396d99d38e589114ac63759752caac4bedd4"
+-DTB = "6389426e82b2eab4ff4f11fecdd72c079e6f7d3b8b0744906053443bba324056"
++USB_BASE_DTB = "6389426e82b2eab4ff4f11fecdd72c079e6f7d3b8b0744906053443bba324056"
++DTB = "1869a60c9d57a447d3c30800fb7547fb75d720af78b19165cb268e81b327c1f0"
+ 
+ 
+ def digest(file):
+     return hashlib.sha256(file.read_bytes()).hexdigest()
+ 
+ 
++def enable_usb3(dst):
++    if digest(dst) != USB_BASE_DTB:
++        raise ValueError("unexpected board tree before USB3")
++    board = subprocess.check_output(["dtc", "-q", "-I", "dtb", "-O", "dts", str(dst)])
++    usb = Path(__file__).with_name("usb3.dtsi").read_bytes()
++    dst.write_bytes(subprocess.check_output(
++        ["dtc", "-q", "-I", "dts", "-O", "dtb"], input=board + usb))
++
++
+ def patch_board_dtb(src, dst):
+-    """Apply the board's camera, Venus and Prime CPU nodes to the pinned DTB."""
++    """Apply the board's camera, Venus, Prime CPU and USB nodes to the pinned DTB."""
+     if digest(src) != BASE_DTB:
+         raise ValueError("base board DTB mismatch")
+     dst.write_bytes(src.read_bytes())
+@@ -161,6 +171,7 @@ def patch_board_dtb(src, dst):
+     put(top, "opp-hz", "x", "0", f"{3187200000:x}")
+     put(top, "opp-peak-kBps", "u", *peak)
+ 
++    enable_usb3(dst)
+     if digest(dst) != DTB:
+         raise ValueError(("patched board DTB digest mismatch", digest(dst)))
+ 
+diff --git a/aosp17/kernel/unified/src.id b/aosp17/kernel/unified/src.id
+index b0624a4..64e6b1f 100755
+--- a/aosp17/kernel/unified/src.id
++++ b/aosp17/kernel/unified/src.id
+@@ -1 +1 @@
+-75d6fdf49bddaa5d7548e51606c83961396936ed2300a470efd1023d933e6d6f
++1534b4f0a98b573da831ad9499cb1085c614649e75b9724fb29ccd6e35e7721c
+diff --git a/aosp17/kernel/unified/usb3.dtsi b/aosp17/kernel/unified/usb3.dtsi
+new file mode 100644
+index 0000000..ca3c313
+--- /dev/null
++++ b/aosp17/kernel/unified/usb3.dtsi
+@@ -0,0 +1,95 @@
++// SPDX-License-Identifier: GPL-2.0-only
++// TB371FC USB device path. DP Alt Mode is not advertised here.
++&{/soc@0/rsc@18200000/regulators-0} {
++	vreg_l18a: ldo18 {
++		regulator-name = "vreg_l18a";
++		regulator-min-microvolt = <912000>;
++		regulator-max-microvolt = <920000>;
++		regulator-initial-mode = <3>;
++	};
++};
++
++&{/soc@0/spmi@c440000/pmic@2/typec@1500/connector} {
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++			connector_hs: endpoint {
++				remote-endpoint = <&dwc3_hs>;
++			};
++		};
++
++		port@1 {
++			reg = <1>;
++			connector_ss: endpoint {
++				remote-endpoint = <&ps5169_out>;
++			};
++		};
++	};
++};
++
++&{/soc@0/geniqup@ac0000/i2c@a84000} {
++	status = "okay";
++
++	redriver@28 {
++		compatible = "parade,ps5169";
++		parade,fine-tune-lfps-swing;
++		reg = <0x28>;
++		orientation-switch;
++		retimer-switch;
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@0 {
++				reg = <0>;
++				ps5169_out: endpoint {
++					remote-endpoint = <&connector_ss>;
++				};
++			};
++
++			port@1 {
++				reg = <1>;
++				ps5169_in: endpoint {
++					remote-endpoint = <&qmp_out>;
++				};
++			};
++		};
++	};
++};
++
++&{/soc@0/phy@88e8000} {
++	vdda-phy-supply = <&{/soc@0/rsc@18200000/regulators-0/ldo9}>;
++	vdda-pll-supply = <&vreg_l18a>;
++	mode-switch;
++	status = "okay";
++};
++
++qmp_out: &{/soc@0/phy@88e8000/ports/port@0/endpoint} {
++	remote-endpoint = <&ps5169_in>;
++};
++
++qmp_ss: &{/soc@0/phy@88e8000/ports/port@1/endpoint} {
++	remote-endpoint = <&dwc3_ss>;
++};
++
++&{/soc@0/usb@a6f8800} {
++	/delete-property/ qcom,select-utmi-as-pipe-clk;
++};
++
++&{/soc@0/usb@a6f8800/usb@a600000} {
++	/delete-property/ maximum-speed;
++	phys = <&{/soc@0/phy@88e3000}>, <&{/soc@0/phy@88e8000} 0>;
++	phy-names = "usb2-phy", "usb3-phy";
++};
++
++dwc3_hs: &{/soc@0/usb@a6f8800/usb@a600000/ports/port@0/endpoint} {
++	remote-endpoint = <&connector_hs>;
++};
++
++dwc3_ss: &{/soc@0/usb@a6f8800/usb@a600000/ports/port@1/endpoint} {
++	remote-endpoint = <&qmp_ss>;
++};

@@ -1,0 +1,10 @@
+{
+  "rev": 239,
+  "time": "2026-12-16T19:21:15+08:00",
+  "id": "48",
+  "action": "note",
+  "status": "active",
+  "result": "同型复发已处置：同一开机(boot_id7599f6bd)运行约35分钟内再次CP:Error+Zygote循环(无内核重启,uptime4370s时抢救dmesg/logcat-all/f2fs全量)；ioerr_cnt两次均为0x3未增长排除SCSI主因；机主选定原生重启恢复,新boot_id 1ebd21fd上线heli抢抓0s起dmesg,f2fs_recover_fsync_data(check_only:0,checkpoint 1b93da7c)恢复CP:Good,256KiB fsync探针通过,60s监控稳定；kmsg直播watcher跨重启记录中(11.6MB);上次处理仅恢复未修根因,本轮确认",
+  "next": "保持kmsg直播至根因定位;复发时以直播第一行报错定层(ICE/F2FS GC-checkpoint/UFS Hibern8),不反复重启;的CP:Good与ioerr基线持续观察",
+  "git": null
+}

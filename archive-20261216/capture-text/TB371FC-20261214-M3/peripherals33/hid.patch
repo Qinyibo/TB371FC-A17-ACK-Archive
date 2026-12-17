@@ -1,0 +1,12 @@
+diff --git hid-base/device/lenovo/tb371fc/device.mk hid-after/device/lenovo/tb371fc/device.mk
+index cdcbae2..ffe3c60 100644
+--- hid-base/device/lenovo/tb371fc/device.mk
++++ hid-after/device/lenovo/tb371fc/device.mk
+@@ -29,6 +29,7 @@ PRODUCT_COPY_FILES += \
+ PRODUCT_VENDOR_PROPERTIES += \
+     ro.frp.pst=/dev/block/by-name/frp \
+     ro.surface_flinger.primary_display_orientation=ORIENTATION_270 \
++    bluetooth.profile.hid.host.enabled=true \
+     ro.vendor.bt.bdaddr_path=/mnt/vendor/persist/bd_addr.bin
+ 
+ # AOSP Health uses BatteryMonitor and the same service in charger mode.

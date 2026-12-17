@@ -1,0 +1,134 @@
+diff --git a/components/V4L2Decoder.cpp b/components/V4L2Decoder.cpp
+index 9ab86e5..e57137d 100644
+--- a/components/V4L2Decoder.cpp
++++ b/components/V4L2Decoder.cpp
+@@ -175,8 +175,9 @@ bool V4L2Decoder::setupInputFormat(const uint32_t inputPixelFormat, const size_t
+         return false;
+     }
+ 
+-    // Setup the input format.
+-    auto format = mInputQueue->setFormat(inputPixelFormat, ui::Size(), inputBufferSize, 0);
++    // The coded size is unknown until the decoder parses the source.
++    // V4L2 expects zero dimensions here, not ui::Size's signed sentinel.
++    auto format = mInputQueue->setFormat(inputPixelFormat, ui::Size(0, 0), inputBufferSize, 0);
+     if (!format) {
+         ALOGE("Failed to call IOCTL to set input format.");
+         return false;
+@@ -615,21 +616,20 @@ void V4L2Decoder::onVideoFrameReady(
+     std::tie(frame, blockId) = std::move(*frameWithBlockId);
+ 
+     std::optional<V4L2WritableBufferRef> outputBuffer;
+-    // Find the V4L2 buffer that is associated with this block.
+-    auto iter = mBlockIdToV4L2Id.find(blockId);
+-    if (iter != mBlockIdToV4L2Id.end()) {
+-        // If we have met this block in the past, reuse the same V4L2 buffer.
+-        outputBuffer = mOutputQueue->getFreeBuffer(iter->second);
+-    } else if (mBlockIdToV4L2Id.size() < mOutputQueue->allocatedBuffersCount()) {
+-        // If this is the first time we see this block, give it the next
+-        // available V4L2 buffer.
+-        const size_t v4l2BufferId = mBlockIdToV4L2Id.size();
+-        mBlockIdToV4L2Id.emplace(blockId, v4l2BufferId);
+-        outputBuffer = mOutputQueue->getFreeBuffer(v4l2BufferId);
++    if (mVideoFramePool->allowsCaptureReuse()) {
++        // Non-secure ByteBuffer pools can return fresh DMA-BUF IDs on every
++        // frame. Free CAPTURE slots own availability; don't keep stale IDs.
++        outputBuffer = mOutputQueue->getFreeBuffer();
+     } else {
+-        // If this happens, this is a bug in VideoFramePool. It should never
+-        // provide more blocks than we have V4L2 buffers.
+-        ALOGE("Got more different blocks than we have V4L2 buffers for.");
++        // Keep stable mapping for Surface and protected pools.
++        const auto it = mBlockIdToV4L2Id.find(blockId);
++        if (it != mBlockIdToV4L2Id.end()) {
++            outputBuffer = mOutputQueue->getFreeBuffer(it->second);
++        } else if (mBlockIdToV4L2Id.size() < mOutputQueue->allocatedBuffersCount()) {
++            const size_t id = mBlockIdToV4L2Id.size();
++            outputBuffer = mOutputQueue->getFreeBuffer(id);
++            if (outputBuffer) mBlockIdToV4L2Id.emplace(blockId, id);
++        }
+     }
+ 
+     if (!outputBuffer) {
+diff --git a/components/VideoFramePool.cpp b/components/VideoFramePool.cpp
+index 1b58316..915640e 100644
+--- a/components/VideoFramePool.cpp
++++ b/components/VideoFramePool.cpp
+@@ -96,23 +96,27 @@ std::unique_ptr<VideoFramePool> VideoFramePool::Create(
+         usage |= C2MemoryUsage::CPU_READ;
+     }
+     const C2MemoryUsage memoryUsage(usage);
++    const bool allowCaptureReuse = !isSecure &&
++            blockPool->getAllocatorId() == C2PlatformAllocatorStore::GRALLOC;
+ 
+     std::unique_ptr<VideoFramePool> pool =
+             ::base::WrapUnique(new VideoFramePool(std::move(blockPool), numBuffers, size,
+-                                                  pixelFormat, memoryUsage, std::move(taskRunner)));
++                                                  pixelFormat, memoryUsage, allowCaptureReuse,
++                                                  std::move(taskRunner)));
+     if (!pool->initialize()) return nullptr;
+     return pool;
+ }
+ 
+ VideoFramePool::VideoFramePool(std::shared_ptr<C2BlockPool> blockPool, const size_t maxBufferCount,
+                                const ui::Size& size, HalPixelFormat pixelFormat,
+-                               C2MemoryUsage memoryUsage,
++                               C2MemoryUsage memoryUsage, bool allowCaptureReuse,
+                                scoped_refptr<::base::SequencedTaskRunner> taskRunner)
+       : mBlockPool(std::move(blockPool)),
+         mMaxBufferCount(maxBufferCount),
+         mSize(size),
+         mPixelFormat(pixelFormat),
+         mMemoryUsage(memoryUsage),
++        mAllowCaptureReuse(allowCaptureReuse),
+         mClientTaskRunner(std::move(taskRunner)) {
+     ALOGV("%s(size=%dx%d)", __func__, size.width, size.height);
+     ALOG_ASSERT(mClientTaskRunner->RunsTasksInCurrentSequence());
+@@ -154,7 +158,7 @@ void VideoFramePool::destroyTask() {
+ }
+ 
+ bool VideoFramePool::shouldDropBuffer(uint32_t bufferId) {
+-    if (mBuffers.size() < mMaxBufferCount) {
++    if (mAllowCaptureReuse || mBuffers.size() < mMaxBufferCount) {
+         return false;
+     }
+ 
+@@ -269,7 +273,9 @@ void VideoFramePool::getVideoFrameTask() {
+         // Only pass the frame + id pair if both have successfully been obtained.
+         // Otherwise exit the loop so a nullopt is passed to the client.
+         frameWithBlockId = std::make_pair(std::move(frame), *bufferId);
+-        mBuffers.insert(*bufferId);
++        if (!mAllowCaptureReuse) {
++            mBuffers.insert(*bufferId);
++        }
+     } else {
+         ALOGE("%s(): Failed to generate VideoFrame or get the buffer id.", __func__);
+     }
+diff --git a/components/include/v4l2_codec2/components/VideoFramePool.h b/components/include/v4l2_codec2/components/VideoFramePool.h
+index 6bebc37..7bb7218 100644
+--- a/components/include/v4l2_codec2/components/VideoFramePool.h
++++ b/components/include/v4l2_codec2/components/VideoFramePool.h
+@@ -41,6 +41,7 @@ public:
+     // Return false if the previous callback has not been called, and |cb| will
+     // be dropped directly.
+     bool getVideoFrame(GetVideoFrameCB cb);
++    bool allowsCaptureReuse() const { return mAllowCaptureReuse; }
+ 
+ private:
+     // |blockPool| is the C2BlockPool that we fetch graphic blocks from.
+@@ -51,7 +52,7 @@ private:
+     // All public methods and the callbacks should be run on |taskRunner|.
+     VideoFramePool(std::shared_ptr<C2BlockPool> blockPool, const size_t maxBufferCount,
+                    const ui::Size& size, HalPixelFormat pixelFormat, C2MemoryUsage memoryUsage,
+-                   scoped_refptr<::base::SequencedTaskRunner> taskRunner);
++                   bool allowCaptureReuse, scoped_refptr<::base::SequencedTaskRunner> taskRunner);
+     bool initialize();
+     void destroyTask();
+ 
+@@ -77,6 +78,7 @@ private:
+     const ui::Size mSize;
+     const HalPixelFormat mPixelFormat;
+     const C2MemoryUsage mMemoryUsage;
++    const bool mAllowCaptureReuse;
+ 
+     GetVideoFrameCB mOutputCb;
+ 

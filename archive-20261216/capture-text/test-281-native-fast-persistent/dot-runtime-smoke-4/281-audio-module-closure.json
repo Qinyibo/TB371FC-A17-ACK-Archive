@@ -1,0 +1,179 @@
+{
+  "cache_only": true,
+  "expected_release": "6.18.65-tb371fc-android16-firststage",
+  "resolved": {
+    "qcom_q6v5_pas": {
+      "file": "drivers/remoteproc/qcom_q6v5_pas.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "qcom_q6v5",
+        "qcom_common",
+        "qcom_sysmon",
+        "qcom_pil_info"
+      ],
+      "appended_signature_marker": false
+    },
+    "apr": {
+      "file": "drivers/soc/qcom/apr.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "pdr_interface"
+      ],
+      "appended_signature_marker": false
+    },
+    "snd_soc_sm8250": {
+      "file": "sound/soc/qcom/snd-soc-sm8250.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "snd_soc_qcom_common",
+        "snd_soc_core",
+        "snd_soc_qcom_sdw",
+        "soundwire_bus"
+      ],
+      "appended_signature_marker": false
+    },
+    "qcom_q6v5": {
+      "file": "drivers/remoteproc/qcom_q6v5.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "qcom_sysmon"
+      ],
+      "appended_signature_marker": false
+    },
+    "qcom_common": {
+      "file": "drivers/remoteproc/qcom_common.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "qcom_glink_smem"
+      ],
+      "appended_signature_marker": false
+    },
+    "qcom_sysmon": {
+      "file": "drivers/remoteproc/qcom_sysmon.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "qmi_helpers"
+      ],
+      "appended_signature_marker": false
+    },
+    "qcom_pil_info": {
+      "file": "drivers/remoteproc/qcom_pil_info.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [],
+      "appended_signature_marker": false
+    },
+    "pdr_interface": {
+      "file": "drivers/soc/qcom/pdr_interface.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "qcom_pdr_msg",
+        "qmi_helpers"
+      ],
+      "appended_signature_marker": false
+    },
+    "snd_soc_qcom_common": {
+      "file": "sound/soc/qcom/snd-soc-qcom-common.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "snd_soc_core",
+        "snd"
+      ],
+      "appended_signature_marker": false
+    },
+    "snd_soc_core": {
+      "file": "sound/soc/snd-soc-core.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "snd",
+        "snd_pcm",
+        "snd_compress",
+        "snd_pcm_dmaengine"
+      ],
+      "appended_signature_marker": false
+    },
+    "snd_soc_qcom_sdw": {
+      "file": "sound/soc/qcom/snd-soc-qcom-sdw.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "soundwire_bus",
+        "snd_soc_core"
+      ],
+      "appended_signature_marker": false
+    },
+    "soundwire_bus": {
+      "file": "drivers/soundwire/soundwire-bus.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [],
+      "appended_signature_marker": false
+    },
+    "qcom_glink_smem": {
+      "file": "drivers/rpmsg/qcom_glink_smem.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [],
+      "appended_signature_marker": false
+    },
+    "qmi_helpers": {
+      "file": "drivers/soc/qcom/qmi_helpers.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [],
+      "appended_signature_marker": false
+    },
+    "qcom_pdr_msg": {
+      "file": "drivers/soc/qcom/qcom_pdr_msg.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "qmi_helpers"
+      ],
+      "appended_signature_marker": false
+    },
+    "snd": {
+      "file": "sound/core/snd.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "soundcore"
+      ],
+      "appended_signature_marker": false
+    },
+    "snd_pcm": {
+      "file": "sound/core/snd-pcm.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "snd",
+        "snd_timer"
+      ],
+      "appended_signature_marker": false
+    },
+    "snd_compress": {
+      "file": "sound/core/snd-compress.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "snd_pcm",
+        "snd"
+      ],
+      "appended_signature_marker": false
+    },
+    "snd_pcm_dmaengine": {
+      "file": "sound/core/snd-pcm-dmaengine.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "snd_pcm"
+      ],
+      "appended_signature_marker": false
+    },
+    "soundcore": {
+      "file": "sound/soundcore.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [],
+      "appended_signature_marker": false
+    },
+    "snd_timer": {
+      "file": "sound/core/snd-timer.ko",
+      "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64",
+      "depends": [
+        "snd"
+      ],
+      "appended_signature_marker": false
+    }
+  },
+  "unresolved": {}
+}

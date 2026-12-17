@@ -1,0 +1,42 @@
+int main(int argc, char** argv) {
+  android::base::InitLogging(argv, &android::base::KernelLogger);
+  // TODO(b/158468454): add a -v flag or an external setting to change severity.
+  android::base::SetMinimumLogSeverity(android::base::INFO);
+
+  const bool has_subcommand = argv[1] != nullptr;
+  LOG(INFO) << "Started. subcommand = "
+            << (has_subcommand ? argv[1] : "(null)");
+
+  // set umask to 022 so that files/dirs created are accessible to other
+  // processes e.g.) /apex/apex-info-list.xml is supposed to be read by other
+  // processes
+  umask(022);
+
+  // In some scenarios apexd needs to adjust the selinux label of the files.
+  // Install the selinux logging callback so that we can catch potential errors.
+  InstallSelinuxLogging();
+
+  InstallSigtermSignalHandler();
+
+  auto config = android::apex::kDefaultConfig;
+  // Pinned APEX requires FIEMAP support.
+  if (android::base::GetBoolProperty("apexd.config.use_fiemap", true)) {
+    config.uses_pinned_apex = true;
+    // We can mount APEXes in a single round only when the init process starts
+    // with a single mount namespace.
+    if (android::base::GetIntProperty("ro.init.mnt_ns.count", 2) == 1) {
+      config.mount_before_data = true;
+    }
+  }
+  config.file_backed_mount = android::apex::GetFileBackedMountEnabled();
+  android::apex::SetConfig(config);
+
+  // The sysprop flag `apexd.config.brand_new_apex` is used to control the
+  // feature usage in individual targets.
+  if (android::base::GetBoolProperty("apexd.config.brand_new_apex", false)) {
+    android::apex::ApexFileRepository::EnableBrandNewApex();
+  }
+
+  android::apex::ApexdLifecycle& lifecycle =
+      android::apex::ApexdLifecycle::GetInstance();
+  bool booting = lifecycle.IsBooting();

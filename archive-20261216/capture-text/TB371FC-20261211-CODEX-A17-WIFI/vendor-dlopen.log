@@ -1,0 +1,41 @@
+I/android.hardware.wifi@1.0-service( 1236): processing vendor HALs descriptions in /vendor/etc/wifi/vendor_hals
+E/android.hardware.wifi@1.0-service( 1236): failed to open vendor hal library: /vendor/lib64/a17-hals/libwifi-hal-emu.so
+E/android.hardware.wifi@1.0-service( 1236): Wifi HAL start failed
+I/android.hardware.wifi@1.0-service( 1236): processing vendor HALs descriptions in /vendor/etc/wifi/vendor_hals
+I/android.hardwar( 1236): type=1400 audit(0.0:4540): avc:  denied  { read } for  name="vendor_hals" dev="overlay" ino=59 scontext=u:r:hal_wifi_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+I/android.hardwar( 1236): type=1400 audit(0.0:4541): avc:  denied  { open } for  path="/vendor/etc/wifi/vendor_hals" dev="overlay" ino=59 scontext=u:r:hal_wifi_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+I/android.hardwar( 1236): type=1400 audit(0.0:4542): avc:  denied  { open } for  path="/etc/wifi/vendor_hals" dev="dm-4" ino=17521397 scontext=u:r:overlay_remounter:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+E/android.hardware.wifi@1.0-service( 1236): failed to open vendor hal library: /vendor/lib64/a17-hals/libwifi-hal-emu.so
+E/android.hardware.wifi@1.0-service( 1236): Wifi HAL start failed
+I/android.hardware.wifi@1.0-service( 1236): processing vendor HALs descriptions in /vendor/etc/wifi/vendor_hals
+D/linker  ( 1236): dlopen(name="/vendor/lib64/a17-hals/libwifi-hal-emu.so", flags=0x2, extinfo=(null), caller="/vendor/bin/hw/android.hardware.wifi@1.0-service", caller_ns=(default)@0xf6c2cabf78f0, targetSdkVersion=10000) ...
+D/linker  ( 1236): find_library_internal(ns=(default)@0xf6c2cabf78f0): task=/vendor/lib64/a17-hals/libwifi-hal-emu.so, is_dt_needed=0
+D/linker  ( 1236): load_library(ns=(default), task=/vendor/lib64/a17-hals/libwifi-hal-emu.so, flags=0x2, search_linked_namespaces=1): calling open_library
+D/linker  ( 1236): load_library(ns=(default), task=/vendor/lib64/a17-hals/libwifi-hal-emu.so, flags=0x2, realpath=/vendor/lib64/a17-hals/libwifi-hal-emu.so, search_linked_namespaces=1)
+D/linker  ( 1236): load_library(ns=(default), task=/vendor/lib64/a17-hals/libwifi-hal-emu.so): Adding DT_NEEDED task: libnl.so
+D/linker  ( 1236): load_library(ns=(default), task=/vendor/lib64/a17-hals/libwifi-hal-emu.so): Adding DT_NEEDED task: libcutils.so
+D/linker  ( 1236): load_library(ns=(default), task=/vendor/lib64/a17-hals/libwifi-hal-emu.so): Adding DT_NEEDED task: liblog.so
+D/linker  ( 1236): load_library(ns=(default), task=/vendor/lib64/a17-hals/libwifi-hal-emu.so): Adding DT_NEEDED task: libc.so
+D/linker  ( 1236): load_library(ns=(default), task=/vendor/lib64/a17-hals/libwifi-hal-emu.so): Adding DT_NEEDED task: libdl.so
+D/linker  ( 1236): load_library(ns=(default), task=/vendor/lib64/a17-hals/libwifi-hal-emu.so): Adding DT_NEEDED task: libm.so
+D/linker  ( 1236): find_library_internal(ns=(default)@0xf6c2cabf78f0): task=libnl.so, is_dt_needed=1
+D/linker  ( 1236): find_library_internal(ns=(default), task=libnl.so): Already loaded (by soname): /vendor/lib64/libnl.so
+D/linker  ( 1236): find_library_internal(ns=(default)@0xf6c2cabf78f0): task=libcutils.so, is_dt_needed=1
+D/linker  ( 1236): find_library_internal(ns=(default), task=libcutils.so): Already loaded (by soname): /vendor/lib64/a17-hals/libcutils.so
+D/linker  ( 1236): find_library_internal(ns=(default)@0xf6c2cabf78f0): task=liblog.so, is_dt_needed=1
+D/linker  ( 1236): find_library_internal(ns=(default), task=liblog.so): Already loaded (by soname): /vendor/lib64/a17-hals/liblog.so
+D/linker  ( 1236): find_library_internal(ns=(default)@0xf6c2cabf78f0): task=libc.so, is_dt_needed=1
+D/linker  ( 1236): find_library_internal(ns=(default), task=libc.so): Already loaded (by soname): /apex/com.android.runtime/lib64/bionic/libc.so
+D/linker  ( 1236): find_library_internal(ns=(default)@0xf6c2cabf78f0): task=libdl.so, is_dt_needed=1
+D/linker  ( 1236): find_library_internal(ns=(default), task=libdl.so): Already loaded (by soname): /apex/com.android.runtime/lib64/bionic/libdl.so
+D/linker  ( 1236): find_library_internal(ns=(default)@0xf6c2cabf78f0): task=libm.so, is_dt_needed=1
+D/linker  ( 1236): find_library_internal(ns=(default), task=libm.so): Already loaded (by soname): /apex/com.android.runtime/lib64/bionic/libm.so
+D/linker  ( 1236): ... dlclose(realpath="/vendor/lib64/a17-hals/libwifi-hal-emu.so"@0xf6c2ca8c40c0) ... load group root is "/vendor/lib64/a17-hals/libwifi-hal-emu.so"@0xf6c2ca8c40c0
+D/linker  ( 1236): ... dlclose: calling destructors for "/vendor/lib64/a17-hals/libwifi-hal-emu.so"@0xf6c2ca8c40c0 ... 
+D/linker  ( 1236): ... dlclose: calling destructors for "/vendor/lib64/a17-hals/libwifi-hal-emu.so"@0xf6c2ca8c40c0 ... done
+D/linker  ( 1236): ... dlclose: unloading "/vendor/lib64/a17-hals/libwifi-hal-emu.so"@0xf6c2ca8c40c0 ...
+D/linker  ( 1236): ... dlclose: unload_si was not linked - not unloading external references ...
+D/linker  ( 1236): ... dlopen failed: cannot locate symbol "__aarch64_ldadd4_acq_rel" referenced by "/vendor/lib64/a17-hals/libwifi-hal-emu.so"...
+D/linker  ( 1236): dlerror set to "dlopen failed: cannot locate symbol "__aarch64_ldadd4_acq_rel" referenced by "/vendor/lib64/a17-hals/libwifi-hal-emu.so"..."
+E/android.hardware.wifi@1.0-service( 1236): failed to open vendor hal library: /vendor/lib64/a17-hals/libwifi-hal-emu.so
+E/android.hardware.wifi@1.0-service( 1236): Wifi HAL start failed

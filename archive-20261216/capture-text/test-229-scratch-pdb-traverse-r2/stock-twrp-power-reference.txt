@@ -1,0 +1,36 @@
+4.19.157-perf+
+9e28af1b-fc96-4ff3-b3ce-b96f8e608e5f
+=== battery ===
+/sys/bus/platform/drivers/qcom,qpnp-smb5
+type=Battery
+status=Charging
+capacity=65
+temp=224
+voltage_now=4055000
+current_now=0
+present=1
+=== bms ===
+/sys/bus/i2c/drivers/mm8013
+type=BMS
+capacity=65
+temp=224
+voltage_now=4055000
+current_now=0
+=== usb ===
+/sys/bus/platform/drivers/qcom,qpnp-smb5
+type=USB_PD
+real_type=USB
+voltage_now=4846062
+online=0
+present=1
+current_max=500000
+input_current_now=477830
+=== pc_port ===
+/sys/bus/platform/drivers/qcom,qpnp-smb5
+type=USB
+online=1
+current_max=500000
+=== main ===
+/sys/bus/platform/drivers/qcom,qpnp-smb5
+type=Main
+current_max=500000

@@ -1,0 +1,2 @@
+$ dd if=/dev/block/bootdevice/by-name/logdump bs=1048576 skip=8 count=8 2>/dev/null | strings -n 8 | head -60
+

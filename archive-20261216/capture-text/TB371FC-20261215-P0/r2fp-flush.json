@@ -1,0 +1,467 @@
+[
+ [
+  3578515055820,
+  114.56,
+  0,
+  {
+   "15820": 2
+  },
+  {},
+  {},
+  []
+ ],
+ [
+  3584304196651,
+  24.37,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3577692159675,
+  21.14,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3580385356809,
+  20.81,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3577718926914,
+  19.99,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3575372297280,
+  19.76,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3580415118684,
+  18.85,
+  1,
+  {
+   "15823": 1
+  },
+  {
+   "__sfvwrite": 1
+  },
+  {
+   "snprintf(char*, unsigned long pass_dynamic_object_size1, char const*, ...)": 1,
+   "__start_thread": 1,
+   "__sfvwrite": 1,
+   "fd_batch_resource_read_slowpath": 1,
+   "fd_gmem_render_tiles": 1,
+   "android::renderengine::skia::SkiaGLRenderEngine::flushAndSubmit(android::renderengine::skia::SkiaGpuContext*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, android::ftl::Flags<android::renderengine::RenderEngine::DrawingOptions>)": 1,
+   "fd_batch_flush": 1,
+   "dri_create_fence_fd": 1,
+   "std::__1::__invoke_result_impl<void, void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>::type std::__1::__invoke[abi:nn220000]<void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>(void (android::renderengine::threaded::RenderEngineThreaded::*&&)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*&&, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>&&)": 1,
+   "_mesa_trace_scope_begin": 1,
+   "atrace_begin_body": 1,
+   "dri2_create_sync": 1,
+   "st_context_flush": 1,
+   "tc_flush": 1,
+   "__vsnprintf_chk": 1,
+   "void* std::__1::__thread_proxy[abi:nn220000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>>(void*)": 1,
+   "st_flush": 1,
+   "android::renderengine::skia::SkiaRenderEngine::drawLayersInternal(std::__1::shared_ptr<std::__1::promise<android::base::expected<android::sp<android::Fence>, int>>> const&&, android::renderengine::DisplaySettings const&, std::__1::vector<android::renderengine::LayerSettings, std::__1::allocator<android::renderengine::LayerSettings>> const&, std::__1::shared_ptr<android::renderengine::ExternalTexture> const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&, android::ftl::Flags<android::renderengine::RenderEngine::DrawingOptions>)": 1,
+   "tc_batch_execute": 1,
+   "_tc_sync": 1,
+   "android::renderengine::threaded::RenderEngineThreaded::threadMain(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>)": 1,
+   "_eglCreateSync": 1,
+   "batch_draw_tracking": 1,
+   "eglCreateSyncKHR": 1,
+   "vsnprintf": 1,
+   "android::renderengine::threaded::RenderEngineThreaded::drawLayers(android::renderengine::DisplaySettings const&, std::__1::vector<android::renderengine::LayerSettings, std::__1::allocator<android::renderengine::LayerSettings>> const&, std::__1::shared_ptr<android::renderengine::ExternalTexture> const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&, android::ftl::Flags<android::renderengine::RenderEngine::DrawingOptions>)::$_0::operator()(android::renderengine::RenderEngine&) const (.__uniq.64102821644698991011622682901256404626)": 1,
+   "flush_write_batch": 1,
+   "fd_submit_sp_flush": 1
+  },
+  [
+   [
+    "__sfvwrite",
+    "vsnprintf",
+    "__vsnprintf_chk",
+    "snprintf(char*, unsigned long pass_dynamic_object_size1, char const*, ...)",
+    "atrace_begin_body",
+    "_mesa_trace_scope_begin",
+    "fd_submit_sp_flush",
+    "fd_gmem_render_tiles",
+    "fd_batch_flush",
+    "flush_write_batch",
+    "fd_batch_resource_read_slowpath",
+    "batch_draw_tracking",
+    "fd_draw_vbo",
+    "tc_batch_execute",
+    "_tc_sync",
+    "tc_flush",
+    "st_flush",
+    "st_context_flush",
+    "dri_create_fence_fd",
+    "dri2_create_sync",
+    "_eglCreateSync",
+    "eglCreateSyncKHR",
+    "android::renderengine::skia::SkiaGLRenderEngine::flushGL()",
+    "android::renderengine::skia::SkiaGLRenderEngine::flushAndSubmit(android::renderengine::skia::SkiaGpuContext*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, android::ftl::Flags<android::renderengine::RenderEngine::DrawingOptions>)",
+    "android::renderengine::skia::SkiaRenderEngine::drawLayersInternal(std::__1::shared_ptr<std::__1::promise<android::base::expected<android::sp<android::Fence>, int>>> const&&, android::renderengine::DisplaySettings const&, std::__1::vector<android::renderengine::LayerSettings, std::__1::allocator<android::renderengine::LayerSettings>> const&, std::__1::shared_ptr<android::renderengine::ExternalTexture> const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&, android::ftl::Flags<android::renderengine::RenderEngine::DrawingOptions>)",
+    "android::renderengine::threaded::RenderEngineThreaded::drawLayers(android::renderengine::DisplaySettings const&, std::__1::vector<android::renderengine::LayerSettings, std::__1::allocator<android::renderengine::LayerSettings>> const&, std::__1::shared_ptr<android::renderengine::ExternalTexture> const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&, android::ftl::Flags<android::renderengine::RenderEngine::DrawingOptions>)::$_0::operator()(android::renderengine::RenderEngine&) const (.__uniq.64102821644698991011622682901256404626)",
+    "android::renderengine::threaded::RenderEngineThreaded::threadMain(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>)",
+    "std::__1::__invoke_result_impl<void, void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>::type std::__1::__invoke[abi:nn220000]<void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>(void (android::renderengine::threaded::RenderEngineThreaded::*&&)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*&&, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>&&)",
+    "void* std::__1::__thread_proxy[abi:nn220000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>>(void*)",
+    "__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)",
+    "__start_thread"
+   ]
+  ]
+ ],
+ [
+  3574694310509,
+  18.53,
+  1,
+  {
+   "15823": 1,
+   "15876": 1
+  },
+  {
+   "void fd6_emit_tile_init<(chip)6>(fd_batch*)": 1
+  },
+  {
+   "__start_thread": 1,
+   "fd_batch_resource_read_slowpath": 1,
+   "fd_gmem_render_tiles": 1,
+   "android::renderengine::skia::SkiaGLRenderEngine::flushAndSubmit(android::renderengine::skia::SkiaGpuContext*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, android::ftl::Flags<android::renderengine::RenderEngine::DrawingOptions>)": 1,
+   "fd_batch_flush": 1,
+   "dri_create_fence_fd": 1,
+   "void fd6_emit_tile_init<(chip)6>(fd_batch*)": 1,
+   "std::__1::__invoke_result_impl<void, void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>::type std::__1::__invoke[abi:nn220000]<void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>(void (android::renderengine::threaded::RenderEngineThreaded::*&&)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*&&, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>&&)": 1,
+   "dri2_create_sync": 1,
+   "st_context_flush": 1,
+   "tc_flush": 1,
+   "void* std::__1::__thread_proxy[abi:nn220000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>>(void*)": 1,
+   "st_flush": 1,
+   "android::renderengine::skia::SkiaRenderEngine::drawLayersInternal(std::__1::shared_ptr<std::__1::promise<android::base::expected<android::sp<android::Fence>, int>>> const&&, android::renderengine::DisplaySettings const&, std::__1::vector<android::renderengine::LayerSettings, std::__1::allocator<android::renderengine::LayerSettings>> const&, std::__1::shared_ptr<android::renderengine::ExternalTexture> const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&, android::ftl::Flags<android::renderengine::RenderEngine::DrawingOptions>)": 1,
+   "tc_batch_execute": 1,
+   "_tc_sync": 1,
+   "android::renderengine::threaded::RenderEngineThreaded::threadMain(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>)": 1,
+   "_eglCreateSync": 1,
+   "batch_draw_tracking": 1,
+   "eglCreateSyncKHR": 1,
+   "android::renderengine::threaded::RenderEngineThreaded::drawLayers(android::renderengine::DisplaySettings const&, std::__1::vector<android::renderengine::LayerSettings, std::__1::allocator<android::renderengine::LayerSettings>> const&, std::__1::shared_ptr<android::renderengine::ExternalTexture> const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&, android::ftl::Flags<android::renderengine::RenderEngine::DrawingOptions>)::$_0::operator()(android::renderengine::RenderEngine&) const (.__uniq.64102821644698991011622682901256404626)": 1,
+   "flush_write_batch": 1,
+   "__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)": 1,
+   "android::renderengine::skia::SkiaGLRenderEngine::flushGL()": 1,
+   "fd_draw_vbo": 1
+  },
+  [
+   [
+    "void fd6_emit_tile_init<(chip)6>(fd_batch*)",
+    "fd_gmem_render_tiles",
+    "fd_batch_flush",
+    "flush_write_batch",
+    "fd_batch_resource_read_slowpath",
+    "batch_draw_tracking",
+    "fd_draw_vbo",
+    "tc_batch_execute",
+    "_tc_sync",
+    "tc_flush",
+    "st_flush",
+    "st_context_flush",
+    "dri_create_fence_fd",
+    "dri2_create_sync",
+    "_eglCreateSync",
+    "eglCreateSyncKHR",
+    "android::renderengine::skia::SkiaGLRenderEngine::flushGL()",
+    "android::renderengine::skia::SkiaGLRenderEngine::flushAndSubmit(android::renderengine::skia::SkiaGpuContext*, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, android::ftl::Flags<android::renderengine::RenderEngine::DrawingOptions>)",
+    "android::renderengine::skia::SkiaRenderEngine::drawLayersInternal(std::__1::shared_ptr<std::__1::promise<android::base::expected<android::sp<android::Fence>, int>>> const&&, android::renderengine::DisplaySettings const&, std::__1::vector<android::renderengine::LayerSettings, std::__1::allocator<android::renderengine::LayerSettings>> const&, std::__1::shared_ptr<android::renderengine::ExternalTexture> const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&, android::ftl::Flags<android::renderengine::RenderEngine::DrawingOptions>)",
+    "android::renderengine::threaded::RenderEngineThreaded::drawLayers(android::renderengine::DisplaySettings const&, std::__1::vector<android::renderengine::LayerSettings, std::__1::allocator<android::renderengine::LayerSettings>> const&, std::__1::shared_ptr<android::renderengine::ExternalTexture> const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&, android::ftl::Flags<android::renderengine::RenderEngine::DrawingOptions>)::$_0::operator()(android::renderengine::RenderEngine&) const (.__uniq.64102821644698991011622682901256404626)",
+    "android::renderengine::threaded::RenderEngineThreaded::threadMain(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>)",
+    "std::__1::__invoke_result_impl<void, void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>::type std::__1::__invoke[abi:nn220000]<void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>(void (android::renderengine::threaded::RenderEngineThreaded::*&&)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*&&, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>&&)",
+    "void* std::__1::__thread_proxy[abi:nn220000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>>(void*)",
+    "__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)",
+    "__start_thread"
+   ]
+  ]
+ ],
+ [
+  3572990593166,
+  15.36,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3574635706447,
+  12.01,
+  0,
+  {
+   "15903": 1,
+   "15876": 1
+  },
+  {},
+  {},
+  []
+ ],
+ [
+  3572810425354,
+  11.95,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3583088815298,
+  11.85,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3583343299568,
+  11.78,
+  0,
+  {
+   "15903": 1
+  },
+  {},
+  {},
+  []
+ ],
+ [
+  3569588555771,
+  11.3,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3580290260924,
+  11.21,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3571639773896,
+  10.79,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3577654166133,
+  10.69,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3575347857280,
+  10.66,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3577417633529,
+  10.65,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3571956344521,
+  10.21,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3581097722850,
+  10.2,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3581070858111,
+  9.22,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3585657061338,
+  8.14,
+  0,
+  {
+   "15819": 1
+  },
+  {},
+  {},
+  []
+ ],
+ [
+  3578681225299,
+  6.9,
+  0,
+  {
+   "15875": 1
+  },
+  {},
+  {},
+  []
+ ],
+ [
+  3580059165195,
+  4.82,
+  0,
+  {
+   "15876": 1
+  },
+  {},
+  {},
+  []
+ ],
+ [
+  3577489199154,
+  4.75,
+  0,
+  {
+   "15876": 1
+  },
+  {},
+  {},
+  []
+ ],
+ [
+  3586120758890,
+  4.75,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3568810245615,
+  4.7,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3583392497068,
+  4.67,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3583151468318,
+  4.57,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3572106630875,
+  4.46,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3571751356031,
+  4.07,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3569618997959,
+  3.74,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3572092775823,
+  3.41,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3574678952280,
+  3.38,
+  0,
+  {},
+  {},
+  {},
+  []
+ ],
+ [
+  3581087167382,
+  3.3,
+  0,
+  {},
+  {},
+  {},
+  []
+ ]
+]

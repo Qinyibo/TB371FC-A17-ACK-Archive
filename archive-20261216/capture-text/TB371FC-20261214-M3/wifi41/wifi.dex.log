@@ -1,0 +1,11 @@
+0fe91a: 1a01 18a1                              |0279: const-string v1, "software_pno_enabled" // string@a118
+0fd2d0:                                        |[0fd2d0] com.android.server.wifi.DeviceConfigFacade.isSoftwarePnoEnabled:()Z
+173898:                                        |[173898] com.android.server.wifi.WifiGlobals.isSwPnoEnabled:()Z
+1bdf44: 6e10 9228 0100                         |0008: invoke-virtual {v1}, Lcom/android/server/wifi/WifiGlobals;.isSwPnoEnabled:()Z // method@2892
+2a4f14: 6e10 9228 0000                         |0088: invoke-virtual {v0}, Lcom/android/server/wifi/WifiGlobals;.isSwPnoEnabled:()Z // method@2892
+2a4f30: 6e10 8314 0000                         |0096: invoke-virtual {v0}, Lcom/android/server/wifi/DeviceConfigFacade;.isSoftwarePnoEnabled:()Z // method@1483
+2a4f5a: 1a09 5543                              |00ab: const-string v9, "PNO is not available" // string@4355
+2a5928: 1a01 a041                              |0002: const-string v1, "Next SwPno scan in: " // string@41a0
+2a5450: 7010 9c5c 0a00                         |0020: invoke-direct {v10}, Lcom/android/server/wifi/scanner/WifiScanningServiceImpl$WifiPnoScanStateMachine$SwPnoScanState;.handleSwPnoScan:()V // method@5c9c
+2a548e: 1a00 b348                              |003f: const-string v0, "Starting Software PNO" // string@48b3
+2a55a2: 7010 9c5c 0a00                         |00c9: invoke-direct {v10}, Lcom/android/server/wifi/scanner/WifiScanningServiceImpl$WifiPnoScanStateMachine$SwPnoScanState;.handleSwPnoScan:()V // method@5c9c

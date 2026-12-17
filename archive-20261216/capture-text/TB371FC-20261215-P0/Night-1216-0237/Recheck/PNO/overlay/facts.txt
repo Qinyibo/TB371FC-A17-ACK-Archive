@@ -1,0 +1,21 @@
+    <overlayable name="WifiCustomization">
+        <!-- START VENDOR CUSTOMIZATION -->
+        <policy type="odm|product|system|vendor">
+          <item type="bool" name="config_wifiSwPnoEnabled" />
+    <bool translatable="false" name="config_wifiSwPnoEnabled">false</bool>
+          package="com.android.wifi.resources"
+                        }
+                        if (mScannerImplsTracker.isHwPnoSupported(
+                                scanParams.pnoSettings.isConnected)) {
+                            deferMessage(msg);
+                            transitionTo(mHwPnoScanState);
+                        } else if (mWifiGlobals.isSwPnoEnabled()
+                                && mDeviceConfigFacade.isSoftwarePnoEnabled()) {
+                            deferMessage(msg);
+                            transitionTo(mSwPnoScanState);
+                        } else {
+                            Log.w(TAG, "PNO is not available");
+                            ci.replyFailed(WifiScanner.REASON_INVALID_REQUEST, "not supported");
+                        }
+                        break;
+                    case WifiScanner.CMD_STOP_PNO_SCAN:

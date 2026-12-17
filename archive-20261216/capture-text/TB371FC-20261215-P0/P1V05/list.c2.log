@@ -1,0 +1,7 @@
+video/avc c2.v4l2.avc.encoder HW=true SW=false
+video/avc c2.android.avc.encoder HW=false SW=true
+video/avc width=1920 default=c2.v4l2.avc.encoder
+video/avc width=3840 default=c2.v4l2.avc.encoder
+video/hevc c2.android.hevc.encoder HW=false SW=true
+video/hevc width=1920 default=null
+video/hevc width=3840 default=null

@@ -1,0 +1,65 @@
+{
+  "qmi_helpers": {
+    "file": "qmi_helpers.ko",
+    "sha256": "1fdd59e9df49aa382ece2d02ec4ddbf1d8ddbef3c4d140ac7f5ff35373ac39a6",
+    "depends": []
+  },
+  "qcom_pdr_msg": {
+    "file": "qcom_pdr_msg.ko",
+    "sha256": "d482a6ae44d9f301920b9f6e1dc33d181e9837081985622097bdf20c6dc6666b",
+    "depends": [
+      "qmi_helpers"
+    ]
+  },
+  "pdr_interface": {
+    "file": "pdr_interface.ko",
+    "sha256": "8a9550fbbd25a9ddb1b5f24494fb8a568eb10b99d6bd0fe66fd87c197bc45348",
+    "depends": [
+      "qcom_pdr_msg",
+      "qmi_helpers"
+    ]
+  },
+  "apr": {
+    "file": "apr.ko",
+    "sha256": "e1ddf77ead52d8471dd9e87006e696e1ca8dd2787f7d799851120259f61cff3e",
+    "depends": [
+      "pdr_interface"
+    ]
+  },
+  "qcom_pd_mapper": {
+    "file": "qcom_pd_mapper.ko",
+    "sha256": "23e9ae47ba7d48dcdb323b5e8db1174cd15069c1c54a5b817c0382e880780d1f",
+    "depends": [
+      "qcom_pdr_msg",
+      "qmi_helpers"
+    ]
+  },
+  "q6core": {
+    "file": "q6core.ko",
+    "sha256": "d899699f86436eb8dcee9e188ff0b4aec0358ceff23a0917054d71ffa8752f32",
+    "depends": [
+      "apr"
+    ]
+  },
+  "q6afe": {
+    "file": "q6afe.ko",
+    "sha256": "603c76c254e8593413711e20ac740449d7307915314ff60bd2bd82066898b2f1",
+    "depends": [
+      "apr",
+      "q6core"
+    ]
+  },
+  "snd_q6dsp_common": {
+    "file": "snd-q6dsp-common.ko",
+    "sha256": "6448ac5201683e66656ae583a98f4781dd4b13823a40db14f1ddb124f36ac9bf",
+    "depends": []
+  },
+  "q6afe_clocks": {
+    "file": "q6afe-clocks.ko",
+    "sha256": "88d55e3c4c7cb1ce82548e088db91e9cbd5d9bbcbd59f683566ddfe8f5bfcf7a",
+    "depends": [
+      "q6afe",
+      "snd_q6dsp_common"
+    ]
+  }
+}

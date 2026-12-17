@@ -1,0 +1,29 @@
+11917.66 92947.50
+0
+down
+
+running
+running
+1
+1
+
+      tls_port=0
+ curState=EnabledState
+curState=ConnectModeState
+curState=L2ConnectingState
+ curState=HandshakeState
+12-15 01:14:13.688   688   688 I adbd    : adbd service requested 'shell,v2,raw:su 0 sh -c 'cmd device_config get wifi software_pno_enabled; dumpsys wifi |grep -E '"'"'^ *mSoftwarePnoEnabled = |^ *mPnoScanStarted *=|^ *mHwPnoScanSupported *=|^ *mIsPnoScanStarted *='"'"'|head -7; cat /sys/class/net/wlan0/operstate; cat /sys/class/backlight/panel0-backlight/bl_power;cat /proc/uptime''
+12-15 01:16:10.236   688   688 I adbd    : adbd service requested 'shell,v2,raw:su 0 sh -c 'set -e;cat /proc/uptime;cat /sys/class/net/wlan0/operstate; cat /sys/class/backlight/panel0-backlight/bl_power; cat /sys/class/power_supply/mm8013/{capacity,temp,voltage_now};iw phy phy0 wowlan show; iw phy phy0 info | awk '"'"'/max # sched scan SSIDs|max # match sets|wake up on network detection/{print} /Supported commands:/{cmd=1} /WoWLAN support:/{cmd=0} cmd==1{print}'"'"'; for k in config_wifi_background_scan_support config_wifiSwPnoEnabled; do printf "%s " "$k";cmd overlay lookup --user 0 com.android.wifi.resources "com.android.wifi.resources:bool/$k";done; cmd device_config get wifi software_pno_enabled; dumpsys wifi |grep '"'"'^ *mSoftwarePnoEnabled = '"'"'; od -An -tx1 -v -j16 /sys/module/ath11k/notes/.note.gnu.build-id; cat /proc/uptime''
+12-15 02:28:56.758   688   688 I adbd    : adbd service requested 'shell,v2,raw:su 0 sh -c 'cat /proc/uptime;cat /sys/class/net/wlan0/{carrier,operstate};ip -o address show dev wlan0 |awk '"'"'{print "address-family",$3}'"'"';getprop init.svc.wificond;getprop init.svc.vendor.wifi_hal_legacy;getprop init.svc.wpa_supplicant;settings get global adb_wifi_enabled;getprop persist.adb.tls_server.enable;getprop service.adb.tls.port;dumpsys adb |grep tls_port;dumpsys wifi |grep -E '"'"'curState=|mNetworkAgent = null|mSoftwarePnoEnabled = |mCurrentRole=|mCurrentState=|mIpClient.*(Stopping|Running)'"'"'|head -12; cat /sys/class/typec/port0/{orientation,power_operation_mode}; cat /sys/class/udc/*/{state,current_speed};cat /sys/class/power_supply/pm8150b-usb-observed/online;cat /sys/power/suspend_stats/{success,fail}; cat /sys/class/backlight/panel0-backlight/bl_power;pidof adbd;pidof system_server;cat /proc/uptime''
+mSoftwarePnoEnabled = false
+reverse
+default
+configured
+high-speed
+1
+6
+1
+0
+688
+767
+11918.67 92953.39

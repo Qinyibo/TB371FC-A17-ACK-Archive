@@ -1,0 +1,23 @@
+﻿=== drm modes ===
+2944x1840
+2944x1840
+=== backlight ===
+255
+255
+=== dumpsys display ===
+adb.exe : /system/bin/sh: SupportedModes: inaccessible or not found
+At <HOST-HOME>\.gemini\antigravity\brain\b627741f-03c8-4bcf-be59-1dbb7a492eb0\scratch\collect_phase1.ps1:16 
+char:18
++         $full = (& $adb -s $ser shell $Cmd 2>&1 | Out-String)
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/system/bin/sh:...le or not found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+/system/bin/sh: mBrightness: inaccessible or not found
+/system/bin/sh: DisplayInfo: inaccessible or not found
+Failed to write while dumping service display: Broken pipe
+=== input devices ===
+/system/bin/sh: goodix: inaccessible or not found
+/system/bin/sh: hid-over-i2c: inaccessible or not found
+/system/bin/sh: keyboard: inaccessible or not found
+

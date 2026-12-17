@@ -1,0 +1,923 @@
+[W][2026-12-13T06:07:34+0800][247596] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T06:07:34+0800][247596] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+out/soong/build.preconfig.tb371fc.ninja is missing, regenerating...
+[W][2026-12-13T06:07:35+0800][247645] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T06:07:35+0800][247645] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+out/soong/build.user_edfcdc3a078ac696b7e1129303d2c3a1.tb371fc.ninja is missing, regenerating...
+
+============================================
+PLATFORM_VERSION_CODENAME=DEV
+PLATFORM_VERSION=DEV
+TARGET_PRODUCT=tb371fc
+TARGET_BUILD_VARIANT=userdebug
+TARGET_ARCH=arm64
+TARGET_ARCH_VARIANT=armv8-a
+TARGET_CPU_VARIANT=generic
+TARGET_2ND_ARCH=arm
+TARGET_2ND_ARCH_VARIANT=armv7-a-neon
+TARGET_2ND_CPU_VARIANT=cortex-a15
+HOST_OS=linux
+HOST_OS_EXTRA=Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-Ubuntu-24.04-LTS
+HOST_CROSS_OS=windows
+BUILD_ID=CP4A.261205.010
+OUT_DIR=out
+SOONG_ONLY=false
+SOONG_SISO_RACING=true
+SOONG_INCREMENTAL_ANALYSIS=true
+============================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Wondering whether to use user, userdebug or eng?
+
+  user        The builds that ship to users. Reduced debugability.
+  userdebug   High fidelity to user builds but with some debugging options
+              enabled. Best suited for performance testing or day-to-day use
+              with debugging enabled.
+  eng         More debugging options enabled and faster build times, but
+              runtime performance tradeoffs. Best suited for day-to-day
+              local development when not doing performance testing.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+06:07:35 ========================================================================
+06:07:35 Notice: Soong automatically calculates optimal build parallelism (CPU cores + 2)
+06:07:35 when no '-j' argument is provided. Your specified '-j 4' is below
+06:07:35 the available CPU cores (20). On high-core workstations with ample RAM, this may
+06:07:35 significantly slow down builds. (To silence this notice, omit '-j' or pass '--force-low-j'.)
+06:07:35 ========================================================================
+Starting CIPD proxy server...
+[W][2026-12-13T06:07:37+0800][247955] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T06:07:37+0800][247955] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+out/soong/release-config.preconfig/release_config-tb371fc.vars was modified, regenerating...
+06:07:37 cipd: [P247952 06:07:37.261 cmd_proxy.go:154 W] Failed to initialize authenticated client: interactive login is required
+06:07:37 cipd: [P247952 06:07:37.261 cmd_proxy.go:155 W] Starting proxy in anonymous mode. Package fetches requiring authentication will fail.
+Running product configuration...
+[W][2026-12-13T06:07:37+0800][248000] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T06:07:37+0800][248000] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+out/soong/build.productconfig.tb371fc.ninja is missing, regenerating...
+============================================
+PLATFORM_VERSION_CODENAME=DEV
+PLATFORM_VERSION=DEV
+TARGET_PRODUCT=tb371fc
+TARGET_BUILD_VARIANT=userdebug
+TARGET_ARCH=arm64
+TARGET_ARCH_VARIANT=armv8-a
+TARGET_CPU_VARIANT=generic
+TARGET_2ND_ARCH=arm
+TARGET_2ND_ARCH_VARIANT=armv7-a-neon
+TARGET_2ND_CPU_VARIANT=cortex-a15
+HOST_OS=linux
+HOST_OS_EXTRA=Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-Ubuntu-24.04-LTS
+HOST_CROSS_OS=windows
+BUILD_ID=CP4A.261205.010
+OUT_DIR=out
+SOONG_ONLY=false
+SOONG_SISO_RACING=true
+SOONG_INCREMENTAL_ANALYSIS=true
+============================================
+[100% 1/1] bootstrap blueprint
+Running globs...
+[W][2026-12-13T06:08:10+0800][248347] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T06:08:10+0800][248347] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+ninja: 
+ninja: SISO_EXPERIMENTS=ignore-missing-out-in-depfile enabled
+
+ninja: ignore missing out error in depfile 
+
+[  0% 2/743] write out/soong/.intermediates/external/pogreb/pogreb-internal-assert/pogreb-internal-assert.a.importcfg.without_stdlib
+[  0% 3/743] write out/soong/.intermediates/external/go-cmp/go-cmp/go-cmp.a.importcfg.without_stdlib
+[  0% 4/743] write out/soong/.intermediates/external/go-cmp/go-cmp-internal-teststructs/go-cmp-internal-teststructs.a.importcfg.without_stdlib
+[  0% 5/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-detrand/go_package_metadata.json
+[  0% 6/743] write out/soong/stdlib.importcfg
+[  0% 7/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-detrand/golang-protobuf-internal-detrand.a.importcfg.without_stdlib
+[  1% 8/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-errors/golang-protobuf-internal-errors.a.importcfg.without_stdlib
+[  1% 9/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-encoding-protowire/golang-protobuf-encoding-protowire.a.importcfg.without_stdlib
+[  1% 10/743] write out/soong/.intermediates/external/go-cmp/go-cmp-internal-testprotos/go-cmp-internal-testprotos.a.importcfg.without_stdlib
+[  1% 11/743] write out/soong/.intermediates/external/go-cmp/go-cmp-internal-flags/go-cmp-internal-flags.a.importcfg.without_stdlib
+[  1% 12/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-errors/go_package_metadata.json
+[  1% 13/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-detrand/golang-protobuf-internal-detrand.a.importcfg
+[  1% 14/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-pragma/golang-protobuf-internal-pragma.a.importcfg.without_stdlib
+[  2% 15/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-errors/golang-protobuf-internal-errors.a.importcfg
+[  2% 16/743] write out/soong/.intermediates/external/go-cmp/go-cmp-internal-function/go-cmp-internal-function.a.importcfg.without_stdlib
+[  2% 17/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-reflect-protoreflect/golang-protobuf-reflect-protoreflect.a.importcfg.without_stdlib
+[  2% 18/743] write out/soong/.intermediates/external/go-cmp/go-cmp-internal-testprotos/go_package_metadata.json
+[  2% 19/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-encoding-protowire/golang-protobuf-encoding-protowire.a.importcfg
+[  2% 20/743] concatenate files to out/soong/.intermediates/external/go-cmp/go-cmp-internal-flags/go-cmp-internal-flags.a.importcfg
+[  2% 21/743] concatenate files to out/soong/.intermediates/external/go-cmp/go-cmp-internal-testprotos/go-cmp-internal-testprotos.a.importcfg
+[  2% 22/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-pragma/golang-protobuf-internal-pragma.a.importcfg
+[  3% 23/743] write out/soong/.intermediates/external/go-cmp/go-cmp-internal-flags/go_package_metadata.json
+[  3% 24/743] write out/soong/.intermediates/external/go-cmp/go-cmp-internal-value/go-cmp-internal-value.a.importcfg.without_stdlib
+[  3% 25/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-flags/golang-protobuf-internal-flags.a.importcfg.without_stdlib
+[  3% 26/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-pragma/go_package_metadata.json
+[  3% 27/743] write out/soong/.intermediates/external/go-cmp/go-cmp-internal-diff/go-cmp-internal-diff.a.importcfg.without_stdlib
+[  3% 28/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-encoding-protowire/go_package_metadata.json
+[  3% 29/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-detrand/golang-protobuf-internal-detrand.a
+[  4% 30/743] write out/soong/.intermediates/external/go-cmp/go-cmp-internal-function/go_package_metadata.json
+[  4% 31/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-reflect-protoreflect/go_package_metadata.json
+[  4% 32/743] concatenate files to out/soong/.intermediates/external/go-cmp/go-cmp-internal-teststructs/go-cmp-internal-teststructs.a.importcfg
+[  4% 33/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-reflect-protoreflect/golang-protobuf-reflect-protoreflect.a.importcfg
+[  4% 34/743] concatenate files to out/soong/.intermediates/external/go-cmp/go-cmp-internal-value/go-cmp-internal-value.a.importcfg
+[  4% 35/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-flags/golang-protobuf-internal-flags.a.importcfg
+[  4% 36/743] concatenate files to out/soong/.intermediates/external/go-cmp/go-cmp-internal-diff/go-cmp-internal-diff.a.importcfg
+[  4% 37/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-errors/golang-protobuf-internal-errors.a
+[  5% 38/743] compile out/soong/.intermediates/external/go-cmp/go-cmp-internal-flags/go-cmp-internal-flags.a
+[  5% 39/743] compile out/soong/.intermediates/external/go-cmp/go-cmp-internal-testprotos/go-cmp-internal-testprotos.a
+[  5% 40/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-pragma/golang-protobuf-internal-pragma.a
+[  5% 41/743] write out/soong/.intermediates/external/go-cmp/go-cmp-internal-diff/go_package_metadata.json
+[  5% 42/743] concatenate files to out/soong/.intermediates/external/go-cmp/go-cmp-internal-function/go-cmp-internal-function.a.importcfg
+[  5% 43/743] write out/soong/.intermediates/external/go-cmp/go-cmp-internal-value/go_package_metadata.json
+[  5% 44/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-messageset/golang-protobuf-internal-encoding-messageset.a.importcfg.without_stdlib
+[  6% 45/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-strs/golang-protobuf-internal-strs.a.importcfg.without_stdlib
+[  6% 46/743] write out/soong/.intermediates/external/go-cmp/go-cmp-internal-teststructs/go_package_metadata.json
+[  6% 47/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-flags/go_package_metadata.json
+[  6% 48/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-messageset/go_package_metadata.json
+[  6% 49/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-text/golang-protobuf-internal-encoding-text.a.importcfg.without_stdlib
+[  6% 50/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-runtime-protoiface/golang-protobuf-runtime-protoiface.a.importcfg.without_stdlib
+[  6% 51/743] concatenate files to out/soong/.intermediates/external/pogreb/pogreb-internal-assert/pogreb-internal-assert.a.importcfg
+[  6% 52/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-messageset/golang-protobuf-internal-encoding-messageset.a.importcfg
+[  7% 53/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-encoding-protowire/golang-protobuf-encoding-protowire.a
+[  7% 54/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-strs/golang-protobuf-internal-strs.a.importcfg
+[  7% 55/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-flags/golang-protobuf-internal-flags.a
+[  7% 56/743] compile out/soong/.intermediates/external/go-cmp/go-cmp-internal-function/go-cmp-internal-function.a
+[  7% 57/743] compile out/soong/.intermediates/external/go-cmp/go-cmp-internal-diff/go-cmp-internal-diff.a
+[  7% 58/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-order/golang-protobuf-internal-order.a.importcfg.without_stdlib
+[  7% 59/743] concatenate files to out/soong/.intermediates/external/go-cmp/go-cmp/go-cmp.a.importcfg
+[  8% 60/743] compile out/soong/.intermediates/external/go-cmp/go-cmp-internal-value/go-cmp-internal-value.a
+[  8% 61/743] write out/soong/.intermediates/external/pogreb/pogreb-internal-errors/pogreb-internal-errors.a.importcfg.without_stdlib
+[  8% 62/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-strs/go_package_metadata.json
+[  8% 63/743] write out/soong/.intermediates/external/go-cmp/go-cmp/go_package_metadata.json
+[  8% 64/743] write out/soong/.intermediates/external/pogreb/pogreb-internal-assert/go_package_metadata.json
+[  8% 65/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-reflect-protoregistry/golang-protobuf-reflect-protoregistry.a.importcfg.without_stdlib
+[  8% 66/743] compile out/soong/.intermediates/external/go-cmp/go-cmp-internal-teststructs/go-cmp-internal-teststructs.a
+[  9% 67/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-genid/golang-protobuf-internal-genid.a.importcfg.without_stdlib
+[  9% 68/743] write out/soong/.intermediates/external/pogreb/pogreb-internal-hash/pogreb-internal-hash.a.importcfg.without_stdlib
+[  9% 69/743] write out/soong/.intermediates/external/pogreb/pogreb-fs/pogreb-fs.a.importcfg.without_stdlib
+[  9% 70/743] write out/soong/.intermediates/build/blueprint/proptools/type_test1/type_test/blueprint-proptools-type_test1/blueprint-proptools-type_test1.a.importcfg.without_stdlib
+[  9% 71/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-text/golang-protobuf-internal-encoding-text.a.importcfg
+[  9% 72/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-order/golang-protobuf-internal-order.a.importcfg
+[  9% 73/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-reflect-protoregistry/golang-protobuf-reflect-protoregistry.a.importcfg
+[  9% 74/743] concatenate files to out/soong/.intermediates/external/pogreb/pogreb-internal-errors/pogreb-internal-errors.a.importcfg
+[ 10% 75/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-genid/golang-protobuf-internal-genid.a.importcfg
+[ 10% 76/743] concatenate files to out/soong/.intermediates/external/pogreb/pogreb-internal-hash/pogreb-internal-hash.a.importcfg
+[ 10% 77/743] concatenate files to out/soong/.intermediates/external/pogreb/pogreb-fs/pogreb-fs.a.importcfg
+[ 10% 78/743] write out/soong/.intermediates/build/blueprint/syncmap/blueprint-syncmap/blueprint-syncmap.a.importcfg.without_stdlib
+[ 10% 79/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-runtime-protoiface/golang-protobuf-runtime-protoiface.a.importcfg
+[ 10% 80/743] compile out/soong/.intermediates/external/pogreb/pogreb-internal-assert/pogreb-internal-assert.a
+[ 10% 81/743] write out/soong/.intermediates/external/pogreb/pogreb-fs/go_package_metadata.json
+[ 11% 82/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-genid/go_package_metadata.json
+[ 11% 83/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-reflect-protoregistry/go_package_metadata.json
+[ 11% 84/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-runtime-protoiface/go_package_metadata.json
+[ 11% 85/743] write out/soong/.intermediates/external/pogreb/pogreb-internal-hash/go_package_metadata.json
+[ 11% 86/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-proto/golang-protobuf-proto.a.importcfg.without_stdlib
+[ 11% 87/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-defval/golang-protobuf-internal-encoding-defval.a.importcfg.without_stdlib
+[ 11% 88/743] write out/soong/.intermediates/build/blueprint/proptools/type_test2/type_test/blueprint-proptools-type_test2/blueprint-proptools-type_test2.a.importcfg.without_stdlib
+[ 11% 89/743] write out/soong/.intermediates/external/pogreb/pogreb/pogreb.a.importcfg.without_stdlib
+[ 12% 90/743] write out/soong/.intermediates/build/blueprint/parser/blueprint-parser/blueprint-parser.a.importcfg.without_stdlib
+[ 12% 91/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-order/go_package_metadata.json
+[ 12% 92/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-descfmt/golang-protobuf-internal-descfmt.a.importcfg.without_stdlib
+[ 12% 93/743] write out/soong/.intermediates/build/blueprint/pool/blueprint-pool/blueprint-pool.a.importcfg.without_stdlib
+[ 12% 94/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-text/go_package_metadata.json
+[ 12% 95/743] write out/soong/.intermediates/build/blueprint/optional/blueprint-optional/blueprint-optional.a.importcfg.without_stdlib
+[ 12% 96/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-descopts/golang-protobuf-internal-descopts.a.importcfg.without_stdlib
+[ 13% 97/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-defval/golang-protobuf-internal-encoding-defval.a.importcfg
+[ 13% 98/743] write out/soong/.intermediates/external/pogreb/pogreb-internal-errors/go_package_metadata.json
+[ 13% 99/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-reflect-protoreflect/golang-protobuf-reflect-protoreflect.a
+[ 13% 100/743] write out/soong/.intermediates/build/blueprint/syncmap/blueprint-syncmap/go_package_metadata.json
+[ 13% 101/743] concatenate files to out/soong/.intermediates/build/blueprint/optional/blueprint-optional/blueprint-optional.a.importcfg
+[ 13% 102/743] concatenate files to out/soong/.intermediates/build/blueprint/proptools/type_test1/type_test/blueprint-proptools-type_test1/blueprint-proptools-type_test1.a.importcfg
+[ 13% 103/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-proto/golang-protobuf-proto.a.importcfg
+[ 13% 104/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-strs/golang-protobuf-internal-strs.a
+[ 14% 105/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-runtime-protoiface/golang-protobuf-runtime-protoiface.a
+[ 14% 106/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-messageset/golang-protobuf-internal-encoding-messageset.a
+[ 14% 107/743] write out/soong/.intermediates/build/blueprint/proptools/blueprint-proptools/blueprint-proptools.a.importcfg.without_stdlib
+[ 14% 108/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-descopts/go_package_metadata.json
+[ 14% 109/743] write out/soong/.intermediates/build/blueprint/proptools/type_test2/type_test/blueprint-proptools-type_test2/go_package_metadata.json
+[ 14% 110/743] write out/soong/.intermediates/build/blueprint/pool/blueprint-pool/go_package_metadata.json
+[ 14% 111/743] concatenate files to out/soong/.intermediates/build/blueprint/proptools/type_test2/type_test/blueprint-proptools-type_test2/blueprint-proptools-type_test2.a.importcfg
+[ 15% 112/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-filedesc/golang-protobuf-internal-filedesc.a.importcfg.without_stdlib
+[ 15% 113/743] concatenate files to out/soong/.intermediates/build/blueprint/parser/blueprint-parser/blueprint-parser.a.importcfg
+[ 15% 114/743] write out/soong/.intermediates/build/blueprint/optional/blueprint-optional/go_package_metadata.json
+[ 15% 115/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-descfmt/go_package_metadata.json
+[ 15% 116/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-genid/golang-protobuf-internal-genid.a
+[ 15% 117/743] write out/soong/.intermediates/external/pogreb/pogreb/go_package_metadata.json
+[ 15% 118/743] concatenate files to out/soong/.intermediates/external/pogreb/pogreb/pogreb.a.importcfg
+[ 16% 119/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-set/golang-protobuf-internal-set.a.importcfg.without_stdlib
+[ 16% 120/743] write out/soong/.intermediates/build/blueprint/proptools/type_test1/type_test/blueprint-proptools-type_test1/go_package_metadata.json
+[ 16% 121/743] concatenate files to out/soong/.intermediates/build/blueprint/pool/blueprint-pool/blueprint-pool.a.importcfg
+[ 16% 122/743] write out/soong/.intermediates/build/blueprint/parser/blueprint-parser/go_package_metadata.json
+[ 16% 123/743] write out/soong/.intermediates/build/blueprint/dbtools/blueprint-dbtools/blueprint-dbtools.a.importcfg.without_stdlib
+[ 16% 124/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-descopts/golang-protobuf-internal-descopts.a.importcfg
+[ 16% 125/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-reflect-protoregistry/golang-protobuf-reflect-protoregistry.a
+[ 16% 126/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-descfmt/golang-protobuf-internal-descfmt.a.importcfg
+[ 17% 127/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-proto/go_package_metadata.json
+[ 17% 128/743] compile out/soong/.intermediates/external/pogreb/pogreb-internal-errors/pogreb-internal-errors.a
+[ 17% 129/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-defval/go_package_metadata.json
+[ 17% 130/743] concatenate files to out/soong/.intermediates/build/blueprint/syncmap/blueprint-syncmap/blueprint-syncmap.a.importcfg
+[ 17% 131/743] compile out/soong/.intermediates/external/pogreb/pogreb-internal-hash/pogreb-internal-hash.a
+[ 17% 132/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-filedesc/go_package_metadata.json
+[ 17% 133/743] write out/soong/.intermediates/build/blueprint/gobtools/blueprint-gobtools/blueprint-gobtools.a.importcfg.without_stdlib
+[ 18% 134/743] write out/soong/.intermediates/build/blueprint/dbtools/blueprint-dbtools/go_package_metadata.json
+[ 18% 135/743] compile out/soong/.intermediates/external/go-cmp/go-cmp/go-cmp.a
+[ 18% 136/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-text/golang-protobuf-internal-encoding-text.a
+[ 18% 137/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-tag/golang-protobuf-internal-encoding-tag.a.importcfg.without_stdlib
+[ 18% 138/743] write out/soong/.intermediates/build/blueprint/deptools/blueprint-deptools/blueprint-deptools.a.importcfg.without_stdlib
+[ 18% 139/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-set/go_package_metadata.json
+[ 18% 140/743] concatenate files to out/soong/.intermediates/build/blueprint/proptools/blueprint-proptools/blueprint-proptools.a.importcfg
+[ 18% 141/743] write out/soong/.intermediates/build/blueprint/proptools/blueprint-proptools/go_package_metadata.json
+[ 19% 142/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-encoding-prototext/golang-protobuf-encoding-prototext.a.importcfg.without_stdlib
+[ 19% 143/743] compile out/soong/.intermediates/build/blueprint/pool/blueprint-pool/blueprint-pool.a
+[ 19% 144/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-order/golang-protobuf-internal-order.a
+[ 19% 145/743] compile out/soong/.intermediates/build/blueprint/syncmap/blueprint-syncmap/blueprint-syncmap.a
+[ 19% 146/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-set/golang-protobuf-internal-set.a.importcfg
+[ 19% 147/743] compile out/soong/.intermediates/build/blueprint/proptools/type_test1/type_test/blueprint-proptools-type_test1/blueprint-proptools-type_test1.a
+[ 19% 148/743] compile out/soong/.intermediates/external/pogreb/pogreb-fs/pogreb-fs.a
+[ 20% 149/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-defval/golang-protobuf-internal-encoding-defval.a
+[ 20% 150/743] compile out/soong/.intermediates/build/blueprint/proptools/type_test2/type_test/blueprint-proptools-type_test2/blueprint-proptools-type_test2.a
+[ 20% 151/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-filedesc/golang-protobuf-internal-filedesc.a.importcfg
+[ 20% 152/743] compile out/soong/.intermediates/build/blueprint/optional/blueprint-optional/blueprint-optional.a
+[ 20% 153/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-descfmt/golang-protobuf-internal-descfmt.a
+[ 20% 154/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-descopts/golang-protobuf-internal-descopts.a
+[ 20% 155/743] concatenate files to out/soong/.intermediates/build/blueprint/dbtools/blueprint-dbtools/blueprint-dbtools.a.importcfg
+[ 20% 156/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-impl/golang-protobuf-internal-impl.a.importcfg.without_stdlib
+[ 21% 157/743] write out/soong/.intermediates/build/blueprint/gobtools/blueprint-gobtools/go_package_metadata.json
+[ 21% 158/743] write out/soong/.intermediates/build/blueprint/pathtools/blueprint-pathtools/blueprint-pathtools.a.importcfg.without_stdlib
+[ 21% 159/743] write out/soong/.intermediates/build/blueprint/uniquelist/blueprint-uniquelist/blueprint-uniquelist.a.importcfg.without_stdlib
+[ 21% 160/743] write out/soong/.intermediates/build/blueprint/deptools/blueprint-deptools/go_package_metadata.json
+[ 21% 161/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-tag/go_package_metadata.json
+[ 21% 162/743] write out/soong/.intermediates/build/blueprint/bpmodify/blueprint-bpmodify/blueprint-bpmodify.a.importcfg.without_stdlib
+[ 21% 163/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-proto/golang-protobuf-proto.a
+[ 22% 164/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-encoding-prototext/go_package_metadata.json
+[ 22% 165/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-set/golang-protobuf-internal-set.a
+[ 22% 166/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-tag/golang-protobuf-internal-encoding-tag.a.importcfg
+[ 22% 167/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-encoding-prototext/golang-protobuf-encoding-prototext.a.importcfg
+[ 22% 168/743] concatenate files to out/soong/.intermediates/build/blueprint/deptools/blueprint-deptools/blueprint-deptools.a.importcfg
+[ 22% 169/743] compile out/soong/.intermediates/external/pogreb/pogreb/pogreb.a
+[ 22% 170/743] concatenate files to out/soong/.intermediates/build/blueprint/gobtools/blueprint-gobtools/blueprint-gobtools.a.importcfg
+[ 23% 171/743] write out/soong/.intermediates/build/blueprint/metrics/blueprint-metrics/blueprint-metrics.a.importcfg.without_stdlib
+[ 23% 172/743] write out/soong/.intermediates/build/blueprint/uniquelist/blueprint-uniquelist/go_package_metadata.json
+[ 23% 173/743] compile out/soong/.intermediates/build/blueprint/parser/blueprint-parser/blueprint-parser.a
+[ 23% 174/743] write out/soong/.intermediates/build/blueprint/metrics/blueprint-metrics/go_package_metadata.json
+[ 23% 175/743] concatenate files to out/soong/.intermediates/build/blueprint/metrics/blueprint-metrics/blueprint-metrics.a.importcfg
+[ 23% 176/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-impl/go_package_metadata.json
+[ 23% 177/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-filetype/golang-protobuf-internal-filetype.a.importcfg.without_stdlib
+[ 23% 178/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-version/golang-protobuf-internal-version.a.importcfg.without_stdlib
+[ 24% 179/743] write out/soong/.intermediates/build/blueprint/bpmodify/blueprint-bpmodify/go_package_metadata.json
+[ 24% 180/743] write out/soong/.intermediates/build/blueprint/pathtools/blueprint-pathtools/go_package_metadata.json
+[ 24% 181/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-impl/golang-protobuf-internal-impl.a.importcfg
+[ 24% 182/743] concatenate files to out/soong/.intermediates/build/blueprint/bpmodify/blueprint-bpmodify/blueprint-bpmodify.a.importcfg
+[ 24% 183/743] compile out/soong/.intermediates/build/blueprint/dbtools/blueprint-dbtools/blueprint-dbtools.a
+[ 24% 184/743] compile out/soong/.intermediates/build/blueprint/deptools/blueprint-deptools/blueprint-deptools.a
+[ 24% 185/743] concatenate files to out/soong/.intermediates/build/blueprint/pathtools/blueprint-pathtools/blueprint-pathtools.a.importcfg
+[ 25% 186/743] concatenate files to out/soong/.intermediates/build/blueprint/uniquelist/blueprint-uniquelist/blueprint-uniquelist.a.importcfg
+[ 25% 187/743] write out/soong/.intermediates/build/blueprint/blueprint/blueprint.a.importcfg.without_stdlib
+[ 25% 188/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-version/go_package_metadata.json
+[ 25% 189/743] write out/soong/.intermediates/build/blueprint/prebuiltos/blueprint-prebuiltos/blueprint-prebuiltos.a.importcfg.without_stdlib
+[ 25% 190/743] write out/soong/.intermediates/build/blueprint/bootstrap/bpdoc/blueprint-bootstrap-bpdoc/blueprint-bootstrap-bpdoc.a.importcfg.without_stdlib
+[ 25% 191/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-filetype/go_package_metadata.json
+[ 25% 192/743] write out/soong/.intermediates/build/blueprint/bootstrap/gometadata/blueprint-gometadata/blueprint-gometadata.a.importcfg.without_stdlib
+[ 25% 193/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-encoding-prototext/golang-protobuf-encoding-prototext.a
+[ 26% 194/743] write out/soong/.intermediates/build/blueprint/depset/blueprint-depset/blueprint-depset.a.importcfg.without_stdlib
+[ 26% 195/743] write out/soong/.intermediates/build/blueprint/blueprint/go_package_metadata.json
+[ 26% 196/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-filetype/golang-protobuf-internal-filetype.a.importcfg
+[ 26% 197/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-version/golang-protobuf-internal-version.a.importcfg
+[ 26% 198/743] concatenate files to out/soong/.intermediates/build/blueprint/blueprint/blueprint.a.importcfg
+[ 26% 199/743] compile out/soong/.intermediates/build/blueprint/metrics/blueprint-metrics/blueprint-metrics.a
+[ 26% 200/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-runtime-protoimpl/golang-protobuf-runtime-protoimpl.a.importcfg.without_stdlib
+[ 27% 201/743] compile out/soong/.intermediates/build/blueprint/bpmodify/blueprint-bpmodify/blueprint-bpmodify.a
+[ 27% 202/743] write out/soong/.intermediates/build/soong/android/allowlists/soong-android-allowlists/soong-android-allowlists.a.importcfg.without_stdlib
+[ 27% 203/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-filedesc/golang-protobuf-internal-filedesc.a
+[ 27% 204/743] write out/soong/.intermediates/build/blueprint/prebuiltos/blueprint-prebuiltos/go_package_metadata.json
+[ 27% 205/743] write out/soong/.intermediates/build/soong/androidmk/androidmk-parser/androidmk-parser.a.importcfg.without_stdlib
+[ 27% 206/743] write out/soong/.intermediates/build/blueprint/depset/blueprint-depset/go_package_metadata.json
+[ 27% 207/743] write out/soong/.intermediates/build/soong/response/soong-response/soong-response.a.importcfg.without_stdlib
+[ 27% 208/743] write out/soong/.intermediates/build/soong/shared/soong-shared/soong-shared.a.importcfg.without_stdlib
+[ 28% 209/743] write out/soong/.intermediates/build/blueprint/bootstrap/gometadata/blueprint-gometadata/go_package_metadata.json
+[ 28% 210/743] write out/soong/.intermediates/build/soong/remoteexec/soong-remoteexec/soong-remoteexec.a.importcfg.without_stdlib
+[ 28% 211/743] write out/soong/.intermediates/build/blueprint/bootstrap/bpdoc/blueprint-bootstrap-bpdoc/blueprint-bootstrap-bpdoc.a.embedcfg
+[ 28% 212/743] write out/soong/.intermediates/build/soong/android/soongconfig/soong-android-soongconfig/soong-android-soongconfig.a.importcfg.without_stdlib
+[ 28% 213/743] concatenate files to out/soong/.intermediates/build/blueprint/prebuiltos/blueprint-prebuiltos/blueprint-prebuiltos.a.importcfg
+[ 28% 214/743] concatenate files to out/soong/.intermediates/build/blueprint/bootstrap/bpdoc/blueprint-bootstrap-bpdoc/blueprint-bootstrap-bpdoc.a.importcfg
+[ 28% 215/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-runtime-protoimpl/golang-protobuf-runtime-protoimpl.a.importcfg
+[ 29% 216/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-version/golang-protobuf-internal-version.a
+[ 29% 217/743] concatenate files to out/soong/.intermediates/build/blueprint/depset/blueprint-depset/blueprint-depset.a.importcfg
+[ 29% 218/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-tag/golang-protobuf-internal-encoding-tag.a
+[ 29% 219/743] concatenate files to out/soong/.intermediates/build/blueprint/bootstrap/gometadata/blueprint-gometadata/blueprint-gometadata.a.importcfg
+[ 29% 220/743] write out/soong/.intermediates/build/soong/android/team_proto/soong-android_team_proto/soong-android_team_proto.a.importcfg.without_stdlib
+[ 29% 221/743] write out/soong/.intermediates/build/soong/ui/build/soong-ui-build-paths/soong-ui-build-paths.a.importcfg.without_stdlib
+[ 29% 222/743] write out/soong/.intermediates/build/soong/cmd/sbox/sbox_proto/sbox_proto.a.importcfg.without_stdlib
+[ 30% 223/743] write out/soong/.intermediates/build/blueprint/bootstrap/blueprint-bootstrap/blueprint-bootstrap.a.importcfg.without_stdlib
+[ 30% 224/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-runtime-protoimpl/go_package_metadata.json
+[ 30% 225/743] write out/soong/.intermediates/build/soong/soong/soong.a.importcfg.without_stdlib
+[ 30% 226/743] write out/soong/.intermediates/build/blueprint/bootstrap/bpdoc/blueprint-bootstrap-bpdoc/go_package_metadata.json
+[ 30% 227/743] write out/soong/.intermediates/build/soong/android/team_proto/soong-android_team_proto/go_package_metadata.json
+[ 30% 228/743] write out/soong/.intermediates/build/soong/ui/metrics/soong-ui-metrics_proto/soong-ui-metrics_proto.a.importcfg.without_stdlib
+[ 30% 229/743] write out/soong/.intermediates/build/soong/androidmk/androidmk-parser/go_package_metadata.json
+[ 30% 230/743] write out/soong/.intermediates/build/soong/android/soong-android/soong-android.a.importcfg.without_stdlib
+[ 31% 231/743] write out/soong/.intermediates/build/soong/cmd/sbox/sbox_proto/go_package_metadata.json
+[ 31% 232/743] write out/soong/.intermediates/build/soong/ui/build/soong-ui-build-paths/go_package_metadata.json
+[ 31% 233/743] write out/soong/.intermediates/build/soong/android/allowlists/soong-android-allowlists/go_package_metadata.json
+[ 31% 234/743] write out/soong/.intermediates/build/soong/shared/soong-shared/go_package_metadata.json
+[ 31% 235/743] concatenate files to out/soong/.intermediates/build/soong/ui/metrics/soong-ui-metrics_proto/soong-ui-metrics_proto.a.importcfg
+[ 31% 236/743] concatenate files to out/soong/.intermediates/build/soong/soong/soong.a.importcfg
+[ 31% 237/743] concatenate files to out/soong/.intermediates/build/soong/android/soongconfig/soong-android-soongconfig/soong-android-soongconfig.a.importcfg
+[ 32% 238/743] write out/soong/.intermediates/build/soong/soong/go_package_metadata.json
+[ 32% 239/743] concatenate files to out/soong/.intermediates/build/soong/androidmk/androidmk-parser/androidmk-parser.a.importcfg
+[ 32% 240/743] compile out/soong/.intermediates/build/blueprint/bootstrap/gometadata/blueprint-gometadata/blueprint-gometadata.a
+[ 32% 241/743] concatenate files to out/soong/.intermediates/build/soong/shared/soong-shared/soong-shared.a.importcfg
+[ 32% 242/743] concatenate files to out/soong/.intermediates/build/soong/response/soong-response/soong-response.a.importcfg
+[ 32% 243/743] concatenate files to out/soong/.intermediates/build/blueprint/bootstrap/blueprint-bootstrap/blueprint-bootstrap.a.importcfg
+[ 32% 244/743] concatenate files to out/soong/.intermediates/build/soong/android/allowlists/soong-android-allowlists/soong-android-allowlists.a.importcfg
+[ 32% 245/743] concatenate files to out/soong/.intermediates/build/soong/remoteexec/soong-remoteexec/soong-remoteexec.a.importcfg
+[ 33% 246/743] compile out/soong/.intermediates/build/blueprint/prebuiltos/blueprint-prebuiltos/blueprint-prebuiltos.a
+[ 33% 247/743] write out/soong/.intermediates/build/soong/remoteexec/soong-remoteexec/go_package_metadata.json
+[ 33% 248/743] write out/soong/.intermediates/build/soong/ui/metrics/soong-ui-metrics_proto/go_package_metadata.json
+[ 33% 249/743] write out/soong/.intermediates/build/blueprint/bootstrap/blueprint-bootstrap/go_package_metadata.json
+[ 33% 250/743] concatenate files to out/soong/.intermediates/build/soong/cmd/sbox/sbox_proto/sbox_proto.a.importcfg
+[ 33% 251/743] concatenate files to out/soong/.intermediates/build/soong/ui/build/soong-ui-build-paths/soong-ui-build-paths.a.importcfg
+[ 33% 252/743] concatenate files to out/soong/.intermediates/build/soong/android/team_proto/soong-android_team_proto/soong-android_team_proto.a.importcfg
+[ 34% 253/743] write out/soong/.intermediates/build/soong/android/soongconfig/soong-android-soongconfig/go_package_metadata.json
+[ 34% 254/743] write out/soong/.intermediates/build/soong/response/soong-response/go_package_metadata.json
+[ 34% 255/743] concatenate files to out/soong/.intermediates/build/soong/android/soong-android/soong-android.a.importcfg
+[ 34% 256/743] compile out/soong/.intermediates/build/soong/shared/soong-shared/soong-shared.a
+[ 34% 257/743] compile out/soong/.intermediates/build/soong/remoteexec/soong-remoteexec/soong-remoteexec.a
+[ 34% 258/743] compile out/soong/.intermediates/build/soong/androidmk/androidmk-parser/androidmk-parser.a
+[ 34% 259/743] compile out/soong/.intermediates/build/soong/android/allowlists/soong-android-allowlists/soong-android-allowlists.a
+[ 34% 260/743] compile out/soong/.intermediates/build/soong/response/soong-response/soong-response.a
+[ 35% 261/743] write out/soong/.intermediates/build/soong/java/config/soong-java-config/soong-java-config.a.importcfg.without_stdlib
+[ 35% 262/743] compile out/soong/.intermediates/build/soong/ui/build/soong-ui-build-paths/soong-ui-build-paths.a
+[ 35% 263/743] write out/soong/.intermediates/build/soong/android/soong-android/go_package_metadata.json
+[ 35% 264/743] write out/soong/.intermediates/build/soong/java/config/soong-java-config/go_package_metadata.json
+[ 35% 265/743] compile out/soong/.intermediates/build/blueprint/proptools/blueprint-proptools/blueprint-proptools.a
+[ 35% 266/743] write out/soong/.intermediates/build/soong/aconfig/soong-aconfig/soong-aconfig.a.importcfg.without_stdlib
+[ 35% 267/743] concatenate files to out/soong/.intermediates/build/soong/java/config/soong-java-config/soong-java-config.a.importcfg
+[ 36% 268/743] write out/soong/.intermediates/build/soong/cc/config/soong-cc-config/soong-cc-config.a.importcfg.without_stdlib
+[ 36% 269/743] write out/soong/.intermediates/build/soong/etc/soong-etc/soong-etc.a.importcfg.without_stdlib
+[ 36% 270/743] write out/soong/.intermediates/build/soong/genrule/soong-genrule/soong-genrule.a.importcfg.without_stdlib
+[ 36% 271/743] write out/soong/.intermediates/build/soong/tradefed/soong-tradefed/soong-tradefed.a.importcfg.without_stdlib
+[ 36% 272/743] write out/soong/.intermediates/build/soong/fuzz/soong-fuzz/soong-fuzz.a.importcfg.without_stdlib
+[ 36% 273/743] write out/soong/.intermediates/build/soong/aidl_library/soong-aidl-library/soong-aidl-library.a.importcfg.without_stdlib
+[ 36% 274/743] concatenate files to out/soong/.intermediates/build/soong/tradefed/soong-tradefed/soong-tradefed.a.importcfg
+[ 37% 275/743] concatenate files to out/soong/.intermediates/build/soong/fuzz/soong-fuzz/soong-fuzz.a.importcfg
+[ 37% 276/743] concatenate files to out/soong/.intermediates/build/soong/aidl_library/soong-aidl-library/soong-aidl-library.a.importcfg
+[ 37% 277/743] write out/soong/.intermediates/build/soong/aidl_library/soong-aidl-library/go_package_metadata.json
+[ 37% 278/743] write out/soong/.intermediates/build/soong/etc/soong-etc/go_package_metadata.json
+[ 37% 279/743] compile out/soong/.intermediates/build/blueprint/uniquelist/blueprint-uniquelist/blueprint-uniquelist.a
+[ 37% 280/743] write out/soong/.intermediates/build/soong/cc/soong-cc/soong-cc.a.importcfg.without_stdlib
+[ 37% 281/743] write out/soong/.intermediates/build/soong/cc/config/soong-cc-config/go_package_metadata.json
+[ 37% 282/743] concatenate files to out/soong/.intermediates/build/soong/aconfig/soong-aconfig/soong-aconfig.a.importcfg
+[ 38% 283/743] concatenate files to out/soong/.intermediates/build/soong/cc/config/soong-cc-config/soong-cc-config.a.importcfg
+[ 38% 284/743] write out/soong/.intermediates/build/soong/fuzz/soong-fuzz/go_package_metadata.json
+[ 38% 285/743] write out/soong/.intermediates/build/soong/genrule/soong-genrule/go_package_metadata.json
+[ 38% 286/743] write out/soong/.intermediates/build/soong/aconfig/soong-aconfig/go_package_metadata.json
+[ 38% 287/743] compile out/soong/.intermediates/build/blueprint/gobtools/blueprint-gobtools/blueprint-gobtools.a
+[ 38% 288/743] concatenate files to out/soong/.intermediates/build/soong/genrule/soong-genrule/soong-genrule.a.importcfg
+[ 38% 289/743] concatenate files to out/soong/.intermediates/build/soong/etc/soong-etc/soong-etc.a.importcfg
+[ 39% 290/743] write out/soong/.intermediates/build/soong/bloaty/soong-bloaty/soong-bloaty.a.importcfg.without_stdlib
+[ 39% 291/743] write out/soong/.intermediates/build/soong/tradefed/soong-tradefed/go_package_metadata.json
+[ 39% 292/743] write out/soong/.intermediates/build/soong/python/soong-python/soong-python.a.importcfg.without_stdlib
+[ 39% 293/743] write out/soong/.intermediates/build/soong/provenance/soong-provenance/soong-provenance.a.importcfg.without_stdlib
+[ 39% 294/743] write out/soong/.intermediates/build/soong/cc/soong-cc/soong-cc.a.embedcfg
+[ 39% 295/743] write out/soong/.intermediates/build/soong/rust/config/soong-rust-config/soong-rust-config.a.importcfg.without_stdlib
+[ 39% 296/743] compile out/soong/.intermediates/build/blueprint/depset/blueprint-depset/blueprint-depset.a
+[ 39% 297/743] concatenate files to out/soong/.intermediates/build/soong/cc/soong-cc/soong-cc.a.importcfg
+[ 40% 298/743] write out/soong/.intermediates/build/soong/dexpreopt/soong-dexpreopt/soong-dexpreopt.a.importcfg.without_stdlib
+[ 40% 299/743] write out/soong/.intermediates/build/soong/cc/soong-cc/go_package_metadata.json
+[ 40% 300/743] write out/soong/.intermediates/build/soong/kernel/common/soong-kernel-common/soong-kernel-common.a.importcfg.without_stdlib
+[ 40% 301/743] concatenate files to out/soong/.intermediates/build/soong/rust/config/soong-rust-config/soong-rust-config.a.importcfg
+[ 40% 302/743] write out/soong/.intermediates/build/soong/rust/soong-rust/soong-rust.a.importcfg.without_stdlib
+[ 40% 303/743] write out/soong/.intermediates/build/soong/dexpreopt/soong-dexpreopt/go_package_metadata.json
+[ 40% 304/743] concatenate files to out/soong/.intermediates/build/soong/bloaty/soong-bloaty/soong-bloaty.a.importcfg
+[ 41% 305/743] concatenate files to out/soong/.intermediates/build/soong/provenance/soong-provenance/soong-provenance.a.importcfg
+[ 41% 306/743] concatenate files to out/soong/.intermediates/build/soong/python/soong-python/soong-python.a.importcfg
+[ 41% 307/743] concatenate files to out/soong/.intermediates/build/soong/dexpreopt/soong-dexpreopt/soong-dexpreopt.a.importcfg
+[ 41% 308/743] concatenate files to out/soong/.intermediates/build/soong/kernel/common/soong-kernel-common/soong-kernel-common.a.importcfg
+[ 41% 309/743] write out/soong/.intermediates/build/soong/fsverity/soong-fsverity/soong-fsverity.a.importcfg.without_stdlib
+[ 41% 310/743] write out/soong/.intermediates/build/soong/rust/config/soong-rust-config/go_package_metadata.json
+[ 41% 311/743] write out/soong/.intermediates/build/soong/phony/soong-phony/soong-phony.a.importcfg.without_stdlib
+[ 41% 312/743] write out/soong/.intermediates/build/soong/java/soong-java/soong-java.a.importcfg.without_stdlib
+[ 42% 313/743] write out/soong/.intermediates/build/blueprint/loadplugins/loadplugins/loadplugins.a.importcfg.without_stdlib
+[ 42% 314/743] write out/soong/.intermediates/build/soong/linkerconfig/soong-linkerconfig/soong-linkerconfig.a.importcfg.without_stdlib
+[ 42% 315/743] write out/soong/.intermediates/build/soong/bloaty/soong-bloaty/go_package_metadata.json
+[ 42% 316/743] write out/soong/.intermediates/build/soong/kernel/soong-kernel/soong-kernel.a.importcfg.without_stdlib
+[ 42% 317/743] write out/soong/.intermediates/build/soong/bpf/soong-bpf/soong-bpf.a.importcfg.without_stdlib
+[ 42% 318/743] write out/soong/.intermediates/build/soong/kernel/common/soong-kernel-common/go_package_metadata.json
+[ 42% 319/743] write out/soong/.intermediates/build/soong/provenance/soong-provenance/go_package_metadata.json
+[ 43% 320/743] write out/soong/.intermediates/build/soong/filesystem/ramdisk_16k/common/soong-filesystem-ramdisk_16k-common/soong-filesystem-ramdisk_16k-common.a.importcfg.without_stdlib
+[ 43% 321/743] write out/soong/.intermediates/build/soong/python/soong-python/go_package_metadata.json
+[ 43% 322/743] concatenate files to out/soong/.intermediates/build/soong/rust/soong-rust/soong-rust.a.importcfg
+[ 43% 323/743] compile out/soong/.intermediates/build/soong/kernel/common/soong-kernel-common/soong-kernel-common.a
+[ 43% 324/743] write out/soong/.intermediates/build/soong/java/soong-java/go_package_metadata.json
+[ 43% 325/743] write out/soong/.intermediates/build/soong/rust/soong-rust/go_package_metadata.json
+[ 43% 326/743] write out/soong/.intermediates/build/soong/phony/soong-phony/go_package_metadata.json
+[ 44% 327/743] write out/soong/.intermediates/build/soong/linkerconfig/soong-linkerconfig/go_package_metadata.json
+[ 44% 328/743] write out/soong/.intermediates/build/soong/testconfigs/protos/test_configs_proto/test_configs_proto.a.importcfg.without_stdlib
+[ 44% 329/743] write out/soong/.intermediates/build/soong/bpf/libbpf/soong-libbpf/soong-libbpf.a.importcfg.without_stdlib
+[ 44% 330/743] compile out/soong/.intermediates/build/blueprint/pathtools/blueprint-pathtools/blueprint-pathtools.a
+[ 44% 331/743] write out/soong/.intermediates/build/soong/aconfig/codegen/soong-aconfig-codegen/soong-aconfig-codegen.a.importcfg.without_stdlib
+[ 44% 332/743] write out/soong/.intermediates/build/blueprint/loadplugins/loadplugins/loadplugins.importcfg.without_stdlib
+[ 44% 333/743] write out/soong/.intermediates/build/soong/sysprop/soong-sysprop/soong-sysprop.a.importcfg.without_stdlib
+[ 44% 334/743] write out/soong/.intermediates/build/soong/filesystem/soong-filesystem/soong-filesystem.a.importcfg.without_stdlib
+[ 45% 335/743] write out/soong/.intermediates/build/soong/kernel/soong-kernel/go_package_metadata.json
+[ 45% 336/743] write out/soong/.intermediates/build/soong/sh/soong-sh/soong-sh.a.importcfg.without_stdlib
+[ 45% 337/743] write out/soong/.intermediates/build/soong/filesystem/ramdisk_16k/common/soong-filesystem-ramdisk_16k-common/go_package_metadata.json
+[ 45% 338/743] write out/soong/.intermediates/build/soong/fsverity/soong-fsverity/go_package_metadata.json
+[ 45% 339/743] write out/soong/.intermediates/build/soong/bpf/soong-bpf/go_package_metadata.json
+[ 45% 340/743] write out/soong/.intermediates/build/blueprint/loadplugins/loadplugins/go_package_metadata.json
+[ 45% 341/743] concatenate files to out/soong/.intermediates/build/soong/bpf/soong-bpf/soong-bpf.a.importcfg
+[ 46% 342/743] concatenate files to out/soong/.intermediates/build/soong/phony/soong-phony/soong-phony.a.importcfg
+[ 46% 343/743] concatenate files to out/soong/.intermediates/build/soong/kernel/soong-kernel/soong-kernel.a.importcfg
+[ 46% 344/743] concatenate files to out/soong/.intermediates/build/soong/java/soong-java/soong-java.a.importcfg
+[ 46% 345/743] concatenate files to out/soong/.intermediates/build/soong/fsverity/soong-fsverity/soong-fsverity.a.importcfg
+[ 46% 346/743] concatenate files to out/soong/.intermediates/build/soong/linkerconfig/soong-linkerconfig/soong-linkerconfig.a.importcfg
+[ 46% 347/743] concatenate files to out/soong/.intermediates/build/soong/filesystem/ramdisk_16k/common/soong-filesystem-ramdisk_16k-common/soong-filesystem-ramdisk_16k-common.a.importcfg
+[ 46% 348/743] concatenate files to out/soong/.intermediates/build/blueprint/loadplugins/loadplugins/loadplugins.a.importcfg
+[ 46% 349/743] concatenate files to out/soong/.intermediates/build/soong/aconfig/codegen/soong-aconfig-codegen/soong-aconfig-codegen.a.importcfg
+[ 47% 350/743] write out/soong/.intermediates/system/sepolicy/build/soong/soong-selinux/soong-selinux.a.importcfg.without_stdlib
+[ 47% 351/743] write out/soong/.intermediates/kernel/configs/build/kernel-config-soong-rules/kernel-config-soong-rules.a.importcfg.without_stdlib
+[ 47% 352/743] write out/soong/.intermediates/build/soong/sysprop/soong-sysprop/go_package_metadata.json
+[ 47% 353/743] concatenate files to out/soong/.intermediates/build/blueprint/loadplugins/loadplugins/loadplugins.importcfg
+[ 47% 354/743] write out/soong/.intermediates/build/soong/testconfigs/protos/test_configs_proto/go_package_metadata.json
+[ 47% 355/743] compile out/soong/.intermediates/build/blueprint/loadplugins/loadplugins/loadplugins.a
+[ 47% 356/743] concatenate files to out/soong/.intermediates/build/soong/bpf/libbpf/soong-libbpf/soong-libbpf.a.importcfg
+[ 48% 357/743] write out/soong/.intermediates/tools/treble/build/treble_build/app/treble_report_app/treble_report_app.a.importcfg.without_stdlib
+[ 48% 358/743] write out/soong/.intermediates/build/soong/apex/soong-apex/soong-apex.a.importcfg.without_stdlib
+[ 48% 359/743] write out/soong/.intermediates/build/soong/bpf/libbpf/soong-libbpf/go_package_metadata.json
+[ 48% 360/743] write out/soong/.intermediates/build/soong/android/cipd/soong-android-cipd/soong-android-cipd.a.importcfg.without_stdlib
+[ 48% 361/743] concatenate files to out/soong/.intermediates/build/soong/sysprop/soong-sysprop/soong-sysprop.a.importcfg
+[ 48% 362/743] write out/soong/.intermediates/build/soong/golang/soong-golang/soong-golang.a.importcfg.without_stdlib
+[ 48% 363/743] write out/soong/.intermediates/build/soong/aconfig/codegen/soong-aconfig-codegen/go_package_metadata.json
+[ 48% 364/743] concatenate files to out/soong/.intermediates/build/soong/filesystem/soong-filesystem/soong-filesystem.a.importcfg
+[ 49% 365/743] write out/soong/.intermediates/build/soong/filesystem/soong-filesystem/go_package_metadata.json
+[ 49% 366/743] concatenate files to out/soong/.intermediates/build/soong/sh/soong-sh/soong-sh.a.importcfg
+[ 49% 367/743] write out/soong/.intermediates/build/soong/testconfigs/soong-testconfigs/soong-testconfigs.a.importcfg.without_stdlib
+[ 49% 368/743] compile out/soong/.intermediates/build/soong/filesystem/ramdisk_16k/common/soong-filesystem-ramdisk_16k-common/soong-filesystem-ramdisk_16k-common.a
+[ 49% 369/743] write out/soong/.intermediates/build/soong/sh/soong-sh/go_package_metadata.json
+[ 49% 370/743] concatenate files to out/soong/.intermediates/build/soong/testconfigs/protos/test_configs_proto/test_configs_proto.a.importcfg
+[ 49% 371/743] write out/soong/.intermediates/build/soong/fsgen/soong-fsgen/soong-fsgen.a.importcfg.without_stdlib
+[ 50% 372/743] write out/soong/.intermediates/build/soong/systemfeatures/soong-systemfeatures/soong-systemfeatures.a.importcfg.without_stdlib
+[ 50% 373/743] write out/soong/.intermediates/tools/treble/build/treble_build/report/treble_report_module/treble_report_module.a.importcfg.without_stdlib
+[ 50% 374/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-impl/golang-protobuf-internal-impl.a
+[ 50% 375/743] write out/soong/.intermediates/frameworks/base/api/soong-api/soong-api.a.importcfg.without_stdlib
+[ 50% 376/743] write out/soong/.intermediates/build/soong/unbundled/soong-unbundled/soong-unbundled.a.importcfg.without_stdlib
+[ 50% 377/743] write out/soong/.intermediates/kernel/configs/build/kernel-config-soong-rules/go_package_metadata.json
+[ 50% 378/743] write out/soong/.intermediates/build/soong/android_sdk/soong-android-sdk/soong-android-sdk.a.importcfg.without_stdlib
+[ 51% 379/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-android/golang-protobuf-android.a.importcfg.without_stdlib
+[ 51% 380/743] write out/soong/.intermediates/build/soong/soong_api/soong-soong-api/soong-soong-api.a.importcfg.without_stdlib
+[ 51% 381/743] write out/soong/.intermediates/build/soong/cmd/soong_build/soong-cmd-docs-proto/soong-cmd-docs-proto.a.importcfg.without_stdlib
+[ 51% 382/743] write out/soong/.intermediates/build/soong/testconfigs/soong-testconfigs/go_package_metadata.json
+[ 51% 383/743] write out/soong/.intermediates/build/soong/tradefed_modules/soong-tradefed-modules/soong-tradefed-modules.a.importcfg.without_stdlib
+[ 51% 384/743] write out/soong/.intermediates/build/soong/apex/soong-apex/go_package_metadata.json
+[ 51% 385/743] write out/soong/.intermediates/packages/modules/Virtualization/build/debian/ferrochrome-soong-rules/ferrochrome-soong-rules.a.importcfg.without_stdlib
+[ 51% 386/743] write out/soong/.intermediates/build/make/tools/fs_config/soong-fs_config/soong-fs_config.a.importcfg.without_stdlib
+[ 52% 387/743] write out/soong/.intermediates/build/blueprint/gobtools/test/blueprint-gobtools-test/blueprint-gobtools-test.a.importcfg.without_stdlib
+[ 52% 388/743] write out/soong/.intermediates/build/soong/test_suites/soong-test_suites/soong-test_suites.a.importcfg.without_stdlib
+[ 52% 389/743] write out/soong/.intermediates/external/icu/build/soong-icu/soong-icu.a.importcfg.without_stdlib
+[ 52% 390/743] write out/soong/.intermediates/external/error_prone/soong/soong-java-config-error_prone/soong-java-config-error_prone.a.importcfg.without_stdlib
+[ 52% 391/743] write out/soong/.intermediates/external/clang/soong/soong-clang/soong-clang.a.importcfg.without_stdlib
+[ 52% 392/743] write out/soong/.intermediates/hardware/interfaces/compatibility_matrices/build/vintf-compatibility-matrix-soong-rules/vintf-compatibility-matrix-soong-rules.a.importcfg.without_stdlib
+[ 52% 393/743] write out/soong/.intermediates/build/soong/snapshot/soong-snapshot/soong-snapshot.a.importcfg.without_stdlib
+[ 53% 394/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-filetype/golang-protobuf-internal-filetype.a
+[ 53% 395/743] concatenate files to out/soong/.intermediates/kernel/configs/build/kernel-config-soong-rules/kernel-config-soong-rules.a.importcfg
+[ 53% 396/743] write out/soong/.intermediates/test/app_compat/csuite/tools/csuite_test/soong-csuite/soong-csuite.a.importcfg.without_stdlib
+[ 53% 397/743] write out/soong/.intermediates/tools/treble/build/treble_build/app/treble_report_app/go_package_metadata.json
+[ 53% 398/743] write out/soong/.intermediates/system/tools/xsdc/build/xsdc-soong-rules/xsdc-soong-rules.a.importcfg.without_stdlib
+[ 53% 399/743] write out/soong/.intermediates/art/build/soong-art/soong-art.a.importcfg.without_stdlib
+[ 53% 400/743] write out/soong/.intermediates/system/sepolicy/build/soong/soong-selinux/go_package_metadata.json
+[ 53% 401/743] concatenate files to out/soong/.intermediates/build/soong/android/cipd/soong-android-cipd/soong-android-cipd.a.importcfg
+[ 54% 402/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-runtime-protoimpl/golang-protobuf-runtime-protoimpl.a
+[ 54% 403/743] concatenate files to out/soong/.intermediates/tools/treble/build/treble_build/app/treble_report_app/treble_report_app.a.importcfg
+[ 54% 404/743] write out/soong/.intermediates/external/llvm/soong/soong-llvm/soong-llvm.a.importcfg.without_stdlib
+[ 54% 405/743] compile out/soong/.intermediates/build/soong/android/team_proto/soong-android_team_proto/soong-android_team_proto.a
+[ 54% 406/743] compile out/soong/.intermediates/build/soong/cmd/sbox/sbox_proto/sbox_proto.a
+[ 54% 407/743] write out/soong/.intermediates/build/soong/tradefed/soong-suite-harness/soong-suite-harness.a.importcfg.without_stdlib
+[ 54% 408/743] compile out/soong/.intermediates/build/soong/testconfigs/protos/test_configs_proto/test_configs_proto.a
+[ 55% 409/743] link out/soong/.intermediates/build/blueprint/loadplugins/loadplugins/loadplugins
+[ 55% 410/743] concatenate files to out/soong/.intermediates/build/soong/testconfigs/soong-testconfigs/soong-testconfigs.a.importcfg
+[ 55% 411/743] write out/soong/.intermediates/device/google/cuttlefish/build/cuttlefish-soong-rules/cuttlefish-soong-rules.a.importcfg.without_stdlib
+[ 55% 412/743] write out/soong/.intermediates/tools/treble/build/treble_build/local/treble_report_local/treble_report_local.a.importcfg.without_stdlib
+[ 55% 413/743] write out/soong/.intermediates/build/soong/aconfig/build_flags/soong-aconfig-build_flags/soong-aconfig-build_flags.a.importcfg.without_stdlib
+[ 55% 414/743] write out/soong/.intermediates/build/soong/android/cipd/soong-android-cipd/go_package_metadata.json
+[ 55% 415/743] concatenate files to out/soong/.intermediates/build/soong/apex/soong-apex/soong-apex.a.importcfg
+[ 55% 416/743] concatenate files to out/soong/.intermediates/system/sepolicy/build/soong/soong-selinux/soong-selinux.a.importcfg
+[ 56% 417/743] write out/soong/.intermediates/external/robolectric/soong/soong-robolectric/soong-robolectric.a.importcfg.without_stdlib
+[ 56% 418/743] write out/soong/.intermediates/build/soong/golang/soong-golang/go_package_metadata.json
+[ 56% 419/743] write out/soong/.intermediates/build/soong/ci_tests/soong-ci-tests/soong-ci-tests.a.importcfg.without_stdlib
+[ 56% 420/743] write out/soong/.intermediates/external/libchrome/soong/soong-libchrome/soong-libchrome.a.importcfg.without_stdlib
+[ 56% 421/743] write out/soong/.intermediates/system/tools/hidl/build/hidl-soong-rules/hidl-soong-rules.a.importcfg.without_stdlib
+[ 56% 422/743] write out/soong/.intermediates/prebuilts/clang/host/linux-x86/soong/soong-clang-prebuilts/soong-clang-prebuilts.a.importcfg.without_stdlib
+[ 56% 423/743] concatenate files to out/soong/.intermediates/build/soong/golang/soong-golang/soong-golang.a.importcfg
+[ 57% 424/743] compile out/soong/.intermediates/build/soong/ui/metrics/soong-ui-metrics_proto/soong-ui-metrics_proto.a
+[ 57% 425/743] write out/soong/.intermediates/build/soong/compliance/soong-compliance/soong-compliance.a.importcfg.without_stdlib
+[ 57% 426/743] write out/soong/.intermediates/build/soong/sdk/soong-sdk/soong-sdk.a.importcfg.without_stdlib
+[ 57% 427/743] write out/soong/.intermediates/build/soong/atomsapigen/soong-atomsapigen/soong-atomsapigen.a.importcfg.without_stdlib
+[ 57% 428/743] write out/soong/.intermediates/system/tools/aidl/build/aidl-soong-rules/aidl-soong-rules.a.importcfg.without_stdlib
+[ 57% 429/743] concatenate files to out/soong/.intermediates/build/soong/compliance/soong-compliance/soong-compliance.a.importcfg
+[ 57% 430/743] concatenate files to out/soong/.intermediates/build/soong/sdk/soong-sdk/soong-sdk.a.importcfg
+[ 58% 431/743] write out/soong/.intermediates/build/soong/xml/soong-xml/soong-xml.a.importcfg.without_stdlib
+[ 58% 432/743] concatenate files to out/soong/.intermediates/build/soong/atomsapigen/soong-atomsapigen/soong-atomsapigen.a.importcfg
+[ 58% 433/743] write out/soong/.intermediates/build/soong/cmd/soong_build/soong-cmd-docs-proto/go_package_metadata.json
+[ 58% 434/743] concatenate files to out/soong/.intermediates/system/tools/aidl/build/aidl-soong-rules/aidl-soong-rules.a.importcfg
+[ 58% 435/743] write out/soong/.intermediates/external/error_prone/soong/soong-java-config-error_prone/go_package_metadata.json
+[ 58% 436/743] write out/soong/.intermediates/build/soong/soong_api/soong-soong-api/go_package_metadata.json
+[ 58% 437/743] concatenate files to out/soong/.intermediates/build/soong/xml/soong-xml/soong-xml.a.importcfg
+[ 58% 438/743] concatenate files to out/soong/.intermediates/frameworks/base/api/soong-api/soong-api.a.importcfg
+[ 59% 439/743] write out/soong/.intermediates/build/soong/fsgen/soong-fsgen/go_package_metadata.json
+[ 59% 440/743] write out/soong/.intermediates/external/llvm/soong/soong-llvm/go_package_metadata.json
+[ 59% 441/743] write out/soong/.intermediates/build/soong/snapshot/soong-snapshot/go_package_metadata.json
+[ 59% 442/743] write out/soong/.intermediates/tools/treble/build/treble_build/report/treble_report_module/go_package_metadata.json
+[ 59% 443/743] concatenate files to out/soong/.intermediates/build/soong/tradefed_modules/soong-tradefed-modules/soong-tradefed-modules.a.importcfg
+[ 59% 444/743] write out/soong/.intermediates/build/soong/cmd/soong_build/soong_build/soong_build.a.importcfg.without_stdlib
+[ 59% 445/743] write out/soong/.intermediates/prebuilts/clang/host/linux-x86/soong/soong-clang-prebuilts/go_package_metadata.json
+[ 60% 446/743] concatenate files to out/soong/.intermediates/tools/treble/build/treble_build/report/treble_report_module/treble_report_module.a.importcfg
+[ 60% 447/743] compile out/soong/.intermediates/tools/treble/build/treble_build/app/treble_report_app/treble_report_app.a
+[ 60% 448/743] write out/soong/.intermediates/build/soong/tradefed/soong-suite-harness/go_package_metadata.json
+[ 60% 449/743] write out/soong/.intermediates/build/soong/unbundled/soong-unbundled/go_package_metadata.json
+[ 60% 450/743] write out/soong/.intermediates/build/blueprint/gobtools/test/blueprint-gobtools-test/go_package_metadata.json
+[ 60% 451/743] write out/soong/.intermediates/external/libchrome/soong/soong-libchrome/go_package_metadata.json
+[ 60% 452/743] write out/soong/.intermediates/system/tools/aidl/build/aidl-soong-rules/go_package_metadata.json
+[ 60% 453/743] write out/soong/.intermediates/build/soong/aconfig/build_flags/soong-aconfig-build_flags/go_package_metadata.json
+[ 61% 454/743] write out/soong/.intermediates/test/app_compat/csuite/tools/csuite_test/soong-csuite/go_package_metadata.json
+[ 61% 455/743] write out/soong/.intermediates/external/icu/build/soong-icu/go_package_metadata.json
+[ 61% 456/743] concatenate files to out/soong/.intermediates/build/soong/ci_tests/soong-ci-tests/soong-ci-tests.a.importcfg
+[ 61% 457/743] write out/soong/.intermediates/device/google/cuttlefish/build/cuttlefish-soong-rules/go_package_metadata.json
+[ 61% 458/743] write out/soong/.intermediates/packages/modules/Virtualization/build/debian/ferrochrome-soong-rules/go_package_metadata.json
+[ 61% 459/743] write out/soong/.intermediates/build/soong/compliance/soong-compliance/go_package_metadata.json
+[ 61% 460/743] write out/soong/.intermediates/build/soong/xml/soong-xml/go_package_metadata.json
+[ 62% 461/743] write out/soong/.intermediates/build/soong/systemfeatures/soong-systemfeatures/go_package_metadata.json
+[ 62% 462/743] cp out/host/linux-x86/bin/loadplugins
+[ 62% 463/743] write out/soong/.intermediates/hardware/interfaces/compatibility_matrices/build/vintf-compatibility-matrix-soong-rules/go_package_metadata.json
+[ 62% 464/743] concatenate files to out/soong/.intermediates/build/make/tools/fs_config/soong-fs_config/soong-fs_config.a.importcfg
+[ 62% 465/743] write out/soong/.intermediates/build/soong/test_suites/soong-test_suites/go_package_metadata.json
+[ 62% 466/743] concatenate files to out/soong/.intermediates/art/build/soong-art/soong-art.a.importcfg
+[ 62% 467/743] write out/soong/.intermediates/external/golang-protobuf/golang-protobuf-android/go_package_metadata.json
+[ 62% 468/743] concatenate files to out/soong/.intermediates/system/tools/xsdc/build/xsdc-soong-rules/xsdc-soong-rules.a.importcfg
+[ 63% 469/743] concatenate files to out/soong/.intermediates/hardware/interfaces/compatibility_matrices/build/vintf-compatibility-matrix-soong-rules/vintf-compatibility-matrix-soong-rules.a.importcfg
+[ 63% 470/743] concatenate files to out/soong/.intermediates/external/clang/soong/soong-clang/soong-clang.a.importcfg
+[ 63% 471/743] concatenate files to out/soong/.intermediates/external/icu/build/soong-icu/soong-icu.a.importcfg
+[ 63% 472/743] concatenate files to out/soong/.intermediates/build/soong/test_suites/soong-test_suites/soong-test_suites.a.importcfg
+[ 63% 473/743] concatenate files to out/soong/.intermediates/build/blueprint/gobtools/test/blueprint-gobtools-test/blueprint-gobtools-test.a.importcfg
+[ 63% 474/743] write out/soong/.intermediates/build/soong/android_sdk/soong-android-sdk/go_package_metadata.json
+[ 63% 475/743] write out/soong/.intermediates/build/soong/ci_tests/soong-ci-tests/go_package_metadata.json
+[ 64% 476/743] write out/soong/.intermediates/build/blueprint/gobtools/codegen/gob_gen/gob_gen.a.importcfg.without_stdlib
+[ 64% 477/743] concatenate files to out/soong/.intermediates/build/soong/soong_api/soong-soong-api/soong-soong-api.a.importcfg
+[ 64% 478/743] write out/soong/.intermediates/tools/treble/build/treble_build/local/treble_report_local/go_package_metadata.json
+[ 64% 479/743] concatenate files to out/soong/.intermediates/external/golang-protobuf/golang-protobuf-android/golang-protobuf-android.a.importcfg
+[ 64% 480/743] concatenate files to out/soong/.intermediates/build/soong/unbundled/soong-unbundled/soong-unbundled.a.importcfg
+[ 64% 481/743] write out/soong/.intermediates/system/tools/xsdc/build/xsdc-soong-rules/go_package_metadata.json
+[ 64% 482/743] concatenate files to out/soong/.intermediates/build/soong/fsgen/soong-fsgen/soong-fsgen.a.importcfg
+[ 65% 483/743] concatenate files to out/soong/.intermediates/build/soong/android_sdk/soong-android-sdk/soong-android-sdk.a.importcfg
+[ 65% 484/743] concatenate files to out/soong/.intermediates/build/soong/cmd/soong_build/soong-cmd-docs-proto/soong-cmd-docs-proto.a.importcfg
+[ 65% 485/743] concatenate files to out/soong/.intermediates/build/soong/systemfeatures/soong-systemfeatures/soong-systemfeatures.a.importcfg
+[ 65% 486/743] concatenate files to out/soong/.intermediates/external/llvm/soong/soong-llvm/soong-llvm.a.importcfg
+[ 65% 487/743] concatenate files to out/soong/.intermediates/system/tools/hidl/build/hidl-soong-rules/hidl-soong-rules.a.importcfg
+[ 65% 488/743] concatenate files to out/soong/.intermediates/test/app_compat/csuite/tools/csuite_test/soong-csuite/soong-csuite.a.importcfg
+[ 65% 489/743] concatenate files to out/soong/.intermediates/external/libchrome/soong/soong-libchrome/soong-libchrome.a.importcfg
+[ 65% 490/743] concatenate files to out/soong/.intermediates/external/robolectric/soong/soong-robolectric/soong-robolectric.a.importcfg
+[ 66% 491/743] write out/soong/.intermediates/external/robolectric/soong/soong-robolectric/go_package_metadata.json
+[ 66% 492/743] write out/soong/.intermediates/system/tools/hidl/build/hidl-soong-rules/go_package_metadata.json
+[ 66% 493/743] concatenate files to out/soong/.intermediates/device/google/cuttlefish/build/cuttlefish-soong-rules/cuttlefish-soong-rules.a.importcfg
+[ 66% 494/743] write out/soong/.intermediates/art/build/soong-art/go_package_metadata.json
+[ 66% 495/743] concatenate files to out/soong/.intermediates/build/soong/tradefed/soong-suite-harness/soong-suite-harness.a.importcfg
+[ 66% 496/743] write out/soong/.intermediates/external/clang/soong/soong-clang/go_package_metadata.json
+[ 66% 497/743] concatenate files to out/soong/.intermediates/build/soong/snapshot/soong-snapshot/soong-snapshot.a.importcfg
+[ 67% 498/743] write out/soong/.intermediates/build/soong/tradefed_modules/soong-tradefed-modules/go_package_metadata.json
+[ 67% 499/743] concatenate files to out/soong/.intermediates/external/error_prone/soong/soong-java-config-error_prone/soong-java-config-error_prone.a.importcfg
+[ 67% 500/743] write out/soong/.intermediates/frameworks/base/api/soong-api/go_package_metadata.json
+[ 67% 501/743] write out/soong/.intermediates/build/make/tools/fs_config/soong-fs_config/go_package_metadata.json
+[ 67% 502/743] concatenate files to out/soong/.intermediates/packages/modules/Virtualization/build/debian/ferrochrome-soong-rules/ferrochrome-soong-rules.a.importcfg
+[ 67% 503/743] concatenate files to out/soong/.intermediates/build/soong/aconfig/build_flags/soong-aconfig-build_flags/soong-aconfig-build_flags.a.importcfg
+[ 67% 504/743] concatenate files to out/soong/.intermediates/tools/treble/build/treble_build/local/treble_report_local/treble_report_local.a.importcfg
+[ 67% 505/743] concatenate files to out/soong/.intermediates/prebuilts/clang/host/linux-x86/soong/soong-clang-prebuilts/soong-clang-prebuilts.a.importcfg
+[ 68% 506/743] write out/soong/.intermediates/build/soong/atomsapigen/soong-atomsapigen/go_package_metadata.json
+[ 68% 507/743] write out/soong/.intermediates/build/soong/sdk/soong-sdk/go_package_metadata.json
+[ 68% 508/743] compile out/soong/.intermediates/build/blueprint/gobtools/test/blueprint-gobtools-test/blueprint-gobtools-test.a
+[ 68% 509/743] write out/soong/.intermediates/build/soong/cmd/soong_build/soong_build/soong_build.importcfg.without_stdlib
+[ 68% 510/743] compile out/soong/.intermediates/build/soong/cmd/soong_build/soong-cmd-docs-proto/soong-cmd-docs-proto.a
+[ 68% 511/743] create out/soong/.intermediates/build/soong/cmd/soong_build/soong_build/plugin.go
+[ 68% 512/743] write out/soong/.intermediates/build/blueprint/gobtools/codegen/gob_gen/go_package_metadata.json
+[ 69% 513/743] compile out/soong/.intermediates/tools/treble/build/treble_build/local/treble_report_local/treble_report_local.a
+[ 69% 514/743] concatenate files to out/soong/.intermediates/build/soong/cmd/soong_build/soong_build/soong_build.a.importcfg
+[ 69% 515/743] write out/soong/.intermediates/build/soong/cmd/soong_build/soong_build/go_package_metadata.json
+[ 69% 516/743] compile out/soong/.intermediates/tools/treble/build/treble_build/report/treble_report_module/treble_report_module.a
+[ 69% 517/743] write out/soong/.intermediates/build/blueprint/gobtools/codegen/gob_gen/gob_gen.importcfg.without_stdlib
+[ 69% 518/743] concatenate files to out/soong/.intermediates/build/blueprint/gobtools/codegen/gob_gen/gob_gen.a.importcfg
+[ 69% 519/743] concatenate files to out/soong/.intermediates/build/soong/cmd/soong_build/soong_build/soong_build.importcfg
+[ 69% 520/743] concatenate files to out/soong/.intermediates/build/blueprint/gobtools/codegen/gob_gen/gob_gen.importcfg
+[ 70% 521/743] compile out/soong/.intermediates/external/golang-protobuf/golang-protobuf-android/golang-protobuf-android.a
+[ 70% 522/743] compile out/soong/.intermediates/build/blueprint/blueprint/blueprint.a
+[ 70% 523/743] compile out/soong/.intermediates/build/soong/soong/soong.a
+[ 70% 524/743] compile out/soong/.intermediates/build/soong/android/soongconfig/soong-android-soongconfig/soong-android-soongconfig.a
+[ 70% 525/743] compile out/soong/.intermediates/build/blueprint/bootstrap/bpdoc/blueprint-bootstrap-bpdoc/blueprint-bootstrap-bpdoc.a
+[ 70% 526/743] compile out/soong/.intermediates/build/blueprint/bootstrap/blueprint-bootstrap/blueprint-bootstrap.a
+[ 70% 527/743] compile out/soong/.intermediates/build/blueprint/gobtools/codegen/gob_gen/gob_gen.a
+[ 71% 528/743] link out/soong/.intermediates/build/blueprint/gobtools/codegen/gob_gen/gob_gen
+[ 71% 529/743] cp out/host/linux-x86/bin/gob_gen
+[ 71% 530/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-detrand/golang-protobuf-internal-detrand.a.serializers.stamp
+[ 71% 531/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-messageset/golang-protobuf-internal-encoding-messageset.a.serializers.stamp
+[ 71% 532/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-encoding-protowire/golang-protobuf-encoding-protowire.a.serializers.stamp
+[ 71% 533/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-pragma/golang-protobuf-internal-pragma.a.serializers.stamp
+[ 71% 534/743] generate serializers out/soong/.intermediates/build/blueprint/dbtools/blueprint-dbtools/blueprint-dbtools.a.serializers.stamp
+[ 72% 535/743] generate serializers out/soong/.intermediates/build/blueprint/bootstrap/blueprint-bootstrap/blueprint-bootstrap.a.serializers.stamp
+[ 72% 536/743] generate serializers out/soong/.intermediates/build/soong/cmd/soong_build/soong-cmd-docs-proto/soong-cmd-docs-proto.a.serializers.stamp
+[ 72% 537/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-encoding-prototext/golang-protobuf-encoding-prototext.a.serializers.stamp
+[ 72% 538/743] generate serializers out/soong/.intermediates/build/blueprint/pool/blueprint-pool/blueprint-pool.a.serializers.stamp
+[ 72% 539/743] generate serializers out/soong/.intermediates/tools/treble/build/treble_build/report/treble_report_module/treble_report_module.a.serializers.stamp
+[ 72% 540/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-set/golang-protobuf-internal-set.a.serializers.stamp
+[ 72% 541/743] generate serializers out/soong/.intermediates/external/pogreb/pogreb-internal-errors/pogreb-internal-errors.a.serializers.stamp
+[ 72% 542/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-impl/golang-protobuf-internal-impl.a.serializers.stamp
+[ 73% 543/743] generate serializers out/soong/.intermediates/tools/treble/build/treble_build/app/treble_report_app/treble_report_app.a.serializers.stamp
+[ 73% 544/743] generate serializers out/soong/.intermediates/external/pogreb/pogreb-internal-hash/pogreb-internal-hash.a.serializers.stamp
+[ 73% 545/743] generate serializers out/soong/.intermediates/build/blueprint/optional/blueprint-optional/blueprint-optional.a.serializers.stamp
+[ 73% 546/743] generate serializers out/soong/.intermediates/build/blueprint/syncmap/blueprint-syncmap/blueprint-syncmap.a.serializers.stamp
+[ 73% 547/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-proto/golang-protobuf-proto.a.serializers.stamp
+[ 73% 548/743] generate serializers out/soong/.intermediates/external/go-cmp/go-cmp-internal-value/go-cmp-internal-value.a.serializers.stamp
+[ 73% 549/743] generate serializers out/soong/.intermediates/build/blueprint/proptools/type_test1/type_test/blueprint-proptools-type_test1/blueprint-proptools-type_test1.a.serializers.stamp
+[ 74% 550/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-runtime-protoiface/golang-protobuf-runtime-protoiface.a.serializers.stamp
+[ 74% 551/743] generate serializers out/soong/.intermediates/external/go-cmp/go-cmp-internal-flags/go-cmp-internal-flags.a.serializers.stamp
+[ 74% 552/743] generate serializers out/soong/.intermediates/build/soong/soong/soong.a.serializers.stamp
+[ 74% 553/743] generate serializers out/soong/.intermediates/external/pogreb/pogreb-fs/pogreb-fs.a.serializers.stamp
+[ 74% 554/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-filetype/golang-protobuf-internal-filetype.a.serializers.stamp
+[ 74% 555/743] generate serializers out/soong/.intermediates/build/blueprint/blueprint/blueprint.a.serializers.stamp
+[ 74% 556/743] generate serializers out/soong/.intermediates/tools/treble/build/treble_build/local/treble_report_local/treble_report_local.a.serializers.stamp
+[ 74% 557/743] generate serializers out/soong/.intermediates/external/pogreb/pogreb/pogreb.a.serializers.stamp
+[ 75% 558/743] generate serializers out/soong/.intermediates/build/blueprint/gobtools/blueprint-gobtools/blueprint-gobtools.a.serializers.stamp
+[ 75% 559/743] generate serializers out/soong/.intermediates/external/go-cmp/go-cmp-internal-function/go-cmp-internal-function.a.serializers.stamp
+[ 75% 560/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-tag/golang-protobuf-internal-encoding-tag.a.serializers.stamp
+[ 75% 561/743] generate serializers out/soong/.intermediates/build/blueprint/proptools/blueprint-proptools/blueprint-proptools.a.serializers.stamp
+[ 75% 562/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-reflect-protoregistry/golang-protobuf-reflect-protoregistry.a.serializers.stamp
+[ 75% 563/743] generate serializers out/soong/.intermediates/build/blueprint/gobtools/codegen/gob_gen/gob_gen.a.serializers.stamp
+[ 75% 564/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-genid/golang-protobuf-internal-genid.a.serializers.stamp
+[ 76% 565/743] generate serializers out/soong/.intermediates/build/blueprint/bpmodify/blueprint-bpmodify/blueprint-bpmodify.a.serializers.stamp
+[ 76% 566/743] generate serializers out/soong/.intermediates/build/blueprint/parser/blueprint-parser/blueprint-parser.a.serializers.stamp
+[ 76% 567/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-order/golang-protobuf-internal-order.a.serializers.stamp
+[ 76% 568/743] generate serializers out/soong/.intermediates/external/go-cmp/go-cmp-internal-diff/go-cmp-internal-diff.a.serializers.stamp
+[ 76% 569/743] generate serializers out/soong/.intermediates/build/blueprint/gobtools/test/blueprint-gobtools-test/blueprint-gobtools-test.a.serializers.stamp
+[ 76% 570/743] generate serializers out/soong/.intermediates/build/blueprint/proptools/type_test2/type_test/blueprint-proptools-type_test2/blueprint-proptools-type_test2.a.serializers.stamp
+[ 76% 571/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-android/golang-protobuf-android.a.serializers.stamp
+[ 76% 572/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-descfmt/golang-protobuf-internal-descfmt.a.serializers.stamp
+[ 77% 573/743] generate serializers out/soong/.intermediates/build/blueprint/bootstrap/bpdoc/blueprint-bootstrap-bpdoc/blueprint-bootstrap-bpdoc.a.serializers.stamp
+[ 77% 574/743] generate serializers out/soong/.intermediates/build/blueprint/depset/blueprint-depset/blueprint-depset.a.serializers.stamp
+[ 77% 575/743] generate serializers out/soong/.intermediates/build/soong/shared/soong-shared/soong-shared.a.serializers.stamp
+[ 77% 576/743] generate serializers out/soong/.intermediates/external/go-cmp/go-cmp-internal-testprotos/go-cmp-internal-testprotos.a.serializers.stamp
+[ 77% 577/743] generate serializers out/soong/.intermediates/external/go-cmp/go-cmp/go-cmp.a.serializers.stamp
+[ 77% 578/743] generate serializers out/soong/.intermediates/external/pogreb/pogreb-internal-assert/pogreb-internal-assert.a.serializers.stamp
+[ 77% 579/743] generate serializers out/soong/.intermediates/build/blueprint/metrics/blueprint-metrics/blueprint-metrics.a.serializers.stamp
+[ 78% 580/743] generate serializers out/soong/.intermediates/build/soong/cmd/sbox/sbox_proto/sbox_proto.a.serializers.stamp
+[ 78% 581/743] generate serializers out/soong/.intermediates/build/soong/remoteexec/soong-remoteexec/soong-remoteexec.a.serializers.stamp
+[ 78% 582/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-defval/golang-protobuf-internal-encoding-defval.a.serializers.stamp
+[ 78% 583/743] generate serializers out/soong/.intermediates/external/go-cmp/go-cmp-internal-teststructs/go-cmp-internal-teststructs.a.serializers.stamp
+[ 78% 584/743] generate serializers out/soong/.intermediates/build/blueprint/prebuiltos/blueprint-prebuiltos/blueprint-prebuiltos.a.serializers.stamp
+[ 78% 585/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-version/golang-protobuf-internal-version.a.serializers.stamp
+[ 78% 586/743] generate serializers out/soong/.intermediates/build/blueprint/loadplugins/loadplugins/loadplugins.a.serializers.stamp
+[ 79% 587/743] generate serializers out/soong/.intermediates/build/soong/android/allowlists/soong-android-allowlists/soong-android-allowlists.a.serializers.stamp
+[ 79% 588/743] generate serializers out/soong/.intermediates/build/blueprint/pathtools/blueprint-pathtools/blueprint-pathtools.a.serializers.stamp
+[ 79% 589/743] generate serializers out/soong/.intermediates/build/soong/response/soong-response/soong-response.a.serializers.stamp
+[ 79% 590/743] generate serializers out/soong/.intermediates/build/soong/ui/metrics/soong-ui-metrics_proto/soong-ui-metrics_proto.a.serializers.stamp
+[ 79% 591/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-filedesc/golang-protobuf-internal-filedesc.a.serializers.stamp
+[ 79% 592/743] generate serializers out/soong/.intermediates/build/soong/android/team_proto/soong-android_team_proto/soong-android_team_proto.a.serializers.stamp
+[ 79% 593/743] generate serializers out/soong/.intermediates/build/blueprint/bootstrap/gometadata/blueprint-gometadata/blueprint-gometadata.a.serializers.stamp
+[ 79% 594/743] generate serializers out/soong/.intermediates/build/soong/testconfigs/protos/test_configs_proto/test_configs_proto.a.serializers.stamp
+[ 80% 595/743] generate serializers out/soong/.intermediates/build/soong/kernel/common/soong-kernel-common/soong-kernel-common.a.serializers.stamp
+[ 80% 596/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-encoding-text/golang-protobuf-internal-encoding-text.a.serializers.stamp
+[ 80% 597/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-runtime-protoimpl/golang-protobuf-runtime-protoimpl.a.serializers.stamp
+[ 80% 598/743] generate serializers out/soong/.intermediates/build/soong/filesystem/ramdisk_16k/common/soong-filesystem-ramdisk_16k-common/soong-filesystem-ramdisk_16k-common.a.serializers.stamp
+[ 80% 599/743] generate serializers out/soong/.intermediates/build/soong/androidmk/androidmk-parser/androidmk-parser.a.serializers.stamp
+[ 80% 600/743] generate serializers out/soong/.intermediates/build/blueprint/deptools/blueprint-deptools/blueprint-deptools.a.serializers.stamp
+[ 80% 601/743] generate serializers out/soong/.intermediates/build/soong/android/soongconfig/soong-android-soongconfig/soong-android-soongconfig.a.serializers.stamp
+[ 81% 602/743] generate serializers out/soong/.intermediates/build/soong/ui/build/soong-ui-build-paths/soong-ui-build-paths.a.serializers.stamp
+[ 81% 603/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-flags/golang-protobuf-internal-flags.a.serializers.stamp
+[ 81% 604/743] generate serializers out/soong/.intermediates/build/blueprint/uniquelist/blueprint-uniquelist/blueprint-uniquelist.a.serializers.stamp
+[ 81% 605/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-strs/golang-protobuf-internal-strs.a.serializers.stamp
+[ 81% 606/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-descopts/golang-protobuf-internal-descopts.a.serializers.stamp
+[ 81% 607/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-reflect-protoreflect/golang-protobuf-reflect-protoreflect.a.serializers.stamp
+[ 81% 608/743] generate serializers out/soong/.intermediates/external/golang-protobuf/golang-protobuf-internal-errors/golang-protobuf-internal-errors.a.serializers.stamp
+[ 81% 609/743] compile out/soong/.intermediates/build/soong/android/soong-android/soong-android.a
+[ 82% 610/743] compile out/soong/.intermediates/build/soong/phony/soong-phony/soong-phony.a
+[ 82% 611/743] compile out/soong/.intermediates/build/soong/provenance/soong-provenance/soong-provenance.a
+[ 82% 612/743] compile out/soong/.intermediates/build/soong/bloaty/soong-bloaty/soong-bloaty.a
+[ 82% 613/743] compile out/soong/.intermediates/build/soong/dexpreopt/soong-dexpreopt/soong-dexpreopt.a
+[ 82% 614/743] compile out/soong/.intermediates/build/soong/java/config/soong-java-config/soong-java-config.a
+[ 82% 615/743] compile out/soong/.intermediates/build/soong/tradefed/soong-tradefed/soong-tradefed.a
+[ 82% 616/743] compile out/soong/.intermediates/build/soong/cc/config/soong-cc-config/soong-cc-config.a
+[ 83% 617/743] compile out/soong/.intermediates/build/soong/aidl_library/soong-aidl-library/soong-aidl-library.a
+[ 83% 618/743] compile out/soong/.intermediates/build/soong/fuzz/soong-fuzz/soong-fuzz.a
+[ 83% 619/743] compile out/soong/.intermediates/build/soong/etc/soong-etc/soong-etc.a
+[ 83% 620/743] compile out/soong/.intermediates/build/soong/aconfig/soong-aconfig/soong-aconfig.a
+[ 83% 621/743] compile out/soong/.intermediates/build/soong/genrule/soong-genrule/soong-genrule.a
+[ 83% 622/743] compile out/soong/.intermediates/build/soong/rust/config/soong-rust-config/soong-rust-config.a
+[ 83% 623/743] compile out/soong/.intermediates/build/soong/fsverity/soong-fsverity/soong-fsverity.a
+[ 83% 624/743] compile out/soong/.intermediates/build/soong/android/cipd/soong-android-cipd/soong-android-cipd.a
+[ 84% 625/743] compile out/soong/.intermediates/build/soong/testconfigs/soong-testconfigs/soong-testconfigs.a
+[ 84% 626/743] compile out/soong/.intermediates/kernel/configs/build/kernel-config-soong-rules/kernel-config-soong-rules.a
+[ 84% 627/743] compile out/soong/.intermediates/external/error_prone/soong/soong-java-config-error_prone/soong-java-config-error_prone.a
+[ 84% 628/743] compile out/soong/.intermediates/external/icu/build/soong-icu/soong-icu.a
+[ 84% 629/743] compile out/soong/.intermediates/build/soong/golang/soong-golang/soong-golang.a
+[ 84% 630/743] compile out/soong/.intermediates/external/robolectric/soong/soong-robolectric/soong-robolectric.a
+[ 84% 631/743] compile out/soong/.intermediates/build/soong/snapshot/soong-snapshot/soong-snapshot.a
+[ 85% 632/743] compile out/soong/.intermediates/build/soong/xml/soong-xml/soong-xml.a
+[ 85% 633/743] compile out/soong/.intermediates/build/make/tools/fs_config/soong-fs_config/soong-fs_config.a
+[ 85% 634/743] compile out/soong/.intermediates/build/soong/compliance/soong-compliance/soong-compliance.a
+[ 85% 635/743] generate serializers out/soong/.intermediates/build/soong/xml/soong-xml/soong-xml.a.serializers.stamp
+[ 85% 636/743] generate serializers out/soong/.intermediates/build/make/tools/fs_config/soong-fs_config/soong-fs_config.a.serializers.stamp
+[ 85% 637/743] generate serializers out/soong/.intermediates/build/soong/compliance/soong-compliance/soong-compliance.a.serializers.stamp
+[ 85% 638/743] generate serializers out/soong/.intermediates/build/soong/phony/soong-phony/soong-phony.a.serializers.stamp
+[ 86% 639/743] generate serializers out/soong/.intermediates/external/error_prone/soong/soong-java-config-error_prone/soong-java-config-error_prone.a.serializers.stamp
+[ 86% 640/743] generate serializers out/soong/.intermediates/kernel/configs/build/kernel-config-soong-rules/kernel-config-soong-rules.a.serializers.stamp
+[ 86% 641/743] generate serializers out/soong/.intermediates/build/soong/android/cipd/soong-android-cipd/soong-android-cipd.a.serializers.stamp
+[ 86% 642/743] generate serializers out/soong/.intermediates/build/soong/cc/config/soong-cc-config/soong-cc-config.a.serializers.stamp
+[ 86% 643/743] generate serializers out/soong/.intermediates/build/soong/java/config/soong-java-config/soong-java-config.a.serializers.stamp
+[ 86% 644/743] generate serializers out/soong/.intermediates/build/soong/fuzz/soong-fuzz/soong-fuzz.a.serializers.stamp
+[ 86% 645/743] compile out/soong/.intermediates/build/soong/aconfig/build_flags/soong-aconfig-build_flags/soong-aconfig-build_flags.a
+[ 86% 646/743] generate serializers out/soong/.intermediates/build/soong/tradefed/soong-tradefed/soong-tradefed.a.serializers.stamp
+[ 87% 647/743] generate serializers out/soong/.intermediates/build/soong/provenance/soong-provenance/soong-provenance.a.serializers.stamp
+[ 87% 648/743] generate serializers out/soong/.intermediates/build/soong/aconfig/build_flags/soong-aconfig-build_flags/soong-aconfig-build_flags.a.serializers.stamp
+[ 87% 649/743] compile out/soong/.intermediates/external/libchrome/soong/soong-libchrome/soong-libchrome.a
+[ 87% 650/743] generate serializers out/soong/.intermediates/build/soong/android/soong-android/soong-android.a.serializers.stamp
+[ 87% 651/743] generate serializers out/soong/.intermediates/build/soong/etc/soong-etc/soong-etc.a.serializers.stamp
+[ 87% 652/743] generate serializers out/soong/.intermediates/build/soong/bloaty/soong-bloaty/soong-bloaty.a.serializers.stamp
+[ 87% 653/743] generate serializers out/soong/.intermediates/external/icu/build/soong-icu/soong-icu.a.serializers.stamp
+[ 88% 654/743] generate serializers out/soong/.intermediates/build/soong/dexpreopt/soong-dexpreopt/soong-dexpreopt.a.serializers.stamp
+[ 88% 655/743] generate serializers out/soong/.intermediates/build/soong/testconfigs/soong-testconfigs/soong-testconfigs.a.serializers.stamp
+[ 88% 656/743] generate serializers out/soong/.intermediates/external/libchrome/soong/soong-libchrome/soong-libchrome.a.serializers.stamp
+[ 88% 657/743] generate serializers out/soong/.intermediates/build/soong/genrule/soong-genrule/soong-genrule.a.serializers.stamp
+[ 88% 658/743] generate serializers out/soong/.intermediates/build/soong/aidl_library/soong-aidl-library/soong-aidl-library.a.serializers.stamp
+[ 88% 659/743] generate serializers out/soong/.intermediates/build/soong/golang/soong-golang/soong-golang.a.serializers.stamp
+[ 88% 660/743] generate serializers out/soong/.intermediates/build/soong/rust/config/soong-rust-config/soong-rust-config.a.serializers.stamp
+[ 88% 661/743] generate serializers out/soong/.intermediates/build/soong/fsverity/soong-fsverity/soong-fsverity.a.serializers.stamp
+[ 89% 662/743] generate serializers out/soong/.intermediates/build/soong/snapshot/soong-snapshot/soong-snapshot.a.serializers.stamp
+[ 89% 663/743] generate serializers out/soong/.intermediates/external/robolectric/soong/soong-robolectric/soong-robolectric.a.serializers.stamp
+[ 89% 664/743] generate serializers out/soong/.intermediates/build/soong/aconfig/soong-aconfig/soong-aconfig.a.serializers.stamp
+[ 89% 665/743] compile out/soong/.intermediates/build/soong/cc/soong-cc/soong-cc.a
+[ 89% 666/743] compile out/soong/.intermediates/build/soong/android_sdk/soong-android-sdk/soong-android-sdk.a
+[ 89% 667/743] compile out/soong/.intermediates/build/soong/bpf/soong-bpf/soong-bpf.a
+[ 89% 668/743] compile out/soong/.intermediates/build/soong/kernel/soong-kernel/soong-kernel.a
+[ 90% 669/743] compile out/soong/.intermediates/build/soong/python/soong-python/soong-python.a
+[ 90% 670/743] compile out/soong/.intermediates/build/soong/bpf/libbpf/soong-libbpf/soong-libbpf.a
+[ 90% 671/743] compile out/soong/.intermediates/build/soong/linkerconfig/soong-linkerconfig/soong-linkerconfig.a
+[ 90% 672/743] compile out/soong/.intermediates/prebuilts/clang/host/linux-x86/soong/soong-clang-prebuilts/soong-clang-prebuilts.a
+[ 90% 673/743] compile out/soong/.intermediates/packages/modules/Virtualization/build/debian/ferrochrome-soong-rules/ferrochrome-soong-rules.a
+[ 90% 674/743] compile out/soong/.intermediates/build/soong/rust/soong-rust/soong-rust.a
+[ 90% 675/743] compile out/soong/.intermediates/device/google/cuttlefish/build/cuttlefish-soong-rules/cuttlefish-soong-rules.a
+[ 90% 676/743] generate serializers out/soong/.intermediates/packages/modules/Virtualization/build/debian/ferrochrome-soong-rules/ferrochrome-soong-rules.a.serializers.stamp
+[ 91% 677/743] compile out/soong/.intermediates/external/clang/soong/soong-clang/soong-clang.a
+[ 91% 678/743] generate serializers out/soong/.intermediates/device/google/cuttlefish/build/cuttlefish-soong-rules/cuttlefish-soong-rules.a.serializers.stamp
+[ 91% 679/743] generate serializers out/soong/.intermediates/build/soong/android_sdk/soong-android-sdk/soong-android-sdk.a.serializers.stamp
+[ 91% 680/743] generate serializers out/soong/.intermediates/external/clang/soong/soong-clang/soong-clang.a.serializers.stamp
+[ 91% 681/743] generate serializers out/soong/.intermediates/build/soong/kernel/soong-kernel/soong-kernel.a.serializers.stamp
+[ 91% 682/743] generate serializers out/soong/.intermediates/build/soong/rust/soong-rust/soong-rust.a.serializers.stamp
+[ 91% 683/743] generate serializers out/soong/.intermediates/build/soong/linkerconfig/soong-linkerconfig/soong-linkerconfig.a.serializers.stamp
+[ 92% 684/743] generate serializers out/soong/.intermediates/build/soong/bpf/soong-bpf/soong-bpf.a.serializers.stamp
+[ 92% 685/743] compile out/soong/.intermediates/external/llvm/soong/soong-llvm/soong-llvm.a
+[ 92% 686/743] generate serializers out/soong/.intermediates/prebuilts/clang/host/linux-x86/soong/soong-clang-prebuilts/soong-clang-prebuilts.a.serializers.stamp
+[ 92% 687/743] generate serializers out/soong/.intermediates/build/soong/python/soong-python/soong-python.a.serializers.stamp
+[ 92% 688/743] generate serializers out/soong/.intermediates/external/llvm/soong/soong-llvm/soong-llvm.a.serializers.stamp
+[ 92% 689/743] generate serializers out/soong/.intermediates/build/soong/bpf/libbpf/soong-libbpf/soong-libbpf.a.serializers.stamp
+[ 92% 690/743] generate serializers out/soong/.intermediates/build/soong/cc/soong-cc/soong-cc.a.serializers.stamp
+[ 93% 691/743] compile out/soong/.intermediates/build/soong/java/soong-java/soong-java.a
+[ 93% 692/743] compile out/soong/.intermediates/build/soong/sh/soong-sh/soong-sh.a
+[ 93% 693/743] compile out/soong/.intermediates/frameworks/base/api/soong-api/soong-api.a
+[ 93% 694/743] compile out/soong/.intermediates/test/app_compat/csuite/tools/csuite_test/soong-csuite/soong-csuite.a
+[ 93% 695/743] compile out/soong/.intermediates/build/soong/test_suites/soong-test_suites/soong-test_suites.a
+[ 93% 696/743] compile out/soong/.intermediates/build/soong/sysprop/soong-sysprop/soong-sysprop.a
+[ 93% 697/743] compile out/soong/.intermediates/build/soong/aconfig/codegen/soong-aconfig-codegen/soong-aconfig-codegen.a
+[ 93% 698/743] compile out/soong/.intermediates/system/tools/hidl/build/hidl-soong-rules/hidl-soong-rules.a
+[ 94% 699/743] compile out/soong/.intermediates/build/soong/tradefed/soong-suite-harness/soong-suite-harness.a
+[ 94% 700/743] compile out/soong/.intermediates/build/soong/ci_tests/soong-ci-tests/soong-ci-tests.a
+[ 94% 701/743] compile out/soong/.intermediates/build/soong/tradefed_modules/soong-tradefed-modules/soong-tradefed-modules.a
+[ 94% 702/743] compile out/soong/.intermediates/system/sepolicy/build/soong/soong-selinux/soong-selinux.a
+[ 94% 703/743] compile out/soong/.intermediates/system/tools/xsdc/build/xsdc-soong-rules/xsdc-soong-rules.a
+[ 94% 704/743] compile out/soong/.intermediates/build/soong/atomsapigen/soong-atomsapigen/soong-atomsapigen.a
+[ 94% 705/743] compile out/soong/.intermediates/build/soong/filesystem/soong-filesystem/soong-filesystem.a
+[ 95% 706/743] generate serializers out/soong/.intermediates/system/tools/xsdc/build/xsdc-soong-rules/xsdc-soong-rules.a.serializers.stamp
+[ 95% 707/743] compile out/soong/.intermediates/build/soong/systemfeatures/soong-systemfeatures/soong-systemfeatures.a
+[ 95% 708/743] compile out/soong/.intermediates/hardware/interfaces/compatibility_matrices/build/vintf-compatibility-matrix-soong-rules/vintf-compatibility-matrix-soong-rules.a
+[ 95% 709/743] compile out/soong/.intermediates/system/tools/aidl/build/aidl-soong-rules/aidl-soong-rules.a
+[ 95% 710/743] generate serializers out/soong/.intermediates/build/soong/systemfeatures/soong-systemfeatures/soong-systemfeatures.a.serializers.stamp
+[ 95% 711/743] generate serializers out/soong/.intermediates/hardware/interfaces/compatibility_matrices/build/vintf-compatibility-matrix-soong-rules/vintf-compatibility-matrix-soong-rules.a.serializers.stamp
+[ 95% 712/743] generate serializers out/soong/.intermediates/system/tools/aidl/build/aidl-soong-rules/aidl-soong-rules.a.serializers.stamp
+[ 95% 713/743] generate serializers out/soong/.intermediates/build/soong/ci_tests/soong-ci-tests/soong-ci-tests.a.serializers.stamp
+[ 96% 714/743] generate serializers out/soong/.intermediates/build/soong/tradefed_modules/soong-tradefed-modules/soong-tradefed-modules.a.serializers.stamp
+[ 96% 715/743] generate serializers out/soong/.intermediates/system/sepolicy/build/soong/soong-selinux/soong-selinux.a.serializers.stamp
+[ 96% 716/743] compile out/soong/.intermediates/build/soong/unbundled/soong-unbundled/soong-unbundled.a
+[ 96% 717/743] generate serializers out/soong/.intermediates/system/tools/hidl/build/hidl-soong-rules/hidl-soong-rules.a.serializers.stamp
+[ 96% 718/743] generate serializers out/soong/.intermediates/build/soong/test_suites/soong-test_suites/soong-test_suites.a.serializers.stamp
+[ 96% 719/743] generate serializers out/soong/.intermediates/build/soong/unbundled/soong-unbundled/soong-unbundled.a.serializers.stamp
+[ 96% 720/743] generate serializers out/soong/.intermediates/frameworks/base/api/soong-api/soong-api.a.serializers.stamp
+[ 97% 721/743] generate serializers out/soong/.intermediates/test/app_compat/csuite/tools/csuite_test/soong-csuite/soong-csuite.a.serializers.stamp
+[ 97% 722/743] generate serializers out/soong/.intermediates/build/soong/atomsapigen/soong-atomsapigen/soong-atomsapigen.a.serializers.stamp
+[ 97% 723/743] generate serializers out/soong/.intermediates/build/soong/tradefed/soong-suite-harness/soong-suite-harness.a.serializers.stamp
+[ 97% 724/743] generate serializers out/soong/.intermediates/build/soong/sysprop/soong-sysprop/soong-sysprop.a.serializers.stamp
+[ 97% 725/743] generate serializers out/soong/.intermediates/build/soong/aconfig/codegen/soong-aconfig-codegen/soong-aconfig-codegen.a.serializers.stamp
+[ 97% 726/743] generate serializers out/soong/.intermediates/build/soong/java/soong-java/soong-java.a.serializers.stamp
+[ 97% 727/743] generate serializers out/soong/.intermediates/build/soong/sh/soong-sh/soong-sh.a.serializers.stamp
+[ 97% 728/743] generate serializers out/soong/.intermediates/build/soong/filesystem/soong-filesystem/soong-filesystem.a.serializers.stamp
+[ 98% 729/743] compile out/soong/.intermediates/build/soong/fsgen/soong-fsgen/soong-fsgen.a
+[ 98% 730/743] generate serializers out/soong/.intermediates/build/soong/fsgen/soong-fsgen/soong-fsgen.a.serializers.stamp
+[ 98% 731/743] compile out/soong/.intermediates/build/soong/apex/soong-apex/soong-apex.a
+[ 98% 732/743] generate serializers out/soong/.intermediates/build/soong/apex/soong-apex/soong-apex.a.serializers.stamp
+[ 98% 733/743] compile out/soong/.intermediates/art/build/soong-art/soong-art.a
+[ 98% 734/743] generate serializers out/soong/.intermediates/art/build/soong-art/soong-art.a.serializers.stamp
+[ 98% 735/743] compile out/soong/.intermediates/build/soong/sdk/soong-sdk/soong-sdk.a
+[ 99% 736/743] generate serializers out/soong/.intermediates/build/soong/sdk/soong-sdk/soong-sdk.a.serializers.stamp
+[ 99% 737/743] compile out/soong/.intermediates/build/soong/soong_api/soong-soong-api/soong-soong-api.a
+[ 99% 738/743] generate serializers out/soong/.intermediates/build/soong/soong_api/soong-soong-api/soong-soong-api.a.serializers.stamp
+[ 99% 739/743] compile out/soong/.intermediates/build/soong/cmd/soong_build/soong_build/soong_build.a
+[ 99% 740/743] generate serializers out/soong/.intermediates/build/soong/cmd/soong_build/soong_build/soong_build.a.serializers.stamp
+[ 99% 741/743] link out/soong/.intermediates/build/soong/cmd/soong_build/soong_build/soong_build
+[ 99% 742/743] cp out/host/linux-x86/bin/soong_build
+[100% 743/743] analyzing Android.bp files and generating ninja file at out/soong/build.tb371fc.ninja
+ninja: 
+11m10.36s Build Succeeded: 742 steps - 1.11/s
+
+[W][2026-12-13T06:19:21+0800][255852] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T06:19:21+0800][255852] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+out/build-tb371fc-cleanspec.ninja is missing, regenerating...
+[W][2026-12-13T06:19:26+0800][256023] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T06:19:26+0800][256023] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+out/build-tb371fc.ninja is missing, regenerating...
+[100% 744/744] initializing Make module parser
+[ 98% 745/757] including out/soong/installs-tb371fc.mk
+[ 98% 746/757] including out/soong/Android-tb371fc.mk
+[ 98% 747/757] including build/make/target/board/android-info.mk
+[ 98% 748/757] including bootable/deprecated-ota/updater/Android.mk
+[ 98% 749/757] including device/amlogic/yukawa/Android.mk
+[ 99% 750/757] including device/linaro/dragonboard/Android.mk
+[ 99% 751/757] including device/linaro/hikey/Android.mk
+[ 99% 752/757] including hardware/broadcom/libbt/Android.mk
+[ 99% 753/757] including hardware/broadcom/wlan/bcmdhd/Android.mk
+[ 99% 754/757] including hardware/invensense/Android.mk
+[ 99% 755/757] including hardware/qcom/wlan/Android.mk
+[ 99% 756/757] including hardware/synaptics/wlan/synadhd/Android.mk
+[100% 757/757] including out/soong/late-tb371fc.mk
+[100% 758/758] finishing Make module rules
+[100% 759/759] finishing Make module rules: Adding module dependencies
+[100% 760/760] finishing Make packaging rules
+build/make/core/Makefile:6028: warning: Neither INSTALLED_KERNEL_TARGET nor INSTALLED_BOOTIMAGE_TARGET is defined when PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS  is true. Information about the updated kernel cannot be built into OTA update package. You can fix this by: (1) setting TARGET_NO_KERNEL to false and installing the built kernel to out/target/product/tb371fc/kernel, so that kernel information will be extracted from the built kernel; or (2) Add a prebuilt boot image and specify it in BOARD_PREBUILT_BOOTIMAGE; or (3) extracting kernel configuration and defining BOARD_KERNEL_CONFIG_FILE and BOARD_KERNEL_VERSION manually; or (4) unsetting PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS manually.
+[ 97% 761/779] including build/make/core/tasks/art.mk
+[ 97% 762/779] including build/make/core/tasks/build_custom_images.mk
+[ 97% 763/779] including build/make/core/tasks/dex_preopt_check.mk
+[ 98% 764/779] including build/make/core/tasks/find-shareduid-violation.mk
+[ 98% 765/779] including build/make/core/tasks/fontchain_lint.mk
+[ 98% 766/779] including build/make/core/tasks/host_init_verifier.mk
+[ 98% 767/779] including build/make/core/tasks/meta-lic.mk
+[ 98% 768/779] including build/make/core/tasks/module-info.mk
+[ 98% 769/779] including build/make/core/tasks/oem_image.mk
+[ 98% 770/779] including build/make/core/tasks/offline-sdk-docs.mk
+[ 98% 771/779] including build/make/core/tasks/platform_availability_check.mk
+[ 99% 772/779] including build/make/core/tasks/sdv.mk
+[ 99% 773/779] including build/make/core/tasks/vendor_module_check.mk
+[ 99% 774/779] including build/make/core/tasks/with-license.mk
+[ 99% 775/779] including device/amlogic/yukawa/build/tasks/dtimages.mk
+[ 99% 776/779] including device/generic/goldfish/build/tasks/combine_initramfs.mk
+[ 99% 777/779] including device/linaro/dragonboard/build/tasks/kernel.mk
+[ 99% 778/779] including device/linaro/hikey/build/tasks/dtimage.mk
+[100% 779/779] finishing Make packaging rules
+find: 'device/google/raviole/oriole/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/raviole/raven/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/bluejay/bluejay/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/pantah/panther/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/pantah/cheetah/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/lynx/lynx/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/felix/felix/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/shusky/shiba/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/shusky/husky/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/akita/akita/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/caimito/tokay/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/caimito/caiman/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/caimito/komodo/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/comet/comet/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/tangorpro/tangorpro/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/tegu/tegu/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/muzel/blazer/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/muzel/frankel/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/muzel/mustang/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+find: 'device/google/rango/rango/overlay/frameworks/base/core/res/res/values/*': No such file or directory
+[100% 780/780] finishing Make packaging rules: Adding phony targets
+[100% 781/781] finishing Make packaging rules: Checking licensing and SBOM
+[100% 782/782] writing make module actions
+[W][2026-12-13T06:21:58+0800][256506] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T06:21:58+0800][256506] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+out/build-tb371fc-package.ninja is missing, regenerating...
+[ 99% 783/785] initializing packaging system
+[ 99% 784/785] including distdir.mk
+[100% 785/785] writing packaging rules
+Starting ninja...
+[W][2026-12-13T06:21:58+0800][256508] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T06:21:58+0800][256508] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+ninja: use SISO_LIMITS=cache=90
+
+ninja: 
+ninja: SISO_EXPERIMENTS=allow-unexpected-rsp-remove enabled
+SISO_EXPERIMENTS=ignore-missing-out-in-depfile enabled
+SISO_EXPERIMENTS=oom-score-adj enabled
+
+ninja: ignore missing out error in depfile 
+
+[100% 786/786] nothing
+stdout:
+Successfully read the makefiles.
+ninja: 
+1m27.58s Build Succeeded: 1 steps - 0.01/s
+
+
+#### build completed successfully (15:55 (mm:ss)) ####
+

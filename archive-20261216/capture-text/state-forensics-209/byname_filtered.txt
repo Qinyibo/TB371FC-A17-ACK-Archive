@@ -1,0 +1,19 @@
+$ ls -l /dev/block/bootdevice/by-name/ | grep -i -E "devinfo|misc|uefi|dtbo|boot|slot"
+
+lrwxrwxrwx 1 root root 41 2026-12-03 08:40 bluetooth -> /dev/block/bootdevice/by-name/bluetooth_a
+lrwxrwxrwx 1 root root 36 2026-12-03 08:40 boot -> /dev/block/bootdevice/by-name/boot_a
+lrwxrwxrwx 1 root root 16 1970-02-02 23:01 boot_a -> /dev/block/sde11
+lrwxrwxrwx 1 root root 16 1970-02-02 23:01 boot_b -> /dev/block/sde34
+lrwxrwxrwx 1 root root 16 1970-02-02 23:01 devinfo -> /dev/block/sde47
+lrwxrwxrwx 1 root root 35 2026-12-03 08:40 dsp -> /dev/block/bootdevice/by-name/dsp_a
+lrwxrwxrwx 1 root root 36 2026-12-03 08:40 dtbo -> /dev/block/bootdevice/by-name/dtbo_a
+lrwxrwxrwx 1 root root 16 1970-02-02 23:01 dtbo_a -> /dev/block/sde17
+lrwxrwxrwx 1 root root 16 1970-02-02 23:01 dtbo_b -> /dev/block/sde40
+lrwxrwxrwx 1 root root 15 1970-02-02 23:01 misc -> /dev/block/sda3
+lrwxrwxrwx 1 root root 37 2026-12-03 08:40 modem -> /dev/block/bootdevice/by-name/modem_a
+lrwxrwxrwx 1 root root 40 2026-12-03 08:40 recovery -> /dev/block/bootdevice/by-name/recovery_a
+lrwxrwxrwx 1 root root 16 1970-02-02 23:01 uefisecapp_a -> /dev/block/sde18
+lrwxrwxrwx 1 root root 16 1970-02-02 23:01 uefisecapp_b -> /dev/block/sde41
+lrwxrwxrwx 1 root root 16 1970-02-02 23:01 uefivarstore -> /dev/block/sde56
+lrwxrwxrwx 1 root root 38 2026-12-03 08:40 vbmeta -> /dev/block/bootdevice/by-name/vbmeta_a
+lrwxrwxrwx 1 root root 45 2026-12-03 08:40 vbmeta_system -> /dev/block/bootdevice/by-name/vbmeta_system_a

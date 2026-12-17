@@ -1,0 +1,334 @@
+diff --git a/aosp17/device/lenovo/tb371fc/audio/init.tb371fc.audio.rc b/aosp17/device/lenovo/tb371fc/audio/init.tb371fc.audio.rc
+index e8708b9ff..183af8ea2 100644
+--- a/aosp17/device/lenovo/tb371fc/audio/init.tb371fc.audio.rc
++++ b/aosp17/device/lenovo/tb371fc/audio/init.tb371fc.audio.rc
+@@ -1,5 +1,9 @@
+-# APEX init owns vendor.audio-hal-aidl. Load only the two board modules here.
+-# The dependency stack and QS firmware must be available before post-fs.
++# Start ADSP and SLPI only after first-stage mount and switch_root.
++# Both PAS firmware sets live in /vendor/firmware.
++on early-init
++    insmod /vendor/lib/modules/qcom_q6v5_pas.ko
++
++# APEX init owns vendor.audio-hal-aidl. The card defers until all DAIs bind.
+ on post-fs
+     insmod /vendor/lib/modules/snd-soc-tfa98xx.ko fw_name=tfa98xx_QS.cnt tb371fc_probe_only=0 qs_group=1
+     insmod /vendor/lib/modules/tb371fc_firstcard_listen.ko qs_group=1 permit_test_pcm=1 android_media=1
+diff --git a/aosp17/device/lenovo/tb371fc/migration/first-stage/README.md b/aosp17/device/lenovo/tb371fc/migration/first-stage/README.md
+index 3b22b6d6f..3fa1919ec 100644
+--- a/aosp17/device/lenovo/tb371fc/migration/first-stage/README.md
++++ b/aosp17/device/lenovo/tb371fc/migration/first-stage/README.md
+@@ -171,7 +171,8 @@ single writer. The output appears only after its files pass verification.
+ The two manifests are migration/first-stage/firmware.sha256 and
+ proprietary-files.txt. Review digest changes and inventory counts in
+ tools/extract-inputs.py together when updating either baseline.
+-The first manifest covers all 97 files under lib/firmware, including
++ADSP and SLPI use 42 vendor firmware files after first-stage mount.
++The first manifest covers the remaining 55 files under lib/firmware, including
+ regulatory.db and its signature and both Venus paths. The second retains
+ 124 vendor pins. The C208 sensor sub-HAL directly needs the QTI mapper
+ 1.1 and 3.0 interface libraries. Retain these for sensor linking only.
+diff --git a/aosp17/device/lenovo/tb371fc/migration/first-stage/firmware.sha256 b/aosp17/device/lenovo/tb371fc/migration/first-stage/firmware.sha256
+index 8b5638151..3ffcbd901 100644
+--- a/aosp17/device/lenovo/tb371fc/migration/first-stage/firmware.sha256
++++ b/aosp17/device/lenovo/tb371fc/migration/first-stage/firmware.sha256
+@@ -6,26 +6,6 @@
+ 21492a18750319b594a6287e2393d39deac28bf54edb91c660b5918b397c9451  lib/firmware/qca/htnv20.bin
+ df79fa8482fcc7587bb239b9c9e2b24bce4729893b990fe3f82b30da8175b01c  lib/firmware/qcom/a650_gmu.bin
+ c863ceac3a823af215205d7803776bfdc68098c2c2a5d2fd05b4aa77cd336b4b  lib/firmware/qcom/a650_sqe.fw
+-5262e8ee3823407c5b00609b8168a4278bde55b1de4117927a7d2f8b6939346a  lib/firmware/qcom/sm8250/adsp.b00
+-fce8078d98f186ef75aa6a3a0624a5db2b5e3acc910f7f16ceef571600019010  lib/firmware/qcom/sm8250/adsp.b01
+-f85a8ef97191c49f2d0b8f713b6009963b81e225ce0dabb1189cd92f7d0c5600  lib/firmware/qcom/sm8250/adsp.b02
+-11d886ebfc13ea7a11410470d6ff884d720379b0d3fe78af793538dfc2def040  lib/firmware/qcom/sm8250/adsp.b03
+-4359682ac1abdcfe413d52cb30eea69fae0e36fbec6f55b4d77489bb667e7292  lib/firmware/qcom/sm8250/adsp.b04
+-f63badc1a2492c064efdec96d8285cbc3f6c744979adb6a5a773361ab80cd133  lib/firmware/qcom/sm8250/adsp.b05
+-08cfc45db65000403bac68390c87c3383c05b16dbf622e732ae42721f3ccd79d  lib/firmware/qcom/sm8250/adsp.b06
+-4a3c57349f55e357678092e1cf1b5d4f3f08197e508be1882e3e4a707dcaca96  lib/firmware/qcom/sm8250/adsp.b07
+-20175c2c1b2b429818dcda95460c53143d5ad299c3f99cbd0d6a1c5fdf50fbfc  lib/firmware/qcom/sm8250/adsp.b08
+-565aaaa031b54649bc587b9f05e0d080e3f60803047d6e53c68b9252e0f7ccfe  lib/firmware/qcom/sm8250/adsp.b09
+-ad8c5f4d30e45b2a50f7f4d1f347f64d613c6fbcd92c54ca746ab077f402d8cc  lib/firmware/qcom/sm8250/adsp.b10
+-047b890fde8b8cb9444607ee7ef2d3212e6cf891976fc2743daa30dcee9f1fa4  lib/firmware/qcom/sm8250/adsp.b11
+-8816fe73433a146cea5365b74ef0ee2c2833ed9c895e5a39a8a9dba5f55fe48b  lib/firmware/qcom/sm8250/adsp.b12
+-271c5783def587733c57edd67523fd9890a97b12fd2ee0ad4237226454bb6b85  lib/firmware/qcom/sm8250/adsp.b13
+-15f4ec05645cbfc96a203969aa771df863a28f348abe82663f96d09204113eff  lib/firmware/qcom/sm8250/adsp.b14
+-85839996e8abe7eeebc44cc9e0af3d8b6fcdd25db47e53563e00407433ed9be4  lib/firmware/qcom/sm8250/adsp.b15
+-7f134e39357e679f6d84289ed0128d5dd538de494da89e159d13cbb9abf31052  lib/firmware/qcom/sm8250/adsp.b16
+-215f026fd6b54d2d882db118b6b7742443edd3d19157b91c1021cb1920b6d2c8  lib/firmware/qcom/sm8250/adsp.b17
+-d8c9e88d16aeb6666185a6318ac7e273342e31a54770ff29ca7b5f5a79f2f564  lib/firmware/qcom/sm8250/adsp.b18
+-560d2e96806a1fd78ab768f74b48464cc5c783553ac7b7d1e29e4e4f9a0472a8  lib/firmware/qcom/sm8250/adsp.mdt
+ 529e1ded62a306c849149408516c3728c4712abf073dbcaa26f77b09e9dfb172  lib/firmware/qcom/sm8250/adspr.jsn
+ c75d16fc0805e5a0f51c6d0e0fcc315c09d5d2174d655fa038e9d9eb4217df2b  lib/firmware/qcom/sm8250/adspua.jsn
+ 1002e62ed09cc28e8f9f9020141df6b2dcd2cd3c1c12c7588e0cebe561560301  lib/firmware/qcom/sm8250/cdsp.b00
+@@ -44,28 +24,6 @@ ec9b9d5a67456384809624b14a00d15d36297e5f2e75728504cd872bc95e0947  lib/firmware/q
+ 134aa6dd25db423d3f6e5f04923c9cf0efbdd647bf706962dc69922872dde89e  lib/firmware/qcom/sm8250/lenovo/tb371fc/a650_zap.b01
+ a415e5452fa8f597670a6e51010e97bfabca7d20fbce8044caed64d9d5873113  lib/firmware/qcom/sm8250/lenovo/tb371fc/a650_zap.b02
+ 61269235aed0949659580859c8694eaf5a9744aaa0ffa6ef1f5125ab3bf8083a  lib/firmware/qcom/sm8250/lenovo/tb371fc/a650_zap.mdt
+-bc3477fbadec0ce1da37679400137b38d028c2779f2e68f05ae8e513d80a00c9  lib/firmware/qcom/sm8250/slpi.b00
+-a4f60c8126ac37a77ddad2ebe2edd96bb5fc7dfa867f9d03a6882b7cabd5d19c  lib/firmware/qcom/sm8250/slpi.b01
+-fd87e93666a2331477d10437550a11bcdc6e528bbdf29c349a35e362f7e89afd  lib/firmware/qcom/sm8250/slpi.b02
+-4b768e122a60ec71dda5d0ef490309062a29fac4a1f409202fc0076778455a6e  lib/firmware/qcom/sm8250/slpi.b03
+-a1ea273715b88cc3ca471546c05731bdd85d292d4428809decf99469e4bdf0fe  lib/firmware/qcom/sm8250/slpi.b04
+-d264bde8290f492f7754a8ea58f637eebb8fdeadb1e8e5ce0affa51cf678222c  lib/firmware/qcom/sm8250/slpi.b05
+-2f80599e66d0206c1a8b3b4b968e3d836a3c40d5570ab8aa240344641e469614  lib/firmware/qcom/sm8250/slpi.b06
+-4d59b5a16bae0a961d074c4440b1f1eb001908e71b8500f70573a758bcf2f00a  lib/firmware/qcom/sm8250/slpi.b07
+-97eb9589d0fb7c9e7993470d2652288054e2d863fc901453a41907002082b2e8  lib/firmware/qcom/sm8250/slpi.b08
+-718bbbb7e73d7fb513f0e7ff03550a566c399128d354baf6d8f9d739385d6fd4  lib/firmware/qcom/sm8250/slpi.b09
+-c1beb7c5a6f1b7c2647dcf2f9191d50d043311111d6f00f67391d46cfae9ab1a  lib/firmware/qcom/sm8250/slpi.b10
+-8adeefc0beeb2d837dcc4592bb2ada15e170d120e0dc0c5bb91f650e43632778  lib/firmware/qcom/sm8250/slpi.b11
+-521a113f30343622d1b99cf1047a724dce74b0522dc185a8a782c8ce98861e02  lib/firmware/qcom/sm8250/slpi.b12
+-fb13f16cfbfbf46bc2ad57b3e6c7ef4d6b1f7036b3f09b49560a4361a7be230b  lib/firmware/qcom/sm8250/slpi.b13
+-bbfeb50f39a19b2e9a054ac79b2bf129ce05f968420417554a48d8e6e19e99f8  lib/firmware/qcom/sm8250/slpi.b14
+-c09424927c186ccf316e8536b4fdee1bcb6bf1661f68b820f27976ee2fc804f9  lib/firmware/qcom/sm8250/slpi.b15
+-1fd042948b7120a85cca9a2030d79dc545bcdd4354051e261b0bedb7727396cb  lib/firmware/qcom/sm8250/slpi.b16
+-9f22e08889bd3198735d7fb9b8778bcb585586db93eeb3b0eefacbb5d13b1fa7  lib/firmware/qcom/sm8250/slpi.b17
+-5579b534b638bab659518a93f8a6354392f8ba69de2240060778cf7a3d064b4e  lib/firmware/qcom/sm8250/slpi.b18
+-d52980ec965cbf97985743a16f6e8d54c70067805a9217fc58862138bc67f9d6  lib/firmware/qcom/sm8250/slpi.b19
+-0d208706a046ae412d33b5caecb5eb40bda87dca5c8f5ecf3f358d08ad0a528a  lib/firmware/qcom/sm8250/slpi.b20
+-ec60ea4eee3af0a69c7e81032880ab329374af8e8f4cf3a30786e697d982f0ae  lib/firmware/qcom/sm8250/slpi.mdt
+ 0340ecf9882191e53b4c5e438beb50b62bbe151f3bcfcce30da36d444ffe5b78  lib/firmware/qcom/sm8250/slpir.jsn
+ 1b0f7830316be32e7a16a81245d540884b95938d857998e690bde5ce3f6b9dbe  lib/firmware/qcom/sm8250/slpius.jsn
+ d69abde8c51511f3456007fbce0c8d4ce832ec08a1bb7f125816a4a9a53b8ccf  lib/firmware/qcom/sm8250/venus.b00
+diff --git a/aosp17/device/lenovo/tb371fc/tools/extract-inputs.py b/aosp17/device/lenovo/tb371fc/tools/extract-inputs.py
+index e985190a7..9b6d5fa8b 100644
+--- a/aosp17/device/lenovo/tb371fc/tools/extract-inputs.py
++++ b/aosp17/device/lenovo/tb371fc/tools/extract-inputs.py
+@@ -53,7 +53,7 @@ def main():
+     ramdisk = args.ramdisk.resolve(strict=True)
+     vendor = args.vendor.resolve(strict=True)
+     firmware = pins(BOARD / "migration/first-stage/firmware.sha256",
+-                    r"(?P<digest>[a-f0-9]{64})  (?P<path>lib/firmware/[^|]+)", 97)
++                    r"(?P<digest>[a-f0-9]{64})  (?P<path>lib/firmware/[^|]+)", 55)
+     blobs = pins(BOARD / "proprietary-files.txt",
+                  r"vendor/(?P<path>[^|]+)\|(?P<digest>[a-f0-9]{40})", 124)
+     if args.output is None:
+diff --git a/aosp17/kernel/unified/README.md b/aosp17/kernel/unified/README.md
+index 47bfa0814..afc24f31b 100644
+--- a/aosp17/kernel/unified/README.md
++++ b/aosp17/kernel/unified/README.md
+@@ -23,7 +23,17 @@ bash release.sh "$WORK" "$BASE_BOOT" "$BASE_VENDOR" "$REF" "$LIVE_IDS" "$RELEASE
+ - 同目录复核用 `bash build.sh incremental "$SRC" "$BOARD" "$WORK"`。增量模式读 WORK 内的源码，不自动同步外部改动。新版本要显式审核新补丁和锁定值。对新增或变更驱动检查 code.sha256 的实际差异，禁止为消除报错盲目刷新清单。历史 boot 依赖顺序见 boot.load，vendor.list 是安装清单，加载顺序由现有 rc 决定。
+ - AOSP system、原始 ACK 及板级快照、固件和原始镜像未随本目录分发。这里实现内核和模块同源构建与镜像重组，尚不能从空机器独立生成完整 ROM。
+ 
+-## 2026-12-13 的离线结果与边界
++## PAS 加载归属变更（待真机验证）
++
++100 个早期模块，13 个 Vendor 模块。PAS 只在 Vendor 的 early-init 加载。
++切根后再从 /vendor/firmware 读取 ADSP 和 SLPI 共 42 份固件，移除 ramdisk 同名副本。
++声卡在 post-fs 注册为平台驱动。未就绪的 DAI 返回 -EPROBE_DEFER，正常注册必须具备全部五条链路。
++
++C208 没有 PAS 加载动作。旧 boot 已在第一阶段加载 PAS。新旧分区交叉配对会漏载或重载。
++transition 仅比较 ABI，禁止将它当作跨版本启动许可。旧版 Vendor 重打包仅用于离线差分。
++完整原生 Vendor 必须另外验证硬件清单、标签、启动动作和整机 VINTF。
++
++## 2026-12-13 的历史离线结果与边界（截至 release06）
+ 
+ 1. C208 的 21726 项导出中，仅四个缺失的 CRC 变为非零。两处修复文件的 .text 不变。cfg80211 重新携带 inet_csk_get_port 的版本。模块筛选只读 Kbuild 的 modules.order，按装机名称去重，检查依赖、强导入 CRC、BTF、223 个保留项及 .text。现机模块曾有八个 .text 与第一版不同，即使 ABI 检查通过仍会漏功能。
+ 2. 最终按 101 个 boot 和 12 个 vendor 模块打包。vendor 原有的六个同名副本不再入包。对重新挂载的 vendor 比对内容、属主、权限、扩展属性和链接目标。移除的只有 led-class-flash、leds-qcom-flash、sg、qcom_q6v5_pas、tb371fc_goodix_fp、tb371fc_qseecom_compat 的 vendor 副本。
+diff --git a/aosp17/kernel/unified/boot.load b/aosp17/kernel/unified/boot.load
+index 2c59e0736..12073b712 100644
+--- a/aosp17/kernel/unified/boot.load
++++ b/aosp17/kernel/unified/boot.load
+@@ -73,7 +73,6 @@ icc-bwmon.ko
+ tb371fc_charge_report.ko
+ tb371fc_qseecom_compat.ko
+ tb371fc_goodix_fp.ko
+-qcom_q6v5_pas.ko
+ pinctrl-lpass-lpi.ko
+ pinctrl-sm8250-lpass-lpi.ko
+ snd-soc-lpass-macro-common.ko
+diff --git a/aosp17/kernel/unified/code.sha256 b/aosp17/kernel/unified/code.sha256
+index b9ab621c7..70dddc8bb 100644
+--- a/aosp17/kernel/unified/code.sha256
++++ b/aosp17/kernel/unified/code.sha256
+@@ -44,7 +44,6 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  boot/qcom_pdr_
+ 545a592c44ed8fbd435973375b00f3f3815c1b2b4ae38517bfb2494014212c1b  boot/qcom_pil_info.ko
+ f57a1f20c27abd7c4ad5a905772a847096d819a3c9281827888e0675f202e0b7  boot/qcom_pmic_tcpm.ko
+ fb4a4467fbd75be410826d77aa33fe2ba6e28bc1003a650dc4dc6d5c5b4a0b92  boot/qcom_q6v5.ko
+-18f7f11cd296a3ae5b22a3d3ac4d3a25cb3363c50d0f665633f50cfcce46b925  boot/qcom_q6v5_pas.ko
+ a93b9e39d3ca4715c5a445cf3ae001e32bbeccf8dd8f073854ac287c94bfd27e  boot/qcom_stats.ko
+ 19a92e23c612ed6b787943e8c6eb76a003f96d25f0687b04fefe8a47483e6f4c  boot/qcom_sysmon.ko
+ 2d4644b6bd93f396cab2d5f3abea0286579d0fa76be8ce1f2c8c88863ee8a4ea  boot/qcom_usb_vbus-regulator.ko
+@@ -104,10 +103,11 @@ a697a2f9a3c01a12dfeb2909258a8260dbfd7626dcaa462e2ca9a506d1c9e29b  vendor/fuse.ko
+ 2fd460a08c7fb8228df7cc3645c7f37b4ab3dedeab368f1021c5f8ad090f8c1c  vendor/hi1339_raw.ko
+ 57f0768ef7bdddcadb9e7be2d0f11d1a116ac5b73bb5eb087da72222a03cdcb4  vendor/i2c-qcom-cci.ko
+ e96b28bf8c81ae77bec311895e75637942e0be3fe565bfd0df37a6639a056fb8  vendor/qcom-camss.ko
++18f7f11cd296a3ae5b22a3d3ac4d3a25cb3363c50d0f665633f50cfcce46b925  vendor/qcom_q6v5_pas.ko
+ f84f715e831250042a25aa5a09a5d23a2612ccb755f85971dd664a84aa25a733  vendor/s5k4h7.ko
+ 34c7bbf30706c9a713d1235fbdabecffc0f7c3e191896fdccfea93ab8fbcc001  vendor/snd-soc-tfa98xx.ko
+ c7256ea1c2d94d78da32a49353c420c7651fa7bf06265bb560c72d0abde68b31  vendor/tb371fc_ctn730.ko
+-0e8d436a19e4c900838bb4a3757ef324ca6dc533cd6fb6dce837e258491a8ed8  vendor/tb371fc_firstcard_listen.ko
++e4f2c77eeb2920b4a1bf5da1e31ca90d11ce8727cfd9c3d353873d6d51683735  vendor/tb371fc_firstcard_listen.ko
+ 8fbe2511560fc4f9dd9b7becbed738532ffd2f01b9803bd22918c1b23225593f  vendor/tb371fc_gt9772.ko
+ bc01276a7775eaec3fdd332f4a6a7995104cdb51d01fa8224389418bbcdf8194  vendor/tb371fc_smb1396_pps.ko
+ 5b5219d230cc67371c2a531282a7f73181161fafc4a74d180b6d61dfab1e8c79  vendor/videobuf2-dma-sg.ko
+diff --git a/aosp17/kernel/unified/oot.sha256 b/aosp17/kernel/unified/oot.sha256
+index deb33e787..f2f66f160 100644
+--- a/aosp17/kernel/unified/oot.sha256
++++ b/aosp17/kernel/unified/oot.sha256
+@@ -1,6 +1,6 @@
+ 8a10b142e1841e78e0dabd9f9544c0f62bd54a4b42e5c0e47a9578022322fedd  ./Kbuild
+ 345effb7294ff24a26e345ba73fa46574716cbd153bd0f7ea58fe4b62859a57d  ./card/Kbuild
+-6e969078c401f72057e5700ccff5a091354086d4518cdc5fc2992e271949174f  ./card/tb371fc_firstcard_listen.c
++884a532c56a2cfe949217259db507465a76dc02dcccc7cc52139804399f2721f  ./card/tb371fc_firstcard_listen.c
+ 603b322a7be260f827c49e2561fc779b390c1412d62d39cd64cfd00321e25c1b  ./charge/Kbuild
+ 1ef31e5e6d257194c24f290b1b42cbb5ca03bbff962a2bc22e454f6e5d3a0941  ./charge/tb371fc_charge_report.c
+ c13214ab614bac47bf075a696da41bdfc4dc0107a0d40e90f7e792febaa03f43  ./ctn/Kbuild
+diff --git a/aosp17/kernel/unified/pack-boot.py b/aosp17/kernel/unified/pack-boot.py
+index cff4b692d..c755f1cb2 100644
+--- a/aosp17/kernel/unified/pack-boot.py
++++ b/aosp17/kernel/unified/pack-boot.py
+@@ -20,6 +20,14 @@ def digest(file):
+ def rebuild(data, modules):
+     # Preserve newc headers (including device nodes), filenames and record order.
+     files = {"lib/modules/" + p.name: p for p in modules.iterdir()}
++    board = Path(__file__).resolve().parents[2] / "device/lenovo/tb371fc"
++    moved = {"lib/" + line.split("|")[0].removeprefix("vendor/")
++             for line in (board / "proprietary-files.txt").read_text().splitlines()
++             if line.startswith(("vendor/firmware/qcom/sm8250/adsp.",
++                                 "vendor/firmware/qcom/sm8250/slpi."))}
++    if len(moved) != 42:
++        raise ValueError("ADSP/SLPI split firmware inventory")
++    moved.add("lib/modules/qcom_q6v5_pas.ko")
+     out = bytearray()
+     pos = 0
+     while True:
+@@ -30,6 +38,13 @@ def rebuild(data, modules):
+         start = (pos + 110 + length + 3) & ~3
+         name = data[pos+110:pos+109+length].decode()
+         content = data[start:start+size]
++        # PAS is now owned by vendor init, after switch_root.
++        if name in moved:
++            if not stat.S_ISREG(mode) or links != 1:
++                raise ValueError(name)
++            moved.remove(name)
++            pos = (start + size + 3) & ~3
++            continue
+         if name.startswith("lib/modules/"):
+             if not stat.S_ISREG(mode) or links != 1:
+                 raise ValueError(name)
+@@ -41,6 +56,8 @@ def rebuild(data, modules):
+         out.extend(bytes(-len(out) % 4))
+         pos = (start + size + 3) & ~3
+         if name == "TRAILER!!!":
++            if moved:
++                raise ValueError(("missing PAS inputs", moved))
+             if files or any(data[pos:]):
+                 raise ValueError(("module inventory or trailing archive", files))
+             out.extend(bytes(-len(out) % 512))
+diff --git a/aosp17/kernel/unified/pack-vendor.sh b/aosp17/kernel/unified/pack-vendor.sh
+index 9363d6440..ee074a95f 100644
+--- a/aosp17/kernel/unified/pack-vendor.sh
++++ b/aosp17/kernel/unified/pack-vendor.sh
+@@ -17,8 +17,8 @@ SUM
+ mkdir original stage check
+ mount -t erofs -o loop,ro "$base" original
+ trap 'umount original' EXIT
+-# The first boot after changing boot_a still sees the old vendor. Audit the
+-# whole combination, including every duplicate, before staging its successor.
++# Compare C208 module ABI only. C208 lacks the PAS trigger, so this is
++# NOT a bootable intermediate image with a vendor-owned PAS driver.
+ bash "$here/../config-audit/gate.sh" "$obj" "$mods/../boot" \
+     "$PWD/original/lib/modules" "$ids" "$PWD/transition"
+ cp -a original/. stage/
+@@ -31,7 +31,11 @@ python3 -B - "$here" <<'PY'
+ from pathlib import Path
+ import sys
+ sys.path.insert(0, sys.argv[1])
+-from vendor_delta import REMOVED
++from vendor_delta import AUDIO_RC, AUDIO_SOURCE, REMOVED
++rc = Path("stage") / AUDIO_RC
++if not rc.is_file() or rc.is_symlink():
++    raise ValueError(rc)
++rc.write_bytes(AUDIO_SOURCE.read_bytes())
+ for name in REMOVED:
+     Path('stage/lib/modules', name).unlink()
+ PY
+diff --git a/aosp17/kernel/unified/prepare-oot.sh b/aosp17/kernel/unified/prepare-oot.sh
+index 30d2942b3..5f2949bb4 100644
+--- a/aosp17/kernel/unified/prepare-oot.sh
++++ b/aosp17/kernel/unified/prepare-oot.sh
+@@ -14,3 +14,4 @@ while read -r digest path; do
+     install -m 0644 "$archive/$path" "$dst/$path"
+ done < "$here/sources.sha256"
+ patch --batch --forward --fuzz=0 -d "$dst" -p1 < "$here/0002-oot-strict.patch"
++patch --batch --forward --fuzz=0 -d "$dst" -p1 < "$here/0004-card-deferred-probe.patch"
+diff --git a/aosp17/kernel/unified/vendor.list b/aosp17/kernel/unified/vendor.list
+index 41d5615b9..09bb20c4b 100644
+--- a/aosp17/kernel/unified/vendor.list
++++ b/aosp17/kernel/unified/vendor.list
+@@ -3,6 +3,7 @@ fuse.ko
+ hi1339_raw.ko
+ i2c-qcom-cci.ko
+ qcom-camss.ko
++qcom_q6v5_pas.ko
+ s5k4h7.ko
+ snd-soc-tfa98xx.ko
+ tb371fc_ctn730.ko
+diff --git a/aosp17/kernel/unified/vendor_delta.py b/aosp17/kernel/unified/vendor_delta.py
+index 2c7ee0315..375d93f41 100644
+--- a/aosp17/kernel/unified/vendor_delta.py
++++ b/aosp17/kernel/unified/vendor_delta.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ # SPDX-License-Identifier: Apache-2.0
+-"""Compare the mounted EROFS candidate with C208. Only explicit modules may differ."""
++"""Compare the mounted EROFS candidate with C208. Allow only selected modules and their board init rules."""
+ import csv
+ import hashlib
+ import os
+@@ -8,10 +8,14 @@ from pathlib import Path
+ import stat
+ import sys
+ 
+-REMOVED = {"led-class-flash.ko", "leds-qcom-flash.ko", "qcom_q6v5_pas.ko",
++REMOVED = {"led-class-flash.ko", "leds-qcom-flash.ko",
+            "sg.ko", "tb371fc_goodix_fp.ko", "tb371fc_qseecom_compat.ko"}
+ 
+ 
++AUDIO_RC = Path("etc/init/init.tb371fc.audio.rc")
++AUDIO_SOURCE = Path(__file__).resolve().parents[2] / "device/lenovo/tb371fc/audio" / AUDIO_RC.name
++
++
+ def inventory(root):
+     result = {}
+     for path in [root, *root.rglob("*")]:
+@@ -51,6 +55,8 @@ def check_loads(candidate, gate):
+             fields = line.split()
+             if fields[:1] == ["insmod"] and fields[1].startswith("/vendor/lib/modules/"):
+                 file = Path(fields[1]).name
++                if file in vendor:
++                    raise ValueError(("duplicate vendor insmod", rc, file))
+                 accept(file, "vendor", seen)
+                 vendor.add(file)
+     optional = {"hi1339_raw.ko", "tb371fc_gt9772.ko"}
+@@ -73,6 +79,8 @@ def verify(original, candidate, modules, gate):
+             raise ValueError(("owner, mode, xattrs or link target", rel))
+         if stat.S_ISREG(metadata[0]):
+             src = modules / rel.name if rel in expected else original / rel
++            if rel == AUDIO_RC:
++                src = AUDIO_SOURCE
+             if digest(src) != digest(candidate / rel):
+                 raise ValueError(("unexpected bytes", rel))
+     print("vendor entries", len(after), "unlabeled 0, metadata preserved, removed", *sorted(REMOVED))
+diff --git a/aosp17/vendor/lenovo/tb371fc/README.md b/aosp17/vendor/lenovo/tb371fc/README.md
+index 66bc83612..510e361ff 100644
+--- a/aosp17/vendor/lenovo/tb371fc/README.md
++++ b/aosp17/vendor/lenovo/tb371fc/README.md
+@@ -18,7 +18,7 @@ bash "$board_vendor/import-bootctrl.sh" "$CAF_CHECKOUT"
+ 
+ ## 同一内核构建的 Vendor 模块
+ 
+-在 lunch 前准备 12 个 Vendor 模块。以本项目 `aosp17/kernel/unified` 下的 `vendor.list` 为唯一列表。KERNEL_TOOLS 指向本项目 aosp17/kernel，MODULES 指向该版本 stage.py 的完整输出，包含 boot、vendor 和 sources.tsv。统一构建要求同一套配置、内核、符号及模块。使用 unified/README.md 指定的 LLVM，确保 llvm-strip、llvm-objcopy、depmod 在 PATH。已有经核验的 MODULES 可直接进入下方准备步骤。若从已完成的独立内核构建 WORK 开始，可指定尚不存在的 MODULES 路径执行以下步骤，保留与该批 boot 配套的完整输出。
++在 lunch 前准备 13 个 Vendor 模块。以本项目 `aosp17/kernel/unified` 下的 `vendor.list` 为唯一列表。KERNEL_TOOLS 指向本项目 aosp17/kernel，MODULES 指向该版本 stage.py 的完整输出，包含 boot、vendor 和 sources.tsv。统一构建要求同一套配置、内核、符号及模块。使用 unified/README.md 指定的 LLVM，确保 llvm-strip、llvm-objcopy、depmod 在 PATH。已有经核验的 MODULES 可直接进入下方准备步骤。若从已完成的独立内核构建 WORK 开始，可指定尚不存在的 MODULES 路径执行以下步骤，保留与该批 boot 配套的完整输出。
+ 
+ ```bash
+ set -euo pipefail
+@@ -43,7 +43,7 @@ cp "${items[@]/#/$MODULES/vendor/}" "$kernel/"
+ cp "$u/vendor.list" "$kernel/"
+ ```
+ 
+-首次安装使用空目录。用于测试的内核与模块须来自同一批构建。切换批次时重新准备独立的输入目录，验收时比对全部模块。不要将旧 Vendor 的 18 个模块全量搬入，6 个同名模块已在 boot 侧。统一内核已经完成调试符号处理，设置 BOARD_DO_NOT_STRIP_VENDOR_MODULES 保留字节。BOARD_VENDOR_KERNEL_MODULES_LOAD=false 由 A17 build/make/core/Makefile 解析为空列表。保留板级 init 对带参数音频模块的加载顺序。安装到分区不会自动完成所有外设初始化。
++首次安装使用空目录。用于测试的内核与模块须来自同一批构建。切换批次时重新准备独立的输入目录，验收时比对全部模块。不要将旧 Vendor 的 18 个模块全量搬入，5 个同名模块已在 boot 侧。PAS 由 Vendor 的 early-init 在切根后启动 ADSP 与 SLPI。统一内核已经完成调试符号处理，设置 BOARD_DO_NOT_STRIP_VENDOR_MODULES 保留字节。BOARD_VENDOR_KERNEL_MODULES_LOAD=false 由 A17 build/make/core/Makefile 解析为空列表。保留板级 init 对带参数音频模块的加载顺序。安装到分区不会自动完成所有外设初始化。
+ 
+ ## 构建与增量验证
+ 

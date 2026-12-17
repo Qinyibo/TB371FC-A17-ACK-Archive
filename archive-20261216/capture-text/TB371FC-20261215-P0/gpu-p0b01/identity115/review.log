@@ -1,0 +1,40 @@
+make: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+make[1]: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/restore115/review/oot/goodix_fp'
+  CC [M]  gf_spi.o
+  CC [M]  platform.o
+  CC [M]  netlink.o
+  LD [M]  tb371fc_goodix_fp.o
+  MODPOST Module.symvers
+  CC [M]  tb371fc_goodix_fp.mod.o
+  CC [M]  .module-common.o
+  LD [M]  tb371fc_goodix_fp.ko
+make[1]: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/restore115/review/oot/goodix_fp'
+make: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+make: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+make[1]: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/restore115/review/oot/front'
+  CC [M]  hi1339_raw.o
+  MODPOST Module.symvers
+  CC [M]  hi1339_raw.mod.o
+  CC [M]  .module-common.o
+  LD [M]  hi1339_raw.ko
+make[1]: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/restore115/review/oot/front'
+make: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+make: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+make[1]: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/restore115/review/typec'
+  CC [M]  qcom_pmic_typec.o
+  CC [M]  qcom_pmic_typec_port.o
+  CC [M]  qcom_pmic_typec_pdphy.o
+  CC [M]  qcom_pmic_typec_pdphy_stub.o
+  LD [M]  qcom_pmic_tcpm.o
+  MODPOST Module.symvers
+  CC [M]  qcom_pmic_tcpm.mod.o
+  CC [M]  .module-common.o
+  LD [M]  qcom_pmic_tcpm.ko
+make[1]: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/restore115/review/typec'
+make: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+99d089b594d1ff91eefa3176ccf1624a3f71ac6deb24a4c8f56a04eeefd48c82  repro-hi1339_raw.ko
+cac832993c999297dee63c942679d43f03333075ad67047f9d227687d4657928  base-hi1339_raw.ko
+54480a3c97cb2cef6b232a7118a0c430a5a3fc14718dcd9495144873c1d0b52c  repro-tb371fc_goodix_fp.ko
+38ffaab1976768cf1f9a086ade74e76be7d9c93e099baf5c757d82c13fb739c9  base-tb371fc_goodix_fp.ko
+552aa4e90aceb67f34024f87686babc47047b6993e9c606bc2dc259433fa2322  repro-qcom_pmic_tcpm.ko
+601fa45ad2a7e841b8c9c6a20c0a1b68dd8b91fd38220451f36e0540d2792247  base-qcom_pmic_tcpm.ko

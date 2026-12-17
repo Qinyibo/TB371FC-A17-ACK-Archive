@@ -1,0 +1,50 @@
+最终结论：可刷。允许现在执行 fastbootd 刷入 system_a。
+
+逐项终审结果
+64 位依赖闭包与 ABI 兼容性：完全通过
+
+递归遍历 179 个 ELF，除新增的 3 个 64 位媒体库外，其余 176 个 /system/lib64 库与 RC9 哈希完全一致，彻底排除了 Dec10→Dec12 的跨版本 ABI 漂移。
+
+结合设备端 9 个 APEX 库的强符号解析 TOTAL_MISSING_STRONG 0，运行态缺符号风险已清零。
+
+EROFS 重打包与元数据保真：完全通过
+
+全量挂载级对比 common_metadata_content_selinux_diffs=0，仅 added=8 / removed=2；主动发现并恢复了 system/xbin/su 的 04750 setuid 位，细节非常扎实。
+
+mediaserver64 标签为 u:object_r:mediaserver_exec:s0、权限 0:2000 0755，旧 /system/bin/mediaserver 与旧 mediaserver.rc 已移除，无重复 service media 冲突。
+
+动态分区、AVB 与刷入命令：通过
+
+ro.boot.veritymode 为空，单刷重打包 system_a 不会被 dm-verity 拦截；镜像大小 1.33 GB 远小于 system_a / super 容量。
+
+刷入流程正确走 fastbootd（adb -s TB371FC-UNIT-A reboot fastboot），刷前核对 is-userspace: yes、current-slot: a，且保留了 RC9 sparse 回退镜像（c12a1eeb...）。
+
+小提示：system-media32.img 为原始 EROFS 镜像，现代 fastboot 会自动分片传输；若刷写时提示镜像超过 max-download-size，用 img2simg 转 sparse 再刷即可，无需改动内容。
+
+重启后验收与立即回退标准
+通过判据：
+
+ps -AZ | grep mediaserver 显示 /system/bin/mediaserver64 且上下文为 u:r:mediaserver:s0；
+
+logcat 与 /data/tombstones 无 gralloc-mapper is missing、mediaserver SIGABRT、init 找不到 rc、缺库或 SELinux avc: denied；
+
+静默无隐私媒体回归（SurfaceFlinger/allocator、相机预览、无声解码/录屏）正常。
+
+立即回退条件：开机卡动画、media 服务反复重启或出现上述 init/缺库/SELinux 报错，直接进 fastbootd 执行 fastboot -s TB371FC-UNIT-A flash system_a D:/capture/TB371FC-20261210-A17-RC9/system.img 退回基线。
+
+刷入并重启验证完成后，下一步需要我协助哪一项？
+
+验收通过，同步结果
+
+启动或 media 报错排查
+
+继续推进 #04 或 #43
+
+
+
+
+
+
+Gemini 是一款 AI 工具，其回答未必正确无误。
+
+Analyzing fastbootd flashing parameters

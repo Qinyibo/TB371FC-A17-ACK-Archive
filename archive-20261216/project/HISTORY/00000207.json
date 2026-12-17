@@ -1,0 +1,10 @@
+{
+  "rev": 207,
+  "time": "2026-12-16T17:12:11+08:00",
+  "id": "42",
+  "action": "claim",
+  "status": "active",
+  "result": "离线核对 #42：设备仍androidboot.selinux=permissive/permissive=1；日志有InputReader pwrkey event_count、storaged mmcblk0/stat、NPDecoder tmpfs memfd等permissive AVC线索；sepolicy/file_contexts+hal_tb371fc.te与device.mk仍为未提交他人修改不可直接合并；缺最新已验源 enforcing重建、完整AVC/checkpolicy/secilc/neverallow/正式冷启/VINTF/P0回归，不能以live enforcing或豁免冒充收口",
+  "next": "按 V3.8 #42 核对最新证据，只推进未验部分",
+  "git": null
+}

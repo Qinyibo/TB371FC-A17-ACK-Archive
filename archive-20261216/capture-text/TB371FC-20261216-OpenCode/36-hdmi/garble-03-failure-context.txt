@@ -1,0 +1,120 @@
+[13936.685234] read strings
+[13936.898927] healthd: battery l=83 v=4047 t=19.5 h=2 st=3 c=1476000 fc=9012000 cc=139 chg=u
+[13937.736909] read strings
+[13938.792682] read strings
+[13939.825239] read strings
+[13940.888785] read strings
+[13941.933125] read strings
+[13942.980783] read strings
+[13944.021033] read strings
+[13945.053143] read strings
+[13946.093016] read strings
+[13947.143868] healthd: battery l=83 v=4061 t=19.5 h=2 st=3 c=1633000 fc=9012000 cc=139 chg=u
+[13947.153315] read strings
+[13947.763529] [NVT-ts-spi] nvt_panel_disabling 1885: panel_disabling: suspending touch before display disable
+[13947.763549] [NVT-ts-spi] nvt_ts_suspend 1714: suspend start
+[13947.763552] [NVT-ts-spi] nvt_ts_suspend 1717: if enable pen,will close it
+[13947.763553] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[13947.800811] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, DISABLE pen input device
+[13947.800835] [NVT-ts-spi] disable_pen_input_device 1280: --
+[13947.860520] [NVT-ts-spi] nvt_ts_suspend 1766: end
+[13948.019135] PM: suspend entry (s2idle)
+[13948.028056] Filesystems sync: 0.008 seconds
+[13948.033556] Freezing user space processes
+[13948.039307] Freezing user space processes completed (elapsed 0.005 seconds)
+[13948.039335] OOM killer disabled.
+[13948.039346] Freezing remaining freezable tasks
+[13952.710285] Freezing remaining freezable tasks completed (elapsed 4.670 seconds)
+[13952.710310] printk: Suspending console(s) (use no_console_suspend to debug)
+[13952.740527] PM: PM: Pending Wakeup Sources: fp_wakesrc
+[13952.741553] PM: Some devices failed to suspend, or early wake event detected
+[13959.791172] [drm:msm_dp_ctrl_link_train_1_2] *ERROR* link training #1 on phy 0 failed. ret=-110
+[13959.791235] [drm:msm_dp_ctrl_setup_main_link] *ERROR* link training on sink failed. ret=-110
+[13961.615639] OOM killer enabled.
+[13961.615646] Restarting tasks: Starting
+[13961.622810] Restarting tasks: Done
+[13961.623011] random: crng reseeded on system resumption
+[13961.623023] Abort: Pending Wakeup Sources: fp_wakesrc
+[13961.623076] PM: suspend exit
+[13961.638211] TB371FC_118 phy_enable_done id=0 usecase=1 bitclk=1353196800 esc=19200000
+[13961.638224] TB371FC_PHY0: usecase=1 pll_on=0 en_cnt=1 slave=1 vco=1353196728 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x10(dsisel=0 bitsel=0 clken=0 ensel=1) rbuf=0x0 sysmux=0x0 lockovr=0x80
+[13961.638234] TB371FC_118 vco_set_rate id=0 rate=1353196728 parent=19200000 pll_on=0
+[13961.638376] TB371FC_118 phy_enable_done id=1 usecase=2 bitclk=1353196800 esc=19200000
+[13961.638388] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=1 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x14(dsisel=0 bitsel=1 clken=0 ensel=1) rbuf=0x0 sysmux=0x0 lockovr=0x80
+[13961.638428] TB371FC_118 vco_prepare enter id=0 slave=1 vco=1353196728
+[13961.638547] TB371FC_118 vco_prepare exit id=0 rc=0
+[13961.638559] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1353196728 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[13961.638571] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[13961.649564] healthd: battery l=83 v=4150 t=19.5 h=2 st=3 c=421000 fc=9012000 cc=139 chg=u
+[13961.660894] read strings
+[13961.833350] tb_qseecom: app_id=4 round=1 res=0x1 type=0x0 data=0xa
+[13961.836713] tb_qseecom: app_id=4 round=2 res=0x1 type=0x0 data=0xa
+[13961.980871] msm_dsi ae96000.dsi: TB371FC Tianma 144 Hz: DCS B3=0x00
+[13961.985962] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[13961.985969] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[13961.985975] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[13961.985980] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[13961.985982] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[13961.985984] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[13961.992927] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[13962.000330] [drm:msm_disp_snapshot_capture_state:146] TB371FC_SNAP step=dp idx=0
+[13962.000919] [drm:msm_disp_snapshot_capture_state:154] TB371FC_SNAP step=dsi idx=0
+[13962.001432] [drm:msm_disp_snapshot_capture_state:154] TB371FC_SNAP step=dsi idx=1
+[13962.001822] [drm:msm_disp_snapshot_capture_state:159] TB371FC_SNAP step=kms
+[13962.010185] [drm:msm_disp_snapshot_capture_state:163] TB371FC_SNAP step=atomic
+[13962.010215] [drm:msm_disp_snapshot_capture_state:165] TB371FC_SNAP step=done
+[13962.176147] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <190153 us>
+[13962.176339] [NVT-ts-spi] nvt_get_fw_info 684: fw_ver = 0x1A, fw_type = 0x01, x_num=60, y_num=40, abs_x=18400, abs_y=29440
+[13962.176619] [NVT-ts-spi] nvt_read_pid 620: PID=6068
+[13962.197071] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[13962.240698] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, ENABLE pen input device
+[13962.240715] [NVT-ts-spi] disable_pen_input_device 1280: --
+[13962.240727] [NVT-ts-spi] nvt_ts_resume 1831: end
+[13962.240733] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[13962.717671] read strings
+[13963.760963] read strings
+[13964.792976] read strings
+[13965.845260] read strings
+[13966.655174] healthd: battery l=83 v=4121 t=19.5 h=2 st=3 c=873000 fc=9012000 cc=139 chg=u
+[13966.884997] read strings
+[13967.953200] read strings
+[13968.989052] read strings
+[13970.029059] read strings
+[13971.069049] read strings
+[13971.720446] healthd: battery l=83 v=4101 t=19.4 h=2 st=3 c=1290000 fc=9012000 cc=139 chg=u
+[13972.117040] read strings
+[13973.157065] read strings
+[13974.224960] read strings
+[13975.269065] read strings
+[13976.301026] read strings
+[13977.357329] read strings
+[13978.401517] read strings
+[13979.442146] read strings
+[13980.485144] read strings
+[13981.521588] read strings
+[13981.686206] logd: logdr: UID=1000 GID=1000 PID=5921 n tail=127 logMask=19 pid=0 start=0ns deadline=0ns
+[13981.794312] logd: logdr: UID=1000 GID=1000 PID=5926 n tail=127 logMask=80 pid=0 start=0ns deadline=0ns
+[13981.957173] healthd: battery l=83 v=4124 t=19.5 h=2 st=3 c=1003000 fc=9012000 cc=139 chg=u
+[13982.561102] read strings
+[13983.609554] read strings
+[13984.653028] read strings
+[13985.688973] read strings
+[13986.746911] read strings
+[13987.785619] read strings
+[13988.825151] read strings
+[13989.869598] read strings
+[13990.909167] read strings
+[13991.989393] read strings
+[13993.029571] read strings
+[13994.065224] read strings
+[13995.109124] read strings
+[13996.149328] read strings
+[13997.185238] read strings
+[13998.229245] read strings
+[13999.273482] read strings
+==DMESG_NONAUDIT_LAST300==
+[14114.680638] ps5169_retimer_set+0xd8/0x10c [ps5169]
+[14114.680642] typec_retimer_set+0x2c/0x38 [typec]
+[14114.680656] typec_set_mode+0x4c/0x88 [typec]
+[14114.680669] tcpm_set_roles+0xd4/0x148 [tcpm]
+[14114.680676] tcpm_snk_attach+0xc4/0xf4 [tcpm]

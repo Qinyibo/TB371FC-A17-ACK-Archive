@@ -1,0 +1,8 @@
+--- /hy-tmp/tb371fc-migration/qemu-tb371fc/configs/devices/aarch64-softmmu/tb371fc.mak	2026-11-28 10:22:56.016800803 +0800
++++ qemu-source/configs/devices/aarch64-softmmu/tb371fc.mak	2026-11-28 15:28:56.511510585 +0800
+@@ -1,2 +1,5 @@
+ # Minimal TB371FC development build; deliberately excludes virt.
+ CONFIG_LENOVO_TB371FC=y
++CONFIG_VIRTIO_MMIO=y
++CONFIG_VIRTIO_NET=y
++CONFIG_VIRTIO_GPU=y

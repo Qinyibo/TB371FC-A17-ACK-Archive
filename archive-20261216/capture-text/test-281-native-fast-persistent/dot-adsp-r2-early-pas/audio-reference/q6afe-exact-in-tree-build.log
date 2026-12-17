@@ -1,0 +1,28 @@
+make: Entering directory '/var/tmp/tb371fc-222-fbe-quota.kgMWlt'
+  GEN     Makefile
+  UPD     include/generated/compile.h
+  CALL    /var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/scripts/checksyscalls.sh
+  CC [M]  sound/soc/qcom/qdsp6/q6afe-dai.o
+  CC [M]  sound/soc/qcom/qdsp6/q6afe.o
+  MODPOST Module.symvers
+ERROR: modpost: "q6dsp_audio_ports_set_config" [sound/soc/qcom/qdsp6/q6afe-dai.ko] undefined!
+ERROR: modpost: "devm_snd_soc_register_component" [sound/soc/qcom/qdsp6/q6afe-dai.ko] undefined!
+ERROR: modpost: "q6dsp_get_channel_allocation" [sound/soc/qcom/qdsp6/q6afe-dai.ko] undefined!
+ERROR: modpost: "snd_pcm_format_width" [sound/soc/qcom/qdsp6/q6afe-dai.ko] undefined!
+ERROR: modpost: "q6dsp_audio_ports_of_xlate_dai_name" [sound/soc/qcom/qdsp6/q6afe-dai.ko] undefined!
+ERROR: modpost: "apr_send_pkt" [sound/soc/qcom/qdsp6/q6afe.ko] undefined!
+ERROR: modpost: "__apr_driver_register" [sound/soc/qcom/qdsp6/q6afe.ko] undefined!
+ERROR: modpost: "apr_driver_unregister" [sound/soc/qcom/qdsp6/q6afe.ko] undefined!
+ERROR: modpost: "q6core_get_svc_api_info" [sound/soc/qcom/qdsp6/q6afe.ko] undefined!
+WARNING: modpost: EXPORT symbol "cpufreq_frequency_table_verify" [vmlinux] version generation failed, symbol will not be versioned.
+Is "cpufreq_frequency_table_verify" prototyped in <asm/asm-prototypes.h>?
+WARNING: modpost: EXPORT symbol "inet_rcv_saddr_equal" [vmlinux] version generation failed, symbol will not be versioned.
+Is "inet_rcv_saddr_equal" prototyped in <asm/asm-prototypes.h>?
+WARNING: modpost: EXPORT symbol "inet_sk_get_local_port_range" [vmlinux] version generation failed, symbol will not be versioned.
+Is "inet_sk_get_local_port_range" prototyped in <asm/asm-prototypes.h>?
+WARNING: modpost: EXPORT symbol "inet_csk_get_port" [vmlinux] version generation failed, symbol will not be versioned.
+Is "inet_csk_get_port" prototyped in <asm/asm-prototypes.h>?
+make[2]: *** [/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/scripts/Makefile.modpost:195: Module.symvers] Error 1
+make[1]: *** [/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/Makefile:2102: single_modules] Error 2
+make: *** [/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/Makefile:266: __sub-make] Error 2
+make: Leaving directory '/var/tmp/tb371fc-222-fbe-quota.kgMWlt'

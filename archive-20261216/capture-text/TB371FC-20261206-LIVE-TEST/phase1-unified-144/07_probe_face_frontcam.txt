@@ -1,0 +1,132 @@
+﻿=== PERMISSIONS & FEATURES CHECK ===
+-rw-r--r-- 1 root root 877 1969-12-31 13:00 /vendor/etc/permissions/android.hardware.camera.front.xml
+-rw-r--r-- 1 root root 365 1969-12-31 13:00 /vendor/etc/permissions/android.hardware.fingerprint.xml
+-rw-r--r-- 1 root root 523 1969-12-31 13:00 /vendor/etc/permissions/qti_fingerprint_interface.xml
+-rw-r--r-- 1 root root 523 1969-12-31 13:00 /vendor/etc/permissions/qti_fingerprint_interface.xml
+-rw-r--r-- 1 root root 365 1969-12-31 13:00 /vendor/etc/permissions/tb371fc-no-fingerprint.xml
+-rw-r--r-- 1 root root 208 2026-12-05 16:41 /vendor/etc/permissions/zz_tb371fc_unavailable_front.xml
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <!-- Re-enable only when a real front-facing camera is registered. -->
+    <unavailable-feature name="android.hardware.camera.front" />
+</permissions>
+feature:android.hardware.biometrics.face
+=== CAMERA PROVIDERS & NODES ===
+crw-rw---- 1 root   camera 506,   0 2026-01-08 20:55 /dev/media0
+crw-rw---- 1 root   camera  81,  14 2026-01-08 20:55 /dev/v4l-subdev0
+crw-rw---- 1 system camera  81,  15 2026-01-08 20:55 /dev/v4l-subdev1
+crw-rw---- 1 root   camera  81,  24 2026-01-08 20:55 /dev/v4l-subdev10
+crw-rw---- 1 system camera  81,  25 2026-01-08 20:55 /dev/v4l-subdev11
+crw-rw---- 1 system camera  81,  26 2026-01-08 20:55 /dev/v4l-subdev12
+crw-rw---- 1 system camera  81,  27 2026-01-08 20:55 /dev/v4l-subdev13
+crw-rw---- 1 system camera  81,  28 2026-01-08 20:55 /dev/v4l-subdev14
+crw-rw---- 1 system camera  81,  29 2026-01-08 20:55 /dev/v4l-subdev15
+crw-rw---- 1 system camera  81,  30 2026-01-08 20:55 /dev/v4l-subdev16
+crw-rw---- 1 system camera  81,  31 2026-01-08 20:55 /dev/v4l-subdev17
+crw-rw---- 1 system camera  81,  32 2026-01-08 20:55 /dev/v4l-subdev18
+crw-rw---- 1 system camera  81,  33 2026-01-08 20:55 /dev/v4l-subdev19
+crw-rw---- 1 system camera  81,  16 2026-01-08 20:55 /dev/v4l-subdev2
+crw-rw---- 1 system camera  81,  34 2026-01-08 20:55 /dev/v4l-subdev20
+crw-rw---- 1 system camera  81,  35 2026-01-08 20:55 /dev/v4l-subdev21
+crw-rw---- 1 system camera  81,  36 2026-01-08 20:55 /dev/v4l-subdev22
+crw-rw---- 1 system camera  81,  37 2026-01-08 20:55 /dev/v4l-subdev23
+crw-rw---- 1 root   camera  81,  38 2026-01-08 20:55 /dev/v4l-subdev24
+crw-rw---- 1 system camera  81,  17 2026-01-08 20:55 /dev/v4l-subdev3
+crw-rw---- 1 system camera  81,  18 2026-01-08 20:55 /dev/v4l-subdev4
+crw-rw---- 1 system camera  81,  19 2026-01-08 20:55 /dev/v4l-subdev5
+crw-rw---- 1 root   camera  81,  20 2026-01-08 20:55 /dev/v4l-subdev6
+crw-rw---- 1 system camera  81,  21 2026-01-08 20:55 /dev/v4l-subdev7
+crw-rw---- 1 system camera  81,  22 2026-01-08 20:55 /dev/v4l-subdev8
+crw-rw---- 1 system camera  81,  23 2026-01-08 20:55 /dev/v4l-subdev9
+crw-rw---- 1 root   camera  81,   0 2026-01-08 20:55 /dev/video0
+crw-rw---- 1 system camera  81,   1 2026-01-08 20:55 /dev/video1
+crw-rw---- 1 system camera  81,  10 2026-01-08 20:55 /dev/video10
+crw-rw---- 1 system camera  81,  11 2026-01-08 20:55 /dev/video11
+crw-rw---- 1 system camera  81,  12 2026-01-08 20:55 /dev/video12
+crw-rw---- 1 system camera  81,  13 2026-01-08 20:55 /dev/video13
+crw-rw---- 1 system camera  81,   2 2026-01-08 20:55 /dev/video2
+crw-rw---- 1 system camera  81,   3 2026-01-08 20:55 /dev/video3
+crw-rw---- 1 system camera  81,   4 2026-01-08 20:55 /dev/video4
+crw-rw---- 1 system camera  81,   5 2026-01-08 20:55 /dev/video5
+crw-rw---- 1 system camera  81,   6 2026-01-08 20:55 /dev/video6
+crw-rw---- 1 system camera  81,   7 2026-01-08 20:55 /dev/video7
+crw-rw---- 1 system camera  81,   8 2026-01-08 20:55 /dev/video8
+crw-rw---- 1 system camera  81,   9 2026-01-08 20:55 /dev/video9
+v4l-subdev0: msm_csiphy0
+v4l-subdev1: msm_csiphy1
+v4l-subdev10: msm_vfe0_rdi0
+v4l-subdev11: msm_vfe0_rdi1
+v4l-subdev12: msm_vfe0_rdi2
+v4l-subdev13: msm_vfe1_rdi0
+v4l-subdev14: msm_vfe1_rdi1
+v4l-subdev15: msm_vfe1_rdi2
+v4l-subdev16: msm_vfe2_rdi0
+v4l-subdev17: msm_vfe2_rdi1
+v4l-subdev18: msm_vfe2_rdi2
+v4l-subdev19: msm_vfe2_rdi3
+v4l-subdev2: msm_csiphy2
+v4l-subdev20: msm_vfe3_rdi0
+v4l-subdev21: msm_vfe3_rdi1
+v4l-subdev22: msm_vfe3_rdi2
+v4l-subdev23: msm_vfe3_rdi3
+v4l-subdev24: s5k4h7 20-0010
+v4l-subdev3: msm_csiphy3
+v4l-subdev4: msm_csiphy4
+v4l-subdev5: msm_csiphy5
+v4l-subdev6: msm_csid0
+v4l-subdev7: msm_csid1
+v4l-subdev8: msm_csid2
+v4l-subdev9: msm_csid3
+video0: msm_vfe0_video0
+video1: msm_vfe0_video1
+video10: msm_vfe3_video0
+video11: msm_vfe3_video1
+video12: msm_vfe3_video2
+video13: msm_vfe3_video3
+video2: msm_vfe0_video2
+video3: msm_vfe1_video0
+video4: msm_vfe1_video1
+video5: msm_vfe1_video2
+video6: msm_vfe2_video0
+video7: msm_vfe2_video1
+video8: msm_vfe2_video2
+video9: msm_vfe2_video3
+lrwxrwxrwx 1 root root 0 2026-01-08 20:55 /sys/bus/i2c/devices/20-0010 -> ../../../devices/platform/soc@0/ac4f000.cci/i2c-20/20-0010
+lrwxrwxrwx 1 root root 0 2026-01-08 20:55 /sys/bus/platform/devices/ac4f000.cci -> ../../../devices/platform/soc@0/ac4f000.cci
+Number of camera devices: 1
+    Facing: Back
+=== FACE STACK PRESENCE CHECK ===
+
+-rw-r--r-- 1 root root    88216 1969-12-31 13:00 /vendor/lib64/libface3d_dev.so
+-rw-r--r-- 1 root root  1312504 1969-12-31 13:00 /vendor/lib64/libmmcamera_faceproc.so
+-rw-r--r-- 1 root root  1419168 1969-12-31 13:00 /vendor/lib64/libmmcamera_faceproc2.so
+
+/vendor/etc/face3d:
+total 9256
+drwxr-xr-x 2 root shell      78 1969-12-31 13:00 .
+drwxr-xr-x 1 root shell     191 2026-12-05 16:41 ..
+-rw-r--r-- 1 root root  9466097 1969-12-31 13:00 qcnn_concat_file_model-0324_2_encrypted
+total 29420
+drwxr-xr-x  3 root root       68 2008-12-31 13:00 .
+drwxr-xr-x 21 root root      511 2008-12-31 13:00 ..
+-rw-r--r--  1 root root 35766736 2008-12-31 13:00 FaceUnlock.apk
+drwxr-xr-x  3 root root       44 2008-12-31 13:00 oat
+NO FaceAuth HAL/APK installed (expected on Vanilla LOS23)
+[debug.stagefright.c2inputsurface]: [-1]
+[init.svc.surfaceflinger]: [running]
+[init.svc_debug_pid.surfaceflinger]: [851]
+[ro.boottime.surfaceflinger]: [13526103171]
+[ro.face.sense_service]: [true]
+[ro.surface_flinger.force_hwc_copy_for_virtual_displays]: [true]
+[ro.surface_flinger.game_default_frame_rate_override]: [60]
+[ro.surface_flinger.has_HDR_display]: [true]
+[ro.surface_flinger.has_wide_color_display]: [true]
+[ro.surface_flinger.max_frame_buffer_acquired_buffers]: [3]
+[ro.surface_flinger.primary_display_orientation]: [ORIENTATION_270]
+[ro.surface_flinger.protected_contents]: [true]
+[ro.surface_flinger.set_idle_timer_ms]: [2000]
+[ro.surface_flinger.set_touch_timer_ms]: [2000]
+[ro.surface_flinger.use_color_management]: [true]
+[ro.surface_flinger.wcg_composition_dataspace]: [143261696]
+[wifi.aware.interface]: [wifi-aware0]
+

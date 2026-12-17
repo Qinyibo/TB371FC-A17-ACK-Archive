@@ -1,0 +1,14 @@
+67:  virtual ::ndk::ScopedAStatus getCoolingDevices(std::vector<::aidl::android::hardware::thermal::CoolingDevice>* _aidl_return) = 0;
+68:  virtual ::ndk::ScopedAStatus getCoolingDevicesWithType(::aidl::android::hardware::thermal::CoolingType in_type, std::vector<::aidl::android::hardware::thermal::CoolingDevice>* _aidl_return) = 0;
+69:  virtual ::ndk::ScopedAStatus getTemperatures(std::vector<::aidl::android::hardware::thermal::Temperature>* _aidl_return) = 0;
+70:  virtual ::ndk::ScopedAStatus getTemperaturesWithType(::aidl::android::hardware::thermal::TemperatureType in_type, std::vector<::aidl::android::hardware::thermal::Temperature>* _aidl_return) = 0;
+71:  virtual ::ndk::ScopedAStatus getTemperatureThresholds(std::vector<::aidl::android::hardware::thermal::TemperatureThreshold>* _aidl_return) = 0;
+72:  virtual ::ndk::ScopedAStatus getTemperatureThresholdsWithType(::aidl::android::hardware::thermal::TemperatureType in_type, std::vector<::aidl::android::hardware::thermal::TemperatureThreshold>* _aidl_return) = 0;
+73:  virtual ::ndk::ScopedAStatus registerThermalChangedCallback(const std::shared_ptr<::aidl::android::hardware::thermal::IThermalChangedCallback>& in_callback) = 0;
+74:  virtual ::ndk::ScopedAStatus registerThermalChangedCallbackWithType(const std::shared_ptr<::aidl::android::hardware::thermal::IThermalChangedCallback>& in_callback, ::aidl::android::hardware::thermal::TemperatureType in_type) = 0;
+75:  virtual ::ndk::ScopedAStatus unregisterThermalChangedCallback(const std::shared_ptr<::aidl::android::hardware::thermal::IThermalChangedCallback>& in_callback) = 0;
+76:  virtual ::ndk::ScopedAStatus registerCoolingDeviceChangedCallbackWithType(const std::shared_ptr<::aidl::android::hardware::thermal::ICoolingDeviceChangedCallback>& in_callback, ::aidl::android::hardware::thermal::CoolingType in_type) = 0;
+77:  virtual ::ndk::ScopedAStatus unregisterCoolingDeviceChangedCallback(const std::shared_ptr<::aidl::android::hardware::thermal::ICoolingDeviceChangedCallback>& in_callback) = 0;
+78:  virtual ::ndk::ScopedAStatus forecastSkinTemperature(int32_t in_forecastSeconds, float* _aidl_return) = 0;
+79:  virtual ::ndk::ScopedAStatus getInterfaceVersion(int32_t* _aidl_return) = 0;
+80:  virtual ::ndk::ScopedAStatus getInterfaceHash(std::string* _aidl_return) = 0;

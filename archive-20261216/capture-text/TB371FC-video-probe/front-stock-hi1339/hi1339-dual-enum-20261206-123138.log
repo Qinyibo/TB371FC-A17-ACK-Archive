@@ -1,0 +1,57 @@
+**********************
+PowerShell transcript start
+Start time: 20261206123138
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop'; $a='E:\android-sdk\platform-tools\adb.exe'; $s='TB371FC-LINUX618-DIAG'; $d='D:\capture\TB371FC-video-probe\front-stock-hi1339'; $m='camera-dual-test.qcom.so';$h='3fc38f5f008daaf883e74649203604abb75ead7a703bc3b91d8be85e1415dfa3';$old='066d2745a19223e8619ae14b8be18547a50edec3f1b27e4088adffae931f0aa0';$log=Join-Path $d ('hi1339-dual-enum-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log');Start-Transcript -LiteralPath $log|Out-Null
+function A($q){& $a -s $s shell $q};function M($q){A $q;if($LASTEXITCODE -ne 0){throw "Device command failed $LASTEXITCODE"}}
+$mounted=$false;$paused=$false;$keep=$false
+try{
+$v=A 'getprop ro.boot.serialno; getprop sys.boot_completed; sha256sum /vendor/lib64/hw/camera.qcom.so; readlink /sys/bus/i2c/devices/22-0020/driver; timeout 5 dumpsys media.camera | grep -E "Number of camera devices|Client package name"'
+if($v[0] -ne 'TB371FC-UNIT-A' -or $v[1] -ne '1' -or $v[2] -notmatch "^$old\s" -or $v[3] -notmatch '/hi1339$' -or ($v -join ' ') -match 'Client package name'){throw 'Unknown baseline or camera active'}
+$p=Join-Path $d $m;if((Get-FileHash -LiteralPath $p).Hash -ne $h){throw 'Host hash mismatch'}
+& $a -s $s push $p '/dev/camera-dual-v2.so';if($LASTEXITCODE -ne 0 -or (A 'sha256sum /dev/camera-dual-v2.so') -notmatch "^$h\s"){throw 'Device hash mismatch'}
+M 'chmod 0644 /dev/camera-dual-v2.so && chcon u:object_r:vendor_file:s0 /dev/camera-dual-v2.so'
+M 'stop vendor.camera-provider-2-4';$paused=$true;Start-Sleep 2
+if((A 'getprop init.svc.vendor.camera-provider-2-4') -ne 'stopped'){throw 'Provider did not stop'}
+M 'nsenter -t 1 -m -- mount --bind /dev/camera-dual-v2.so /vendor/lib64/hw/camera.qcom.so';$mounted=$true
+M 'start vendor.camera-provider-2-4'
+$end=(Get-Date).AddSeconds(22);do{Start-Sleep 2;$r=A 'timeout 4 dumpsys media.camera | grep -E "Number of .*camera devices|Device .*maps|Facing" | head -18';if(($r -join ' ') -match 'Number of camera devices: 2'){break}}while((Get-Date)-lt $end)
+$r
+if(($r -join ' ') -notmatch 'Number of camera devices: 2' -or ($r -join ' ') -notmatch 'Facing: Front'){throw 'Two physical camera devices not yet exposed'}
+$keep=$true
+A 'getprop sys.boot_completed; sm list-volumes all'
+}finally{
+if(!$keep -and $paused){A 'stop vendor.camera-provider-2-4';if($mounted){A 'nsenter -t 1 -m -- umount /vendor/lib64/hw/camera.qcom.so'};A 'start vendor.camera-provider-2-4'}
+Stop-Transcript|Out-Null;"LOG=$log"
+}
+Process ID: 32660
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+
+
+
+Number of camera devices: 2
+Number of normal camera devices: 2
+Number of public camera devices visible to API1: 2
+    Device 0 maps to "0"
+    Device 1 maps to "1"
+    Facing: Back
+    Facing: Front
+
+**********************
+PowerShell transcript end
+End time: 20261206123143
+**********************

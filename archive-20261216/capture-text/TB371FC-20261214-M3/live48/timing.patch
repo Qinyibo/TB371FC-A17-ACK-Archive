@@ -1,0 +1,101 @@
+--- a/aosp17/kernel/unified/board-series.sh
++++ b/aosp17/kernel/unified/board-series.sh
+@@ -12,6 +12,7 @@
+ }
+ apply_board_patch "$here/0003-pogo-detach.patch"
+ apply_board_patch "$here/0005-lpass-clock-vote.patch"
++apply_board_patch "$here/0006-q6afe-tdm-timing.patch"
+ power="$a17/kernel/power"
+ apply_board_patch "$power/0001-power-supply-mm8013-notify.patch"
+ apply_board_patch "$power/m1/M1-base.diff"
+--- a/aosp17/kernel/unified/code.sha256
++++ b/aosp17/kernel/unified/code.sha256
+@@ -28,10 +28,10 @@
+ 4648314b89743783cb44fda0df9afe80b2a1fd3e46a8192eace6c3d6598886c1  boot/pdr_interface.ko
+ a30d8778e94987b2bc470498cb5432b84e58e1ea208cb2928d1d19a200a5c1d6  boot/pinctrl-lpass-lpi.ko
+ b9f4ef71ae24b3bdf51745393a475114d18950284263a4f7d92f2a8153512a2d  boot/pinctrl-sm8250-lpass-lpi.ko
+-0a40f41fd9df60900fee7a6e5b7dfcce7edbd02c1a0dbfd716cf5a38e6f04ccb  boot/q6adm.ko
++9118e92598106901f2b6d3e45b30976e3eb5f2b23f5a852d4874a1d0f122c1b2  boot/q6adm.ko
+ 3b64d94eb71ef4c3e1890099211c5463334b8bc630c966d1556e39bbf1206cde  boot/q6afe-clocks.ko
+-dffaa51f6614e2cd18aa9ad2a6f8e4d687c1e41574ba08868f3a83172522af87  boot/q6afe-dai.ko
+-fe468d3e496d544c10e5ebfb097d2acd617e0e78fda46bf62ec8c4c901d6282a  boot/q6afe.ko
++13a8a6af29a24050f4827a6407c03ac7afe61c25b111fd4452042743c2e6f228  boot/q6afe-dai.ko
++f2b19cc8d56cdbb816e67b43e15a4a6e23bb77d806463c797ef46dde644e75c3  boot/q6afe.ko
+ 68fc6c6370b912d7c457601b21722d3702e32bf9087b8494ba998d84a017c839  boot/q6asm-dai.ko
+ f904008a391e8be410e0ba70c1c357308599ef541ed7987a1ca61c96d245b0c3  boot/q6asm.ko
+ 1e5beab0cec2d9aece7b6119f9f79c4c05ea0d35849138f9150d34a233dfd020  boot/q6core.ko
+--- a/aosp17/kernel/unified/src.id
++++ b/aosp17/kernel/unified/src.id
+@@ -1 +1 @@
+-f9f12df788f53d19f7dba1cc9fda9856897e8e25e23904e92c950dbf8b45f837
++9d194be12d37359275117ecc337ebdb6a8d03ff79192d84ef4002e25b0b240b6
+--- a/aosp17/kernel/unified/symvers.sha256
++++ b/aosp17/kernel/unified/symvers.sha256
+@@ -1,2 +1,2 @@
+-eaf49bee770a17b356d00e98ffe6dbe364f77ab7a4e3ee049e7f03516b9cf830  out/Module.symvers
++13a9deff38c6719083583ab23a103c0508d89cab2aea6e761f12e345ecab7bfd  out/Module.symvers
+ 9dba0d2bedae976a8dd55790e0f143406dafebef2a385c106e59e79e58c18872  oot/Module.symvers
+--- /dev/null
++++ b/aosp17/kernel/unified/0006-q6afe-tdm-timing.patch
+@@ -0,0 +1,61 @@
++Subject: [PATCH] ASoC: qdsp6: send all parsed TDM timing fields to the AFE
++
++The DAI parses data output, sync polarity and data delay but drops
++them before creating the DSP configuration. Forward them through
++the existing typed TDM configuration and reject invalid parameters.
++
++---
++diff --git a/sound/soc/qcom/qdsp6/q6afe.h b/sound/soc/qcom/qdsp6/q6afe.h
++--- a/sound/soc/qcom/qdsp6/q6afe.h
+++++ b/sound/soc/qcom/qdsp6/q6afe.h
++@@ -189,6 +189,9 @@
++ 	u16	sync_mode;
++ 	u16	sync_src;
++ 	u16	nslots_per_frame;
+++	u16	data_out_enable;
+++	u16	invert_sync;
+++	u16	data_delay;
++ 	u16	slot_width;
++ 	u16	slot_mask;
++ 	u32	data_align_type;
++diff --git a/sound/soc/qcom/qdsp6/q6afe-dai.c b/sound/soc/qcom/qdsp6/q6afe-dai.c
++--- a/sound/soc/qcom/qdsp6/q6afe-dai.c
+++++ b/sound/soc/qcom/qdsp6/q6afe-dai.c
++@@ -271,13 +271,20 @@
++ {
++ 	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
++ 	struct q6afe_tdm_cfg *tdm = &dai_data->port_config[dai->id].tdm;
+++	const struct q6afe_dai_priv_data *priv = &dai_data->priv[dai->id];
+++
+++	if (priv->data_out_enable > 1 || priv->invert_sync > 1 || priv->data_delay > 2)
+++		return -EINVAL;
++ 
++ 	tdm->bit_width = params_width(params);
++ 	tdm->sample_rate = params_rate(params);
++ 	tdm->num_channels = params_channels(params);
++-	tdm->data_align_type = dai_data->priv[dai->id].data_align;
++-	tdm->sync_src = dai_data->priv[dai->id].sync_src;
++-	tdm->sync_mode = dai_data->priv[dai->id].sync_mode;
+++	tdm->data_align_type = priv->data_align;
+++	tdm->sync_src = priv->sync_src;
+++	tdm->sync_mode = priv->sync_mode;
+++	tdm->data_out_enable = priv->data_out_enable;
+++	tdm->invert_sync = priv->invert_sync;
+++	tdm->data_delay = priv->data_delay;
++ 
++ 	return 0;
++ }
++diff --git a/sound/soc/qcom/qdsp6/q6afe.c b/sound/soc/qcom/qdsp6/q6afe.c
++--- a/sound/soc/qcom/qdsp6/q6afe.c
+++++ b/sound/soc/qcom/qdsp6/q6afe.c
++@@ -1393,7 +1393,9 @@
++ 	pcfg->tdm_cfg.sync_mode = cfg->sync_mode;
++ 	pcfg->tdm_cfg.sync_src = cfg->sync_src;
++ 	pcfg->tdm_cfg.nslots_per_frame = cfg->nslots_per_frame;
++-
+++	pcfg->tdm_cfg.ctrl_data_out_enable = cfg->data_out_enable;
+++	pcfg->tdm_cfg.ctrl_invert_sync_pulse = cfg->invert_sync;
+++	pcfg->tdm_cfg.ctrl_sync_data_delay = cfg->data_delay;
++ 	pcfg->tdm_cfg.slot_width = cfg->slot_width;
++ 	pcfg->tdm_cfg.slot_mask = cfg->slot_mask;
++ 	port->scfg = kzalloc(sizeof(*port->scfg), GFP_KERNEL);

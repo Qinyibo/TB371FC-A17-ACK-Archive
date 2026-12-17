@@ -1,0 +1,47 @@
+entity 1 msm_csiphy0 81:15
+entity 4 msm_csiphy1 81:16
+entity 7 msm_csiphy2 81:17
+entity 10 msm_csiphy3 81:18
+entity 13 msm_csiphy4 81:19
+entity 16 msm_csiphy5 81:20
+entity 19 msm_csid0 81:21
+entity 25 msm_csid1 81:22
+entity 31 msm_csid2 81:23
+entity 37 msm_csid3 81:24
+entity 43 msm_vfe0_rdi0 81:25
+entity 46 msm_vfe0_video0 81:1
+entity 52 msm_vfe0_rdi1 81:26
+entity 55 msm_vfe0_video1 81:2
+entity 61 msm_vfe0_rdi2 81:27
+entity 64 msm_vfe0_video2 81:3
+entity 70 msm_vfe1_rdi0 81:28
+entity 73 msm_vfe1_video0 81:4
+entity 79 msm_vfe1_rdi1 81:29
+entity 82 msm_vfe1_video1 81:5
+entity 88 msm_vfe1_rdi2 81:30
+entity 91 msm_vfe1_video2 81:6
+entity 97 msm_vfe2_rdi0 81:31
+entity 100 msm_vfe2_video0 81:7
+entity 106 msm_vfe2_rdi1 81:32
+entity 109 msm_vfe2_video1 81:8
+entity 115 msm_vfe2_rdi2 81:33
+entity 118 msm_vfe2_video2 81:9
+entity 124 msm_vfe2_rdi3 81:34
+entity 127 msm_vfe2_video3 81:10
+entity 133 msm_vfe3_rdi0 81:35
+entity 136 msm_vfe3_video0 81:11
+entity 142 msm_vfe3_rdi1 81:36
+entity 145 msm_vfe3_video1 81:12
+entity 151 msm_vfe3_rdi2 81:37
+entity 154 msm_vfe3_video2 81:13
+entity 160 msm_vfe3_rdi3 81:38
+entity 163 msm_vfe3_video3 81:14
+entity 329 s5k4h7 20-0010 81:39
+route s5k4h7 20-0010:0 -> msm_csiphy0:0
+route msm_csiphy0:1 -> msm_csid0:0
+route msm_csid0:1 -> msm_vfe0_rdi0:0
+route msm_vfe0_rdi0:1 -> msm_vfe0_video0:0
+frame 0 bytes=9987840
+frame 1 bytes=9987840
+frame 2 bytes=9987840
+REAR_3_RAW10_FRAMES_OK 3264x2448

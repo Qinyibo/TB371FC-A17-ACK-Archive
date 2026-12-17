@@ -1,0 +1,17 @@
+﻿--------- beginning of main
+12-15 22:43:03.756 14132 14132 D StreamHalAidl: [r_submix|in|ioHandle:22] StreamHalAidl
+12-15 22:43:03.756 14132 14132 D StreamHalAidl: [r_submix|in|ioHandle:22] getAudioProperties
+===CRASH
+--------- beginning of crash
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: FATAL EXCEPTION: main
+12-15 19:53:37.160  1629  1629 E AndroidRuntime: PID: 1629
+===EVENTS
+--------- beginning of events
+02-15 09:12:37.788   359   359 I auditd  : SELinux: Loaded service context from:
+02-15 09:12:37.788   359   359 I auditd  : 		/system/etc/selinux/plat_service_contexts
+===KERNEL
+--------- beginning of kernel
+12-15 22:40:03.156     0     0 I servicemanager: Caller(pid=12117,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/usb in device VINTF manifest.
+12-15 22:40:03.156     0     0 I libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1047/pid_12123
+12-15 22:40:03.157     0     0 I servicemanager: Caller(pid=12118,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+12-15 22:40:03.158     0     0 I init    : ... started service 'cameraserver' has pid 12123

@@ -1,0 +1,66 @@
+$ cat /proc/sys/kernel/random/boot_id /proc/uptime;getprop sys.boot_completed;getprop init.svc.bootanim;pidof system_server;getprop ro.zygote;getprop ro.product.cpu.abilist;getprop sys.use_memfd;getprop |grep dalvik.vm.heap;getprop |awk "/restarting/ {print}"
+e8ce70bb-7af1-4191-a1ad-8b07da491e4e
+25.81 86.12
+1
+stopped
+737
+zygote64
+arm64-v8a
+true
+[dalvik.vm.heapgrowthlimit]: [384m]
+[dalvik.vm.heapmaxfree]: [16m]
+[dalvik.vm.heapminfree]: [2m]
+[dalvik.vm.heapsize]: [768m]
+[dalvik.vm.heapstartsize]: [8m]
+[dalvik.vm.heaptargetutilization]: [0.75]
+$ dumpsys activity users |grep -E "User #0|RUNNING_UNLOCKED"|head -2;dumpsys window |grep -E "mCurrentFocus=|mFocusedApp=" |head -2;bootctl is-slot-marked-successful 0
+User #0: state=RUNNING_UNLOCKED
+  mCurrentFocus=Window{a8040b4 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+  mFocusedApp=ActivityRecord{132134890 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t7}
+1
+$ cmd wifi status |grep -oE "Wifi is enabled|Wifi is disabled|Wifi is connected|Wifi is not connected|Supplicant state: [A-Z_]+";ping -c 3 -W 2 223.5.5.5|tail -3
+Wifi is enabled
+Wifi is connected
+Supplicant state: COMPLETED
+--- 223.5.5.5 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 12.319/13.713/15.566/1.367 ms
+$ dumpsys -t 3 bluetooth_manager |grep -E "^  State:";ps -A -o PID,NAME,TIME,STAT|grep bluetooth;ls -lZ /dev/rfkill;cat /sys/class/rfkill/rfkill*/{name,state}
+State:         ON
+  548 android.hardware.bluetooth-service.default 00:00:00 S
+ 1077 com.android.bluetooth       00:00:00 S
+crw-rw---- 1 bluetooth bluetooth u:object_r:bt_device:s0  10, 242 1970-02-12 16:30 /dev/rfkill
+hci0
+phy0
+1
+1
+$ getprop init.svc.vendor.audio-hal-aidl;getprop init.svc.vendor.audio-effect-hal-aidl;getprop init.svc.audioserver; cat /proc/asound/pcm; for r in /sys/class/remoteproc/remoteproc*; do cat "$r/name" "$r/state";done;dmesg |grep -E "QS_INDEX_OK|adsp.b[0-9]+.*-2|sound.*-517"|tail -10
+running
+running
+running
+slpi
+running
+adsp
+offline
+[    3.797233] qcom_q6v5_pas 17300000.remoteproc: Direct firmware load for qcom/sm8250/adsp.b12 failed with error -2
+$ dumpsys sensorservice|grep "h/w sensors";ls -l /sys/bus/platform/drivers/ramoops;cat /sys/module/pstore/parameters/backend;ls -l /sys/fs/pstore;getprop ro.vendor.build.security_patch;getprop ro.boot.slot_suffix;getprop ro.boot.verifiedbootstate;getenforce
+Total 41 h/w sensors, 41 running 0 disabled clients:
+total 0
+lrwxrwxrwx 1 root root    0 2026-12-13 03:09 9e400000.ramoops -> ../../../../devices/platform/9e400000.ramoops
+--w------- 1 root root 4096 2026-12-13 03:09 bind
+--w------- 1 root root 4096 2026-12-13 03:09 uevent
+--w------- 1 root root 4096 2026-12-13 03:09 unbind
+ramoops
+total 0
+2024-02-05
+_a
+orange
+Permissive
+$ logcat -b events -d |grep -E "boot_progress_(system_run|enable_screen|ams_ready)"|tail -10;logcat -b crash -d|grep -E "Failed to create ashmem|java.lang.OutOfMemoryError" |cut -c1-205|tail -9
+02-12 16:30:12.102   737   737 I boot_progress_system_run: 9732
+12-09 21:59:24.618   737   737 I boot_progress_ams_ready: 11283
+12-09 21:59:25.423   737   762 I boot_progress_enable_screen: 12088
+$ cat /sys/class/power_supply/mm8013/{capacity,voltage_now,temp}
+59
+3842000
+222

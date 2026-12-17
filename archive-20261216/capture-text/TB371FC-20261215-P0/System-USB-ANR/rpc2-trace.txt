@@ -1,0 +1,58 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 46/46   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+      link-cycle-4064    [007] d..3.   204.815710: wakeup_source_deactivate: a600000.usb state=0x5d60000
+    binder:358_4-2161    [002] .....   204.816472: suspend_resume: suspend_enter[1] begin
+    binder:358_4-2161    [002] .....   204.816476: suspend_resume: sync_filesystems[0] begin
+    binder:358_4-2161    [002] .....   204.892668: suspend_resume: sync_filesystems[0] end
+    binder:358_4-2161    [002] .....   204.897020: suspend_resume: freeze_processes[0] begin
+    binder:358_4-2161    [003] .....   204.905531: suspend_resume: freeze_processes[0] end
+    binder:358_4-2161    [003] .....   204.905534: suspend_resume: suspend_enter[1] end
+    binder:358_4-2161    [003] .....   204.905649: suspend_resume: dpm_prepare[2] begin
+    binder:358_4-2161    [003] .....   204.908206: suspend_resume: dpm_prepare[2] end
+    binder:358_4-2161    [003] .....   204.908210: suspend_resume: dpm_suspend[2] begin
+    binder:358_4-2161    [000] .....   205.018970: suspend_resume: dpm_suspend[2] end
+    binder:358_4-2161    [000] .....   205.018975: suspend_resume: dpm_suspend_late[2] begin
+    binder:358_4-2161    [000] .....   205.218774: suspend_resume: dpm_suspend_late[2] end
+    binder:358_4-2161    [000] .....   205.219425: suspend_resume: dpm_suspend_noirq[2] begin
+    binder:358_4-2161    [000] .....   205.250896: suspend_resume: dpm_suspend_noirq[2] end
+    binder:358_4-2161    [000] .....   205.250901: suspend_resume: machine_suspend[1] begin
+          <idle>-0       [005] d..2.   205.251624: suspend_resume: timekeeping_freeze[5] begin
+          <idle>-0       [000] dN.2.   213.482395: suspend_resume: timekeeping_freeze[0] end
+     kworker/0:7-135     [000] d..3.   213.482606: wakeup_source_activate: [timerfd] state=0x5d60001
+    binder:358_4-2161    [000] .....   213.482667: suspend_resume: machine_suspend[1] end
+    binder:358_4-2161    [000] .....   213.482786: suspend_resume: dpm_resume_noirq[16] begin
+    binder:358_4-2161    [000] .....   213.512542: suspend_resume: dpm_resume_noirq[16] end
+    binder:358_4-2161    [000] dNs2.   213.513325: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6000 state=0x5d60002
+     kworker/0:7-135     [000] d..2.   213.513664: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6000 state=0x5d70001
+    binder:358_4-2161    [000] .....   213.513751: suspend_resume: dpm_resume_early[16] begin
+    binder:358_4-2161    [001] .....   214.066624: suspend_resume: dpm_resume_early[16] end
+    binder:358_4-2161    [001] .....   214.066631: suspend_resume: dpm_resume[16] begin
+    binder:358_4-2161    [001] .....   215.071677: suspend_resume: dpm_resume[16] end
+    binder:358_4-2161    [001] .....   215.071683: suspend_resume: dpm_complete[16] begin
+    binder:358_4-2161    [001] .....   215.086408: suspend_resume: dpm_complete[16] end
+    binder:358_4-2161    [001] .....   215.086412: suspend_resume: console_resume_all[1] begin
+    binder:358_4-2161    [001] .....   215.086979: suspend_resume: console_resume_all[1] end
+    binder:358_4-2161    [001] .....   215.086982: suspend_resume: thaw_processes[0] begin
+    AlarmManager-870     [002] d..1.   215.090379: wakeup_source_activate: eventpoll state=0x5d70002
+    AlarmManager-870     [002] d..1.   215.090385: wakeup_source_deactivate: [timerfd] state=0x5d80001
+    AlarmManager-870     [002] d..1.   215.090389: wakeup_source_activate: [timerfd] state=0x5d80002
+    AlarmManager-870     [002] d..2.   215.090391: wakeup_source_deactivate: eventpoll state=0x5d90001
+    AlarmManager-870     [002] d..1.   215.090608: wakeup_source_activate: eventpoll state=0x5d90002
+    AlarmManager-870     [002] d..1.   215.090610: wakeup_source_deactivate: [timerfd] state=0x5da0001
+    AlarmManager-870     [002] d..2.   215.090612: wakeup_source_deactivate: eventpoll state=0x5db0000
+    binder:358_4-2161    [007] .....   215.094729: suspend_resume: thaw_processes[0] end
+ android.system.-358     [005] d..1.   215.107146: wakeup_source_activate: userspace-abort state=0x5db0001
+ android.system.-358     [005] d..1.   215.107157: wakeup_source_deactivate: userspace-abort state=0x5dc0000
+ android.system.-358     [002] d..1.   215.146502: wakeup_source_activate: userspace-abort state=0x5dc0001
+ android.system.-358     [002] d..1.   215.146517: wakeup_source_deactivate: userspace-abort state=0x5dd0000
+    irq/182-dwc3-4081    [000] D..3.   215.316031: wakeup_source_activate: a600000.usb state=0x5dd0001

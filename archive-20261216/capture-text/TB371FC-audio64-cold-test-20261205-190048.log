@@ -1,0 +1,106 @@
+**********************
+PowerShell transcript start
+Start time: 20261205190048
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command [Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'; $PSNativeCommandUseErrorActionPreference=$false
+$a='E:\android-sdk\platform-tools\adb.exe'; $f='E:\android-sdk\platform-tools\fastboot.exe'
+$s='TB371FC-LINUX618-DIAG'; $hw='TB371FC-UNIT-A'
+$b='D:\capture\TB371FC-fe-audio64-solo-XATTR-VERIFIED-DIAG.img'; $r='D:\capture\TB371FC-b19-fe-first-DIAG-UNFLASHED.img'
+$h='61a256e12a730d27d2800e7624357ca437f528790960c0bdc2c4242106e95201'; $rh='d11c06d95da823fd365ae75fd34b001fe7038964bf7d701b41adcf5085d582da'
+$log=Join-Path 'D:\capture' ('TB371FC-audio64-cold-test-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log'); Start-Transcript -LiteralPath $log | Out-Null
+try {
+ if(!(Invoke-WebRequest -Uri 'http://127.0.0.1:8767/' -TimeoutSec 3).Content.Contains('TB371FC')){throw 'Playback test page unavailable; reboot not attempted'}
+ if((Get-Item -LiteralPath $b).Length -ne 100663296 -or (Get-Item -LiteralPath $r).Length -ne 100663296){throw 'Image sizes do not match boot_a'}
+ if((Get-FileHash -LiteralPath $b).Hash -ne $h -or (Get-FileHash -LiteralPath $r).Hash -ne $rh){throw 'Image hash mismatch'}
+ if( (& $a -s $s shell getprop ro.boot.serialno).Trim() -ne $hw -or (& $a -s $s shell getprop ro.boot.slot_suffix).Trim() -ne '_a' -or (& $a -s $s shell getprop sys.boot_completed).Trim() -ne '1'){throw 'Identity / boot preflight failed'}
+ $before=(& $a -s $s shell 'sha256sum /dev/block/by-name/boot_a' | Out-String)
+ if($before -notmatch $rh){throw 'Active boot_a is not the pinned fallback'}
+ & $a -s $s shell 'cat /proc/sys/kernel/random/boot_id; getprop ro.boot.dtbo_idx; cat /proc/asound/cards; dumpsys battery | grep "level:"'
+ & $a -s $s reboot bootloader; if($LASTEXITCODE){throw 'Failed to request bootloader'}
+ $ready=$false
+ for($i=0;$i -lt 35;$i++){if((& $f devices) -match "^$hw\s+fastboot"){ $ready=$true; break }; Start-Sleep -Seconds 1}
+ if(!$ready){throw 'Expected tablet did not enumerate in Fastboot; no write performed'}
+ $vars=@{}
+ foreach($v in @('product','current-slot','unlocked','is-userspace','partition-size:boot_a')) {
+  $value=(& $f -s $hw getvar $v 2>&1 | Out-String); Write-Output $value; $vars[$v]=$value
+ }
+ if($vars['product'] -notmatch 'product:\s*spinel\b' -or $vars['current-slot'] -notmatch 'current-slot:\s*a\b' -or $vars['unlocked'] -notmatch 'unlocked:\s*(yes|true)\b' -or $vars['is-userspace'] -notmatch 'is-userspace:\s*(no|false)\b' -or $vars['partition-size:boot_a'] -notmatch 'partition-size:boot_a:\s*0x0*6000000\b') {
+  & $f -s $hw reboot 2>&1 | Out-String; throw 'Fastboot guard failed, no write performed'
+ }
+ & $f -s $hw flash boot_a $b 2>&1 | Out-String
+ if($LASTEXITCODE){ & $f -s $hw flash boot_a $r 2>&1 | Out-String; if(!$LASTEXITCODE){& $f -s $hw reboot 2>&1 | Out-String}; throw 'Candidate write failed; fallback attempted and logged'}
+ & $f -s $hw reboot 2>&1 | Out-String; if($LASTEXITCODE){throw 'Fastboot reboot failed'}
+ $ok=$false
+ for($i=0;$i -lt 75;$i++){ if((& $a devices) -match "^$s\s+device\s*$") { if((& $a -s $s shell getprop sys.boot_completed | Out-String).Trim() -eq '1'){$ok=$true;break} }; Start-Sleep -Seconds 2 }
+ if(!$ok) {
+  if((& $f devices) -match "^$hw\s+fastboot"){& $f -s $hw flash boot_a $r 2>&1 | Out-String; if(!$LASTEXITCODE){& $f -s $hw reboot 2>&1 | Out-String}}
+  throw 'Candidate did not finish Android boot within the observation window; fallback if reachable was attempted'
+ }
+ $post=@'
+getprop ro.boot.serialno
+getprop ro.boot.slot_suffix
+cat /proc/sys/kernel/random/boot_id
+sha256sum /dev/block/by-name/boot_a
+cat /sys/class/remoteproc/remoteproc*/state
+cat /proc/asound/cards
+cat /proc/asound/pcm
+ls -l /sys/bus/platform/devices/tb371fc-tdm-diag/driver
+cat /sys/module/tb371fc_tdm_diag/parameters/allow_pcm
+for f in /sys/firmware/devicetree/base/soc@0/geniqup@8c0000/i2c@884000/tfa98xx@3[4567]/status; do tr -d '\000' < "$f"; echo; done
+dmesg | grep -v "audit(" | grep -Ei 'tb371fc-tdm-diag|asoc:|fw.*adsp' | tail -28
+'@
+ & $a -s $s shell $post
+ $verify=@'
+sha256sum /vendor/bin/hw/android.hardware.audio.service /vendor/lib64/hw/audio.primary.kona.so
+for p in $(pidof android.hardware.audio.service); do echo "AUDIOSVC_PID=$p"; readlink /proc/"$p"/exe; grep -E "audio.primary.kona.so|linker64" /proc/"$p"/maps | awk '{print $NF}' | sort -u; done
+lshal 2>/dev/null | grep -E 'android.hardware.audio@[0-9].0::IDevicesFactory|android.hardware.audio.effect@[0-9].0::IEffectsFactory' | head -10
+'@
+ & $a -s $s shell $verify
+ & $a -s $s reverse 'tcp:8767' 'tcp:8767'
+ & $a -s $s shell input keyevent KEYCODE_WAKEUP
+ & $a -s $s shell am start -W -a android.intent.action.VIEW -d 'http://127.0.0.1:8767/' -n org.lineageos.jelly/.MainActivity
+ Start-Sleep -Seconds 3
+ $raw=(& $a -s $s shell 'uiautomator dump /data/local/tmp/tb371fc-loop-ui.xml >/dev/null && cat /data/local/tmp/tb371fc-loop-ui.xml' | Out-String).Trim()
+ if($raw.StartsWith('<?xml')) {
+   [xml]$ui=$raw
+   $btn=$ui.SelectNodes('//node') | Where-Object {$_.text -eq '开始循环播放' -or $_.'content-desc' -eq '开始循环播放'} | Select-Object -First 1
+   if($btn -and $btn.bounds -match '\[(\d+),(\d+)\]\[(\d+),(\d+)\]'){ & $a -s $s shell input tap ([int](([int]$Matches[1]+[int]$Matches[3])/2)) ([int](([int]$Matches[2]+[int]$Matches[4])/2)); 'Loop start tapped' }
+ }
+} finally {Stop-Transcript | Out-Null; Write-Output $log}
+Process ID: 50220
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+product: spinel
+Finished. Total time: 0.002s
+current-slot: a
+Finished. Total time: 0.003s
+unlocked: yes
+Finished. Total time: 0.002s
+is-userspace: no
+Finished. Total time: 0.004s
+partition-size:boot_a:  0x6000000
+Finished. Total time: 0.004s
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.553s]
+Writing 'boot_a'                                   OKAY [  0.272s]
+Finished. Total time: 2.850s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+**********************
+PowerShell transcript end
+End time: 20261205190340
+**********************

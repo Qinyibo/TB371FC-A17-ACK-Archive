@@ -1,0 +1,28 @@
+92:    c154:      	bl	0x1fe50 <_ZN7android8bootable32InitMiscVirtualAbMessageIfNeededEv@plt>
+97:    c168:      	and	w0, w0, #0x1
+102:    c17c:      	ret
+455:    c700:      	adrp	x1, 0x8000
+457:    c708:      	add	x1, x1, #0x842
+459:    c710:      	mov	w2, #0xaf8              // =2808
+502:    c7bc:      	cmp	x25, #0xaf8
+575:    c8e0:      	ldrb	w8, [x27, #0x36]
+576:    c8e4:      	orr	w8, w8, #0x40
+577:    c8e8:      	strb	w8, [x27, #0x36]
+578:    c8ec:      	ldrb	w8, [x0, #0x36]
+579:    c8f0:      	orr	w8, w8, #0x40
+582:    c8fc:      	orr	w8, w8, #0x80
+588:    c914:      	orr	w8, w8, #0x4
+592:    c924:      	bl	0x1ff90 <gpt_disk_update_crc@plt>
+595:    c930:      	mov	x0, x26
+596:    c934:      	bl	0x1ffa0 <gpt_disk_commit@plt>
+597:    c938:      	cbz	w0, 0xc7b0 <.text+0x7b0>
+598:    c93c:      	adrp	x1, 0x7000
+853:    cd38:      	add	x27, x27, #0x842
+864:    cd64:      	cmp	x20, #0xaf8
+959:    8ec0:      	str	w28, [sp, #0x4]
+961:    8ec8:      	add	x1, x1, #0x2fb
+963:    8ed0:      	mov	w2, #0x948              // =2376
+977:    8f08:      	add	x27, x27, #0x48
+1431:    9610:      	add	x1, x1, #0x2fb
+1433:    9618:      	mov	w2, #0x948              // =2376
+1511:    9750:      	add	x21, x21, #0x48

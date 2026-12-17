@@ -1,0 +1,13 @@
+--- before.init	2026-12-04 17:56:07.420228877 +0800
++++ init	2026-12-04 17:56:07.567002288 +0800
+@@ -227,5 +227,10 @@
+ else
+     log 'TB371FC_NATIVE_PANEL_MODULES_FAILED'
+ fi
++if "$bb" timeout -s KILL 4 "$bb" insmod /bin/mm8013.ko; then
++    log 'TB371FC_NATIVE_FUEL_GAUGE_MODULE_LOADED'
++else
++    log 'TB371FC_NATIVE_FUEL_GAUGE_MODULE_FAILED'
++fi
+ log 'TB371FC_NATIVE_FIRSTSTAGE_HANDOFF Android init with UFS read-only'
+ exec /bin/tb371fc-android-guard handoff

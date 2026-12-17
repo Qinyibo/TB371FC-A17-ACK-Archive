@@ -1,0 +1,63 @@
+ult/Usb.cpp:55:constexpr char kTypecPath[] = "/sys/class/typec/";
+ult/Usb.cpp:65:ScopedAStatus Usb::enableUsbData(const string& in_portName, bool in_enable,
+ult/Usb.cpp:71:        ScopedAStatus ret = mCallback->notifyEnableUsbDataStatus(
+ult/Usb.cpp:83:ScopedAStatus Usb::enableUsbDataWhileDocked(const string& in_portName, int64_t in_transactionId) {
+ult/Usb.cpp:86:        ScopedAStatus ret = mCallback->notifyEnableUsbDataWhileDockedStatus(
+ult/Usb.cpp:87:                in_portName, Status::NOT_SUPPORTED, in_transactionId);
+ult/Usb.cpp:98:ScopedAStatus Usb::resetUsbPort(const string& in_portName, int64_t in_transactionId) {
+ult/Usb.cpp:101:        ScopedAStatus ret = mCallback->notifyResetUsbPortStatus(in_portName, Status::NOT_SUPPORTED,
+ult/Usb.cpp:120:                ContaminantDetectionStatus::NOT_SUPPORTED;
+ult/Usb.cpp:280:ScopedAStatus Usb::switchRole(const string& in_portName, const PortRole& in_role,
+ult/Usb.cpp:322:        ScopedAStatus ret = mCallback->notifyRoleSwitchStatus(
+ult/Usb.cpp:335:ScopedAStatus Usb::limitPowerTransfer(const string& in_portName, bool /*in_limit*/,
+ult/Usb.cpp:341:        ScopedAStatus ret = mCallback->notifyLimitPowerTransferStatus(
+ult/Usb.cpp:342:                in_portName, false, Status::NOT_SUPPORTED, in_transactionId);
+ult/Usb.cpp:472:    ALOGE("Failed to open /sys/class/typec");
+ult/Usb.cpp:567:        ScopedAStatus ret = usb->mCallback->notifyPortStatusChange(*currentPortStatus, status);
+ult/Usb.cpp:575:ScopedAStatus Usb::queryPortStatus(int64_t in_transactionId) {
+ult/Usb.cpp:581:        ScopedAStatus ret =
+ult/Usb.cpp:592:ScopedAStatus Usb::enableContaminantPresenceDetection(const string& in_portName, bool /*in_enable*/,
+ult/Usb.cpp:598:        ScopedAStatus ret = mCallback->notifyContaminantEnabledStatus(
+ult/Usb.cpp:611:ScopedAStatus Usb::queryStaticPortInformation(const string& in_portName, int64_t in_transactionId) {
+ult/Usb.cpp:629:        status = Status::NOT_SUPPORTED;
+ult/Usb.cpp:678:    ScopedAStatus ret = callback->notifyQueryStaticPortInformation(
+ult/Usb.cpp:837:ScopedAStatus Usb::setCallback(const shared_ptr<IUsbCallback>& in_callback) {
+ult/Usb.h:52:    ScopedAStatus enableContaminantPresenceDetection(const std::string& in_portName,
+ult/Usb.h:54:    ScopedAStatus queryPortStatus(int64_t in_transactionId) override;
+ult/Usb.h:55:    ScopedAStatus queryStaticPortInformation(const string& in_portName,
+ult/Usb.h:57:    ScopedAStatus setCallback(const shared_ptr<IUsbCallback>& in_callback) override;
+ult/Usb.h:58:    ScopedAStatus switchRole(const string& in_portName, const PortRole& in_role,
+ult/Usb.h:60:    ScopedAStatus enableUsbData(const string& in_portName, bool in_enable,
+ult/Usb.h:62:    ScopedAStatus enableUsbDataWhileDocked(const string& in_portName,
+ult/Usb.h:64:    ScopedAStatus limitPowerTransfer(const std::string& in_portName, bool in_limit,
+ult/Usb.h:66:    ScopedAStatus resetUsbPort(const std::string& in_portName,
+hardware/interfaces/usb/aidl/aidl_api/android.hardware.usb/current/android/hardware/usb/IUsb.aidl
+hardware/interfaces/usb/aidl/aidl_api/android.hardware.usb/current/android/hardware/usb/IUsbCallback.aidl
+default/Thermal.cpp:40:ScopedAStatus Thermal::getCoolingDevices(std::vector<CoolingDevice>* /* out_devices */) {
+default/Thermal.cpp:45:ScopedAStatus Thermal::getCoolingDevicesWithType(CoolingType in_type,
+default/Thermal.cpp:51:ScopedAStatus Thermal::getTemperatures(std::vector<Temperature>* out_temperatures) {
+default/Thermal.cpp:68:ScopedAStatus Thermal::getTemperaturesWithType(TemperatureType in_type,
+default/Thermal.cpp:91:ScopedAStatus Thermal::getTemperatureThresholds(
+default/Thermal.cpp:109:ScopedAStatus Thermal::getTemperatureThresholdsWithType(
+default/Thermal.cpp:133:ScopedAStatus Thermal::registerThermalChangedCallback(
+default/Thermal.cpp:154:ScopedAStatus Thermal::registerThermalChangedCallbackWithType(
+default/Thermal.cpp:176:ScopedAStatus Thermal::unregisterThermalChangedCallback(
+default/Thermal.cpp:204:ScopedAStatus Thermal::registerCoolingDeviceChangedCallbackWithType(
+default/Thermal.cpp:226:ScopedAStatus Thermal::unregisterCoolingDeviceChangedCallback(
+default/Thermal.cpp:254:ndk::ScopedAStatus Thermal::forecastSkinTemperature(int32_t, float*) {
+default/Thermal.cpp:255:    return ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+default/Thermal.h:35:    ndk::ScopedAStatus getCoolingDevices(std::vector<CoolingDevice>* out_devices) override;
+default/Thermal.h:36:    ndk::ScopedAStatus getCoolingDevicesWithType(CoolingType in_type,
+default/Thermal.h:39:    ndk::ScopedAStatus getTemperatures(std::vector<Temperature>* out_temperatures) override;
+default/Thermal.h:40:    ndk::ScopedAStatus getTemperaturesWithType(TemperatureType in_type,
+default/Thermal.h:43:    ndk::ScopedAStatus getTemperatureThresholds(
+default/Thermal.h:46:    ndk::ScopedAStatus getTemperatureThresholdsWithType(
+default/Thermal.h:50:    ndk::ScopedAStatus registerThermalChangedCallback(
+default/Thermal.h:53:    ndk::ScopedAStatus registerThermalChangedCallbackWithType(
+default/Thermal.h:57:    ndk::ScopedAStatus unregisterThermalChangedCallback(
+default/Thermal.h:60:    ndk::ScopedAStatus registerCoolingDeviceChangedCallbackWithType(
+default/Thermal.h:64:    ndk::ScopedAStatus unregisterCoolingDeviceChangedCallback(
+default/Thermal.h:66:    ndk::ScopedAStatus forecastSkinTemperature(int32_t forecastSeconds,
+hardware/interfaces/thermal/aidl/aidl_api/android.hardware.thermal/current/android/hardware/thermal/IThermal.aidl
+hardware/interfaces/thermal/aidl/aidl_api/android.hardware.thermal/current/android/hardware/thermal/IThermalChangedCallback.aidl
+hardware/interfaces/thermal/aidl/aidl_api/android.hardware.thermal/current/android/hardware/thermal/ICoolingDeviceChangedCallback.aidl

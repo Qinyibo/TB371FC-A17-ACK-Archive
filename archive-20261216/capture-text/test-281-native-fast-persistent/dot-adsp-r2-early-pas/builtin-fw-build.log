@@ -1,0 +1,116 @@
+WORK=/var/tmp/tb371fc-r2-adsp-builtin.P828ZN
+/var/tmp/tb371fc-251-splash.cqJyne/Image: OK
+make: Entering directory '/var/tmp/tb371fc-222-fbe-quota.kgMWlt'
+  SYNC    include/config/auto.conf.cmd
+  GEN     Makefile
+  GEN     Makefile
+  CALL    /var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/scripts/checksyscalls.sh
+  UPD     kernel/config_data
+  GZIP    kernel/config_data.gz
+  CC      kernel/configs.o
+  AR      kernel/built-in.a
+  UPD     drivers/base/firmware_loader/builtin/a650_sqe.fw.gen.S
+  UPD     drivers/base/firmware_loader/builtin/a650_gmu.bin.gen.S
+  UPD     drivers/base/firmware_loader/builtin/qcom/sm8250/lenovo/tb371fc/a650_zap.mdt.gen.S
+  UPD     drivers/base/firmware_loader/builtin/qcom/sm8250/lenovo/tb371fc/a650_zap.b00.gen.S
+  UPD     drivers/base/firmware_loader/builtin/qcom/sm8250/lenovo/tb371fc/a650_zap.b01.gen.S
+  UPD     drivers/base/firmware_loader/builtin/qcom/sm8250/lenovo/tb371fc/a650_zap.b02.gen.S
+  UPD     drivers/base/firmware_loader/builtin/novatek_ts_tm_fw_6.bin.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b00.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b01.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b02.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b03.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b04.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b05.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b06.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b07.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b08.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b09.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b10.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b11.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b12.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b13.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b14.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b15.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b16.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b17.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.b18.gen.S
+  UPD     drivers/base/firmware_loader/builtin/adsp.mdt.gen.S
+  AS      drivers/base/firmware_loader/builtin/a650_sqe.fw.gen.o
+  AS      drivers/base/firmware_loader/builtin/a650_gmu.bin.gen.o
+  AS      drivers/base/firmware_loader/builtin/qcom/sm8250/lenovo/tb371fc/a650_zap.mdt.gen.o
+  AS      drivers/base/firmware_loader/builtin/qcom/sm8250/lenovo/tb371fc/a650_zap.b00.gen.o
+  AS      drivers/base/firmware_loader/builtin/qcom/sm8250/lenovo/tb371fc/a650_zap.b01.gen.o
+  AS      drivers/base/firmware_loader/builtin/qcom/sm8250/lenovo/tb371fc/a650_zap.b02.gen.o
+  AS      drivers/base/firmware_loader/builtin/novatek_ts_tm_fw_6.bin.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b00.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b01.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b02.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b03.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b04.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b05.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b06.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b07.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b08.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b09.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b10.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b11.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b12.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b13.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b14.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b15.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b16.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b17.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.b18.gen.o
+  AS      drivers/base/firmware_loader/builtin/adsp.mdt.gen.o
+  AR      drivers/base/firmware_loader/builtin/built-in.a
+  AR      drivers/base/firmware_loader/built-in.a
+  AR      drivers/base/built-in.a
+  AR      drivers/built-in.a
+  AR      built-in.a
+  AR      vmlinux.a
+  LD      vmlinux.o
+  GEN     .vmlinux.objs
+  MODPOST vmlinux.symvers
+WARNING: modpost: EXPORT symbol "cpufreq_frequency_table_verify" [vmlinux] version generation failed, symbol will not be versioned.
+Is "cpufreq_frequency_table_verify" prototyped in <asm/asm-prototypes.h>?
+WARNING: modpost: EXPORT symbol "inet_rcv_saddr_equal" [vmlinux] version generation failed, symbol will not be versioned.
+Is "inet_rcv_saddr_equal" prototyped in <asm/asm-prototypes.h>?
+WARNING: modpost: EXPORT symbol "inet_sk_get_local_port_range" [vmlinux] version generation failed, symbol will not be versioned.
+Is "inet_sk_get_local_port_range" prototyped in <asm/asm-prototypes.h>?
+WARNING: modpost: EXPORT symbol "inet_csk_get_port" [vmlinux] version generation failed, symbol will not be versioned.
+Is "inet_csk_get_port" prototyped in <asm/asm-prototypes.h>?
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+make[3]: Nothing to be done for 'vmlinux.unstripped'.
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+make: Leaving directory '/var/tmp/tb371fc-222-fbe-quota.kgMWlt'
+{
+  "boot_sha256": "66c2fb32acf444a898bf34325ca161ea30bf572ca1583e4989de7a5cc502ec43",
+  "embedded_ramdisk_sha256": "08b95482042fa43423009dab1890aed89583540f46113249e48e06ed669fa79c",
+  "embedded_dtb_sha256": "6059e673695d491380836d1ebe5fb269803202928436f6059021e1e02f811678",
+  "kernel_sha256": "beabf0eb74ab68172c793c22729aff8510ce9c4665aa7d6b5e613c05e7f4d01c",
+  "kernel_gzip_sha256": "c042d4412687ce6e950245b975a292e832e31c8a4da3167fc962eb9bee91e464",
+  "old_image_header_span": 50266112,
+  "new_image_header_span": 65732608,
+  "ramdisk_and_dtb_unchanged": true,
+  "abi_unchanged": true,
+  "not_booted": true
+}
+EXIT=0

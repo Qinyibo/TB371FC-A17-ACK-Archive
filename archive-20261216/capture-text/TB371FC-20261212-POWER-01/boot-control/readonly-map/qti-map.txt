@@ -1,0 +1,299 @@
+
+/var/tmp/tb371fc-power-1212a/music02/rotpack/stage/vendor/lib64/librecovery_updater.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+00000000000098cc <gpt_utils_get_partition_map>:
+    98cc:      	stp	x29, x30, [sp, #-0x60]!
+    98d0:      	stp	x28, x27, [sp, #0x10]
+    98d4:      	stp	x26, x25, [sp, #0x20]
+    98d8:      	stp	x24, x23, [sp, #0x30]
+    98dc:      	stp	x22, x21, [sp, #0x40]
+    98e0:      	stp	x20, x19, [sp, #0x50]
+    98e4:      	mov	x29, sp
+    98e8:      	sub	sp, sp, #0x1, lsl #12   // =0x1000
+    98ec:      	sub	sp, sp, #0x80
+    98f0:      	mrs	x21, TPIDR_EL0
+    98f4:      	ldr	x8, [x21, #0x28]
+    98f8:      	mov	x19, x1
+    98fc:      	mov	x20, x0
+    9900:      	add	x0, sp, #0x70
+    9904:      	mov	w2, #0x1000             // =4096
+    9908:      	mov	w1, wzr
+    990c:      	stur	x8, [x29, #-0x10]
+    9910:      	bl	0x11f10 <memset@plt>
+    9914:      	ldp	x8, x9, [x20]
+    9918:      	cmp	x9, x8
+    991c:      	b.eq	0x9c00 <gpt_utils_get_partition_map+0x334>
+    9920:      	add	x9, sp, #0x58
+    9924:      	add	x10, sp, #0x10
+    9928:      	mov	x25, #-0x5555555555555556 // =-6148914691236517206
+    992c:      	orr	x9, x9, #0x1
+    9930:      	mov	x26, xzr
+    9934:      	add	x27, x19, #0x8
+    9938:      	mov	w28, #0x18              // =24
+    993c:      	movk	x25, #0xaaab
+    9940:      	stp	x21, x9, [sp]
+    9944:      	add	x21, x10, #0x18
+    9948:      	b	0x9968 <gpt_utils_get_partition_map+0x9c>
+    994c:      	ldp	x8, x9, [x20]
+    9950:      	add	w26, w26, #0x1
+    9954:      	sub	x9, x9, x8
+    9958:      	asr	x9, x9, #3
+    995c:      	mul	x9, x9, x25
+    9960:      	cmp	x9, x26
+    9964:      	b.ls	0x9bc4 <gpt_utils_get_partition_map+0x2f8>
+    9968:      	madd	x9, x26, x28, x8
+    996c:      	ldrb	w10, [x9]
+    9970:      	tbnz	w10, #0x0, 0x997c <gpt_utils_get_partition_map+0xb0>
+    9974:      	add	x0, x9, #0x1
+    9978:      	b	0x9984 <gpt_utils_get_partition_map+0xb8>
+    997c:      	madd	x8, x26, x28, x8
+    9980:      	ldr	x0, [x8, #0x10]
+    9984:      	add	x1, sp, #0x70
+    9988:      	bl	0x9c3c <gpt_utils_get_partition_map+0x370>
+    998c:      	cbnz	w0, 0x994c <gpt_utils_get_partition_map+0x80>
+    9990:      	add	x0, sp, #0x70
+    9994:      	stp	xzr, xzr, [sp, #0x58]
+    9998:      	str	xzr, [sp, #0x68]
+    999c:      	bl	0x12120 <strlen@plt>
+    99a0:      	cmn	x0, #0x10
+    99a4:      	b.hs	0x9c28 <gpt_utils_get_partition_map+0x35c>
+    99a8:      	mov	x22, x0
+    99ac:      	cmp	x0, #0x17
+    99b0:      	b.hs	0x99c8 <gpt_utils_get_partition_map+0xfc>
+    99b4:      	ldr	x23, [sp, #0x8]
+    99b8:      	lsl	w8, w22, #1
+    99bc:      	strb	w8, [sp, #0x58]
+    99c0:      	cbnz	x22, 0x99e8 <gpt_utils_get_partition_map+0x11c>
+    99c4:      	b	0x99f8 <gpt_utils_get_partition_map+0x12c>
+    99c8:      	add	x8, x22, #0x10
+    99cc:      	and	x24, x8, #0xfffffffffffffff0
+    99d0:      	mov	x0, x24
+    99d4:      	bl	0x12130 <_Znwm@plt>
+    99d8:      	orr	x8, x24, #0x1
+    99dc:      	mov	x23, x0
+    99e0:      	stp	x22, x0, [sp, #0x60]
+    99e4:      	str	x8, [sp, #0x58]
+    99e8:      	add	x1, sp, #0x70
+    99ec:      	mov	x0, x23
+    99f0:      	mov	x2, x22
+    99f4:      	bl	0x120d0 <memcpy@plt>
+    99f8:      	add	x1, sp, #0x58
+    99fc:      	mov	x0, x19
+    9a00:      	strb	wzr, [x23, x22]
+    9a04:      	bl	0x12140 <_ZNSt3__16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_6vectorIS7_NS5_IS7_EEEEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE4findIS7_EENS_15__tree_iteratorISB_PNS_11__tree_nodeISB_PvEElEERKT_@plt>
+    9a08:      	cmp	x27, x0
+    9a0c:      	b.eq	0x9a40 <gpt_utils_get_partition_map+0x174>
+    9a10:      	mov	x22, x0
+    9a14:      	ldr	x0, [x0, #0x40]
+    9a18:      	ldr	x8, [x22, #0x48]
+    9a1c:      	ldr	x9, [x20]
+    9a20:      	cmp	x0, x8
+    9a24:      	madd	x1, x26, x28, x9
+    9a28:      	b.eq	0x9b1c <gpt_utils_get_partition_map+0x250>
+    9a2c:      	bl	0x12150 <_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC1ERKS5_@plt>
+    9a30:      	ldr	x8, [x22, #0x40]
+    9a34:      	add	x8, x8, #0x18
+    9a38:      	str	x8, [x22, #0x40]
+    9a3c:      	b	0x9ba0 <gpt_utils_get_partition_map+0x2d4>
+    9a40:      	stp	xzr, xzr, [sp, #0x40]
+    9a44:      	str	xzr, [sp, #0x50]
+    9a48:      	ldr	x8, [x20]
+    9a4c:      	add	x0, sp, #0x40
+    9a50:      	madd	x1, x26, x28, x8
+    9a54:      	bl	0x12160 <_ZNSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE21__push_back_slow_pathIRKS6_EEvOT_@plt>
+    9a58:      	add	x0, sp, #0x10
+    9a5c:      	add	x1, sp, #0x58
+    9a60:      	bl	0x12150 <_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC1ERKS5_@plt>
+    9a64:      	ldp	x22, x23, [sp, #0x40]
+    9a68:      	stp	xzr, xzr, [x21]
+    9a6c:      	str	xzr, [x21, #0x10]
+    9a70:      	subs	x0, x23, x22
+    9a74:      	b.eq	0x9acc <gpt_utils_get_partition_map+0x200>
+    9a78:      	asr	x8, x0, #3
+    9a7c:      	mul	x24, x8, x25
+    9a80:      	mov	x8, #-0x5555555555555556 // =-6148914691236517206
+    9a84:      	movk	x8, #0xaaab
+    9a88:      	movk	x8, #0xaaa, lsl #48
+    9a8c:      	cmp	x24, x8
+    9a90:      	b.hs	0x9c30 <gpt_utils_get_partition_map+0x364>
+    9a94:      	bl	0x12130 <_Znwm@plt>
+    9a98:      	madd	x8, x24, x28, x0
+    9a9c:      	cmp	x22, x23
+    9aa0:      	stp	x0, x0, [sp, #0x28]
+    9aa4:      	str	x8, [sp, #0x38]
+    9aa8:      	b.eq	0x9acc <gpt_utils_get_partition_map+0x200>
+    9aac:      	mov	x1, x22
+    9ab0:      	bl	0x12150 <_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC1ERKS5_@plt>
+    9ab4:      	ldr	x8, [sp, #0x30]
+    9ab8:      	add	x22, x22, #0x18
+    9abc:      	cmp	x22, x23
+    9ac0:      	add	x0, x8, #0x18
+    9ac4:      	str	x0, [sp, #0x30]
+    9ac8:      	b.ne	0x9aac <gpt_utils_get_partition_map+0x1e0>
+    9acc:      	add	x1, sp, #0x10
+    9ad0:      	add	x2, sp, #0x10
+    9ad4:      	mov	x0, x19
+    9ad8:      	bl	0x12170 <_ZNSt3__16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_6vectorIS7_NS5_IS7_EEEEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE25__emplace_unique_key_argsIS7_JNS_4pairIS7_SA_EEEEENSJ_INS_15__tree_iteratorISB_PNS_11__tree_nodeISB_PvEElEEbEERKT_DpOT0_@plt>
+    9adc:      	ldr	x22, [sp, #0x28]
+    9ae0:      	cbz	x22, 0x9b3c <gpt_utils_get_partition_map+0x270>
+    9ae4:      	ldr	x23, [sp, #0x30]
+    9ae8:      	cmp	x23, x22
+    9aec:      	b.eq	0x9b30 <gpt_utils_get_partition_map+0x264>
+    9af0:      	sub	x24, x23, #0x8
+    9af4:      	b	0x9b04 <gpt_utils_get_partition_map+0x238>
+    9af8:      	cmp	x23, x22
+    9afc:      	sub	x24, x24, #0x18
+    9b00:      	b.eq	0x9b28 <gpt_utils_get_partition_map+0x25c>
+    9b04:      	ldurb	w8, [x24, #-0x10]
+    9b08:      	sub	x23, x23, #0x18
+    9b0c:      	tbz	w8, #0x0, 0x9af8 <gpt_utils_get_partition_map+0x22c>
+    9b10:      	ldr	x0, [x24]
+    9b14:      	bl	0x12180 <_ZdlPv@plt>
+    9b18:      	b	0x9af8 <gpt_utils_get_partition_map+0x22c>
+    9b1c:      	add	x0, x22, #0x38
+    9b20:      	bl	0x12160 <_ZNSt3__16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE21__push_back_slow_pathIRKS6_EEvOT_@plt>
+    9b24:      	b	0x9ba0 <gpt_utils_get_partition_map+0x2d4>
+    9b28:      	ldr	x0, [sp, #0x28]
+    9b2c:      	b	0x9b34 <gpt_utils_get_partition_map+0x268>
+    9b30:      	mov	x0, x22
+    9b34:      	str	x22, [sp, #0x30]
+    9b38:      	bl	0x12180 <_ZdlPv@plt>
+    9b3c:      	ldrb	w8, [sp, #0x10]
+    9b40:      	tbz	w8, #0x0, 0x9b4c <gpt_utils_get_partition_map+0x280>
+    9b44:      	ldr	x0, [sp, #0x20]
+    9b48:      	bl	0x12180 <_ZdlPv@plt>
+    9b4c:      	ldr	x22, [sp, #0x40]
+    9b50:      	cbz	x22, 0x9ba0 <gpt_utils_get_partition_map+0x2d4>
+    9b54:      	ldr	x23, [sp, #0x48]
+    9b58:      	cmp	x23, x22
+    9b5c:      	b.eq	0x9b94 <gpt_utils_get_partition_map+0x2c8>
+    9b60:      	sub	x24, x23, #0x8
+    9b64:      	b	0x9b74 <gpt_utils_get_partition_map+0x2a8>
+    9b68:      	cmp	x23, x22
+    9b6c:      	sub	x24, x24, #0x18
+    9b70:      	b.eq	0x9b8c <gpt_utils_get_partition_map+0x2c0>
+    9b74:      	ldurb	w8, [x24, #-0x10]
+    9b78:      	sub	x23, x23, #0x18
+    9b7c:      	tbz	w8, #0x0, 0x9b68 <gpt_utils_get_partition_map+0x29c>
+    9b80:      	ldr	x0, [x24]
+    9b84:      	bl	0x12180 <_ZdlPv@plt>
+    9b88:      	b	0x9b68 <gpt_utils_get_partition_map+0x29c>
+    9b8c:      	ldr	x0, [sp, #0x40]
+    9b90:      	b	0x9b98 <gpt_utils_get_partition_map+0x2cc>
+    9b94:      	mov	x0, x22
+    9b98:      	str	x22, [sp, #0x48]
+    9b9c:      	bl	0x12180 <_ZdlPv@plt>
+    9ba0:      	add	x0, sp, #0x70
+    9ba4:      	mov	w2, #0x1000             // =4096
+    9ba8:      	mov	w1, wzr
+    9bac:      	bl	0x11f10 <memset@plt>
+    9bb0:      	ldrb	w8, [sp, #0x58]
+    9bb4:      	tbz	w8, #0x0, 0x994c <gpt_utils_get_partition_map+0x80>
+    9bb8:      	ldr	x0, [sp, #0x68]
+    9bbc:      	bl	0x12180 <_ZdlPv@plt>
+    9bc0:      	b	0x994c <gpt_utils_get_partition_map+0x80>
+    9bc4:      	ldr	x21, [sp]
+    9bc8:      	mov	w0, wzr
+    9bcc:      	ldr	x8, [x21, #0x28]
+    9bd0:      	ldur	x9, [x29, #-0x10]
+    9bd4:      	cmp	x8, x9
+    9bd8:      	b.ne	0x9c38 <gpt_utils_get_partition_map+0x36c>
+    9bdc:      	add	sp, sp, #0x1, lsl #12   // =0x1000
+    9be0:      	add	sp, sp, #0x80
+    9be4:      	ldp	x20, x19, [sp, #0x50]
+    9be8:      	ldp	x22, x21, [sp, #0x40]
+    9bec:      	ldp	x24, x23, [sp, #0x30]
+    9bf0:      	ldp	x26, x25, [sp, #0x20]
+    9bf4:      	ldp	x28, x27, [sp, #0x10]
+    9bf8:      	ldp	x29, x30, [sp], #0x60
+    9bfc:      	ret
+    9c00:      	adrp	x8, 0x13000
+    9c04:      	ldr	x8, [x8, #0x380]
+    9c08:      	adrp	x1, 0x6000
+    9c0c:      	adrp	x2, 0x5000
+    9c10:      	add	x1, x1, #0x2d8
+    9c14:      	ldr	x0, [x8]
+    9c18:      	add	x2, x2, #0xec4
+    9c1c:      	bl	0x11f70 <fprintf@plt>
+    9c20:      	mov	w0, #-0x1               // =-1
+    9c24:      	b	0x9bcc <gpt_utils_get_partition_map+0x300>
+    9c28:      	add	x0, sp, #0x58
+    9c2c:      	bl	0x12190 <_ZNKSt3__121__basic_string_commonILb1EE20__throw_length_errorEv@plt>
+    9c30:      	mov	x0, x21
+    9c34:      	bl	0x121a0 <_ZNKSt3__120__vector_base_commonILb1EE20__throw_length_errorEv@plt>
+    9c38:      	bl	0x11fb0 <__stack_chk_fail@plt>
+    9c3c:      	stp	x29, x30, [sp, #-0x30]!
+    9c40:      	stp	x28, x21, [sp, #0x10]
+    9c44:      	stp	x20, x19, [sp, #0x20]
+    9c48:      	mov	x29, sp
+    9c4c:      	sub	sp, sp, #0x1, lsl #12   // =0x1000
+    9c50:      	sub	sp, sp, #0x90
+    9c54:      	mrs	x21, TPIDR_EL0
+    9c58:      	ldr	x8, [x21, #0x28]
+    9c5c:      	mov	x19, x1
+    9c60:      	mov	x20, x0
+    9c64:      	movi	v0.2d, #0000000000000000
+    9c68:      	add	x0, sp, #0x88
+    9c6c:      	mov	w2, #0x1000             // =4096
+    9c70:      	mov	w1, wzr
+    9c74:      	stur	x8, [x29, #-0x8]
+    9c78:      	stp	q0, q0, [sp, #0x60]
+    9c7c:      	stp	q0, q0, [sp, #0x40]
+    9c80:      	stp	q0, q0, [sp, #0x20]
+    9c84:      	stp	q0, q0, [sp]
+    9c88:      	bl	0x11f10 <memset@plt>
+    9c8c:      	cbz	x20, 0x9cf0 <gpt_utils_get_partition_map+0x424>
+    9c90:      	cbz	x19, 0x9cf0 <gpt_utils_get_partition_map+0x424>
+    9c94:      	bl	0x12010 <gpt_utils_is_ufs_device@plt>
+    9c98:      	cbz	w0, 0x9d18 <gpt_utils_get_partition_map+0x44c>
+    9c9c:      	adrp	x3, 0x5000
+    9ca0:      	adrp	x4, 0x6000
+    9ca4:      	add	x3, x3, #0xb93
+    9ca8:      	add	x4, x4, #0xb6
+    9cac:      	add	x0, sp, #0x88
+    9cb0:      	mov	w1, #0x1000             // =4096
+    9cb4:      	mov	w2, #0x1000             // =4096
+    9cb8:      	mov	x5, x20
+    9cbc:      	bl	0x82b0 <_Z29get_scsi_node_from_bootdevicePKcPcm+0x29c>
+    9cc0:      	add	x0, sp, #0x88
+    9cc4:      	mov	x1, sp
+    9cc8:      	bl	0x11fd0 <stat@plt>
+    9ccc:      	cbnz	w0, 0x9d10 <gpt_utils_get_partition_map+0x444>
+    9cd0:      	add	x0, sp, #0x88
+    9cd4:      	mov	w2, #0x1000             // =4096
+    9cd8:      	mov	x1, x19
+    9cdc:      	bl	0x11f20 <readlink@plt>
+    9ce0:      	tbnz	x0, #0x3f, 0x9d10 <gpt_utils_get_partition_map+0x444>
+    9ce4:      	mov	w0, wzr
+    9ce8:      	strb	wzr, [x19, #0xe]
+    9cec:      	b	0x9d34 <gpt_utils_get_partition_map+0x468>
+    9cf0:      	adrp	x1, 0x5000
+    9cf4:      	adrp	x2, 0x5000
+    9cf8:      	adrp	x3, 0x5000
+    9cfc:      	add	x1, x1, #0x7d2
+    9d00:      	add	x2, x2, #0xe7b
+    9d04:      	add	x3, x3, #0xf6e
+    9d08:      	mov	w0, #0x6                // =6
+    9d0c:      	bl	0x121b0 <__android_log_print@plt>
+    9d10:      	mov	w0, #-0x1               // =-1
+    9d14:      	b	0x9d34 <gpt_utils_get_partition_map+0x468>
+    9d18:      	adrp	x3, 0x5000
+    9d1c:      	add	x3, x3, #0xc8b
+    9d20:      	mov	x1, #-0x1               // =-1
+    9d24:      	mov	w2, #0x1000             // =4096
+    9d28:      	mov	x0, x19
+    9d2c:      	bl	0x82b0 <_Z29get_scsi_node_from_bootdevicePKcPcm+0x29c>
+    9d30:      	mov	w0, wzr
+    9d34:      	ldr	x8, [x21, #0x28]
+    9d38:      	ldur	x9, [x29, #-0x8]
+    9d3c:      	cmp	x8, x9
+    9d40:      	b.ne	0x9d5c <gpt_utils_get_partition_map+0x490>
+    9d44:      	add	sp, sp, #0x1, lsl #12   // =0x1000
+    9d48:      	add	sp, sp, #0x90
+    9d4c:      	ldp	x20, x19, [sp, #0x20]
+    9d50:      	ldp	x28, x21, [sp, #0x10]
+    9d54:      	ldp	x29, x30, [sp], #0x30
+    9d58:      	ret
+    9d5c:      	bl	0x11fb0 <__stack_chk_fail@plt>

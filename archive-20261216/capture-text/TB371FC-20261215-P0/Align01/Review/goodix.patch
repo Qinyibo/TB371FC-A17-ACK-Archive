@@ -1,0 +1,349 @@
+--- a/goodix_fp/gf_spi.c
++++ b/goodix_fp/gf_spi.c
+@@ -352,29 +352,32 @@
+ 
+ static int irq_setup(struct gf_dev *gf_dev)
+ {
+-	int status;
+-
+-	gf_dev->irq = gf_irq_num(gf_dev);
+-	status = request_threaded_irq(gf_dev->irq, NULL, gf_irq,
+-			IRQF_TRIGGER_RISING | IRQF_ONESHOT,
+-			"gf", gf_dev);
+-
+-	if (status) {
+-		pr_err("failed to request IRQ:%d\n", gf_dev->irq);
+-		return status;
+-	}
+-	enable_irq_wake(gf_dev->irq);
++	int irq = gf_irq_num(gf_dev);
++	int ret;
++
++	if (irq < 0)
++		return irq;
++	ret = request_threaded_irq(irq, NULL, gf_irq, IRQF_TRIGGER_RISING | IRQF_ONESHOT,
++				   "gf", gf_dev);
++	if (ret)
++		return ret;
++	ret = enable_irq_wake(irq);
++	if (ret) {
++		free_irq(irq, gf_dev);
++		return ret;
++	}
++
++	gf_dev->irq = irq;
+ 	gf_dev->irq_enabled = 1;
+-
+-	return status;
++	return 0;
+ }
+ 
+ static void irq_cleanup(struct gf_dev *gf_dev)
+ {
+ 	if (!gf_dev->irq)
+ 		return;
+-	gf_dev->irq_enabled = 0;
+-	disable_irq(gf_dev->irq);
++	if (gf_dev->irq_enabled)
++		gf_disable_irq(gf_dev);
+ 	disable_irq_wake(gf_dev->irq);
+ 	free_irq(gf_dev->irq, gf_dev);
+ 	gf_dev->irq = 0;
+@@ -458,7 +461,7 @@
+ 
+ 	case GF_IOC_RESET:
+ 		pr_debug("%s GF_IOC_RESET\n", __func__);
+-		gf_hw_reset(gf_dev, 3);
++		retval = gf_hw_reset(gf_dev, 3);
+ 		break;
+ 
+ 	case GF_IOC_INPUT_KEY_EVENT:
+@@ -504,12 +507,12 @@
+ 
+ 	case GF_IOC_ENABLE_POWER:
+ 		pr_debug("%s GF_IOC_ENABLE_POWER\n", __func__);
+-		gf_power_on(gf_dev);
++		retval = gf_power_on(gf_dev);
+ 		break;
+ 
+ 	case GF_IOC_DISABLE_POWER:
+ 		pr_debug("%s GF_IOC_DISABLE_POWER\n", __func__);
+-		gf_power_off(gf_dev);
++		retval = gf_power_off(gf_dev);
+ 		break;
+ 
+ 	case GF_IOC_ENTER_SLEEP_MODE:
+@@ -556,53 +559,46 @@
+ 
+ static int gf_open(struct inode *inode, struct file *filp)
+ {
+-	struct gf_dev *gf_dev = &gf;
++	struct gf_dev *gf_dev;
+ 	int status = -ENXIO;
+ 
+ 	mutex_lock(&device_list_lock);
+ 	list_for_each_entry(gf_dev, &device_list, device_entry) {
+-		if (gf_dev->devt == inode->i_rdev) {
+-			pr_info("Found\n");
+-			status = 0;
++		if (gf_dev->devt != inode->i_rdev)
++			continue;
++
++		if (!gf_dev->users) {
++			status = gf_parse_dts(gf_dev);
++			if (status)
++				break;
++			status = irq_setup(gf_dev);
++			if (status) {
++				gf_cleanup(gf_dev);
++				break;
++			}
++		} else {
++			status = gf_power_on(gf_dev);
++			if (status)
++				break;
++			if (!gf_dev->irq_enabled)
++				gf_enable_irq(gf_dev);
++		}
++
++		status = gf_hw_reset(gf_dev, 3);
++		if (status) {
++			irq_cleanup(gf_dev);
++			gf_cleanup(gf_dev);
++			gf_dev->users = 0;
++			gf_dev->device_available = 0;
+ 			break;
+ 		}
+-	}
+-
+-	if (status == 0) {
+-		if (status == 0) {
+-			//gf_dev->users++;
+-			filp->private_data = gf_dev;
+-			nonseekable_open(inode, filp);
+-			pr_info("Succeed to open device. irq = %d\n",
+-					gf_dev->irq);
+-			if (!gf_dev->users) {
+-				status = gf_parse_dts(gf_dev);
+-				if (status) {
+-					goto err_parse_dt;
+-				} else {
+-					gf_dev->users = 1;
+-				}
+-
+-				status = irq_setup(gf_dev);
+-				if (status)
+-					goto err_irq;
+-			} else {
+-				gf_power_on(gf_dev);
+-				if (!gf_dev->irq_enabled)
+-					gf_enable_irq(gf_dev);
+-			}
+-			gf_hw_reset(gf_dev, 3);
+-			gf_dev->device_available = 1;
+-		}
+-	} else {
+-		pr_info("No device for minor %d\n", iminor(inode));
++		filp->private_data = gf_dev;
++		nonseekable_open(inode, filp);
++		gf_dev->users = 1;
++		gf_dev->device_available = 1;
++		break;
+ 	}
+ 	mutex_unlock(&device_list_lock);
+-
+-	return status;
+-err_irq:
+-	gf_cleanup(gf_dev);
+-err_parse_dt:
+ 	return status;
+ }
+ 
+@@ -682,6 +678,10 @@
+ 	gf_dev->spi = pdev;
+ 	dev = &pdev->dev;
+ #endif
++	gf_dev->vdd_supply = devm_regulator_get(dev, "goodix_vdd");
++	if (IS_ERR(gf_dev->vdd_supply))
++		return dev_err_probe(dev, PTR_ERR(gf_dev->vdd_supply),
++				     "cannot get goodix_vdd\n");
+ 	gf_dev->irq_gpio = -EINVAL;
+ 	gf_dev->reset_gpio = -EINVAL;
+ 	gf_dev->pwr_gpio = -EINVAL;
+@@ -713,6 +713,7 @@
+ 		list_add(&gf_dev->device_entry, &device_list);
+ 	} else {
+ 		gf_dev->devt = 0;
++		mutex_unlock(&device_list_lock);
+ 		goto error_hw;
+ 	}
+ 	mutex_unlock(&device_list_lock);
+@@ -746,7 +747,6 @@
+ #endif
+ 
+ 
+-	/* Power rail goodix_vdd-supply handled cleanly in gf_parse_dts() */
+ 	fp_wakesrc = wakeup_source_register(dev, "fp_wakesrc");
+ 	pr_info("version V%d.%d.%02d\n", VER_MAJOR, VER_MINOR, PATCH_LEVEL);
+ 
+--- a/goodix_fp/platform.c
++++ b/goodix_fp/platform.c
+@@ -1,10 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+  * Goodix fingerprint platform helpers ported to ACK 6.18.65 for TB371FC.
+- * Fixes stock 4.19 bugs:
+- *  - Uses devm_gpio_request_one cleanly (driver core releases on probe error/remove).
+- *  - Eliminates duplicate regulator_get("vdd") vs goodix_vdd-supply.
+- *  - Supports dry_run=1 mode for no-power/no-reset DT & GPIO probe test.
++ * GPIO ownership spans first open to GF_IOC_REMOVE or device removal.
+  */
+ #include <linux/delay.h>
+ #include <linux/workqueue.h>
+@@ -36,91 +33,57 @@
+ 
+ int gf_parse_dts(struct gf_dev *gf_dev)
+ {
+-	int rc = 0;
+ 	struct device *dev = &gf_dev->spi->dev;
+-	struct device_node *np = dev->of_node;
++	int reset, irq, ret;
+ 
+-	gf_dev->vdd_enabled = false;
+-	gf_dev->reset_gpio = -EINVAL;
+-	gf_dev->irq_gpio = -EINVAL;
++	reset = of_get_named_gpio(dev->of_node, "fp-gpio-reset", 0);
++	if (reset < 0)
++		return dev_err_probe(dev, reset, "missing reset GPIO\n");
++	irq = of_get_named_gpio(dev->of_node, "fp-gpio-irq", 0);
++	if (irq < 0)
++		return dev_err_probe(dev, irq, "missing interrupt GPIO\n");
+ 
+-	gf_dev->vdd_supply = devm_regulator_get_optional(dev, "goodix_vdd");
+-	if (IS_ERR(gf_dev->vdd_supply) && PTR_ERR(gf_dev->vdd_supply) == -ENODEV)
+-		gf_dev->vdd_supply = devm_regulator_get_optional(dev, "vdd");
+-	if (IS_ERR(gf_dev->vdd_supply)) {
+-		dev_err(dev, "goodix_fp: failed to get goodix_vdd/vdd regulator: %ld\n",
+-			PTR_ERR(gf_dev->vdd_supply));
+-		return PTR_ERR(gf_dev->vdd_supply);
++	if (!gf_dry_run && !gf_dev->vdd_enabled) {
++		ret = gf_ensure_vdd_voltage(gf_dev->vdd_supply);
++		if (ret)
++			return dev_err_probe(dev, ret, "cannot set Goodix supply voltage\n");
++		ret = regulator_enable(gf_dev->vdd_supply);
++		if (ret)
++			return dev_err_probe(dev, ret, "cannot enable Goodix supply\n");
++		gf_dev->vdd_enabled = true;
+ 	}
+ 
+-	if (!gf_dry_run) {
+-		rc = gf_ensure_vdd_voltage(gf_dev->vdd_supply);
+-		if (rc)
+-			dev_warn(dev, "goodix_fp: regulator_set_voltage returned %d (continuing)\n", rc);
+-
+-		rc = regulator_enable(gf_dev->vdd_supply);
+-		if (rc) {
+-			dev_err(dev, "goodix_fp: failed to enable goodix_vdd: %d\n", rc);
+-			return rc;
+-		}
+-		gf_dev->vdd_enabled = true;
+-		dev_info(dev, "goodix_fp: goodix_vdd enabled (uV=%d)\n",
+-			 regulator_get_voltage(gf_dev->vdd_supply));
+-	} else {
+-		dev_info(dev, "goodix_fp: dry_run=1, skipping regulator_enable\n");
++	ret = gpio_request_one(reset, gf_dry_run ? GPIOF_IN : GPIOF_OUT_INIT_LOW,
++			       "goodix_reset");
++	if (ret) {
++		dev_err(dev, "reset GPIO %d request failed: %d\n", reset, ret);
++		goto power_off;
++	}
++	ret = gpio_request_one(irq, GPIOF_IN, "goodix_irq");
++	if (ret) {
++		dev_err(dev, "interrupt GPIO %d request failed: %d\n", irq, ret);
++		gpio_free(reset);
++		goto power_off;
+ 	}
+ 
+-	gf_dev->reset_gpio = of_get_named_gpio(np, "fp-gpio-reset", 0);
+-	if (gf_dev->reset_gpio < 0) {
+-		dev_err(dev, "goodix_fp: failed to get fp-gpio-reset: %d\n", gf_dev->reset_gpio);
+-		rc = gf_dev->reset_gpio;
+-		goto err_vdd;
+-	}
+-
+-	rc = devm_gpio_request_one(dev, gf_dev->reset_gpio,
+-				     gf_dry_run ? GPIOF_IN : GPIOF_OUT_INIT_LOW,
+-				     "goodix_reset");
+-	if (rc) {
+-		dev_err(dev, "goodix_fp: failed to request reset gpio %d: %d\n", gf_dev->reset_gpio, rc);
+-		goto err_vdd;
+-	}
+-
+-	gf_dev->irq_gpio = of_get_named_gpio(np, "fp-gpio-irq", 0);
+-	if (gf_dev->irq_gpio < 0) {
+-		dev_err(dev, "goodix_fp: failed to get fp-gpio-irq: %d\n", gf_dev->irq_gpio);
+-		rc = gf_dev->irq_gpio;
+-		goto err_vdd;
+-	}
+-
+-	rc = devm_gpio_request_one(dev, gf_dev->irq_gpio, GPIOF_IN, "goodix_irq");
+-	if (rc) {
+-		dev_err(dev, "goodix_fp: failed to request irq gpio %d: %d\n", gf_dev->irq_gpio, rc);
+-		goto err_vdd;
+-	}
+-
+-	dev_info(dev, "goodix_fp: parsed dts reset_gpio=%d irq_gpio=%d dry_run=%d\n",
+-		 gf_dev->reset_gpio, gf_dev->irq_gpio, gf_dry_run ? 1 : 0);
++	gf_dev->reset_gpio = reset;
++	gf_dev->irq_gpio = irq;
+ 	return 0;
+ 
+-err_vdd:
+-	if (gf_dev->vdd_enabled && gf_dev->vdd_supply) {
+-		regulator_disable(gf_dev->vdd_supply);
+-		gf_dev->vdd_enabled = false;
+-	}
+-	return rc;
++power_off:
++	gf_power_off(gf_dev);
++	return ret;
+ }
+ 
+ void gf_cleanup(struct gf_dev *gf_dev)
+ {
+-	struct device *dev = &gf_dev->spi->dev;
+-
+-	dev_info(dev, "goodix_fp: cleanup\n");
++	if (gpio_is_valid(gf_dev->irq_gpio))
++		gpio_free(gf_dev->irq_gpio);
++	if (gpio_is_valid(gf_dev->reset_gpio))
++		gpio_free(gf_dev->reset_gpio);
+ 	gf_dev->irq_gpio = -EINVAL;
+ 	gf_dev->reset_gpio = -EINVAL;
+-	if (gf_dev->vdd_enabled && gf_dev->vdd_supply) {
+-		regulator_disable(gf_dev->vdd_supply);
+-		gf_dev->vdd_enabled = false;
+-	}
++	gf_power_off(gf_dev);
+ }
+ 
+ int gf_power_on(struct gf_dev *gf_dev)
+@@ -158,13 +121,17 @@
+ 
+ int gf_hw_reset(struct gf_dev *gf_dev, unsigned int delay_ms)
+ {
++	int ret;
++
+ 	if (gf_dry_run)
+ 		return 0;
+ 	if (!gf_dev || !gpio_is_valid(gf_dev->reset_gpio)) {
+ 		pr_err("goodix_fp: invalid reset_gpio\n");
+ 		return -EINVAL;
+ 	}
+-	gpio_direction_output(gf_dev->reset_gpio, 1);
++	ret = gpio_direction_output(gf_dev->reset_gpio, 1);
++	if (ret)
++		return ret;
+ 	gpio_set_value(gf_dev->reset_gpio, 0);
+ 	msleep(3);
+ 	gpio_set_value(gf_dev->reset_gpio, 1);

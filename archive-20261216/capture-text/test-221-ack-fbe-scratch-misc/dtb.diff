@@ -1,0 +1,16 @@
+--- /dev/fd/63	2026-12-04 01:26:13.834562247 +0800
++++ /dev/fd/62	2026-12-04 01:26:13.834562247 +0800
+@@ -408,6 +408,13 @@
+ 					type = "ext4";
+ 				};
+ 
++				misc {
++					dev = "/dev/block/loop3";
++					fsmgr_flags = "defaults";
++					mnt_flags = "defaults";
++					type = "emmc";
++				};
++
+ 				system {
+ 					dev = "system";
+ 					fsmgr_flags = "wait,slotselect,logical,first_stage_mount,avb=vbmeta_system";

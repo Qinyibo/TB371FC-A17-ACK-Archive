@@ -1,0 +1,137 @@
+START 57dfca7f-236c-40be-b12c-a6f62e87762f 20499.69 160912.94
+COOL cooling_device0 cpufreq-cpu0 16 0
+COOL cooling_device1 cpufreq-cpu4 17 0
+COOL cooling_device2 cpufreq-cpu7 19 0
+COOL cooling_device3 devfreq-3d00000.gpu 6 0
+COOL cooling_device4 ath11k_thermal 100 0
+POLICY policy0 0 1 2 3 : 300000 1804800 : 300000 403200 518400 614400 691200 787200 883200 979200 1075200 1171200 1248000 1344000 1420800 1516800 1612800 1708800 1804800
+POLICY policy4 4 5 6 : 710400 2419200 : 710400 825600 940800 1056000 1171200 1286400 1382400 1478400 1574400 1670400 1766400 1862400 1958400 2054400 2150400 2246400 2342400 2419200
+POLICY policy7 7 : 844800 2841600 : 844800 960000 1075200 1190400 1305600 1401600 1516800 1632000 1747200 1862400 1977600 2073600 2169600 2265600 2361600 2457600 2553600 2649600 2745600 2841600
+ZONE thermal_zone0 aoss0-thermal step_wise enabled 21800
+TRIP 0 hot 90000 2000
+ZONE thermal_zone1 cpu0-thermal step_wise enabled 23300
+TRIP 0 passive 90000 2000
+TRIP 1 passive 95000 2000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device0 0 0
+MAP ../cooling_device0 1 0
+ZONE thermal_zone10 cpu7-top-thermal step_wise enabled 23700
+TRIP 0 passive 90000 2000
+TRIP 1 passive 95000 2000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device1 0 0
+MAP ../cooling_device1 1 0
+MAP ../cooling_device2 0 0
+MAP ../cooling_device2 1 0
+ZONE thermal_zone11 cpu4-bottom-thermal step_wise enabled 22900
+TRIP 0 passive 90000 2000
+TRIP 1 passive 95000 2000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device1 0 0
+MAP ../cooling_device1 1 0
+MAP ../cooling_device2 0 0
+MAP ../cooling_device2 1 0
+ZONE thermal_zone12 cpu5-bottom-thermal step_wise enabled 23700
+TRIP 0 passive 90000 2000
+TRIP 1 passive 95000 2000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device1 0 0
+MAP ../cooling_device1 1 0
+MAP ../cooling_device2 0 0
+MAP ../cooling_device2 1 0
+ZONE thermal_zone13 cpu6-bottom-thermal step_wise enabled 23300
+TRIP 0 passive 90000 2000
+TRIP 1 passive 95000 2000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device1 0 0
+MAP ../cooling_device1 1 0
+MAP ../cooling_device2 0 0
+MAP ../cooling_device2 1 0
+ZONE thermal_zone14 cpu7-bottom-thermal step_wise enabled 25700
+TRIP 0 passive 90000 2000
+TRIP 1 passive 95000 2000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device1 0 0
+MAP ../cooling_device1 1 0
+MAP ../cooling_device2 0 0
+MAP ../cooling_device2 1 0
+ZONE thermal_zone15 gpu-top-thermal step_wise enabled 21800
+TRIP 0 passive 85000 1000
+TRIP 1 hot 90000 1000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device3 0 0
+ZONE thermal_zone16 aoss1-thermal step_wise enabled 21700
+TRIP 0 hot 90000 2000
+ZONE thermal_zone17 wlan-thermal step_wise enabled 21300
+TRIP 0 hot 90000 2000
+ZONE thermal_zone18 video-thermal step_wise enabled 22400
+TRIP 0 hot 90000 2000
+ZONE thermal_zone19 mem-thermal step_wise enabled 21700
+TRIP 0 hot 90000 2000
+ZONE thermal_zone2 cpu1-thermal step_wise enabled 24100
+TRIP 0 passive 90000 2000
+TRIP 1 passive 95000 2000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device0 0 0
+MAP ../cooling_device0 1 0
+ZONE thermal_zone20 q6-hvx-thermal step_wise enabled 21300
+TRIP 0 hot 90000 2000
+ZONE thermal_zone21 camera-thermal step_wise enabled 20100
+TRIP 0 hot 90000 2000
+ZONE thermal_zone22 compute-thermal step_wise enabled 21300
+TRIP 0 hot 90000 2000
+ZONE thermal_zone23 npu-thermal step_wise enabled 20900
+TRIP 0 hot 90000 2000
+ZONE thermal_zone24 gpu-bottom-thermal step_wise enabled 21300
+TRIP 0 passive 85000 1000
+TRIP 1 hot 90000 1000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device3 0 0
+ZONE thermal_zone25 mm8013 step_wise enabled 17600
+ZONE thermal_zone3 cpu2-thermal step_wise enabled 23700
+TRIP 0 passive 90000 2000
+TRIP 1 passive 95000 2000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device0 0 0
+MAP ../cooling_device0 1 0
+ZONE thermal_zone4 cpu3-thermal step_wise enabled 24900
+TRIP 0 passive 90000 2000
+TRIP 1 passive 95000 2000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device0 0 0
+MAP ../cooling_device0 1 0
+ZONE thermal_zone5 cluster0-thermal step_wise enabled 26100
+TRIP 0 hot 90000 2000
+TRIP 1 critical 110000 2000
+ZONE thermal_zone6 cluster1-thermal step_wise enabled 25700
+TRIP 0 hot 90000 2000
+TRIP 1 critical 110000 2000
+ZONE thermal_zone7 cpu4-top-thermal step_wise enabled 27200
+TRIP 0 passive 90000 2000
+TRIP 1 passive 95000 2000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device1 0 0
+MAP ../cooling_device1 1 0
+MAP ../cooling_device2 0 0
+MAP ../cooling_device2 1 0
+ZONE thermal_zone8 cpu5-top-thermal step_wise enabled 24100
+TRIP 0 passive 90000 2000
+TRIP 1 passive 95000 2000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device1 0 0
+MAP ../cooling_device1 1 0
+MAP ../cooling_device2 0 0
+MAP ../cooling_device2 1 0
+ZONE thermal_zone9 cpu6-top-thermal step_wise enabled 24900
+TRIP 0 passive 90000 2000
+TRIP 1 passive 95000 2000
+TRIP 2 critical 110000 1000
+MAP ../cooling_device1 0 0
+MAP ../cooling_device1 1 0
+MAP ../cooling_device2 0 0
+MAP ../cooling_device2 1 0
+130:          0          0          0          0          0          0          0          0    GICv3 538 Level     c263000.thermal-sensor
+131:          0          0          0          0          0          0          0          0    GICv3 540 Level     c263000.thermal-sensor
+132:          0          0          0          0          0          0          0          0    GICv3 539 Level     c265000.thermal-sensor
+133:          0          0          0          0          0          0          0          0    GICv3 541 Level     c265000.thermal-sensor
+END 57dfca7f-236c-40be-b12c-a6f62e87762f 20501.56 160925.66

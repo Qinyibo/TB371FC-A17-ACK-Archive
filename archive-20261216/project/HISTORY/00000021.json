@@ -1,0 +1,10 @@
+{
+  "rev": 21,
+  "time": "2026-12-16T12:20:12+08:00",
+  "id": "03",
+  "action": "note",
+  "status": "active",
+  "result": "现场复现：2026-12-15 17:17:26 单独接 USB 线（无坞）后，dmesg 出现 xhci 拆除 + dwc3 failed to enable ep0out / wait for SETUP phase timed out / ep0out start transfer failed: -110，重复重试；UDC not attached，dumpsys usb connected=false，电池 USB powered=false/未充电，因此无 USB 连接提示、无枚举。与接坞时 #03/#04 同域，单独接线也触发。",
+  "next": "与 #04 合并核对 DWC3 ep0out/QMP 角色切换后初始化失败；当前无线 ADB 可用，未经机主指令不自动重启；已完成证据归档只读。",
+  "git": null
+}

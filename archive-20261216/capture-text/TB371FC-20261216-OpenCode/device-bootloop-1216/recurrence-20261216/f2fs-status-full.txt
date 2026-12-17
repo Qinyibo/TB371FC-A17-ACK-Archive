@@ -1,0 +1,112 @@
+﻿
+=====[ partition info(dm-46). #0, RW, CP: Error]=====
+[SBI: fs_dirty recovered]
+[SB: 1] [CP: 2] [SIT: 4] [NAT: 116] [SSA: 105] [MAIN: 53258(OverProv:240 Resv:234)]
+
+Current Time Sec: 4381 / Mounted Time Sec: 5
+
+Policy:
+  - IPU: [ FSYNC ]
+
+Utilization: 18% (5018210 valid blocks, 22243815 discard blocks)
+  - Node: 44730 (Inode: 40174, Other: 4556)
+  - Data: 4973480
+  - Inline_xattr Inode: 4285
+  - Inline_data Inode: 9
+  - Inline_dentry Inode: 2104
+  - Compressed Inode: 0, Blocks: 0
+  - Swapfile Inode: 0
+  - Donate Inode: 0
+  - Orphan/Append/Update Inode: 17, 0, 0
+
+Main area: 53258 segs, 53258 secs 53258 zones
+    TYPE           blkoff    segno    secno   zoneno  dirty_seg   full_seg  valid_blk
+  - COLD   data:      415    51486    51486    51486        263       7110    3763068
+  - WARM   data:      128    15473    15473    15473        136       2102    1127543
+  - HOT    data:      424       95       95       95         46        133      79934
+  - Dir   dnode:      288       79       79       79         23          0       8682
+  - File  dnode:      107       97       97       97        107          3      35941
+  - Indir nodes:      469     4452     4452     4452          1          0        107
+  - Pinned file:        0       -1       -1       -1
+  - ATGC   data:        0       -1       -1       -1
+
+  - Valid: 9354
+  - Dirty: 570
+  - Prefree: 0
+  - Free: 43334 (43334)
+
+CP calls: 95 (BG: 72)
+CP count: 94
+  - cp blocks : 487
+  - sit blocks : 283
+  - nat blocks : 510
+  - ssa blocks : 1185
+CP merge:
+  - Queued :    0
+  - Issued :   95
+  - Total :   95
+  - Cur time :    7(ms)
+  - Peak time :   15(ms)
+GC calls: 12 (gc_thread: 12)
+  - data segments : 2 (BG: 2)
+  - node segments : 1 (BG: 1)
+  - Reclaimed segs :
+    - Normal : 3
+    - Idle CB : 0
+    - Idle Greedy : 0
+    - Idle AT : 0
+    - Urgent High : 0
+    - Urgent Mid : 0
+    - Urgent Low : 0
+Try to move 92 blocks (BG: 92)
+  - data blocks : 21 (21)
+  - node blocks : 71 (71)
+BG skip : IO: 30, Other: 0
+defrag blocks : 0
+
+Extent Cache (Read):
+  - Hit Count: L1-1:4064 L1-2:106 L2:269
+  - Hit Ratio: 0% (4439 / 1999493)
+  - Inner Struct Count: tree: 2180(42), node: 1188
+
+Extent Cache (Block Age):
+  - Allocated Data Blocks: 603987
+  - Hit Count: L1:0 L2:0
+  - Hit Ratio: 0% (0 / 0)
+  - Inner Struct Count: tree: 0(0), node: 0
+
+Balancing F2FS Async:
+  - DIO (R:    0, W:    0)
+  - IO_R (Data:    0, Node:    0, Meta:    0
+  - IO_W (CP:    0, Data:    0, Flush: (   0  564    1), Discard: (   0  110)) cmd:  955 undiscard:2969
+  - atomic IO:    0 (Max.    2)
+  - compress:    0, hit:       0
+  - nodes:    6 in 5317
+  - dents:    0 in dirs:   0 (   0)
+  - data:    0 in files:   0
+  - quota data:    0 in quota files:   3
+  - meta:    0 in 2657
+  - imeta:    0
+  - fsync mark:    0
+  - NATs:         0/     5674
+  - SITs:         0/    53258
+  - free_nids:      2834/ 13466947
+  - alloc_nids:         0
+
+Distribution of User Blocks: [ valid | invalid | free ]
+  [---------|-|----------------------------------------]
+
+IPU: 334 blocks
+SSR: 0 blocks in 0 segments
+LFS: 606961 blocks in 1185 segments
+
+BDF: 99, avg. vblocks: 397
+
+Memory: 47135 KB
+  - static: 14112 KB
+  - cached all: 1126 KB
+  - read extent cache: 270 KB
+  - block age extent cache: 0 KB
+  - meta entry: 166 KB, meta cache: 10628 KB
+  - node entry: 332 KB, node cache: 21268 KB
+  - paged : 31896 KB

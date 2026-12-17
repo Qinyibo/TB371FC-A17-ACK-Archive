@@ -1,0 +1,122 @@
+{
+  "files": {
+    "system/etc/selinux/plat_sepolicy.cil": {
+      "bytes": 2434888,
+      "sha256": "fa8bb61e40944ae6e6d291dd9b6a5453874e03a691497a603db4a7d95594d653",
+      "matches_258": true
+    },
+    "system/etc/selinux/mapping/30.0.cil": {
+      "bytes": 126242,
+      "sha256": "cce8ac9873128c2138b38772e0ea5ce097f98d7e1efba3ecc5a6c1b52288aa74",
+      "matches_258": true
+    },
+    "system/etc/selinux/mapping/30.0.compat.cil": {
+      "bytes": 2526,
+      "sha256": "2b40198379e1bb65ca2af156b25562381273144d94c5ae223b5ed9905d7437cc",
+      "matches_258": true
+    },
+    "system/etc/selinux/plat_sepolicy_and_mapping.sha256": {
+      "bytes": 65,
+      "sha256": "8785e331e9664044bf17146465150b6bfe8a2b21d48023ed2a08642268f6f1dc",
+      "matches_258": true
+    },
+    "system_ext/etc/selinux/system_ext_sepolicy.cil": {
+      "bytes": 140845,
+      "sha256": "d99c9ed3de2d77dde902e05e6bb49d41634ec1ca0872cc2af8044fcb130cd09c",
+      "matches_258": true
+    },
+    "system_ext/etc/selinux/mapping/30.0.cil": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_258": true
+    },
+    "system_ext/etc/selinux/mapping/30.0.compat.cil": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_258": true
+    },
+    "system_ext/etc/selinux/system_ext_sepolicy_and_mapping.sha256": {
+      "bytes": 65,
+      "sha256": "5e09a16fcbfaa8e381cc5344e3d3bb49d91149257c4827f6f068e6c3e865dfd6",
+      "matches_258": true
+    },
+    "product/etc/selinux/product_sepolicy.cil": {
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "matches_258": true
+    },
+    "product/etc/selinux/mapping/30.0.cil": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_258": true
+    },
+    "product/etc/selinux/product_sepolicy_and_mapping.sha256": {
+      "bytes": 65,
+      "sha256": "c94f4b432da8b59c46dc555a91b033ff28fca1e2b5a1ecdadf56fd59f96e2c1e",
+      "matches_258": true
+    },
+    "vendor/etc/selinux/plat_pub_versioned.cil": {
+      "bytes": 913860,
+      "sha256": "71c0e197646e50282441215582ad252a660f5a36a78b3bdc53e4b1515e578e20",
+      "matches_258": true
+    },
+    "vendor/etc/selinux/vendor_sepolicy.cil": {
+      "bytes": 809795,
+      "sha256": "faf80ff8638049c25f3db7f1230f0080cfd0c9d8630fc16f3cbde756ab8e0af2",
+      "matches_258": true
+    },
+    "vendor/etc/selinux/plat_sepolicy_vers.txt": {
+      "bytes": 5,
+      "sha256": "166983be04e2ab397fc7a70bb60a516b1cfd42a5ec6dd356df01ae63a8500ec0",
+      "matches_258": true
+    },
+    "vendor/etc/selinux/precompiled_sepolicy": {
+      "bytes": 1246485,
+      "sha256": "b5104c3b84aa86725ee51edf3a00ad32b2652c653e9958b4ed2c1e1d98b297f9",
+      "matches_258": true
+    },
+    "vendor/etc/selinux/precompiled_sepolicy.plat_sepolicy_and_mapping.sha256": {
+      "bytes": 65,
+      "sha256": "8785e331e9664044bf17146465150b6bfe8a2b21d48023ed2a08642268f6f1dc",
+      "matches_258": true
+    },
+    "vendor/etc/selinux/precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256": {
+      "bytes": 65,
+      "sha256": "5e09a16fcbfaa8e381cc5344e3d3bb49d91149257c4827f6f068e6c3e865dfd6",
+      "matches_258": true
+    },
+    "vendor/etc/selinux/precompiled_sepolicy.product_sepolicy_and_mapping.sha256": {
+      "bytes": 65,
+      "sha256": "c94f4b432da8b59c46dc555a91b033ff28fca1e2b5a1ecdadf56fd59f96e2c1e",
+      "matches_258": true
+    },
+    "sys/fs/selinux/policy": {
+      "bytes": 1246485,
+      "sha256": "a50591e615b4963d13d6a51cf4007ae6777bcba149ec769bdf1275e0c698ccbd",
+      "matches_258": null
+    }
+  },
+  "skipped": {},
+  "snapshot_missing": [
+    "odm/etc/selinux/precompiled_sepolicy",
+    "product/etc/selinux/mapping/30.0.compat.cil"
+  ],
+  "precompiled_marker_matches": {
+    "system": {
+      "system_side_present": true,
+      "vendor_side_present": true,
+      "matches": true
+    },
+    "system_ext": {
+      "system_side_present": true,
+      "vendor_side_present": true,
+      "matches": true
+    },
+    "product": {
+      "system_side_present": true,
+      "vendor_side_present": true,
+      "matches": true
+    }
+  },
+  "kernel_bytes_match_vendor_blob": false
+}

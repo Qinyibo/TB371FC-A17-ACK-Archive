@@ -1,0 +1,94 @@
+
+########## /system/bin/fsck.f2fs /dev/block/sda15 2>&1 | head -40 ##########
+Info: Mounted device!
+	Error: Not available on mounted device!
+
+
+########## mkdir -p /mnt/t1 /mnt/t2; mount -t f2fs -o noatime,nosuid,nodev,discard /dev/block/sda15 /mnt/t1; echo RC_NO_INLINECRYPT=$?; dmesg | tail -12 ##########
+RC_NO_INLINECRYPT=0
+[  864.736052] LENOVO_JEITA_VOTER:enable=0,value=0
+[  864.736053] ===== votable name:CHG_DISABLE, effective_result:(0,0) =====
+[  864.736054] DEFAULT_VOTER:enable=0,value=0
+[  864.736055] DEBUG_BOARD_VOTER:enable=0,value=0
+[  864.736056] THERMAL_DAEMON_VOTER:enable=0,value=0
+[  864.736056] SOFT_HOT_CHG_VOTER:enable=0,value=0
+[  864.736057] ===== votable name:CP_ILIM, effective_result:(0,1000000) =====
+[  864.736058] FCC_VOTER:enable=1,value=1000000
+[  864.736059] CC_MODE_VOTER:enable=0,value=0
+[  865.259793] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 558 (/system/bin/hwservicemanager)
+[  866.260177] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 558 (/system/bin/hwservicemanager)
+[  867.260556] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 558 (/system/bin/hwservicemanager)
+
+
+########## mount -t f2fs -o noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt /dev/block/sda15 /mnt/t2; echo RC_WITH_INLINECRYPT=$?; dmesg | tail -12 ##########
+RC_WITH_INLINECRYPT=0
+[  864.736052] LENOVO_JEITA_VOTER:enable=0,value=0
+[  864.736053] ===== votable name:CHG_DISABLE, effective_result:(0,0) =====
+[  864.736054] DEFAULT_VOTER:enable=0,value=0
+[  864.736055] DEBUG_BOARD_VOTER:enable=0,value=0
+[  864.736056] THERMAL_DAEMON_VOTER:enable=0,value=0
+[  864.736056] SOFT_HOT_CHG_VOTER:enable=0,value=0
+[  864.736057] ===== votable name:CP_ILIM, effective_result:(0,1000000) =====
+[  864.736058] FCC_VOTER:enable=1,value=1000000
+[  864.736059] CC_MODE_VOTER:enable=0,value=0
+[  865.259793] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 558 (/system/bin/hwservicemanager)
+[  866.260177] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 558 (/system/bin/hwservicemanager)
+[  867.260556] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 558 (/system/bin/hwservicemanager)
+
+
+########## mkdir -p /mnt/md; mount -t ext4 -o ro /dev/block/sda11 /mnt/md; echo RC_META_RO=$?; ls -la /mnt/md 2>/dev/null | head -20; find /mnt/md -maxdepth 3 2>/dev/null | head -30 ##########
+RC_META_RO=0
+total 132
+drwxr-xr-x 16 root   root    4096 1970-01-17 06:21 .
+drwxr-xr-x 11 root   system   220 2026-12-03 08:16 ..
+drwxrwxr-x  5 root   system  4096 1970-01-09 17:11 aconfig
+drwx------  3 root   system  4096 1970-01-09 17:11 apex
+drwxr-x---  2 system log     4096 2026-11-27 19:49 bootstat
+drwxrwx--x  5 root   system  4096 1970-01-09 17:11 gsi
+drwx------  2 root   root   16384 2025-12-31 10:17 lost+found
+drwx------  2 root   system  4096 1970-02-02 18:00 opex
+drwxr-x---  3 root   system  4096 2026-11-27 19:17 ota
+drwxrwx--x  2 root   system  4096 1970-01-09 17:11 password_slots
+drwxrwx---  2 root   system  4096 1970-01-09 17:11 prefetch
+drwxrwx---  2 root   system  4096 1970-01-09 17:11 staged-install
+drwxrwx---  2 root   system  4096 1970-01-09 17:11 tradeinmode
+drwx------  2 root   root    4096 1970-01-09 17:11 vold
+drwx------  5 root   system  4096 1970-01-17 06:21 vota
+drwxrwx---  4 root   system  4096 1970-01-22 00:16 watchdog
+/mnt/md
+/mnt/md/watchdog
+/mnt/md/watchdog/magisk
+/mnt/md/watchdog/magisk/sepolicy.rule
+/mnt/md/watchdog/ksu
+/mnt/md/watchdog/ksu/modules.rc
+/mnt/md/watchdog/ksu/.modules.rc.tmp
+/mnt/md/watchdog/mitigation_count.txt
+/mnt/md/gsi
+/mnt/md/gsi/dsu
+/mnt/md/gsi/dsu/avb
+/mnt/md/gsi/ota
+/mnt/md/gsi/remount
+/mnt/md/tradeinmode
+/mnt/md/vold
+/mnt/md/vota
+/mnt/md/vota/snapshots
+/mnt/md/vota/misc
+/mnt/md/vota/misc/message
+/mnt/md/vota/transfer
+/mnt/md/aconfig
+/mnt/md/aconfig/maps
+/mnt/md/aconfig/maps/com.android.cellbroadcast.flag.map
+/mnt/md/aconfig/maps/com.android.uwb.package.map
+/mnt/md/aconfig/maps/com.android.tethering.package.map
+/mnt/md/aconfig/maps/com.android.wifi.package.map
+/mnt/md/aconfig/maps/com.android.permission.package.map
+/mnt/md/aconfig/maps/com.android.ipsec.package.map
+/mnt/md/aconfig/maps/com.android.ipsec.flag.map
+/mnt/md/aconfig/maps/com.android.profiling.package.map
+
+
+########## cat /sys/block/sda/sda11/size 2>/dev/null; echo '(sectors x 512)'; cat /sys/block/sda/sda15/size ##########
+32768
+(sectors x 512)
+219082392
+

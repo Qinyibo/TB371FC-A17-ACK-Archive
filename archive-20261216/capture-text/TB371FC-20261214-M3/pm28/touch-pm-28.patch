@@ -1,0 +1,112 @@
+diff --git a/touch/nt36xxx.c b/touch/nt36xxx.c
+index 88b523c..7b89223 100644
+--- a/touch/nt36xxx.c
++++ b/touch/nt36xxx.c
+@@ -968,14 +968,6 @@ static irqreturn_t nvt_ts_work_func(int irq, void *data)
+ 
+ 	mutex_lock(&ts->lock);
+ 
+-	if (ts->dev_pm_suspend) {
+-		ret = wait_for_completion_timeout(&ts->dev_pm_suspend_completion, msecs_to_jiffies(500));
+-		if (!ret) {
+-			NVT_ERR("system(spi) can't finished resuming procedure, skip it\n");
+-			goto XFER_ERROR;
+-		}
+-	}
+-
+ 	if (ts->super_resolution > 1)
+ 		ret = CTP_SPI_READ(ts->client, point_data, POINT_DATA_LEN + 1);
+ 	else if (ts->pen_support)
+@@ -1549,7 +1541,6 @@ static int32_t nvt_ts_probe(struct spi_device *client)
+ 	ts->ic_state = NVT_IC_INIT;
+ 	ts->gesture_command_delayed = -1;
+ 	ts->pen_input_dev_enable = ts->pen_support;
+-	init_completion(&ts->dev_pm_suspend_completion);
+ 
+ 	client->irq = gpiod_to_irq(ts->irq_gpio);
+ 	if (client->irq <= 0) {
+@@ -1783,9 +1774,6 @@ static int32_t nvt_ts_resume(struct device *dev)
+ 		return 0;
+ 	}
+ 
+-	if (ts->dev_pm_suspend)
+-		pm_stay_awake(dev);
+-
+ 	if (ts->db_wakeup)
+ 		disable_irq_wake(ts->client->irq);
+ 	nvt_irq_enable(false);
+@@ -1804,8 +1792,6 @@ static int32_t nvt_ts_resume(struct device *dev)
+ 	if (ret) {
+ 		ts->ic_state = NVT_IC_SUSPEND_OUT;
+ 		mutex_unlock(&ts->lock);
+-		if (ts->dev_pm_suspend)
+-			pm_relax(dev);
+ 		return dev_err_probe(dev, ret, "touch firmware did not resume\n");
+ 	}
+ 
+@@ -1826,8 +1812,6 @@ static int32_t nvt_ts_resume(struct device *dev)
+ 		NVT_LOG("execute delayed command, set double click wakeup %d\n", ts->db_wakeup);
+ 	}
+ 
+-	if (ts->dev_pm_suspend)
+-		pm_relax(dev);
+ 	NVT_LOG("end\n");
+ 
+ 	return 0;
+@@ -1889,24 +1873,34 @@ static int nvt_panel_disabling(struct drm_panel_follower *follower)
+ 
+ static int nvt_pm_suspend(struct device *dev)
+ {
++	struct nvt_ts_data *data = dev_get_drvdata(dev);
+ 	int ret;
+ 
+-	ret = nvt_ts_suspend(dev);
+-	if (ret)
+-		return ret;
+-
+-	ts->dev_pm_suspend = true;
+-	reinit_completion(&ts->dev_pm_suspend_completion);
++	/* Followers get their power sequence from DRM, not system PM. */
++	if (!data->panel_follower_registered) {
++		ret = nvt_ts_suspend(dev);
++		if (ret)
++			return ret;
++	}
+ 
++	/*
++	 * Drain the threaded handler before the SPI controller suspends.
++	 * This nested IRQ disable is separate from the panel's IRQ state.
++	 */
++	disable_irq(data->client->irq);
+ 	return 0;
+ }
+ 
+ static int nvt_pm_resume(struct device *dev)
+ {
+-	ts->dev_pm_suspend = false;
+-	complete(&ts->dev_pm_suspend_completion);
++	struct nvt_ts_data *data = dev_get_drvdata(dev);
++	int ret = 0;
+ 
+-	return nvt_ts_resume(dev);
++	/* An aborted suspend can unwind while the panel is still off. */
++	if (!data->panel_follower_registered)
++		ret = nvt_ts_resume(dev);
++	enable_irq(data->client->irq);
++	return ret;
+ }
+ 
+ static const struct dev_pm_ops nvt_dev_pm_ops = {
+diff --git a/touch/nt36xxx.h b/touch/nt36xxx.h
+index 0bd056e..6b7af17 100644
+--- a/touch/nt36xxx.h
++++ b/touch/nt36xxx.h
+@@ -169,8 +169,6 @@ struct nvt_ts_data {
+ 	int db_wakeup;
+ 	uint8_t debug_flag;
+ 	bool fw_debug;
+-	bool dev_pm_suspend;
+-	struct completion dev_pm_suspend_completion;
+ 	bool palm_sensor_switch;
+ 	int gesture_command_delayed;
+ 	struct pinctrl *ts_pinctrl;

@@ -1,0 +1,19 @@
+260.88 1607.08
+/dev/block/loop0 / erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/loop1 /vendor erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/loop0 /vendor/etc/usb_audio_policy_configuration.xml erofs ro,seclabel,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/loop2 /data ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/data_ce/null ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/data_de/null ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/misc_ce/null ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/misc_de/null ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/storage_area ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/cur_profiles ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/ref_profiles ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data/user/0 ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/data_ce/null/0 ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop1 /vendor/lib/hw/audio.primary.kona.so erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/loop1 /vendor/etc/permissions/android.hardware.fingerprint.xml erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+SD block nodes=0
+[  193.114569] /tb371fc-images/data.raw: OK
+[  193.118848] TB371FC-LINUX618-DIAG: USB RAM phase=data-ready uptime=193.10 available_kib=1846148 tmpfs_free_kib=2278724

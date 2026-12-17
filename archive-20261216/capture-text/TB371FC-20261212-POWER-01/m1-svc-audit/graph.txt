@@ -1,0 +1,14 @@
+    PID STAT COMMAND
+-rw-r--r-- 1 root root 1609808940 Dec 12 07:54 out/build-tb371fc.ninja
+-rw-r--r-- 1 root root        187 Dec 12 08:10 out/combined-tb371fc.ninja
+
+builddir = out
+pool highmem_pool
+ depth = 4
+pool midmem_pool
+ depth = 1
+
+subninja out/build-tb371fc.ninja
+subninja out/build-tb371fc-package.ninja
+subninja out/soong/build.tb371fc.ninja
+-rwxr-xr-x 1 root root 2586480 Dec  9 13:58 prebuilts/build-tools/linux-x86/bin/ninja

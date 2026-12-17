@@ -1,0 +1,12 @@
+format=video/hevc 3840x2160 fps=60 selected=c2.v4l2.hevc.decoder
+default=c2.v4l2.hevc.decoder hw=true
+output={crop-right=3839, sar-width=1, color-format=2130708361, mime=video/raw, horizontal-flip=0, color-standard=6, color-transfer=3, sar-height=1, crop-bottom=2159, crop-left=0, width=3840, color-range=2, crop-top=0, rotation-degrees=0, height=2160}
+progress frames=600 late=0 elapsed=9945
+progress frames=1200 late=0 elapsed=19944
+progress frames=1800 late=0 elapsed=29944
+progress frames=2400 late=0 elapsed=39944
+progress frames=3000 late=0 elapsed=49944
+progress frames=3600 late=0 elapsed=59944
+EOS input=3600 decoded=3600 rendered=3600 last=true
+callback fps=60.00000033342595 skipped=0
+decoded frames=3600 eos=true reordered=2340 firstMs=227 elapsedMs=59944 late=0 lateP95Ms=-38 maxLateMs=0

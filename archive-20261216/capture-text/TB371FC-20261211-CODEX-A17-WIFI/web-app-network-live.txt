@@ -1,0 +1,35 @@
+PING 223.5.5.5 (223.5.5.5) 56(84) bytes of data.
+64 bytes from 223.5.5.5: icmp_seq=1 ttl=51 time=22.3 ms
+64 bytes from 223.5.5.5: icmp_seq=2 ttl=51 time=22.6 ms
+64 bytes from 223.5.5.5: icmp_seq=3 ttl=51 time=22.5 ms
+
+--- 223.5.5.5 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 22.369/22.517/22.667/0.121 ms
+PING www.a.shifen.com (223.109.82.212) 56(84) bytes of data.
+64 bytes from 223.109.82.212: icmp_seq=1 ttl=52 time=16.6 ms
+64 bytes from 223.109.82.212: icmp_seq=2 ttl=52 time=26.4 ms
+64 bytes from 223.109.82.212: icmp_seq=3 ttl=52 time=26.0 ms
+
+--- www.a.shifen.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 16.623/23.072/26.497/4.563 ms
+null
+null
+1
+1
+0:	from all lookup local 
+11000:	from all iif lo oif wlan0 uidrange 0-0 lookup wlan0 
+16000:	from all fwmark 0x10063/0x1ffff iif lo lookup local_network 
+16000:	from all fwmark 0x10064/0x1ffff iif lo lookup wlan0 
+17000:	from all iif lo oif wlan0 lookup wlan0 
+20000:	from all fwmark 0x0/0x10000 lookup local_network 
+23000:	from all fwmark 0x64/0x1ffff iif lo lookup wlan0 
+31000:	from all fwmark 0x0/0xffff iif lo lookup wlan0 
+32000:	from all unreachable
+2: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DORMANT group default qlen 1000
+    link/ether <MAC> brd <MAC>
+    RX: bytes  packets  errors  dropped overrun mcast   
+    53545      137      0       0       0       0       
+    TX: bytes  packets  errors  dropped carrier collsns 
+    29608      148      0       0       0       0       

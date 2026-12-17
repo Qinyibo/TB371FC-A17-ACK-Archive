@@ -1,0 +1,20 @@
+Subject: [PATCH] interconnect: drop the writable debugfs client opt-in
+
+This kernel rejects any write bit in debugfs_create_str(). The
+interconnect test client requests 0600 for both endpoint names and
+raises two warnings before Android starts. Drop its local opt-in and
+keep the normal ICC providers and read-only topology entries unchanged.
+
+---
+diff --git a/drivers/interconnect/debugfs-client.c b/drivers/interconnect/debugfs-client.c
+--- a/drivers/interconnect/debugfs-client.c
++++ b/drivers/interconnect/debugfs-client.c
+@@ -13,8 +13,6 @@
+  * configuration option for this feature.
+  * People who want to use this will need to modify the source code directly.
+  */
+-#define INTERCONNECT_ALLOW_WRITE_DEBUGFS
+-
+ #if defined(INTERCONNECT_ALLOW_WRITE_DEBUGFS) && defined(CONFIG_DEBUG_FS)
+ 
+ static LIST_HEAD(debugfs_paths);

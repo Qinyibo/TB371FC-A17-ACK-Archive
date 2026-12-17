@@ -1,0 +1,11 @@
+base.boot size=31657984 sha256=ab22a4b20df7cc7a462092ad1e68d57143e01b9769ddebd7467ba0dd8988ef5a
+base.kernel sha256=edad336f411940bc36f1573cc6941d546f7f2856a275ee4fa03d8e6c47a06e51
+base.ramdisk sha256=c45fccade7b90f57064c893d4a892c1cd8a7f565f3d69d43d05e506bdc298d65
+base.dtb sha256=9e189187afc7e73bc4d55098813db7f092b15ee759b2f1eaf9dc165c5055abe3
+empty.boot identical=True
+old.lib/modules/i2c-hid.ko size=32736 sha256=6ef594e08a73b24d6503e1acd8d263deb9d65f296797dec3a7d2720fdeddc965
+new.lib/modules/i2c-hid.ko size=32736 sha256=92b6fc3f5162ed1f83a019b5cb66e8f5c09cb966c1d3ba55668ef06035937664
+cpio.entries=196 changed_payload=['lib/modules/i2c-hid.ko'] metadata_same=True
+candidate.ramdisk size=10259104 sha256=881061103386a4e420ad3c000dd92f82988211576be008eaaff6e1dc7441cca1
+candidate.boot size=31657984 sha256=12738a6650a52f4bfed2372624ce18945de3102bd649a99b3de47a13682147bd
+verify: args_same=True kernel_same=True dtb_same=True ramdisk_only_i2c_hid_changed=True

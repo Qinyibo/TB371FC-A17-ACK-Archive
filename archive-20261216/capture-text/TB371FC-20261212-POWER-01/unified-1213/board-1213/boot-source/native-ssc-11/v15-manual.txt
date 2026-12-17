@@ -1,0 +1,1 @@
+$ cat /proc/sys/kernel/random/boot_id /proc/uptime;getprop sys.boot_completed;getprop init.svc.bootanim;pidof system_server;getprop ro.zygote;getprop ro.product.cpu.abilist;getprop sys.use_memfd;getprop |grep dalvik.vm.heap;getprop |grep restarting

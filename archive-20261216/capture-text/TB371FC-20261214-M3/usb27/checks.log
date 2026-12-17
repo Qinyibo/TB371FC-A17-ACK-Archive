@@ -1,0 +1,7 @@
+board rc and service rc syntax PASS
+COMPATIBLE
+905ee770aab7d39b89fb28677151caa6eb1ae9fcf2ae50b33d2a3c8924060e3f  merged-202704
+checkfc and neverallow PASS
+init.usb.rc 15 guarded bind/unbind writes
+init.usb.configfs.rc 16 guarded bind/unbind writes
+g1 binding excluded from board rc

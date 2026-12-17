@@ -1,0 +1,62 @@
+**********************
+PowerShell transcript start
+Start time: 20261206122159
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop'; $a='E:\android-sdk\platform-tools\adb.exe'; $s='TB371FC-LINUX618-DIAG'; $d='D:\capture\TB371FC-video-probe\front-stock-hi1339'; $h='2bb0e53ec09887a2eea2b5b7393d7fa469cb21392e399a95a9f4ecfc3229ad2a'; $m='tb371fc-hi1339-ldo-fix.ko'; $log=Join-Path $d ('hi1339-id-after-ldofix-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log');Start-Transcript -LiteralPath $log|Out-Null
+try{
+function A($q){& $a -s $s shell $q}
+$v=A 'getprop ro.boot.serialno; getprop sys.boot_completed; test -d /sys/bus/platform/devices/ac50000.cci/i2c-22 && test -d /sys/bus/platform/devices/18200000.rsc:regulators-tb371fc-front && test ! -L /sys/bus/platform/devices/18200000.rsc:regulators-tb371fc-front/driver'; $v
+if($LASTEXITCODE -ne 0 -or $v[0] -ne 'TB371FC-UNIT-A' -or $v[1] -ne '1'){throw 'Expected live verification state is missing'}
+if((Get-FileHash -LiteralPath (Join-Path $d $m)).Hash -ne $h){throw 'Local hash mismatch'}
+& $a -s $s push (Join-Path $d $m) "/dev/$m"; if($LASTEXITCODE -ne 0 -or (A "sha256sum /dev/$m") -notmatch "^$h\s"){throw 'Uploaded hash mismatch'}
+A "timeout 12 insmod /dev/$m armed=1"; if($LASTEXITCODE -ne 0){throw 'Voltage overlay rejected'}
+A 'test -e /sys/bus/platform/drivers/qcom-rpmh-regulator/bind && printf %s 18200000.rsc:regulators-tb371fc-front > /sys/bus/platform/drivers/qcom-rpmh-regulator/bind'
+if($LASTEXITCODE -ne 0){A 'dmesg | grep -E "tb371fc_front|regulators-tb371fc-front" | tail -15';throw 'Front rail driver did not bind'}
+$g=A 'for f in /sys/class/regulator/regulator.*/name; do n=$(cat "$f"); case "$n" in tb371fc_front_*) echo "$n $(cat "${f%/*}/microvolts" 2>/dev/null)";; esac; done; readlink -f /sys/bus/i2c/devices/22-0020'
+$g
+if(($g -join ' ') -notmatch 'tb371fc_front_dig 1104000' -or ($g -join ' ') -notmatch 'tb371fc_front_ana 2800000' -or ($g -join ' ') -notmatch '/ac50000\.cci/i2c-22/22-0020'){throw 'Exact runtime rail state and I2C path not verified'}
+if((A 'sha256sum /dev/hi1339-id.ko') -notmatch '^3d236e5f1b09bbcb28b91cf0d7403022f6f78d9fd0f71d15dfb60b94006f9b24\s'){throw 'ID probe hash mismatch'}
+A 'timeout 12 insmod /dev/hi1339-id.ko'; $irc=$LASTEXITCODE
+$e=A 'dmesg | grep -Ei "TB371FC_HI1339|tb371fc-hi1339-id|ac50000|tb371fc_front" | tail -30; getprop sys.boot_completed'; $e
+if($irc -ne 0 -or ($e -join ' ') -notmatch 'transfer=2 raw=0x1339'){throw 'Physical ID not verified'}
+A 'rm -f /dev/tb371fc-hi1339-overlay.ko /dev/hi1339-id.ko /dev/tb371fc-hi1339-ldo-fix.ko; sm list-volumes all'
+}finally{Stop-Transcript|Out-Null;"LOG=$log"}
+Process ID: 31688
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+TB371FC-UNIT-A
+1
+
+
+
+tb371fc_front_ana 2800000
+tb371fc_front_dig 1104000
+/sys/devices/platform/soc@0/ac50000.cci/i2c-22/22-0020
+
+[  518.305972] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/cci@ac50000/i2c-bus@1/status
+[  518.306001] OF: overlay: WARNING: memory leak will occur if overlay removed, property: /soc@0/cci@ac50000/status
+[  587.301018] TB371FC_HI1339_RUNTIME add standard RPMh rails and ID-only sensor node
+[  587.310695] tb371fc_front_ana: Setting 2800000-2800000uV
+[  587.310862] TB371FC_HI1339_RUNTIME result=0 cookie=2
+[  587.311075] tb371fc_front_dig: unsupportable voltage constraints 1104000-1096000uV
+[  676.832406] TB371FC_HI1339 supported LDO2 selector 1104000: rc=0 cookie=3
+[  676.904551] tb371fc_front_ana: Setting 2800000-2800000uV
+[  676.904955] tb371fc_front_dig: Setting 1104000-1104000uV
+[  677.665445] tb371fc-hi1339-id 22-0020: TB371FC_HI1339_ID addr=0x20 reg=0x0716 transfer=2 raw=0x1339
+1
+
+**********************
+PowerShell transcript end
+End time: 20261206122201
+**********************

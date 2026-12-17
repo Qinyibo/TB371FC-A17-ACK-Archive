@@ -1,0 +1,448 @@
+
+/var/tmp/tb371fc-power-1212a/music02/rotpack/stage/vendor/lib64/libboot_control_qti.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000000c000 <.text>:
+    c418:      	str	q0, [sp]
+    c41c:      	str	x8, [sp, #0x10]
+    c420:      	str	xzr, [sp, #0x840]
+    c424:      	b	0xc480 <.text+0x480>
+    c428:      	adrp	x8, 0x21000
+    c42c:      	ldr	x8, [x8, #0x4f0]
+    c430:      	mov	w1, #0x1                // =1
+    c434:      	ldr	x0, [x8, w19, uxtw #3]
+    c438:      	bl	0xc6b4 <.text+0x6b4>
+    c43c:      	cbz	w0, 0xc554 <.text+0x554>
+    c440:      	adrp	x1, 0x7000
+    c444:      	adrp	x2, 0x8000
+    c448:      	adrp	x3, 0x8000
+    c44c:      	add	x1, x1, #0x69f
+    c450:      	add	x2, x2, #0x566
+    c454:      	add	x3, x3, #0x3a5
+    c458:      	mov	w0, #0x6                // =6
+    c45c:      	bl	0x1fec0 <__android_log_print@plt>
+    c460:      	mov	w19, #-0x1              // =-1
+    c464:      	b	0xc5e4 <.text+0x5e4>
+    c468:      	ldrb	w8, [sp, #0x838]
+    c46c:      	stp	xzr, xzr, [sp]
+    c470:      	str	xzr, [sp, #0x10]
+    c474:      	tbz	w8, #0x0, 0xc480 <.text+0x480>
+    c478:      	ldr	x0, [sp, #0x848]
+    c47c:      	bl	0x1ff00 <_ZdlPv@plt>
+    c480:      	ldrb	w8, [sp]
+    c484:      	ldr	x9, [sp, #0x8]
+    c488:      	lsr	x10, x8, #1
+    c48c:      	tst	w8, #0x1
+    c490:      	csel	x8, x10, x9, eq
+    c494:      	cbz	x8, 0xc4e4 <.text+0x4e4>
+    c498:      	add	x0, sp, #0x838
+    c49c:      	mov	w2, #0x800              // =2048
+    c4a0:      	mov	w1, wzr
+    c4a4:      	bl	0x1ff10 <memset@plt>
+    c4a8:      	add	x0, sp, #0x838
+    c4ac:      	mov	x2, sp
+    c4b0:      	add	x4, sp, #0x20
+    c4b4:      	mov	w1, #0x800              // =2048
+    c4b8:      	mov	x3, xzr
+    c4bc:      	mov	x21, sp
+    c4c0:      	add	x22, sp, #0x20
+    c4c4:      	bl	0x12774 <_ZNSt3__113__vector_baseIN7android6fs_mgr10FstabEntryENS_9allocatorIS3_EEED2Ev+0x694>
+    c4c8:      	tbz	w0, #0x0, 0xc518 <.text+0x518>
+    c4cc:      	cmp	w19, #0x1
+    c4d0:      	b.eq	0xc55c <.text+0x55c>
+    c4d4:      	cbnz	w19, 0xc570 <.text+0x570>
+    c4d8:      	add	x8, sp, #0x838
+    c4dc:      	add	x8, x8, #0x363
+    c4e0:      	b	0xc564 <.text+0x564>
+    c4e4:      	ldrb	w8, [sp, #0x20]
+    c4e8:      	ldr	x9, [sp, #0x30]
+    c4ec:      	add	x10, sp, #0x20
+    c4f0:      	orr	x10, x10, #0x1
+    c4f4:      	tst	w8, #0x1
+    c4f8:      	adrp	x1, 0x7000
+    c4fc:      	adrp	x2, 0x8000
+    c500:      	csel	x3, x10, x9, eq
+    c504:      	add	x1, x1, #0x69f
+    c508:      	add	x2, x2, #0xf2
+    c50c:      	mov	w0, #0x6                // =6
+    c510:      	bl	0x1fec0 <__android_log_print@plt>
+    c514:      	b	0xc690 <.text+0x690>
+    c518:      	ldrb	w8, [sp]
+    c51c:      	ldr	x9, [sp, #0x10]
+    c520:      	ldrb	w11, [sp, #0x20]
+    c524:      	ldr	x12, [sp, #0x30]
+    c528:      	orr	x10, x21, #0x1
+    c52c:      	tst	w8, #0x1
+    c530:      	orr	x13, x22, #0x1
+    c534:      	csel	x3, x10, x9, eq
+    c538:      	tst	w11, #0x1
+    c53c:      	adrp	x1, 0x7000
+    c540:      	adrp	x2, 0x8000
+    c544:      	csel	x4, x13, x12, eq
+    c548:      	add	x1, x1, #0x69f
+    c54c:      	add	x2, x2, #0x1b0
+    c550:      	b	0xc688 <.text+0x688>
+    c554:      	mov	w19, wzr
+    c558:      	b	0xc5e4 <.text+0x5e4>
+    c55c:      	add	x8, sp, #0x838
+    c560:      	add	x8, x8, #0x365
+    c564:      	mov	w9, #0x79               // =121
+    c568:      	strb	w9, [x8]
+    c56c:      	strb	w9, [sp, #0xb9a]
+    c570:      	add	x0, sp, #0x838
+    c574:      	mov	x2, sp
+    c578:      	add	x4, sp, #0x20
+    c57c:      	mov	w1, #0x800              // =2048
+    c580:      	mov	x3, xzr
+    c584:      	mov	x19, sp
+    c588:      	add	x21, sp, #0x20
+    c58c:      	bl	0x1ff20 <_Z20write_misc_partitionPKvmRKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEmPS7_@plt>
+    c590:      	tbz	w0, #0x0, 0xc614 <.text+0x614>
+    c594:      	add	x0, sp, #0x38
+    c598:      	mov	w2, #0x800              // =2048
+    c59c:      	mov	w1, wzr
+    c5a0:      	bl	0x1ff10 <memset@plt>
+    c5a4:      	add	x0, sp, #0x38
+    c5a8:      	mov	x2, sp
+    c5ac:      	add	x4, sp, #0x20
+    c5b0:      	mov	w1, #0x800              // =2048
+    c5b4:      	mov	x3, xzr
+    c5b8:      	mov	x21, sp
+    c5bc:      	add	x22, sp, #0x20
+    c5c0:      	bl	0x12774 <_ZNSt3__113__vector_baseIN7android6fs_mgr10FstabEntryENS_9allocatorIS3_EEED2Ev+0x694>
+    c5c4:      	mov	w19, wzr
+    c5c8:      	tbz	w0, #0x0, 0xc650 <.text+0x650>
+    c5cc:      	ldrb	w8, [sp]
+    c5d0:      	tbnz	w8, #0x0, 0xc69c <.text+0x69c>
+    c5d4:      	ldrb	w8, [sp, #0x20]
+    c5d8:      	tbz	w8, #0x0, 0xc5e4 <.text+0x5e4>
+    c5dc:      	ldr	x0, [sp, #0x30]
+    c5e0:      	bl	0x1ff00 <_ZdlPv@plt>
+    c5e4:      	ldr	x8, [x20, #0x28]
+    c5e8:      	ldur	x9, [x29, #-0x8]
+    c5ec:      	cmp	x8, x9
+    c5f0:      	b.ne	0xc6b0 <.text+0x6b0>
+    c5f4:      	mov	w0, w19
+    c5f8:      	add	sp, sp, #0x1, lsl #12   // =0x1000
+    c5fc:      	add	sp, sp, #0x40
+    c600:      	ldp	x20, x19, [sp, #0x30]
+    c604:      	ldp	x22, x21, [sp, #0x20]
+    c608:      	ldr	x28, [sp, #0x10]
+    c60c:      	ldp	x29, x30, [sp], #0x40
+    c610:      	ret
+    c614:      	ldrb	w8, [sp]
+    c618:      	ldr	x9, [sp, #0x10]
+    c61c:      	ldrb	w11, [sp, #0x20]
+    c620:      	ldr	x12, [sp, #0x30]
+    c624:      	orr	x10, x19, #0x1
+    c628:      	tst	w8, #0x1
+    c62c:      	orr	x13, x21, #0x1
+    c630:      	csel	x3, x10, x9, eq
+    c634:      	tst	w11, #0x1
+    c638:      	adrp	x1, 0x7000
+    c63c:      	adrp	x2, 0x7000
+    c640:      	csel	x4, x13, x12, eq
+    c644:      	add	x1, x1, #0x69f
+    c648:      	add	x2, x2, #0x587
+    c64c:      	b	0xc688 <.text+0x688>
+    c650:      	ldrb	w8, [sp]
+    c654:      	ldr	x9, [sp, #0x10]
+    c658:      	ldrb	w11, [sp, #0x20]
+    c65c:      	ldr	x12, [sp, #0x30]
+    c660:      	orr	x10, x21, #0x1
+    c664:      	tst	w8, #0x1
+    c668:      	orr	x13, x22, #0x1
+    c66c:      	csel	x3, x10, x9, eq
+    c670:      	tst	w11, #0x1
+    c674:      	adrp	x1, 0x7000
+    c678:      	adrp	x2, 0x7000
+    c67c:      	csel	x4, x13, x12, eq
+    c680:      	add	x1, x1, #0x69f
+    c684:      	add	x2, x2, #0xe5d
+    c688:      	mov	w0, #0x6                // =6
+    c68c:      	bl	0x1fec0 <__android_log_print@plt>
+    c690:      	mov	w19, #-0x1              // =-1
+    c694:      	ldrb	w8, [sp]
+    c698:      	tbz	w8, #0x0, 0xc5d4 <.text+0x5d4>
+    c69c:      	ldr	x0, [sp, #0x10]
+    c6a0:      	bl	0x1ff00 <_ZdlPv@plt>
+    c6a4:      	ldrb	w8, [sp, #0x20]
+    c6a8:      	tbnz	w8, #0x0, 0xc5dc <.text+0x5dc>
+    c6ac:      	b	0xc5e4 <.text+0x5e4>
+    c6b0:      	bl	0x1fe60 <__stack_chk_fail@plt>
+    c6b4:      	stp	x29, x30, [sp, #-0x60]!
+    c6b8:      	stp	x28, x27, [sp, #0x10]
+    c6bc:      	stp	x26, x25, [sp, #0x20]
+    c6c0:      	stp	x24, x23, [sp, #0x30]
+    c6c4:      	stp	x22, x21, [sp, #0x40]
+    c6c8:      	stp	x20, x19, [sp, #0x50]
+    c6cc:      	mov	x29, sp
+    c6d0:      	sub	sp, sp, #0x1, lsl #12   // =0x1000
+    c6d4:      	sub	sp, sp, #0xbf0
+    c6d8:      	mrs	x28, TPIDR_EL0
+    c6dc:      	ldr	x8, [x28, #0x28]
+    c6e0:      	mov	w19, w1
+    c6e4:      	mov	x20, x0
+    c6e8:      	add	x0, sp, #0xbd8
+    c6ec:      	mov	w2, #0x1000             // =4096
+    c6f0:      	mov	w1, wzr
+    c6f4:      	add	x27, sp, #0xb80
+    c6f8:      	stur	x8, [x29, #-0x18]
+    c6fc:      	bl	0x1ff10 <memset@plt>
+    c700:      	adrp	x1, 0x8000
+    c704:      	movi	v0.2d, #0000000000000000
+    c708:      	add	x1, x1, #0x842
+    c70c:      	add	x0, sp, #0x88
+    c710:      	mov	w2, #0xaf8              // =2808
+    c714:      	stp	q0, q0, [sp, #0x60]
+    c718:      	stp	q0, q0, [sp, #0x40]
+    c71c:      	stp	q0, q0, [sp, #0x20]
+    c720:      	stp	q0, q0, [sp]
+    c724:      	stur	q0, [x27, #0x39]
+    c728:      	str	q0, [sp, #0xbb0]
+    c72c:      	str	q0, [sp, #0xba0]
+    c730:      	str	q0, [sp, #0xb90]
+    c734:      	str	q0, [sp, #0xb80]
+    c738:      	bl	0x1ff30 <memcpy@plt>
+    c73c:      	cbz	x20, 0xc964 <.text+0x964>
+    c740:      	adrp	x22, 0x21000
+    c744:      	ldr	x22, [x22, #0x4f0]
+    c748:      	ldr	x21, [x22]
+    c74c:      	cbz	x21, 0xc950 <.text+0x950>
+    c750:      	mov	w23, wzr
+    c754:      	mov	w24, #0x1               // =1
+    c758:      	mov	x1, #-0x1               // =-1
+    c75c:      	mov	x0, x21
+    c760:      	bl	0x1fe30 <__strlen_chk@plt>
+    c764:      	mov	x2, x0
+    c768:      	mov	x0, x20
+    c76c:      	mov	x1, x21
+    c770:      	bl	0x1fe40 <strncmp@plt>
+    c774:      	ldr	x21, [x22, w24, uxtw #3]
+    c778:      	cmp	w0, #0x0
+    c77c:      	csinc	w23, w23, wzr, ne
+    c780:      	add	w24, w24, #0x1
+    c784:      	cbnz	x21, 0xc758 <.text+0x758>
+    c788:      	cbz	w23, 0xc950 <.text+0x950>
+    c78c:      	adrp	x21, 0x7000
+    c790:      	adrp	x22, 0x8000
+    c794:      	adrp	x23, 0x7000
+    c798:      	mov	x25, xzr
+    c79c:      	add	x24, sp, #0x88
+    c7a0:      	add	x21, x21, #0x807
+    c7a4:      	add	x22, x22, #0x701
+    c7a8:      	add	x23, x23, #0x7de
+    c7ac:      	b	0xc7c4 <.text+0x7c4>
+    c7b0:      	mov	x0, x26
+    c7b4:      	bl	0x1ff40 <gpt_disk_free@plt>
+    c7b8:      	add	x25, x25, #0x48
+    c7bc:      	cmp	x25, #0xaf8
+    c7c0:      	b.eq	0xc9bc <.text+0x9bc>
+    c7c4:      	add	x0, sp, #0xbd8
+    c7c8:      	mov	w2, #0x1000             // =4096
+    c7cc:      	mov	w1, wzr
+    c7d0:      	bl	0x1ff10 <memset@plt>
+    c7d4:      	add	x26, x24, x25
+    c7d8:      	add	x0, sp, #0xbd8
+    c7dc:      	mov	w1, #0x1000             // =4096
+    c7e0:      	mov	w2, #0xfff              // =4095
+    c7e4:      	mov	x3, x21
+    c7e8:      	mov	x4, x22
+    c7ec:      	mov	x5, x26
+    c7f0:      	mov	x6, x23
+    c7f4:      	bl	0xca58 <.text+0xa58>
+    c7f8:      	add	x0, sp, #0xbd8
+    c7fc:      	mov	x1, sp
+    c800:      	bl	0x1ff50 <stat@plt>
+    c804:      	cbnz	w0, 0xc7b8 <.text+0x7b8>
+    c808:      	add	x0, sp, #0xbd8
+    c80c:      	mov	w2, #0x1000             // =4096
+    c810:      	mov	w1, wzr
+    c814:      	bl	0x1ff10 <memset@plt>
+    c818:      	adrp	x6, 0x8000
+    c81c:      	add	x0, sp, #0xbd8
+    c820:      	mov	w1, #0x1000             // =4096
+    c824:      	mov	w2, #0xfff              // =4095
+    c828:      	mov	x3, x21
+    c82c:      	mov	x4, x22
+    c830:      	mov	x5, x26
+    c834:      	add	x6, x6, #0x22a
+    c838:      	bl	0xca58 <.text+0xa58>
+    c83c:      	add	x0, sp, #0xbd8
+    c840:      	mov	x1, sp
+    c844:      	bl	0x1ff50 <stat@plt>
+    c848:      	cbnz	w0, 0xc7b8 <.text+0x7b8>
+    c84c:      	adrp	x3, 0x8000
+    c850:      	movi	v0.2d, #0000000000000000
+    c854:      	add	x0, sp, #0xb80
+    c858:      	mov	w1, #0x49               // =73
+    c85c:      	mov	w2, #0x48               // =72
+    c860:      	add	x3, x3, #0x589
+    c864:      	mov	x4, x26
+    c868:      	mov	x5, x20
+    c86c:      	stur	q0, [x27, #0x39]
+    c870:      	str	q0, [sp, #0xbb0]
+    c874:      	str	q0, [sp, #0xba0]
+    c878:      	str	q0, [sp, #0xb90]
+    c87c:      	str	q0, [sp, #0xb80]
+    c880:      	bl	0xca58 <.text+0xa58>
+    c884:      	bl	0x1ff60 <gpt_disk_alloc@plt>
+    c888:      	cbz	x0, 0xc9c4 <.text+0x9c4>
+    c88c:      	mov	x26, x0
+    c890:      	add	x0, sp, #0xb80
+    c894:      	mov	x1, x26
+    c898:      	bl	0x1ff70 <gpt_disk_get_disk_info@plt>
+    c89c:      	cbnz	w0, 0xc9d8 <.text+0x9d8>
+    c8a0:      	add	x1, sp, #0xb80
+    c8a4:      	mov	x0, x26
+    c8a8:      	mov	w2, wzr
+    c8ac:      	bl	0x1ff80 <gpt_disk_get_pentry@plt>
+    c8b0:      	mov	x27, x0
+    c8b4:      	add	x1, sp, #0xb80
+    c8b8:      	mov	w2, #0x1                // =1
+    c8bc:      	mov	x0, x26
+    c8c0:      	bl	0x1ff80 <gpt_disk_get_pentry@plt>
+    c8c4:      	cbz	x27, 0xc9ec <.text+0x9ec>
+    c8c8:      	cbz	x0, 0xc9ec <.text+0x9ec>
+    c8cc:      	cbz	w19, 0xc910 <.text+0x910>
+    c8d0:      	cmp	w19, #0x2
+    c8d4:      	b.eq	0xc8f8 <.text+0x8f8>
+    c8d8:      	cmp	w19, #0x1
+    c8dc:      	b.ne	0xca00 <.text+0xa00>
+    c8e0:      	ldrb	w8, [x27, #0x36]
+    c8e4:      	orr	w8, w8, #0x40
+    c8e8:      	strb	w8, [x27, #0x36]
+    c8ec:      	ldrb	w8, [x0, #0x36]
+    c8f0:      	orr	w8, w8, #0x40
+    c8f4:      	b	0xc91c <.text+0x91c>
+    c8f8:      	ldrb	w8, [x27, #0x36]
+    c8fc:      	orr	w8, w8, #0x80
+    c900:      	strb	w8, [x27, #0x36]
+    c904:      	ldrb	w8, [x0, #0x36]
+    c908:      	orr	w8, w8, #0xffffff80
+    c90c:      	b	0xc91c <.text+0x91c>
+    c910:      	ldrb	w8, [x27, #0x36]
+    c914:      	orr	w8, w8, #0x4
+    c918:      	strb	w8, [x27, #0x36]
+    c91c:      	strb	w8, [x0, #0x36]
+    c920:      	mov	x0, x26
+    c924:      	bl	0x1ff90 <gpt_disk_update_crc@plt>
+    c928:      	add	x27, sp, #0xb80
+    c92c:      	cbnz	w0, 0xca24 <.text+0xa24>
+    c930:      	mov	x0, x26
+    c934:      	bl	0x1ffa0 <gpt_disk_commit@plt>
+    c938:      	cbz	w0, 0xc7b0 <.text+0x7b0>
+    c93c:      	adrp	x1, 0x7000
+    c940:      	adrp	x2, 0x8000
+    c944:      	add	x1, x1, #0x69f
+    c948:      	add	x2, x2, #0x58e
+    c94c:      	b	0xca34 <.text+0xa34>
+    c950:      	adrp	x1, 0x7000
+    c954:      	adrp	x2, 0x8000
+    c958:      	add	x1, x1, #0x69f
+    c95c:      	add	x2, x2, #0x78a
+    c960:      	b	0xc974 <.text+0x974>
+    c964:      	adrp	x1, 0x7000
+    c968:      	adrp	x2, 0x8000
+    c96c:      	add	x1, x1, #0x69f
+    c970:      	add	x2, x2, #0x3ba
+    c974:      	adrp	x3, 0x8000
+    c978:      	add	x3, x3, #0x317
+    c97c:      	mov	w0, #0x6                // =6
+    c980:      	bl	0x1fec0 <__android_log_print@plt>
+    c984:      	mov	w0, #-0x1               // =-1
+    c988:      	ldr	x8, [x28, #0x28]
+    c98c:      	ldur	x9, [x29, #-0x18]
+    c990:      	cmp	x8, x9
+    c994:      	b.ne	0xca54 <.text+0xa54>
+    c998:      	add	sp, sp, #0x1, lsl #12   // =0x1000
+    c99c:      	add	sp, sp, #0xbf0
+    c9a0:      	ldp	x20, x19, [sp, #0x50]
+    c9a4:      	ldp	x22, x21, [sp, #0x40]
+    c9a8:      	ldp	x24, x23, [sp, #0x30]
+    c9ac:      	ldp	x26, x25, [sp, #0x20]
+    c9b0:      	ldp	x28, x27, [sp, #0x10]
+    c9b4:      	ldp	x29, x30, [sp], #0x60
+    c9b8:      	ret
+    c9bc:      	mov	w0, wzr
+    c9c0:      	b	0xc988 <.text+0x988>
+    c9c4:      	adrp	x1, 0x7000
+    c9c8:      	adrp	x2, 0x8000
+    c9cc:      	add	x1, x1, #0x69f
+    c9d0:      	add	x2, x2, #0x7a0
+    c9d4:      	b	0xc974 <.text+0x974>
+    c9d8:      	adrp	x1, 0x7000
+    c9dc:      	adrp	x2, 0x7000
+    c9e0:      	add	x1, x1, #0x69f
+    c9e4:      	add	x2, x2, #0xcb8
+    c9e8:      	b	0xca34 <.text+0xa34>
+    c9ec:      	adrp	x1, 0x7000
+    c9f0:      	adrp	x2, 0x7000
+    c9f4:      	add	x1, x1, #0x69f
+    c9f8:      	add	x2, x2, #0xa0a
+    c9fc:      	b	0xca34 <.text+0xa34>
+    ca00:      	adrp	x1, 0x7000
+    ca04:      	adrp	x2, 0x7000
+    ca08:      	adrp	x3, 0x8000
+    ca0c:      	add	x1, x1, #0x69f
+    ca10:      	add	x2, x2, #0xa5d
+    ca14:      	add	x3, x3, #0x317
+    ca18:      	mov	w0, #0x6                // =6
+    ca1c:      	bl	0x1fec0 <__android_log_print@plt>
+    ca20:      	b	0xca48 <.text+0xa48>
+    ca24:      	adrp	x1, 0x7000
+    ca28:      	adrp	x2, 0x7000
+    ca2c:      	add	x1, x1, #0x69f
+    ca30:      	add	x2, x2, #0xa73
+    ca34:      	adrp	x3, 0x8000
+    ca38:      	add	x3, x3, #0x317
+    ca3c:      	add	x4, sp, #0xb80
+    ca40:      	mov	w0, #0x6                // =6
+    ca44:      	bl	0x1fec0 <__android_log_print@plt>
+    ca48:      	mov	x0, x26
+    ca4c:      	bl	0x1ff40 <gpt_disk_free@plt>
+    ca50:      	b	0xc984 <.text+0x984>
+    ca54:      	bl	0x1fe60 <__stack_chk_fail@plt>
+    ca58:      	sub	sp, sp, #0x110
+    ca5c:      	stp	x29, x30, [sp, #0xf0]
+    ca60:      	stp	x28, x19, [sp, #0x100]
+    ca64:      	add	x29, sp, #0xf0
+    ca68:      	stp	x4, x5, [x29, #-0x70]
+    ca6c:      	stp	x6, x7, [x29, #-0x60]
+    ca70:      	stp	q0, q1, [sp]
+    ca74:      	stp	q2, q3, [sp, #0x20]
+    ca78:      	stp	q4, q5, [sp, #0x40]
+    ca7c:      	stp	q6, q7, [sp, #0x60]
+    ca80:      	mrs	x19, TPIDR_EL0
+    ca84:      	ldr	x9, [x19, #0x28]
+    ca88:      	sub	x11, x29, #0x70
+    ca8c:      	mov	x12, sp
+    ca90:      	movi	v0.2d, #0000000000000000
+    ca94:      	stur	x9, [x29, #-0x8]
+    ca98:      	mov	x9, #-0x20              // =-32
+    ca9c:      	add	x10, x29, #0x20
+    caa0:      	movk	x9, #0xff80, lsl #32
+    caa4:      	add	x11, x11, #0x20
+    caa8:      	add	x12, x12, #0x80
+    caac:      	stp	q0, q0, [x29, #-0x30]
+    cab0:      	stp	x10, x11, [x29, #-0x30]
+    cab4:      	stp	x12, x9, [x29, #-0x20]
+    cab8:      	ldp	q0, q1, [x29, #-0x30]
+    cabc:      	mov	x8, x3
+    cac0:      	mov	x3, x1
+    cac4:      	sub	x5, x29, #0x50
+    cac8:      	mov	x1, x2
+    cacc:      	mov	w2, wzr
+    cad0:      	mov	x4, x8
+    cad4:      	stp	q0, q1, [x29, #-0x50]
+    cad8:      	bl	0x1ffb0 <__vsnprintf_chk@plt>
+    cadc:      	ldr	x8, [x19, #0x28]
+    cae0:      	ldur	x9, [x29, #-0x8]
+    cae4:      	cmp	x8, x9
+    cae8:      	b.ne	0xcafc <.text+0xafc>
+    caec:      	ldp	x28, x19, [sp, #0x100]
+    caf0:      	ldp	x29, x30, [sp, #0xf0]
+    caf4:      	add	sp, sp, #0x110
+    caf8:      	ret
+    cafc:      	bl	0x1fe60 <__stack_chk_fail@plt>

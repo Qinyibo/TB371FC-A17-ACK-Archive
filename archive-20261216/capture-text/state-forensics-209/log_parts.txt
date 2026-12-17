@@ -1,0 +1,6 @@
+$ ls -l /dev/block/bootdevice/by-name/ | grep -i -E "logfs|logdump|devinfo|misc"
+
+lrwxrwxrwx 1 root root 16 1970-02-02 23:47 devinfo -> /dev/block/sde47
+lrwxrwxrwx 1 root root 16 1970-02-02 23:47 logdump -> /dev/block/sde54
+lrwxrwxrwx 1 root root 16 1970-02-02 23:47 logfs -> /dev/block/sde53
+lrwxrwxrwx 1 root root 15 1970-02-02 23:47 misc -> /dev/block/sda3

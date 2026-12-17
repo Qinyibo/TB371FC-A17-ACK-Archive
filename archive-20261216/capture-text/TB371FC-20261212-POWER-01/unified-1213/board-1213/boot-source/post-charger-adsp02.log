@@ -1,0 +1,66 @@
+54.34 314.19
+--- no soundcards ---
+/vendor/firmwareadsp
+offline
+qcom/sm8250/adsp.mdt
+-rw-r--r-- 1 root root 82680 2008-12-31 13:00 /vendor/firmware/qcom/sm8250/adsp.b02
+-rw-r--r-- 1 root root  8220 2008-12-31 13:00 /vendor/firmware/qcom/sm8250/adsp.mdt
+f85a8ef97191c49f2d0b8f713b6009963b81e225ce0dabb1189cd92f7d0c5600  /vendor/firmware/qcom/sm8250/adsp.b02
+560d2e96806a1fd78ab768f74b48464cc5c783553ac7b7d1e29e4e4f9a0472a8  /vendor/firmware/qcom/sm8250/adsp.mdt
+1
+running
+[    3.722175] init: Loading module /lib/modules/v4l2-fwnode.ko with args ''
+[    3.722616] init: Loaded kernel module /lib/modules/v4l2-fwnode.ko
+[    3.722643] init: Loading module /lib/modules/v4l2-cci.ko with args ''
+[    3.723011] init: Loaded kernel module /lib/modules/v4l2-cci.ko
+[    3.723036] init: Loaded 101 modules from /lib/modules
+[    3.723179] init: Loaded 101 kernel modules took 1798 ms
+[    3.723249] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    3.754225] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/by-name/metadata
+[    3.754256] init: [libfs_mgr] Filesystem on /dev/block/by-name/metadata was not cleanly shutdown; state flags: 0x1, incompat feature flags: 0x46
+[    3.757764] EXT4-fs (sda11): mounted filesystem a4b9d75c-c166-4e16-830b-5de17ec347c2 r/w with ordered data mode. Quota mode: none.
+[    3.757787] init: [libfs_mgr] check_fs(): mount(/dev/block/by-name/metadata,/metadata,ext4)=0: Success
+[    3.762677] remoteproc remoteproc1: powering up adsp
+[    3.762682] remoteproc remoteproc1: Booting fw image qcom/sm8250/adsp.mdt, size 8220
+[    3.762863] EXT4-fs (sda11): unmounting filesystem a4b9d75c-c166-4e16-830b-5de17ec347c2.
+[    3.763574] init: [libfs_mgr] umount_retry(): unmount(/metadata) succeeded
+[    3.763607] init: [libfs_mgr] Not running /system/bin/e2fsck on /dev/block/sda11 (executable not in system image)
+[    3.763669] init: [libfs_mgr] fsck on /metadata took 9ms
+[    3.764639] EXT4-fs (sda11): mounted filesystem a4b9d75c-c166-4e16-830b-5de17ec347c2 r/w with ordered data mode. Quota mode: none.
+[    3.764656] init: [libfs_mgr] __mount(source=/dev/block/by-name/metadata,target=/metadata,type=ext4)=0: Success
+[    3.765156] init: Failed to copy /avb into /metadata/gsi/dsu/avb/: No such file or directory
+[    3.766766] init: [libfs_mgr] Created logical partition odm_a on device /dev/block/dm-0
+[    3.766772] init: [libfs_mgr] Skipping zero-length logical partition: odm_b
+[    3.767241] init: [libfs_mgr] Created logical partition product_a on device /dev/block/dm-1
+[    3.767246] init: [libfs_mgr] Skipping zero-length logical partition: product_b
+[    3.767563] init: [libfs_mgr] Created logical partition system_a on device /dev/block/dm-2
+[    3.767569] init: [libfs_mgr] Skipping zero-length logical partition: system_b
+[    3.767898] init: [libfs_mgr] Created logical partition system_ext_a on device /dev/block/dm-3
+[    3.767904] init: [libfs_mgr] Skipping zero-length logical partition: system_ext_b
+[    3.768247] init: [libfs_mgr] Created logical partition vendor_a on device /dev/block/dm-4
+[    3.768253] init: [libfs_mgr] Skipping zero-length logical partition: vendor_b
+[    3.768301] init: DSU not detected, proceeding with normal boot
+[    3.769320] init: [libfs_avb] Invalid hash size: 
+[    3.769327] init: [libfs_avb] Failed to verify vbmeta digest
+[    3.769333] init: [libfs_avb] Returning avb_handle with status: VerificationDisabled
+[    3.769340] init: [libfs_avb] AVB HASHTREE disabled on: /system
+[    3.769616] erofs (device dm-2): mounted with root inode @ nid 72.
+[    3.769637] init: [libfs_mgr] __mount(source=/dev/block/dm-2,target=/system,type=erofs)=0: Success
+[    3.769730] init: Switching root to '/system'
+[    3.770521] qcom_q6v5_pas 17300000.remoteproc: Direct firmware load for qcom/sm8250/adsp.b02 failed with error -2
+[    3.770526] qcom_q6v5_pas 17300000.remoteproc: error -2 loading qcom/sm8250/adsp.b02
+[    3.770606] remoteproc remoteproc1: can't start rproc adsp: -2
+[    3.770685] init: [libfs_avb] AVB HASHTREE disabled on: /vendor
+[    3.770930] erofs (device dm-4): mounted with root inode @ nid 53.
+[    3.770946] init: [libfs_mgr] __mount(source=/dev/block/dm-4,target=/vendor,type=erofs)=0: Success
+[    3.776888] init: Skipped setting INIT_AVB_VERSION (not in recovery mode)
+[    3.819010] remoteproc remoteproc0: remote processor slpi is now up
+[    3.825317] qcom,fastrpc 5c00000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+[    3.826057] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@1: Adding to iommu group 16
+[    3.828984] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@2: Adding to iommu group 17
+[    3.832318] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 18
+[    3.861660] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    3.862843] init: Opening SELinux policy
+[    3.863746] init: /system/etc/selinux/plat_sepolicy_and_mapping.sha256 and /vendor/etc/selinux/precompiled_sepolicy.plat_sepolicy_and_mapping.sha256 differ
+[    3.863758] init: Compiling SELinux policy
+[    3.865414] init: Missing /system/etc/selinux/plat_sepolicy_genfs_202404.cil; skipping

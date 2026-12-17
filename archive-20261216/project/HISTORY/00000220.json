@@ -1,0 +1,10 @@
+{
+  "rev": 220,
+  "time": "2026-12-16T17:52:15+08:00",
+  "id": "48",
+  "action": "claim",
+  "status": "active",
+  "result": "只读抢救确认：/data dm-46 f2fs 挂载 rw/errors=continue，debugfs 显示 CP: Error；scsi ioerr_cnt=0x3、iotmo_cnt=0、state=running；UFS critical_health=0、寿命0x01/0x01；最早EIO主机约16:21:32，SIGBUS 16:36:08，此后Zygote每约5秒SIGABRT；dmesg环形缓冲已被崩溃日志覆盖，最初触发源待查；非#MEDIA32直接导致，未写入未清数据",
+  "next": "已批准进Recovery/TWRP只读核验：先确认/data未自动挂载，核对fsck.f2fs/dump.f2fs版本与F2FS特性兼容，仅做只读/dry-run检查并回报；恢复后单列跟踪ioerr_cnt/UFS休眠链路/ICE/6.18.65存储路径",
+  "git": null
+}

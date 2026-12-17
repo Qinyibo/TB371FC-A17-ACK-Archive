@@ -1,0 +1,126 @@
+--- /dev/fd/63	2026-12-13 11:40:23.680828017 +0800
++++ /dev/fd/62	2026-12-13 11:40:23.680828017 +0800
+@@ -1,5 +1,5 @@
+ 
+-/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib/modules/snd-soc-tfa98xx.ko:	file format elf64-littleaarch64
++release03/modules/vendor/snd-soc-tfa98xx.ko:	file format elf64-littleaarch64
+ 
+ Disassembly of section .text:
+ 
+@@ -5359,7 +5359,7 @@
+     5200: 39406c2a     	ldrb	w10, [x1, #0x1b]
+     5204: 90000001     	adrp	x1, 0x5000 <tfaContWriteFile+0x7c0>
+     5208: 91000021     	add	x1, x1, #0x0
+-    520c: 52805aa2     	mov	w2, #0x2d5              // =725
++    520c: 528054c2     	mov	w2, #0x2a6              // =678
+     5210: b90013ea     	str	w10, [sp, #0x10]
+     5214: b9000be9     	str	w9, [sp, #0x8]
+     5218: b90003e8     	str	w8, [sp]
+@@ -10295,7 +10295,7 @@
+     9c98: aa1603e0     	mov	x0, x22
+     9c9c: aa1703e1     	mov	x1, x23
+     9ca0: aa1803e2     	mov	x2, x24
+-    9ca4: 52815d43     	mov	w3, #0xaea              // =2794
++    9ca4: 52815b83     	mov	w3, #0xadc              // =2780
+     9ca8: 2a1503e4     	mov	w4, w21
+     9cac: 94000000     	bl	0x9cac <tfaRunColdboot+0xe0>
+     9cb0: 17ffffe1     	b	0x9c34 <tfaRunColdboot+0x68>
+@@ -13218,7 +13218,7 @@
+     c8f4: 91000042     	add	x2, x2, #0x0
+     c8f8: 2a0003f3     	mov	w19, w0
+     c8fc: aa0803e0     	mov	x0, x8
+-    c900: 52816e23     	mov	w3, #0xb71              // =2929
++    c900: 52816c63     	mov	w3, #0xb63              // =2915
+     c904: 14000014     	b	0xc954 <tfaRunColdStartup+0xc4>
+     c908: 90000008     	adrp	x8, 0xc000 <tfa98xx_powerdown+0x134>
+     c90c: 91000108     	add	x8, x8, #0x0
+@@ -13228,7 +13228,7 @@
+     c91c: 91000042     	add	x2, x2, #0x0
+     c920: 2a0003f3     	mov	w19, w0
+     c924: aa0803e0     	mov	x0, x8
+-    c928: 52816fe3     	mov	w3, #0xb7f              // =2943
++    c928: 52816e23     	mov	w3, #0xb71              // =2929
+     c92c: 1400000a     	b	0xc954 <tfaRunColdStartup+0xc4>
+     c930: 90000008     	adrp	x8, 0xc000 <tfa98xx_powerdown+0x134>
+     c934: 91000108     	add	x8, x8, #0x0
+@@ -13238,7 +13238,7 @@
+     c944: 91000042     	add	x2, x2, #0x0
+     c948: 2a0003f3     	mov	w19, w0
+     c94c: aa0803e0     	mov	x0, x8
+-    c950: 52816f03     	mov	w3, #0xb78              // =2936
++    c950: 52816d43     	mov	w3, #0xb6a              // =2922
+     c954: 2a1303e4     	mov	w4, w19
+     c958: 94000000     	bl	0xc958 <tfaRunColdStartup+0xc8>
+     c95c: 2a1303e0     	mov	w0, w19
+@@ -13402,7 +13402,7 @@
+     cbc4: 90000002     	adrp	x2, 0xc000 <tfa98xx_powerdown+0x134>
+     cbc8: 91000042     	add	x2, x2, #0x0
+     cbcc: aa0803e0     	mov	x0, x8
+-    cbd0: 528152c3     	mov	w3, #0xa96              // =2710
++    cbd0: 52815103     	mov	w3, #0xa88              // =2696
+     cbd4: 2a1303e4     	mov	w4, w19
+     cbd8: 94000000     	bl	0xcbd8 <tfaRunSpeakerStartup+0x170>
+     cbdc: 17fffff3     	b	0xcba8 <tfaRunSpeakerStartup+0x140>
+@@ -13602,7 +13602,7 @@
+     cecc: 91000021     	add	x1, x1, #0x0
+     ced0: 90000002     	adrp	x2, 0xc000 <tfa98xx_powerdown+0x134>
+     ced4: 91000042     	add	x2, x2, #0x0
+-    ced8: 528169e3     	mov	w3, #0xb4f              // =2895
++    ced8: 52816823     	mov	w3, #0xb41              // =2881
+     cedc: 94000000     	bl	0xcedc <tfaRunStartup+0x28c>
+     cee0: 17ffffd8     	b	0xce40 <tfaRunStartup+0x1f0>
+     cee4: 2a0003e4     	mov	w4, w0
+@@ -13612,7 +13612,7 @@
+     cef4: 91000021     	add	x1, x1, #0x0
+     cef8: 90000002     	adrp	x2, 0xc000 <tfa98xx_powerdown+0x134>
+     cefc: 91000042     	add	x2, x2, #0x0
+-    cf00: 52816a63     	mov	w3, #0xb53              // =2899
++    cf00: 528168a3     	mov	w3, #0xb45              // =2885
+     cf04: 94000000     	bl	0xcf04 <tfaRunStartup+0x2b4>
+     cf08: 17ffffd2     	b	0xce50 <tfaRunStartup+0x200>
+     cf0c: 2a0003e4     	mov	w4, w0
+@@ -13622,7 +13622,7 @@
+     cf1c: 91000021     	add	x1, x1, #0x0
+     cf20: 90000002     	adrp	x2, 0xc000 <tfa98xx_powerdown+0x134>
+     cf24: 91000042     	add	x2, x2, #0x0
+-    cf28: 52816763     	mov	w3, #0xb3b              // =2875
++    cf28: 528165a3     	mov	w3, #0xb2d              // =2861
+     cf2c: 94000000     	bl	0xcf2c <tfaRunStartup+0x2dc>
+     cf30: 17ffff89     	b	0xcd54 <tfaRunStartup+0x104>
+     cf34: 12800c68     	mov	w8, #-0x64              // =-100
+@@ -13763,7 +13763,7 @@
+     d140: 91000021     	add	x1, x1, #0x0
+     d144: 90000002     	adrp	x2, 0xd000 <tfa_cf_enabled+0x40>
+     d148: 91000042     	add	x2, x2, #0x0
+-    d14c: 528161c3     	mov	w3, #0xb0e              // =2830
++    d14c: 52816003     	mov	w3, #0xb00              // =2816
+     d150: 14000016     	b	0xd1a8 <tfaRunStartDSP+0x13c>
+     d154: 90000008     	adrp	x8, 0xd000 <tfa_cf_enabled+0x40>
+     d158: 91000108     	add	x8, x8, #0x0
+@@ -13773,7 +13773,7 @@
+     d168: 90000002     	adrp	x2, 0xd000 <tfa_cf_enabled+0x40>
+     d16c: 91000042     	add	x2, x2, #0x0
+     d170: aa0803e0     	mov	x0, x8
+-    d174: 52816303     	mov	w3, #0xb18              // =2840
++    d174: 52816143     	mov	w3, #0xb0a              // =2826
+     d178: 2a1303e4     	mov	w4, w19
+     d17c: 94000000     	bl	0xd17c <tfaRunStartDSP+0x110>
+     d180: 2a1303e0     	mov	w0, w19
+@@ -13785,7 +13785,7 @@
+     d198: 91000021     	add	x1, x1, #0x0
+     d19c: 90000002     	adrp	x2, 0xd000 <tfa_cf_enabled+0x40>
+     d1a0: 91000042     	add	x2, x2, #0x0
+-    d1a4: 52816263     	mov	w3, #0xb13              // =2835
++    d1a4: 528160a3     	mov	w3, #0xb05              // =2821
+     d1a8: 94000000     	bl	0xd1a8 <tfaRunStartDSP+0x13c>
+     d1ac: 17ffffc9     	b	0xd0d0 <tfaRunStartDSP+0x64>
+     d1b0: 12800c68     	mov	w8, #-0x64              // =-100
+@@ -13912,7 +13912,7 @@
+     d38c: 90000002     	adrp	x2, 0xd000 <tfa_cf_enabled+0x40>
+     d390: 91000042     	add	x2, x2, #0x0
+     d394: aa0803e0     	mov	x0, x8
+-    d398: 52815aa3     	mov	w3, #0xad5              // =2773
++    d398: 528158e3     	mov	w3, #0xac7              // =2759
+     d39c: 2a1403e4     	mov	w4, w20
+     d3a0: 94000000     	bl	0xd3a0 <tfaRunSpeakerCalibration+0x1cc>
+     d3a4: 2a1403e0     	mov	w0, w20

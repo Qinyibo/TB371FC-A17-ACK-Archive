@@ -1,0 +1,44 @@
+e12107fa-604f-4aad-a871-beab87fce13e
+7f8335b0e99a3d875a1630582f26c28dee90611d6a38b7867356b6071964669a  cputimeinstate/timeInState.bpf
+e6453b5b7fa5221de03bb87038b2c3cd36c9c6a9f4e5e1a758aa522d1b5437ba  fuseMedia.bpf
+dcc5cbc97f9fdafab8599bcd0e4135594bc5b8e2156316ea1aeee6cda45ebbd0  dmabuf/dmabufIter.bpf
+057ebbf2a2f57a5d88ca73ba5900ae8953e2b897fcf11bbd57349078e9abeb59  wakeupsources/wakeupsourcesIter.bpf
+46a5810b835b281d6f6173e4a5533c21c4cd143c0c37dfd2d3d123d22e343e31  cpustats/cpustats.bpf
+c5f6fbe18fc4ea79bc2ff6d4cc8f3c1251f351e00a4c73ea1ea90fe6eb0a4eda  kernelstats/cmaAllocation.bpf
+29be8504a37a4a88844d0f151fa754884ed28eec239eee2fb11f7f16fe43b9f9  kernelstats/compaction.bpf
+fdc393da920d423275ad094b7df34a0a1f70673134af8981570ffd1364dd66d5  kernelstats/directReclaim.bpf
+1148758747748ac19746c797137edb0c9b6d8dbbc1b6cdb21a40934b1050165e  kernelstats/dmabufStats.bpf
+1a20c32ee7b32f476fb8f29568829eef417f3b8c677cda43e48a670ec647c320  kernelstats/kswapdLatency.bpf
+cpustats/prog_cpustats_bpf_prog_cpu_frequency
+cpustats/prog_cpustats_bpf_prog_sched_process_free
+cpustats/prog_cpustats_bpf_prog_sched_switch_arm64
+cpustats/prog_cpustats_bpf_prog_test_inject
+cputimeinstate/prog_timeInState_tracepoint_power_cpu_frequency
+cputimeinstate/prog_timeInState_tracepoint_sched_sched_process_free
+cputimeinstate/prog_timeInState_tracepoint_sched_sched_switch
+dmabuf/prog_dmabufIter_iter_dmabuf
+kernelstats/prog_cmaAllocation_tracepoint_cma_cma_alloc_finish
+kernelstats/prog_cmaAllocation_tracepoint_cma_cma_alloc_start
+kernelstats/prog_compaction_tracepoint_compaction_mm_compaction_begin
+kernelstats/prog_compaction_tracepoint_compaction_mm_compaction_end
+kernelstats/prog_directReclaim_tracepoint_vmscan_mm_vmscan_direct_reclaim_begin
+kernelstats/prog_directReclaim_tracepoint_vmscan_mm_vmscan_direct_reclaim_end
+kernelstats/prog_dmabufStats_dma_buf_export_entry
+kernelstats/prog_kswapdLatency_tracepoint_vmscan_mm_vmscan_kswapd_sleep
+kernelstats/prog_kswapdLatency_tracepoint_vmscan_mm_vmscan_kswapd_wake
+prog_fuseMedia_fuse_media
+wakeupsources/prog_wakeupsourcesIter_iterate_wakeupsources
+running
+[    5.200100] fuse: init (API version 7.45)
+[    7.327502] init: starting service 'bpfloader'...
+[    7.332561] init: ... started service 'bpfloader' has pid 538
+[    7.332627] init: SVC_EXEC service 'bpfloader' pid 538 (uid 0 gid 0+7 context default) started; waiting...
+[    7.556644] Done loading UprobeStats BPF progs, daisy chaining to platform bpfloader
+[    7.794065] BpfLoader: Platform BpfLoader loading critical for healthd ELF object /vendor/etc/bpf/filterPowerSupplyEvents.o with license Apache 2.0
+[    7.807041] init: Service 'bpfloader' (pid 538) exited with status 0 waiting took 0.477000 seconds
+[    7.807085] init: Sending SIGKILL to service 'bpfloader' (pid 538) process group...
+[    7.808405] init: start_waiting_for_property("bpf.progs_loaded", "1"): already set
+[    8.201114] init: processing action (bpf.progs_loaded=1) from (/system/etc/init/cpustats.rc:11)
+[    8.976294] type=1400 audit(3765215.243:347): avc:  denied  { open } for  comm="getprop" path="/dev/__properties__/u:object_r:bpf_progs_loaded_prop:s0" dev="tmpfs" ino=99 scontext=u:r:shell:s0 tcontext=u:object_r:bpf_progs_loaded_prop:s0 tclass=file permissive=1
+[    8.976316] type=1400 audit(3765215.243:348): avc:  denied  { getattr } for  comm="getprop" path="/dev/__properties__/u:object_r:bpf_progs_loaded_prop:s0" dev="tmpfs" ino=99 scontext=u:r:shell:s0 tcontext=u:object_r:bpf_progs_loaded_prop:s0 tclass=file permissive=1
+[    8.976336] type=1400 audit(3765215.243:349): avc:  denied  { map } for  comm="getprop" path="/dev/__properties__/u:object_r:bpf_progs_loaded_prop:s0" dev="tmpfs" ino=99 scontext=u:r:shell:s0 tcontext=u:object_r:bpf_progs_loaded_prop:s0 tclass=file permissive=1

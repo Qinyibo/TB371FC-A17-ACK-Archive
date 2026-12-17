@@ -1,0 +1,32 @@
+strace: Process 1013 attached
+13:01:37.113617 ioctl(3, BINDER_WRITE_READ, 0xffffeda0d400) = 0
+21:59:27.559456 openat(AT_FDCWD, "/dev/block/bootdevice/by-name", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 6
+21:59:27.560006 close(6)                = 0
+21:59:27.560640 openat(AT_FDCWD, "/dev/block/bootdevice/by-name", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 6
+21:59:27.561292 close(6)                = 0
+21:59:27.561785 openat(AT_FDCWD, "/dev/block/sdb", O_RDWR) = 6
+21:59:27.562038 ioctl(6, BLKSSZGET, [4096]) = 0
+21:59:27.562113 lseek(6, 4096, SEEK_SET) = 4096
+21:59:27.563227 close(6)                = 0
+21:59:27.563493 openat(AT_FDCWD, "/dev/block/sdb", O_RDWR) = 6
+21:59:27.563719 ioctl(6, BLKSSZGET, [4096]) = 0
+21:59:27.563825 lseek(6, 0, SEEK_END)   = 8388608
+21:59:27.563910 lseek(6, 8384512, SEEK_SET) = 8384512
+21:59:27.564273 close(6)                = 0
+21:59:27.564557 openat(AT_FDCWD, "/dev/block/sdb", O_RDWR) = 6
+21:59:27.564679 ioctl(6, BLKSSZGET, [4096]) = 0
+21:59:27.564851 lseek(6, 8192, SEEK_SET) = 8192
+21:59:27.565072 ioctl(6, BLKSSZGET, [4096]) = 0
+21:59:27.565133 lseek(6, 8368128, SEEK_SET) = 8368128
+21:59:27.565397 ioctl(6, BLKSSZGET, [4096]) = 0
+21:59:27.565444 close(6)                = 0
+21:59:27.565535 openat(AT_FDCWD, "/dev/block/sdb", O_RDWR|O_DSYNC) = 6
+21:59:27.565592 ioctl(6, BLKSSZGET, [4096]) = 0
+21:59:27.565660 lseek(6, 4096, SEEK_SET) = 4096
+21:59:27.565687 write(6, ""..., 4096)   = -1 EPERM (Operation not permitted)
+21:59:27.565737 write(2, ""..., 48)     = 48
+21:59:27.565949 close(6)                = 0
+21:59:27.566394 ioctl(3, BINDER_WRITE_READ, 0xffffeda0d180) = 0
+21:59:27.566851 ioctl(3, BINDER_WRITE_READ, 0xffffeda0d400) = -1 EINTR (Interrupted system call)
+21:59:27.686853 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=1, si_uid=0} ---
+21:59:27.701668 +++ killed by SIGTERM +++

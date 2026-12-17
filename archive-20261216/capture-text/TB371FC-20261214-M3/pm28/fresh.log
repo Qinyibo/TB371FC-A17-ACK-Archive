@@ -1,0 +1,29 @@
+not packaged: []
+unmatched live IDs: ['apr', 'ath11k', 'ath11k_pci', 'aux_hpd_bridge', 'bluetooth', 'btbcm', 'btqca', 'camcc_sm8250', 'cfg80211', 'ecc', 'ecdh_generic', 'fastrpc', 'fuse', 'hci_uart', 'hid_multitouch', 'i2c_hid', 'i2c_hid_of', 'i2c_qcom_cci', 'icc_bwmon', 'led_class_flash', 'leds_qcom_flash', 'libarc4', 'mac80211', 'mc', 'mhi', 'michael_mic', 'mm8013', 'nt36523_ts', 'panel_novatek_nt36523', 'pci_pwrctrl_pwrseq', 'pdr_interface', 'pinctrl_lpass_lpi', 'pinctrl_sm8250_lpass_lpi', 'q6adm', 'q6afe', 'q6afe_clocks', 'q6afe_dai', 'q6asm', 'q6asm_dai', 'q6core', 'q6routing', 'qcom_camss', 'qcom_common', 'qcom_glink_smem', 'qcom_pd_mapper', 'qcom_pdr_msg', 'qcom_pil_info', 'qcom_pmic_tcpm', 'qcom_q6v5', 'qcom_q6v5_pas', 'qcom_spmi_adc5', 'qcom_stats', 'qcom_sysmon', 'qcom_usb_vbus_regulator', 'qcom_vadc_common', 'qmi_helpers', 'qrtr', 'qrtr_mhi', 'qrtr_smd', 'regmap_sdw', 'rfkill', 'rtc_pm8xxx', 's5k4h7', 'sg', 'slimbus', 'snd', 'snd_compress', 'snd_hwdep', 'snd_pcm', 'snd_pcm_dmaengine', 'snd_q6dsp_common', 'snd_rawmidi', 'snd_soc_core', 'snd_soc_lpass_macro_common', 'snd_soc_lpass_rx_macro', 'snd_soc_lpass_tx_macro', 'snd_soc_lpass_va_macro', 'snd_soc_qcom_sdw', 'snd_soc_tfa98xx', 'snd_soc_wcd938x', 'snd_soc_wcd938x_sdw', 'snd_soc_wcd_classh', 'snd_soc_wcd_common', 'snd_soc_wcd_mbhc', 'snd_timer', 'snd_usb_audio', 'snd_usbmidi_lib', 'soundcore', 'soundwire_bus', 'soundwire_qcom', 'tb371fc_charge_report', 'tb371fc_ctn730', 'tb371fc_firstcard_listen', 'tb371fc_goodix_fp', 'tb371fc_ktz8866', 'tb371fc_qseecom_compat', 'tb371fc_smb1396_pps', 'tb371fc_torch', 'tcpm', 'typec', 'v4l2_async', 'v4l2_cci', 'v4l2_fwnode', 'v4l2_mem2mem', 'venus_core', 'venus_dec', 'videobuf2_common', 'videobuf2_dma_contig', 'videobuf2_dma_sg', 'videobuf2_memops', 'videobuf2_v4l2', 'videodev']
+outside modules.order: ['hi1339_raw', 'led_class_flash', 'leds_qcom_flash', 'nt36523_ts', 's5k4h7', 'sg', 'snd_soc_tfa98xx', 'tb371fc_charge_report', 'tb371fc_ctn730', 'tb371fc_firstcard_listen', 'tb371fc_goodix_fp', 'tb371fc_gt9772', 'tb371fc_qseecom_compat', 'tb371fc_smb1396_pps', 'tb371fc_torch']
+{
+  "additional_packaged_names": 15,
+  "board_bad_modules": 0,
+  "board_layout": "0xe2d15697",
+  "board_mismatches": 0,
+  "boot": 100,
+  "built_names": 1355,
+  "imports": 6523,
+  "live_only": 0,
+  "loaded_names": 112,
+  "matched_live_names": 0,
+  "not_packaged_by_name": 1256,
+  "packaged": 114,
+  "trial_bad_modules": 0,
+  "trial_layout": "0xe2d15697",
+  "trial_mismatches": 0,
+  "unique_names": 114,
+  "unversioned_imports": 0,
+  "vendor": 14
+}
+{('keep', 'match'): 223, ('m3', 'match'): 19, ('review', 'review'): 48} blocking mismatches: 0
+sched_switch FUNC_PROTO parameters 5
+cpu_frequency FUNC_PROTO parameters 3
+sched_process_free FUNC_PROTO parameters 2
+A17 BPF providers in /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/repro/fresh/out/vmlinux: dma_buf_export register_kprobe perf_kprobe_init fuse_prog_ops fuse_verifier_ops
+A17 BPF providers in /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/release-other/modules/vendor/fuse.ko: bpf_prog_type_fuse_attr bpf_prog_type_fuse_show

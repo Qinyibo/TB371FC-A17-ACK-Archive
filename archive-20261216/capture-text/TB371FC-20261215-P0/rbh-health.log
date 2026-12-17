@@ -1,0 +1,14 @@
+Trace loaded: 40.42 MB in 1.06s (38.0 MB/s)
+
+
+Trace health issues:
+
+  Import errors
+    systrace_parse_failure: 16912
+
+Tip: parsing took 1.1s and `query TRACE` re-parses on every call. To run many queries, load once and reuse the session:
+  trace_processor server unix --name S --daemonize rbh.pftrace
+  trace_processor query --remote S "SELECT ..."
+  trace_processor server kill S
+Scripts and AI agents: `trace_processor help agent` covers this, schema discovery and PerfettoSQL tips.
+Query executed in 1913 ms

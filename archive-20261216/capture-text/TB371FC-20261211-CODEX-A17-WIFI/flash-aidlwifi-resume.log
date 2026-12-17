@@ -1,0 +1,51 @@
+**********************
+PowerShell transcript start
+Start time: 20261211191133
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1209-1414-0_26.1209.1414.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$ErrorActionPreference='Stop'
+$d='D:/capture/TB371FC-20261211-CODEX-A17-WIFI'
+$a='D:/capture/TB371FC-JELLY-FIX/android-sdk/platform-tools/adb.exe'
+$old=Get-CimInstance Win32_Process -Filter 'ProcessId = 23908'
+if ($old -and $old.ParentProcessId -eq 38224 -and $old.CommandLine -match 'TB371FC-UNIT-A reboot recovery$') { Stop-Process -Id $old.ProcessId }
+$f="$d/run-aidlwifi.ps1"
+$s=[IO.File]::ReadAllText($f)
+$first=$s.IndexOf("    if ((Get-TabletMode) -ne 'device')")
+$last=$s.IndexOf("    if (`$mode -eq 'fastboot')",$first)
+if($first -lt 0 -or $last -le $first){throw 'Unexpected host launcher'}
+$section=@'
+    $mode = Get-TabletMode
+    if ($mode -eq 'device') {
+        $identity = @(Invoke-Adb shell 'getprop ro.serialno; getprop ro.product.device; getprop ro.boot.slot_suffix; getprop ro.boot.flash.locked')
+        if (($identity -join '|') -ne 'TB371FC-UNIT-A|tb371fc|_a|0') { throw 'Initial device identity changed' }
+        Invoke-Adb shell setprop sys.powerctl reboot,bootloader
+        $mode = Wait-TabletMode @('fastboot') 100
+    } elseif ($mode -notin @('fastboot','recovery')) {
+        throw 'Tablet mode unavailable'
+    }
+'@
+$s=$s.Substring(0,$first)+$section+"`r`n"+$s.Substring($last)
+$s=$s.Replace('flash-aidlwifi.log','flash-aidlwifi-resume.log')
+[IO.File]::WriteAllText("$d/resume-aidlwifi.ps1",$s,[Text.Encoding]::ASCII)
+& "$d/resume-aidlwifi.ps1"
+Process ID: 26056
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is D:\capture\TB371FC-20261211-CODEX-A17-WIFI/flash-aidlwifi-resume.log
+
+PS>TerminatingError(): "ADB returned 1"
+**********************
+PowerShell transcript end
+End time: 20261211191134
+**********************

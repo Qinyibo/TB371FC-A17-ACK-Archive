@@ -1,0 +1,45 @@
+static unsigned intersect(unsigned peer){
+ return DP_CAP_PIN_ASSIGN_DFP_D(0x1c46)&DP_CAP_PIN_ASSIGN_UFP_D(peer);
+}
+int main(void){
+ assert(intersect(0x80045)==BIT(DP_PIN_ASSIGN_D));
+ assert(intersect(0x405)==BIT(DP_PIN_ASSIGN_C));
+ assert(intersect(0x2005)==0);
+ assert(TYPEC_DP_STATE_D==(int)TYPEC_MODE_AUDIO);
+ struct regmap m={0};
+ struct fsa4480 f={.regmap=&m};
+ m.fault=1; f.mode=TYPEC_DP_STATE_D; f.svid=0xff01;
+ assert(previous(&f)==0 && m.regs[FSA4480_SWITCH_SELECT]==0);
+ puts("OLD: lost selector write reported as success");
+ int count=0;
+ for (int flip=0;flip<=1;flip++)for(int swapped=0;swapped<=1;swapped++)
+ for(int mode=TYPEC_DP_STATE_C;mode<=TYPEC_DP_STATE_E;mode++){
+  m=(struct regmap){0};
+  f=(struct fsa4480){.regmap=&m,.swap_sbu_lanes=swapped};
+  int ori=flip?TYPEC_ORIENTATION_REVERSE:TYPEC_ORIENTATION_NORMAL;
+  assert(fsa4480_set(&f,ori,mode,0xff01)==0);
+  unsigned usb=mode==TYPEC_DP_STATE_D?0x18:0;
+  assert(m.regs[4]==(0xe0|usb) && m.regs[5]==(((flip^swapped)?0x60:0)|usb));
+  int called=m.calls;
+  assert(fsa4480_set(&f,ori,mode,0xff01)==0 && m.calls==called);
+  for(int fail=1;fail<=4;fail++){
+   m.fault=m.calls+fail;
+   assert(fsa4480_set(&f,ori,TYPEC_STATE_USB,0)==-EREMOTEIO);
+   assert(!f.configured && f.mode==(unsigned)mode && f.svid==0xff01);
+   m.fault=0;
+   assert(fsa4480_set(&f,ori,mode,0xff01)==0 && f.configured);
+   assert(m.regs[4]==(0xe0|usb) && m.regs[5]==(((flip^swapped)?0x60:0)|usb));
+   count++;
+  }
+  assert(fsa4480_set(&f,ori,TYPEC_STATE_USB,0)==0 && m.regs[4]==0x98 && m.regs[5]==0x18);
+ }
+ assert(fsa4480_set(&f,TYPEC_ORIENTATION_NORMAL,TYPEC_DP_STATE_D,0xff01)==0);
+ m.fault=m.calls+5;
+ assert(fsa4480_set(&f,TYPEC_ORIENTATION_NORMAL,TYPEC_MODE_AUDIO,0)==-EREMOTEIO);
+ assert(!f.configured && f.svid==0xff01);
+ m.fault=0;
+ assert(fsa4480_set(&f,TYPEC_ORIENTATION_NORMAL,TYPEC_MODE_AUDIO,0)==0 && !f.svid);
+ assert(fsa4480_set(&f,TYPEC_ORIENTATION_NORMAL,TYPEC_DP_STATE_D,0xff01)==0 && m.regs[4]==0xf8);
+ assert(fsa4480_set(&f,TYPEC_ORIENTATION_NORMAL,TYPEC_DP_STATE_A,0xff01)==-EOPNOTSUPP);
+ printf("PASS: capability cases 3, C/D/E x orientation x lane mapping 12, injected transfer failures and recovery %d, same mode different SVID, audio detect error, unsupported A\n",count);
+}

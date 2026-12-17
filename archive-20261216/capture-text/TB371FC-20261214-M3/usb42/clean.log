@@ -1,0 +1,17 @@
+make: Entering directory '/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src'
+make[1]: Entering directory '/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/out'
+  GEN     Makefile
+  DESCEND bpf/resolve_btfids
+  INSTALL libsubcmd_headers
+  CALL    /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src/scripts/checksyscalls.sh
+/bin/sh: 1: Syntax error: ";" unexpected
+make[6]: *** [/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src/tools/build/Makefile.build:86: /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/out/tools/bpf/resolve_btfids/libsubcmd/exec-cmd.o] Error 2
+make[5]: *** [Makefile:78: /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/out/tools/bpf/resolve_btfids/libsubcmd/libsubcmd-in.o] Error 2
+make[4]: *** [Makefile:56: /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/out/tools/bpf/resolve_btfids//libsubcmd/libsubcmd.a] Error 2
+make[3]: *** [Makefile:76: bpf/resolve_btfids] Error 2
+make[2]: *** [/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src/Makefile:1527: tools/bpf/resolve_btfids] Error 2
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src/Makefile:266: __sub-make] Error 2
+make[1]: Leaving directory '/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/out'
+make: *** [Makefile:266: __sub-make] Error 2
+make: Leaving directory '/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src'

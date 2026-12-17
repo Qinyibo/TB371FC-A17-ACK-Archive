@@ -1,0 +1,59 @@
+=== 1. reboot to bootloader from TWRP ===
+adb reboot bootloader rc=0 
+fastboot is up after 2s
+
+=== 2. identity group ===
+  serialno       serialno: TB371FC-UNIT-A           OK
+  product        product: spinel              OK
+  current-slot   current-slot: a              OK
+  unlocked       unlocked: yes                OK
+  is-userspace   is-userspace: no             OK
+  battery-voltage battery-voltage: 3780
+
+=== 3. slot health BEFORE ===
+  slot-retry-count:a: 7
+  slot-successful:a: no
+  slot-unbootable:a: no
+  slot-retry-count:b: 7
+  slot-successful:b: no
+  slot-unbootable:b: no
+
+=== 4. try to reset A retry count via set_active b -> a ===
+  set_active b: rc=0 Setting current slot to 'b'                        OKAY [  0.043s] | Finished. Total time: 0.046s
+    current-slot: b
+    slot-retry-count:a: 7
+    slot-unbootable:a: no
+    slot-retry-count:b: 7
+  set_active a: rc=0 Setting current slot to 'a'                        OKAY [  0.028s] | Finished. Total time: 0.033s
+  --- after restore ---
+    current-slot: a
+    slot-retry-count:a: 7
+    slot-successful:a: no
+    slot-unbootable:a: no
+    slot-retry-count:b: 7
+    slot-unbootable:b: no
+
+=== 5. pre-flight for boot_a flash ===
+  image          D:\capture\test-208-dtb-metadata-first-stage\test-208.img
+  size           57110528 (boot_a cap 100663296) fit=True
+  sha256         d6a64d2f90c1095d1d191124ab8d7bdbbe1d45bc2d93bb02640171788ba579a2
+  hash match     True
+  partition-size:boot_a partition-size:boot_a:  0x6000000
+  rollback: original boot_a sha256 6f77311bff0f41c2e07e0d377c55c9601f8f3c805813dc2f755a1f2a106d089e (verified on host)
+  recovery path: recovery_a = original TWRP, root ADB verified this session (independent of boot_a)
+
+=== 6. flash test-208 to boot_a ===
+Sending 'boot_a' (55772 KB)                        OKAY [  1.463s]
+Writing 'boot_a'                                   OKAY [  0.279s]
+Finished. Total time: 1.834s
+  rc=0 elapsed=1.9s
+
+=== 7. post-flash slot health ===
+  current-slot: a
+  slot-retry-count:a: 7
+  slot-unbootable:a: no
+  battery-voltage: 3779
+
+=== 8. reboot (normal boot of slot A) ===
+  Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s

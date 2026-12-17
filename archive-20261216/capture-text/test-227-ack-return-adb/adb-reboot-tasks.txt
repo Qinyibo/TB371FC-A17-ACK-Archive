@@ -1,0 +1,82 @@
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0
+/proc/4196 tb371fc-android
+stat
+4196 (tb371fc-android) S 1 0 0 0 -1 4194624 14 0 0 0 0 0 0 0 20 0 1 0 6506 966656 96 18446744073709551615 4194304 4806427 281474858645408 0 0 0 0 6 0 1 0 0 17 3 0 0 0 0 0 4897640 4921668 357052416 281474858647399 281474858647432 281474858647432 281474858647517 0
+status
+Name:	tb371fc-android
+Umask:	0022
+State:	S (sleeping)
+Tgid:	4196
+Ngid:	0
+Pid:	4196
+PPid:	1
+TracerPid:	0
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+FDSize:	64
+Groups:	 
+NStgid:	4196
+NSpid:	4196
+NSpgid:	0
+NSsid:	0
+Kthread:	0
+VmPeak:	     944 kB
+VmSize:	     944 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	     516 kB
+VmRSS:	     516 kB
+RssAnon:	      56 kB
+RssFile:	       4 kB
+RssShmem:	     456 kB
+VmData:	     168 kB
+VmStk:	     132 kB
+VmExe:	     600 kB
+VmLib:	       8 kB
+VmPTE:	      36 kB
+VmSwap:	       0 kB
+HugetlbPages:	       0 kB
+CoreDumping:	0
+THP_enabled:	1
+untag_mask:	0xffffffffffffff
+Threads:	1
+SigQ:	0/17659
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000000006
+SigCgt:	0000000000000000
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+Seccomp_filters:	0
+Speculation_Store_Bypass:	thread vulnerable
+SpeculationIndirectBranch:	unknown
+Cpus_allowed:	ff
+Cpus_allowed_list:	0-7
+Mems_allowed:	0001
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	21
+nonvoluntary_ctxt_switches:	0
+wchan
+drm_atomic_helper_swap_statestack
+[<0>] drm_atomic_helper_swap_state+0x78/0x3bc
+[<0>] drm_atomic_helper_commit+0x8c/0x25c
+[<0>] drm_atomic_commit+0x98/0xc4
+[<0>] drm_atomic_helper_disable_all+0x150/0x1c4
+[<0>] drm_atomic_helper_shutdown+0xa4/0x144
+[<0>] msm_kms_shutdown+0x34/0x40
+[<0>] platform_shutdown+0x24/0x30
+[<0>] device_shutdown+0x138/0x210
+[<0>] kernel_restart+0x40/0x10c
+[<0>] __arm64_sys_reboot+0x19c/0x2e0
+[<0>] invoke_syscall+0x54/0xe4
+[<0>] el0_svc_common+0xa8/0xd4
+[<0>] do_el0_svc+0x1c/0x28
+[<0>] el0_svc+0x40/0xb8
+[<0>] el0t_64_sync_handler+0x68/0xdc
+[<0>] el0t_64_sync+0x1c0/0x1c4

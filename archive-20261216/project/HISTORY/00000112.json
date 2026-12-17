@@ -1,0 +1,10 @@
+{
+  "rev": 112,
+  "time": "2026-12-16T16:52:11+08:00",
+  "id": "39",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 #39：当前 clean .config 与机内采样一致，MODULE_SIG/BT_LE/ZRAM_WRITEBACK/ZRAM_MULTI_COMP/DM_SNAPSHOT/DM_VERITY_FEC/THERMAL_NETLINK/PSTORE_PMSG 均未开；各符号在 Kconfig 存在且父依赖(BT/ZRAM/BLK_DEV_DM/DM_VERITY/NET/PSTORE)已核；MODULE_SIG 会破坏现有15个未签名OOT模块，ZRAM写回/多流缺backing device与性能实测，DM_SNAPSHOT/FEC 不等于 OTA，PSTORE_PMSG 需 pmsg-size 且不解决 ramoops 空目录，BT_LE/THERMAL_NETLINK 缺消费者与回归；保持配置不变，不做无目标批量开启",
+  "next": "等待具体故障/消费者证据与专项授权后再做单变量隔离候选和完整门禁；不重复 RP01，不混刷",
+  "git": null
+}

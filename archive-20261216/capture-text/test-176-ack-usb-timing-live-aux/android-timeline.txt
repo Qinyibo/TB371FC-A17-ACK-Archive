@@ -1,0 +1,34 @@
+ae978eee-18d2-4bab-a430-a96b946a14ab
+211.04 1259.83
+zygote=2744 6152
+system_server=2899
+surfaceflinger=3086
+bootanim=stopped
+boot_completed=1
+/sys/class/drm/card0-DSI-1/status: connected
+/sys/class/drm/card0-DSI-1/modes: 2944x1840
+/sys/class/backlight/panel0-backlight/actual_brightness: 102
+[   64.129076] block nbd0: NBD_DISCONNECT
+[   81.375043] block nbd1: NBD_DISCONNECT
+[   95.109507] block nbd2: NBD_DISCONNECT
+[  138.021150] TB371FC-LINUX618-DIAG: USB RAM phase=data-ready uptime=138.01 available_kib=1838492 tmpfs_free_kib=2278724
+[  185.311659] TB371FC: releasing delayed DSI probe
+--------- beginning of events
+-1767944987.633   827   827 I boot_progress_start: 165729
+-1767944985.892  1204  1204 I boot_progress_start: 167471
+-1767944983.288  1497  1497 I boot_progress_system_run: 170074
+-1767944980.889  1753  1753 I boot_progress_start: 172473
+-1767944978.860  1965  1965 I boot_progress_system_run: 174502
+-1767944975.866  2244  2244 I boot_progress_start: 177497
+-1767944974.022  2422  2422 I boot_progress_system_run: 179340
+-1767944970.845  2744  2744 I boot_progress_start: 182517
+-1767944968.749  2899  2899 I boot_progress_system_run: 184613
+-1767944965.385  2899  2899 I boot_progress_pms_start: 187977
+-1767944962.108  2899  2899 I boot_progress_pms_ready: 191255
+   197.493  2899  2899 I boot_progress_ams_ready: 197493
+   200.396  2899  2936 I boot_progress_enable_screen: 200396
+   207.504  2899  2936 I wm_boot_animation_done: 207504
+   195.576  2899  2899 D SystemServerTiming: StartPersistentDataBlock
+   195.577  2899  2899 V SystemServerTiming: StartPersistentDataBlock took to complete: 1ms
+      topResumedActivity=ActivityRecord{250395373 u0 org.lineageos.setupwizard/.WelcomeActivity t6}
+Failed to write while dumping service activity: Broken pipe

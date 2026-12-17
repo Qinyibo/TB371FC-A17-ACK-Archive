@@ -1,0 +1,93 @@
+"$bb" timeout -s KILL 4 "$bb" insmod /bin/overlay.ko || abort_transfer 'overlayfs module load failed'
+log 'TB371FC_NATIVE_VENDOR_RAM_LAYER_MOUNTED'
+
+scratch_misc=/tb371fc-test-misc.img
+misc_loop=/sys/class/block/loop3
+[ -r "$misc_loop/dev" ] || stop 'scratch misc loop unavailable'
+[ ! -e "$misc_loop/loop/backing_file" ] || stop 'scratch misc loop busy'
+IFS=: read -r misc_major misc_minor < "$misc_loop/dev" || stop 'scratch misc dev number unavailable'
+[ "$misc_major" = 7 ] || stop 'scratch misc device is not in loop major'
+"$bb" mknod -m 0600 /dev/tb371fc-misc-loop b "$misc_major" "$misc_minor" || stop 'scratch misc mknod failed'
+"$bb" losetup /dev/tb371fc-misc-loop "$scratch_misc" || stop 'scratch misc attach failed'
+read -r misc_backing < "$misc_loop/loop/backing_file" || stop 'scratch misc backing unavailable'
+read -r misc_ro < "$misc_loop/ro" || stop 'scratch misc mode unavailable'
+read -r misc_sectors < "$misc_loop/size" || stop 'scratch misc capacity unavailable'
+[ "$misc_backing" = "$scratch_misc" ] && [ "$misc_ro" = 0 ] && [ "$misc_sectors" = 128 ] || stop 'scratch misc identity mismatch'
+log "TB371FC_NATIVE_SCRATCH_MISC dev=loop3 backing=$misc_backing ro=$misc_ro sectors=$misc_sectors"
+
+
+# Keep firmware requests in the initramfs namespace until QCA6390 probes.
+wlan_loaded=1
+while read -r wlan_module; do
+    if ! "$bb" timeout -s KILL 6 "$bb" insmod "/bin/tb371fc-wlan/$wlan_module" 2>/dev/kmsg; then
+        log "WARN: QCA6390 module failed: $wlan_module"
+        wlan_loaded=0
+        break
+    fi
+done < /bin/tb371fc-wlan/modules.load
+if [ "$wlan_loaded" = 1 ]; then
+    wlan_remaining=12
+    while [ ! -d /sys/class/ieee80211/phy0 ] && [ "$wlan_remaining" -gt 0 ]; do
+        "$bb" sleep 1
+        wlan_remaining=$((wlan_remaining - 1))
+    done
+    if [ -d /sys/class/ieee80211/phy0 ]; then
+        log 'QCA6390 mac80211 phy0 ready before Android handoff'
+    else
+        log 'WARN: QCA6390 phy0 absent at Android handoff'
+    fi
+fi
+
+log "native first-stage device=$("$bb" readlink -f /sys/class/block/sda)"
+if "$bb" timeout -s KILL 4 "$bb" insmod /bin/tb371fc-ktz8866.ko &&
+    "$bb" timeout -s KILL 4 "$bb" insmod /bin/panel-novatek-nt36523.ko; then
+    log 'TB371FC_NATIVE_PANEL_MODULES_LOADED'
+    if "$bb" timeout -s KILL 4 "$bb" insmod /bin/nt36523_ts.ko; then
+        log 'TB371FC_NATIVE_TOUCH_MODULE_LOADED'
+    else
+        log 'TB371FC_NATIVE_TOUCH_MODULE_FAILED'
+    fi
+    display_found=no
+    for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+        for connector in /sys/class/drm/card*-DSI-*/status; do
+            [ -f "$connector" ] || continue
+            read -r status < "$connector" || continue
+            [ "$status" = connected ] || continue
+            mode_file=$(dirname "$connector")/modes
+            read -r mode < "$mode_file" || continue
+            log "TB371FC_NATIVE_PANEL_READY connector=$connector mode=$mode"
+            display_found=yes
+            break
+        done
+        [ "$display_found" = yes ] && break
+        "$bb" sleep 1
+    done
+    [ "$display_found" = yes ] || log 'TB371FC_NATIVE_PANEL_STATUS unavailable before Android init'
+else
+    log 'TB371FC_NATIVE_PANEL_MODULES_FAILED'
+fi
+if "$bb" timeout -s KILL 4 "$bb" insmod /bin/mm8013.ko; then
+    log 'TB371FC_NATIVE_FUEL_GAUGE_MODULE_LOADED'
+else
+    log 'TB371FC_NATIVE_FUEL_GAUGE_MODULE_FAILED'
+fi
+log 'TB371FC_NATIVE_FIRSTSTAGE_HANDOFF Android init with physical userdata and metadata'
+# TB371FC_ADSP_EARLY_PROBE: one bounded PAS-only experiment, no amps.
+log 'TB371FC_ADSP_EARLY_PROBE begin'
+adsp_probe_ok=1
+if [ ! -r /lib/firmware/qcom/sm8250/adsp.mdt ]; then
+    log 'TB371FC_ADSP_EARLY_PROBE qcom/sm8250/adsp.mdt absent'
+    adsp_probe_ok=0
+fi
+log 'TB371FC_ADSP_EARLY_MODULE qmi_helpers builtin'
+if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_sysmon ' /proc/modules; then
+    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_sysmon.ko" 2>/dev/kmsg; then
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_sysmon ok'
+    else
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_sysmon failed'
+        adsp_probe_ok=0
+    fi
+fi
+if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_q6v5 ' /proc/modules; then
+    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_q6v5.ko" 2>/dev/kmsg; then
+        log 'TB371FC_ADSP_EARLY_MODULE qcom_q6v5 ok'

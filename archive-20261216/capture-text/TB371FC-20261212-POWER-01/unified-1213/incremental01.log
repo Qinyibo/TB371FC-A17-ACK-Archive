@@ -1,0 +1,105 @@
+Android (15682573, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad)
+InstalledDir: /var/tmp/tb371fc-ack17-lts-c22205f/clang-r596125/bin
+./Kbuild: OK
+./card/Kbuild: OK
+./card/tb371fc_firstcard_listen.c: OK
+./charge/Kbuild: OK
+./charge/tb371fc_charge_report.c: OK
+./ctn/Kbuild: OK
+./ctn/tb371fc_ctn730.c: OK
+./flash/Kbuild: OK
+./flash/led-class-flash.c: OK
+./flash/leds-qcom-flash.c: OK
+./front/Kbuild: OK
+./front/hi1339_raw.c: OK
+./goodix_fp/Kbuild: OK
+./goodix_fp/gf_spi.c: OK
+./goodix_fp/gf_spi.h: OK
+./goodix_fp/netlink.c: OK
+./goodix_fp/platform.c: OK
+./gt9772/Kbuild: OK
+./gt9772/tb371fc_gt9772.c: OK
+./pps/Kbuild: OK
+./pps/tb371fc_smb1396_pps.c: OK
+./qseecom/Kbuild: OK
+./qseecom/tb371fc_qseecom_compat.c: OK
+./sensor/Kbuild: OK
+./sensor/s5k4h7.c: OK
+./sg/Kbuild: OK
+./sg/sg.c: OK
+./tfa/Kbuild: OK
+./tfa/config.h: OK
+./tfa/dbgprint.h: OK
+./tfa/tfa.h: OK
+./tfa/tfa2_tfafieldnames_N1C.h: OK
+./tfa/tfa9872_device_genregs_POR.h: OK
+./tfa/tfa9872_tfafieldnames.h: OK
+./tfa/tfa9873_tfafieldnames.h: OK
+./tfa/tfa9873_tfafieldnames_B0.h: OK
+./tfa/tfa9874_tfafieldnames.h: OK
+./tfa/tfa9875_tfafieldnames.h: OK
+./tfa/tfa9875_tfafieldnames_A1.h: OK
+./tfa/tfa9878_tfafieldnames.h: OK
+./tfa/tfa9887_tfafieldnames.h: OK
+./tfa/tfa9890_tfafieldnames.h: OK
+./tfa/tfa9891_genregs.h: OK
+./tfa/tfa9891_tfafieldnames.h: OK
+./tfa/tfa9894_tfafieldnames.h: OK
+./tfa/tfa9894_tfafieldnames_N2.h: OK
+./tfa/tfa9896_tfafieldnames.h: OK
+./tfa/tfa98xx.c: OK
+./tfa/tfa98xx.h: OK
+./tfa/tfa98xx_genregs_N1C.h: OK
+./tfa/tfa98xx_parameters.h: OK
+./tfa/tfa98xx_tfafieldnames.h: OK
+./tfa/tfa9912_device_genregs.h: OK
+./tfa/tfa9912_tfafieldnames.h: OK
+./tfa/tfa_container.c: OK
+./tfa/tfa_container.h: OK
+./tfa/tfa_device.h: OK
+./tfa/tfa_dsp.c: OK
+./tfa/tfa_dsp_fw.h: OK
+./tfa/tfa_ext.h: OK
+./tfa/tfa_init.c: OK
+./tfa/tfa_internal.h: OK
+./tfa/tfa_service.h: OK
+./torch/Kbuild: OK
+./torch/tb371fc_torch.c: OK
+./torch/tb371fc_torch_dtbo.h: OK
+./touch/Kbuild: OK
+./touch/nt36xxx.c: OK
+./touch/nt36xxx.h: OK
+./touch/nt36xxx_fw_update.c: OK
+./touch/nt36xxx_mem_map.h: OK
+out/.config: OK
+a650_sqe.fw: OK
+a650_gmu.bin: OK
+qcom/sm8250/lenovo/tb371fc/a650_zap.mdt: OK
+qcom/sm8250/lenovo/tb371fc/a650_zap.b00: OK
+qcom/sm8250/lenovo/tb371fc/a650_zap.b01: OK
+qcom/sm8250/lenovo/tb371fc/a650_zap.b02: OK
+novatek_ts_tm_fw_6.bin: OK
+qca/htbtfw20.tlv: OK
+qca/htnv20.bin: OK
+make: Entering directory '/var/tmp/tb371fc-power-1212a/unified-1213/base01/src'
+make[1]: Entering directory '/var/tmp/tb371fc-power-1212a/unified-1213/base01/out'
+  GEN     Makefile
+  DESCEND bpf/resolve_btfids
+  INSTALL libsubcmd_headers
+  CALL    /var/tmp/tb371fc-power-1212a/unified-1213/base01/src/scripts/checksyscalls.sh
+make[1]: Leaving directory '/var/tmp/tb371fc-power-1212a/unified-1213/base01/out'
+make: Leaving directory '/var/tmp/tb371fc-power-1212a/unified-1213/base01/src'
+make: Entering directory '/var/tmp/tb371fc-power-1212a/unified-1213/base01/src'
+make[1]: Entering directory '/var/tmp/tb371fc-power-1212a/unified-1213/base01/oot'
+make[1]: Leaving directory '/var/tmp/tb371fc-power-1212a/unified-1213/base01/oot'
+make: Leaving directory '/var/tmp/tb371fc-power-1212a/unified-1213/base01/src'
+sched_switch FUNC_PROTO parameters 5
+cpu_frequency FUNC_PROTO parameters 3
+sched_process_free FUNC_PROTO parameters 2
+85330cbd01706bb0048a701993f8ee69375ad60aa88f692d2ee4ec7570b825b7  modules.sha256
+4ab9a21a70fbf35e8f88245f5ce5bed6a0f83e83d33c1618481ee682ba588f27  out/.config
+c6d6752974593dbd0a88bbb1d938baceb30cafe87e1d19d7065a773daae99fb4  out/arch/arm64/boot/Image.gz
+3b3b32f0ac5810ae44a0cb3f49e89f1f46014cdeddcdc57aa58a01ea45625d2e  out/Module.symvers
+10af1f9476d32928c84dc1908d3b6f922770ffc676d3f0ade2338c433bcfa283  out/modules.order
+d9ff83d1a9e1319ab966369694b39b03c6d0572a35e1c1162397b1b79cf4ed5a  oot/Module.symvers
+8cab0db9fea0ddb25934effc722e78aa9583699c8f1bf770e4be488b3c27e655  oot/modules.order

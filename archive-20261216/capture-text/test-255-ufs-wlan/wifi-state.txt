@@ -1,0 +1,33 @@
+6f74ce94-e419-4e27-9b15-edd7d8ec6884
+/sys/class/ieee80211:
+phy0
+
+/sys/class/net:
+lo
+wlan0
+../../../../../../../bus/pci/drivers/ath11k_pci
+
+DM       Y android.hardware.wifi.supplicant@1.0::ISupplicant/default                                              N/A N/A  
+DM       Y android.hardware.wifi.supplicant@1.1::ISupplicant/default                                              N/A N/A  
+DM,FC    Y android.hardware.wifi.supplicant@1.2::ISupplicant/default                                              N/A N/A  
+DM,FC    Y android.hardware.wifi.supplicant@1.3::ISupplicant/default                                              N/A N/A  
+DM       Y vendor.qti.hardware.wifi.supplicant@2.0::ISupplicantVendor/default                                     N/A N/A  
+DM       Y vendor.qti.hardware.wifi.supplicant@2.1::ISupplicantVendor/default                                     N/A N/A  
+DM       Y vendor.qti.hardware.wifi.supplicant@2.2::ISupplicantVendor/default                                     N/A N/A  
+[    4.126761] ath11k_pci 0000:01:00.0: BAR 0 [mem 0x60400000-0x604fffff 64bit]: assigned
+[    4.126863] ath11k_pci 0000:01:00.0: enabling device (0000 -> 0002)
+[    4.127558] ath11k_pci 0000:01:00.0: MSI vectors: 32
+[    4.127591] ath11k_pci 0000:01:00.0: qca6390 hw2.0
+[    4.699693] ath11k_pci 0000:01:00.0: chip_id 0x0 chip_family 0xb board_id 0xff soc_id 0xffffffff
+[    4.699718] ath11k_pci 0000:01:00.0: fw_version 0x10121492 fw_build_timestamp 2021-11-04 11:23 fw_build_id 
+[    5.675267] TB371FC-LINUX618-DIAG: QCA6390 mac80211 phy0 ready before Android handoff
+[   29.942342] nt36523_ts(O) panel_novatek_nt36523(O) tb371fc_ktz8866 ath11k_pci ath11k qmi_helpers mac80211 libarc4 cfg80211 rfkill
+[   29.942377] qrtr_mhi qrtr mhi michael_mic pci_pwrctrl_pwrseq overlay
+[   40.922503] init: Created socket '/dev/socket/wpa_wlan0', mode 660, user 1010, group 1010
+[   82.212995] wlan0: regulatory prevented using AP config, downgraded
+[   82.335735] wlan0: authenticate with <MAC> (local address=<MAC>)
+[   82.335755] wlan0: send auth to <MAC> (try 1/3)
+[   82.339466] wlan0: authenticated
+[   82.341782] wlan0: associate with <MAC> (try 1/3)
+[   82.345071] wlan0: RX AssocResp from <MAC> (capab=0x1531 status=0 aid=2)
+[   82.365478] wlan0: associated

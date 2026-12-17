@@ -1,0 +1,9 @@
+PASS seven metadata mandatory services: 7 policy: 202704
+PASS eight metadata mandatory services: 7 policy: 202704
+REJECT contracts ValueError: ('product selection', 'group_vendor', 0)
+REJECT missing installed files FileNotFoundError: [Errno 2] No such file or directory: 'real01/vendor/etc/selinux/plat_sepolicy_vers.txt'
+REJECT omitted thermal ValueError: ('fragment set', 'thermal', [])
+REJECT old-vendor ValueError: wrong native FCM or generated policy version
+REJECT duplicate ValueError: ('fragment set', 'thermal', [(3, 'IThermal/default'), (3, 'IThermal/default')])
+REJECT wrong interface version ValueError: ('fragment set', 'thermal', [(2, 'IThermal/default')])
+REJECT missing product module ValueError: ('product selection', 'android.hardware.usb-service.tb371fc', 0)

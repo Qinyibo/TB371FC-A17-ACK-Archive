@@ -1,0 +1,13 @@
+/mnt/d/capture/TB371FC-20261212-POWER-01/m1-pmic-01/boot-static01.img: OK
+input/android-init: OK
+input/fstab.tb371fc: OK
+vendor /vendor erofs ro wait,slotselect,logical,first_stage_mount,avb
+/var/tmp/tb371fc-power-1212a/m3-memory/repro-ion/tb371fc_qseecom_compat.ko: OK
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/rebuilt/venus-core.ko: OK
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/rebuilt/venus-dec.ko: OK
+first-stage modules 101
+boot.img 40935424
+94228c425da66e115aa574f53c5ed547263c81e5e5f258aeb722852f343ba1e1  verify/kernel
+de030436163b669fc1e4854980c1396d99d38e589114ac63759752caac4bedd4  verify/dtb
+1b15c1fc21e8f9f1c234d9c93847b1fb7c3a9dc579e7e7ce50abef0af9d8082a  verify/ramdisk
+a064b7f77b74c4be709573f227b17849f8c16ff8fa2eb2f9462c6aede5baf240  boot.img

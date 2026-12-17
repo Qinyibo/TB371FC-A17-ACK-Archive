@@ -1,0 +1,26 @@
+$ echo "--- /dev/block ---"; ls /dev/block | grep -i rpmb; echo "--- /dev ---"; ls /dev | grep -i rpmb; echo "--- ufs rpmb hints ---"; ls /sys/class/misc 2>/dev/null | head -20; echo "(empty above = no rpmb node)"
+
+--- /dev/block ---
+--- /dev ---
+--- ufs rpmb hints ---
+ashmem
+coresight-tmc-etf
+coresight-tmc-etr
+cpu_dma_latency
+ctn730
+device-mapper
+ecryptfs
+fuse
+hw_random
+ion
+lightnvm
+loop-control
+memory_bandwidth
+network_latency
+network_throughput
+rfkill
+tun
+uhid
+uinput
+vga_arbiter
+(empty above = no rpmb node)

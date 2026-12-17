@@ -1,0 +1,68 @@
+            printf 'TB371FC_PSTORE_RECORD=%s\n' "${record##*/}" > /dev/ttyGS0
+            "$bb" wc -c < "$record" | "$bb" tr -d '\n' | "$bb" sed 's/^/TB371FC_PSTORE_BYTES=/' > /dev/ttyGS0
+            printf '\n' > /dev/ttyGS0
+            "$bb" cat "$record" > /dev/ttyGS0
+        done
+    fi
+    printf 'TB371FC_PSTORE_END\n' > /dev/ttyGS0
+    exec /bin/tb371fc-android-guard relay
+) &
+
+tb371fc_cpufreq_probe() {
+    read -r cpus < /sys/devices/system/cpu/online || cpus=unavailable
+    printf '<6>TB371FC_NATIVE_CPUFREQ %s online=%s\n' "$1" "$cpus" > /dev/kmsg
+    for policy in 0 4 7; do
+        directory=/sys/devices/system/cpu/cpufreq/policy$policy
+        if [ -r "$directory/scaling_driver" ]; then
+            read -r driver < "$directory/scaling_driver" || driver=unavailable
+            read -r related < "$directory/related_cpus" || related=unavailable
+            printf '<6>TB371FC_NATIVE_CPUFREQ %s policy%s driver=%s related=%s\n'                 "$1" "$policy" "$driver" "$related" > /dev/kmsg
+        else
+            printf '<6>TB371FC_NATIVE_CPUFREQ %s policy%s unavailable\n' "$1" "$policy" > /dev/kmsg
+        fi
+    done
+    "$bb" dmesg | "$bb" grep -iE 'cpufreq|osm-l3|epss-l3|icc paths' |
+    while IFS= read -r line; do
+        printf '<6>TB371FC_NATIVE_CPUFREQ %s %s\n' "$1" "$line" > /dev/kmsg
+    done
+}
+tb371fc_cpufreq_probe before-transfer
+remaining=20
+while [ ! -r /sys/class/block/sdf/dev ] && [ "$remaining" -gt 0 ]; do
+    "$bb" sleep 1
+    remaining=$((remaining - 1))
+done
+/bin/tb371fc-android-guard prepare-persistent > /dev/kmsg 2>&1 || abort_transfer 'physical data guard refused the layout'
+overlay_loop=/sys/class/block/loop5
+        if [ "$rproc_adsp" = running ] && [ "$rproc_slpi" = running ]; then
+            log "TB371FC_RPROC_READY adsp=$rproc_adsp slpi=$rproc_slpi ticks=$rproc_ticks"
+            break
+        fi
+        "$bb" usleep 100000
+        rproc_ticks=$((rproc_ticks+1))
+    done
+    if [ "$rproc_adsp" != running ] || [ "$rproc_slpi" != running ]; then
+        log "TB371FC_RPROC_WAIT_TIMEOUT adsp=$rproc_adsp slpi=$rproc_slpi ticks=$rproc_ticks"
+    fi
+fi
+# TB371FC RC6: lpass pinctrl + macro clock providers (non-fatal)
+for m in pinctrl-lpass-lpi pinctrl-sm8250-lpass-lpi snd-soc-lpass-macro-common snd-soc-lpass-rx-macro snd-soc-lpass-tx-macro; do
+    kname=$(echo "$m" | "$bb" tr '-' '_')
+    if "$bb" grep -q "^${kname} " /proc/modules; then continue; fi
+    "$bb" timeout -s KILL 4 "$bb" insmod "/lib/modules/adsp/$m.ko" 2>/dev/kmsg || log "WARN: rc6 module failed: $m"
+done
+log 'TB371FC_RC6_LPASS_PRE_MODULES_DONE'
+# TB371FC RC5: soundwire codec + flash + usb-audio modules (non-fatal)
+for m in soundwire-bus slimbus regmap-sdw soundwire-qcom snd-soc-wcd-common snd-soc-wcd-mbhc snd-soc-wcd-classh snd-soc-wcd938x-sdw snd-soc-wcd938x snd-rawmidi snd-hwdep snd-usbmidi-lib snd-usb-audio snd-soc-lpass-va-macro; do
+    kname=$(echo "$m" | "$bb" tr '-' '_')
+    if "$bb" grep -q "^${kname} " /proc/modules; then continue; fi
+    "$bb" timeout -s KILL 4 "$bb" insmod "/lib/modules/adsp/$m.ko" 2>/dev/kmsg || log "WARN: rc5 module failed: $m"
+done
+for m in led-class-flash leds-qcom-flash; do
+    kname=$(echo "$m" | "$bb" tr '-' '_')
+    if "$bb" grep -q "^${kname} " /proc/modules; then continue; fi
+    "$bb" timeout -s KILL 4 "$bb" insmod "/lib/modules/flash/$m.ko" 2>/dev/kmsg || log "WARN: rc5 module failed: $m"
+done
+log 'TB371FC_RC5_AUDIO_FLASH_MODULES_DONE'
+"$bb" insmod /lib/modules/adsp/snd-soc-qcom-sdw.ko || abort_transfer "SoundWire helper failed"
+exec /bin/tb371fc-android-guard handoff

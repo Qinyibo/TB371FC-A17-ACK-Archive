@@ -1,0 +1,184 @@
+=== CURRENT CONFIG
+# CONFIG_MODULE_SIG is not set
+CONFIG_ZSMALLOC=y
+CONFIG_ZSMALLOC_CHAIN_SIZE=8
+CONFIG_BT=m
+CONFIG_BT_BREDR=y
+CONFIG_BT_HIDP=m
+# CONFIG_BT_LE is not set
+CONFIG_BT_LEDS=y
+CONFIG_BT_INTEL=m
+CONFIG_BT_BCM=m
+CONFIG_BT_RTL=m
+CONFIG_BT_QCA=m
+CONFIG_BT_MTK=m
+CONFIG_BT_HCIBTUSB=m
+CONFIG_BT_HCIBTUSB_POLL_SYNC=y
+CONFIG_BT_HCIBTUSB_BCM=y
+CONFIG_BT_HCIBTUSB_MTK=y
+CONFIG_BT_HCIBTUSB_RTL=y
+CONFIG_BT_HCIUART=m
+CONFIG_BT_HCIUART_SERDEV=y
+CONFIG_BT_HCIUART_H4=y
+CONFIG_BT_HCIUART_LL=y
+CONFIG_BT_HCIUART_BCM=y
+CONFIG_BT_HCIUART_QCA=y
+CONFIG_BT_HCIUART_MRVL=y
+CONFIG_BT_MRVL=m
+CONFIG_BT_MRVL_SDIO=m
+CONFIG_BT_QCOMSMD=m
+CONFIG_BT_HCIRSI=m
+CONFIG_BT_NXPUART=m
+CONFIG_ZRAM=y
+CONFIG_ZRAM_BACKEND_LZ4=y
+CONFIG_ZRAM_BACKEND_ZSTD=y
+CONFIG_ZRAM_BACKEND_LZO=y
+CONFIG_ZRAM_DEF_COMP_LZORLE=y
+CONFIG_ZRAM_DEF_COMP="lzo-rle"
+# CONFIG_ZRAM_WRITEBACK is not set
+# CONFIG_ZRAM_MULTI_COMP is not set
+CONFIG_DM_DEFAULT_KEY=y
+# CONFIG_DM_SNAPSHOT is not set
+CONFIG_DM_VERITY=y
+# CONFIG_DM_VERITY_FEC is not set
+CONFIG_DM_USER=y
+# CONFIG_THERMAL_NETLINK is not set
+CONFIG_BTRFS_FS=m
+CONFIG_BTRFS_FS_POSIX_ACL=y
+CONFIG_EXFAT_FS=y
+CONFIG_EXFAT_DEFAULT_IOCHARSET="utf8"
+# CONFIG_PSTORE_PMSG is not set
+CONFIG_PSTORE_RAM=y
+# CONFIG_PSTORE_BLK is not set
+CONFIG_CRYPTO_LZO=y
+CONFIG_CRYPTO_ZSTD=m
+CONFIG_LZ4_COMPRESS=y
+=== KCONFIG SYMBOLS
+--- MODULE_SIG
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-263-	  If unsure, say N.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-264-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig:265:config MODULE_SIG
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-266-	bool "Module signature verification"
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-267-	select MODULE_SIG_FORMAT
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-268-	help
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-269-	  Check modules for valid signatures upon load: the signature
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-270-	  is simply appended to the module. For more information see
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-271-	  <file:Documentation/admin-guide/module-signing.rst>.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-272-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-273-	  Note that this option adds the OpenSSL development packages as a
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-274-	  kernel build dependency so that the signing tool can use its crypto
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-275-	  library.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-276-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-277-	  You should enable this option if you wish to use either
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-278-	  CONFIG_SECURITY_LOCKDOWN_LSM or lockdown functionality imposed via
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/kernel/module/Kconfig-279-	  another LSM - otherwise unsigned modules will be loadable regardless
+--- BT_LE
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-63-source "net/bluetooth/hidp/Kconfig"
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-64-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig:65:config BT_LE
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-66-	bool "Bluetooth Low Energy (LE) features"
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-67-	depends on BT
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-68-	default y
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-69-	help
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-70-	  Bluetooth Low Energy includes support low-energy physical
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-71-	  layer available with Bluetooth version 4.0 or later.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-72-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-73-config BT_LE_L2CAP_ECRED
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-74-	bool "Bluetooth L2CAP Enhanced Credit Flow Control"
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-75-	depends on BT_LE
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-76-	default y
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-77-	help
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-78-	  Bluetooth Low Energy L2CAP Enhanced Credit Flow Control available with
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/net/bluetooth/Kconfig-79-	  Bluetooth version 5.2 or later.
+--- ZRAM_WRITEBACK
+--- ZRAM_MULTI_COMP
+--- DM_SNAPSHOT
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-334-	  as the default key.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-335-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig:336:config DM_SNAPSHOT
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-337-       tristate "Snapshot target"
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-338-       depends on BLK_DEV_DM
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-339-       select DM_BUFIO
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-340-	help
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-341-	 Allow volume managers to take writable snapshots of a device.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-342-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-343-config DM_THIN_PROVISIONING
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-344-       tristate "Thin provisioning target"
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-345-       depends on BLK_DEV_DM
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-346-       select DM_PERSISTENT_DATA
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-347-       select DM_BIO_PRISON
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-348-	help
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-349-	 Provides thin provisioning and snapshots that share a data store.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-350-
+--- DM_VERITY_FEC
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-618-	  If unsure, say N.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-619-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig:620:config DM_VERITY_FEC
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-621-	bool "Verity forward error correction support"
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-622-	depends on DM_VERITY
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-623-	help
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-624-	  Add forward error correction support to dm-verity. This option
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-625-	  makes it possible to use pre-generated error correction data to
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-626-	  recover from corrupted blocks.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-627-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-628-	  If unsure, say N.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-629-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-630-config DM_SWITCH
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-631-	tristate "Switch target support (EXPERIMENTAL)"
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-632-	depends on BLK_DEV_DM
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-633-	help
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-634-	  This device-mapper target creates a device that supports an arbitrary
+--- THERMAL_NETLINK
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-18-if THERMAL
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-19-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig:20:config THERMAL_NETLINK
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-21-	bool "Thermal netlink management"
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-22-	depends on NET
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-23-	help
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-24-	  The thermal framework has a netlink interface to do thermal
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-25-	  zones discovery, temperature readings and events such as
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-26-	  trip point crossed, cooling device update or governor
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-27-	  change. It is recommended to enable the feature.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-28-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-29-config THERMAL_STATISTICS
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-30-	bool "Thermal state transition statistics"
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-31-	help
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-32-	  Export thermal state transition statistics information through sysfs.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-33-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/thermal/Kconfig-34-	  If in doubt, say N.
+--- PSTORE_PMSG
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-42-	  messages, even if no oops or panic happened.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-43-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig:44:config PSTORE_PMSG
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-45-	bool "Log user space messages"
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-46-	depends on PSTORE
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-47-	select RT_MUTEXES
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-48-	help
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-49-	  When the option is enabled, pstore will export a character
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-50-	  interface /dev/pmsg0 to log user space messages. On reboot
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-51-	  data can be retrieved from /sys/fs/pstore/pmsg-ramoops-[ID].
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-52-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-53-	  If unsure, say N.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-54-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-55-config PSTORE_FTRACE
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-56-	bool "Persistent function tracer"
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-57-	depends on PSTORE
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/fs/pstore/Kconfig-58-	depends on FUNCTION_TRACER
+--- DM_USER
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-721-	  If unsure, say N.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-722-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig:723:config DM_USER
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-724-	tristate "Block device in userspace"
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-725-	depends on BLK_DEV_DM
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-726-	default y
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-727-	help
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-728-	  This device-mapper target allows a userspace daemon to provide the
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-729-	  contents of a block device.  See
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-730-	  <file:Documentation/block/dm-user.rst> for more information.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-731-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-732-	  To compile this code as a module, choose M here: the module will be
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-733-	  called dm-user.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-734-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-735-	  If unsure, say N.
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-736-
+/mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/src/drivers/md/Kconfig-737-source "drivers/md/dm-vdo/Kconfig"

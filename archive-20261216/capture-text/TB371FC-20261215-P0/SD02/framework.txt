@@ -1,0 +1,14 @@
+DiskInfo{disk:179,0}:
+    flags=ADOPTABLE|SD size=62534975488 label= 
+  VolumeInfo{public:179,1}:
+    type=PUBLIC diskId=disk:179,0 partGuid= mountFlags=VISIBLE_FOR_WRITE mountUserId=0 state=MOUNTED 
+    path=/storage/8613-D218 internalPath=/mnt/media_rw/8613-D218 
+    type=EMULATED diskId=null partGuid= mountFlags=PRIMARY|VISIBLE_FOR_WRITE mountUserId=0 state=MOUNTED 
+    path=/storage/emulated internalPath=/data/media 
+1
+/dev/fuse /storage/emulated fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0
+/dev/fuse /storage/8613-D218 fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0
+Row: 0 root_id=8613-D218, flags=1441851
+up
+     169     8116    19359      979      681        2      704     2438        0     1816     3417        0        0        0        0        0        0
+59

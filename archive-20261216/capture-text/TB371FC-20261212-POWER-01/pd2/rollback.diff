@@ -1,0 +1,11 @@
+--- ../base/qcom_pmic_typec_port.c	2026-12-12 21:43:51.452758304 +0800
++++ qcom_pmic_typec_port.c	2026-12-12 21:48:14.917523575 +0800
+@@ -769,7 +769,7 @@
+ 	mask = SEL_SRC_UPPER_REF | USE_TPD_FOR_EXITING_ATTACHSRC;
+ 	ret = regmap_update_bits(pmic_typec_port->regmap,
+ 				 pmic_typec_port->base + TYPEC_EXIT_STATE_CFG_REG,
+-				 mask, mask);
++				 mask | EXIT_SNK_BASED_ON_CC, mask);
+ 	if (ret)
+ 		goto done;
+ 

@@ -1,0 +1,10 @@
+{
+  "rev": 106,
+  "time": "2026-12-16T16:45:42+08:00",
+  "id": "09",
+  "action": "note",
+  "status": "active",
+  "result": "补齐 Gemini 对 #09 的静态证据：battery_scale.png 120x1116 调色板4bit/color3，tEXt Frames=6(1116/6=186px每帧)匹配 InitDefaultAnimationFrames 6帧；fail 120x186 L单帧；overheat 180x180 P单帧；哈希与CHG02一致。既有同机启动日志显示 verifiedbootstate=orange、ro.boot.veritymode 空、libfs_avb VerificationDisabled、AVB HASHTREE disabled on /system 和 /vendor；CHG02 110538752B 远低于580661248 gate与PNO01大小，当前verity状态不阻塞离线重打，但刷前须重新实时核对；真实关机根因分流与UI缩放仍需现场验证",
+  "next": "保留CHG02隔离候选；等待机主值守按只读判据区分关机卡死/charger服务失败/无首回调/绘制失败；任何刷入前重新核对verity/尺寸/哈希/回退与Gemini刷前复核；长期走正式Soong",
+  "git": null
+}

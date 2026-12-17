@@ -1,0 +1,147 @@
+{
+    "tag":  "test-132-clean-cmdline-panic",
+    "usb_exists":  true,
+    "intervals":  {
+                      "n":  2219,
+                      "min":  110,
+                      "p50":  203,
+                      "p95":  234,
+                      "max":  329
+                  },
+    "cycles":  [
+                   {
+                       "last_diag_change_utc":  "2026-12-01T18:43:42.569+00:00",
+                       "last_diag_change_mono":  10061265000000,
+                       "last_diag_change_line":  798,
+                       "first_gone_utc":  "2026-12-01T18:45:44.522+00:00",
+                       "first_gone_mono":  10183218000000,
+                       "first_gone_line":  1383,
+                       "first_gone_coms":  "COM8",
+                       "fully_absent_utc":  null,
+                       "fully_absent_mono":  null,
+                       "first_s1_utc":  "2026-12-01T18:45:54.632+00:00",
+                       "first_s1_mono":  10193328000000,
+                       "first_s1_line":  1431,
+                       "dt_change_to_s1_s":  132.063,
+                       "dt_gone_to_s1_s":  10.11,
+                       "dt_fullabs_to_s1_s":  null
+                   }
+               ],
+    "changes":  [
+                    {
+                        "line":  1,
+                        "utc":  "2026-12-01T18:40:55.819+00:00",
+                        "mono":  9894515000000,
+                        "kind":  "fastboot",
+                        "ifaces":  "USB\\VID_18D1\u0026PID_D00D\\TB371FC-UNIT-A",
+                        "classKeys":  "fastboot",
+                        "coms":  ""
+                    },
+                    {
+                        "line":  30,
+                        "utc":  "2026-12-01T18:41:01.882+00:00",
+                        "mono":  9900578000000,
+                        "kind":  "absent",
+                        "ifaces":  "",
+                        "classKeys":  "",
+                        "coms":  ""
+                    },
+                    {
+                        "line":  118,
+                        "utc":  "2026-12-01T18:41:20.069+00:00",
+                        "mono":  9918765000000,
+                        "kind":  "stage1",
+                        "ifaces":  "USB\\VID_1D6B\u0026PID_0104\\TB371FC-R108-STAGE1",
+                        "classKeys":  "r108_stage1",
+                        "coms":  "COM3"
+                    },
+                    {
+                        "line":  298,
+                        "utc":  "2026-12-01T18:41:57.647+00:00",
+                        "mono":  9956343000000,
+                        "kind":  "absent",
+                        "ifaces":  "",
+                        "classKeys":  "",
+                        "coms":  "COM3"
+                    },
+                    {
+                        "line":  301,
+                        "utc":  "2026-12-01T18:41:58.241+00:00",
+                        "mono":  9956937000000,
+                        "kind":  "diag",
+                        "ifaces":  "USB\\VID_1D6B\u0026PID_0104\\TB371FC-LINUX618-DIAG",
+                        "classKeys":  "android_usb",
+                        "coms":  "COM7"
+                    },
+                    {
+                        "line":  797,
+                        "utc":  "2026-12-01T18:43:42.350+00:00",
+                        "mono":  10061046000000,
+                        "kind":  "absent",
+                        "ifaces":  "",
+                        "classKeys":  "",
+                        "coms":  "COM7"
+                    },
+                    {
+                        "line":  798,
+                        "utc":  "2026-12-01T18:43:42.569+00:00",
+                        "mono":  10061265000000,
+                        "kind":  "diag",
+                        "ifaces":  "USB\\VID_1D6B\u0026PID_0106\\TB371FC-LINUX618-DIAG",
+                        "classKeys":  "android_usb",
+                        "coms":  "COM7"
+                    },
+                    {
+                        "line":  1383,
+                        "utc":  "2026-12-01T18:45:44.522+00:00",
+                        "mono":  10183218000000,
+                        "kind":  "absent",
+                        "ifaces":  "",
+                        "classKeys":  "",
+                        "coms":  "COM8"
+                    },
+                    {
+                        "line":  1431,
+                        "utc":  "2026-12-01T18:45:54.632+00:00",
+                        "mono":  10193328000000,
+                        "kind":  "stage1",
+                        "ifaces":  "USB\\VID_1D6B\u0026PID_0104\\TB371FC-R108-STAGE1",
+                        "classKeys":  "r108_stage1",
+                        "coms":  "COM3"
+                    },
+                    {
+                        "line":  1786,
+                        "utc":  "2026-12-01T18:47:08.944+00:00",
+                        "mono":  10267640000000,
+                        "kind":  "absent",
+                        "ifaces":  "",
+                        "classKeys":  "",
+                        "coms":  "COM3"
+                    },
+                    {
+                        "line":  1805,
+                        "utc":  "2026-12-01T18:47:12.882+00:00",
+                        "mono":  10271578000000,
+                        "kind":  "fastboot",
+                        "ifaces":  "USB\\VID_18D1\u0026PID_D00D\\TB371FC-UNIT-A",
+                        "classKeys":  "fastboot",
+                        "coms":  ""
+                    }
+                ],
+    "meta":  {
+                 "files":  "pre185-verify.txt,adb-watch.log,run-manifest.json",
+                 "cmdline":  "console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 sysctl.kernel.panic_on_rcu_stall=1 tb371fc_dsi_delay_ms=180000 irqchip.gicv3_pseudo_nmi=1 nmi_watchdog=1 audit=0 sysctl.kernel.hardlockup_panic=1 sysctl.kernel.softlockup_panic=1",
+                 "sys_panic":  "1",
+                 "sys_hardlockup_panic":  "1",
+                 "sys_softlockup_panic":  "1",
+                 "sys_watchdog_thresh":  "3",
+                 "sys_nmi_watchdog":  "1",
+                 "sys_panic_on_rcu":  "1",
+                 "wdt_timeout":  "1120",
+                 "wdt_pretimeout":  "8",
+                 "wdt_gov":  "panic"
+             },
+    "first_utc":  "2026-12-01T18:40:55.819+00:00",
+    "last_utc":  "2026-12-01T18:48:38.913+00:00",
+    "lines":  2220
+}

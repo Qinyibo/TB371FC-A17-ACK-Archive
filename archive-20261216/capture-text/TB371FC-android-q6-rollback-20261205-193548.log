@@ -1,0 +1,82 @@
+**********************
+PowerShell transcript start
+Start time: 20261205193548
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command [Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'; $PSNativeCommandUseErrorActionPreference=$false
+$a='E:\android-sdk\platform-tools\adb.exe'; $f='E:\android-sdk\platform-tools\fastboot.exe'; $hw='TB371FC-UNIT-A'; $s='TB371FC-LINUX618-DIAG'
+$old='D:\capture\TB371FC-d11-dummy-pcm-unlocked-DIAG.img'; $good='d9f0edc8063414812d75ed943fbd9f9a50c0fdd8f2c2922871e727f807426ba4'; $failed='b35ca0cb785a56883f0d7f9570e692a62eddb2ee484627f5704f97328e183a5f'
+$log=Join-Path 'D:\capture' ('TB371FC-android-q6-rollback-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log'); Start-Transcript -LiteralPath $log | Out-Null
+try {
+ if((Get-Item -LiteralPath $old).Length -ne 100663296 -or (Get-FileHash -LiteralPath $old).Hash -ne $good){throw 'Rollback artifact invalid'}
+ $need=$true
+ if((& $a devices) -match "^$s\s+device\s*$"){
+   if((& $a -s $s shell getprop ro.boot.serialno).Trim() -ne $hw -or (& $a -s $s shell getprop ro.boot.slot_suffix).Trim() -ne '_a'){throw 'Identity guard failed'}
+   $h=(& $a -s $s shell 'sha256sum /dev/block/by-name/boot_a' | Out-String)
+   if($h -match $good){$need=$false}
+   elseif($h -match $failed){& $a -s $s reboot bootloader; if($LASTEXITCODE){throw 'Cannot enter bootloader'}}
+   else{throw 'Unexpected running image'}
+ } elseif(!((& $f devices) -match "^$hw\s+fastboot")) {throw 'Same tablet not accessible'}
+ if($need){
+   $seen=$false;for($i=0;$i -lt 35;$i++){if((& $f devices) -match "^$hw\s+fastboot"){$seen=$true;break};Start-Sleep -Seconds 1}
+   if(!$seen){throw 'Bootloader absent, no write'}
+   $vals=@{};foreach($k in @('product','current-slot','unlocked','is-userspace','partition-size:boot_a')){$vals[$k]=(& $f -s $hw getvar $k 2>&1|Out-String);$vals[$k]}
+   if($vals['product'] -notmatch 'product:\s*spinel\b' -or $vals['current-slot'] -notmatch 'current-slot:\s*a\b' -or $vals['unlocked'] -notmatch 'unlocked:\s*(yes|true)\b' -or $vals['is-userspace'] -notmatch 'is-userspace:\s*(no|false)\b' -or $vals['partition-size:boot_a'] -notmatch 'partition-size:boot_a:\s*0x0*6000000\b'){throw 'Bootloader guard failed, no write'}
+   & $f -s $hw flash boot_a $old 2>&1|Out-String;if($LASTEXITCODE){throw 'Rollback write failed'}
+   & $f -s $hw reboot 2>&1|Out-String
+ }
+ $ok=$false;for($i=0;$i -lt 90;$i++){if(((& $a devices) -match "^$s\s+device\s*$") -and ((& $a -s $s shell getprop sys.boot_completed|Out-String).Trim() -eq '1')){$ok=$true;break};Start-Sleep -Seconds 2}
+ if(!$ok){throw 'Rollback Android boot not yet verified'}
+ $h=(& $a -s $s shell 'sha256sum /dev/block/by-name/boot_a'|Out-String);$h;if($h -notmatch $good){throw 'Rollback readback mismatch'}
+ & $a -s $s reverse 'tcp:8767' 'tcp:8767'
+ & $a -s $s shell input keyevent KEYCODE_WAKEUP
+ & $a -s $s shell am start -W -a android.intent.action.VIEW -d 'http://127.0.0.1:8767/' -n org.lineageos.jelly/.MainActivity
+ for($i=0;$i -lt 6;$i++){
+  $raw=(& $a -s $s shell 'uiautomator dump /data/local/tmp/tb371fc-loop-ui.xml >/dev/null && cat /data/local/tmp/tb371fc-loop-ui.xml'|Out-String).Trim()
+  if($raw.StartsWith('<?xml')){[xml]$ui=$raw;$z=$ui.SelectNodes('//node');if($z|Where-Object {$_.text -eq '低音量循环播放中' -or $_.text -eq '停止循环'}){'LOOP_CONFIRMED';break};$btn=$z|Where-Object {$_.text -eq '开始循环播放' -and $_.package -eq 'org.lineageos.jelly'}|Select-Object -First 1
+   if($btn -and $btn.bounds -match '\[(\d+),(\d+)\]\[(\d+),(\d+)\]'){& $a -s $s shell input tap ([int](([int]$Matches[1]+[int]$Matches[3])/2)) ([int](([int]$Matches[2]+[int]$Matches[4])/2))}
+  };Start-Sleep -Seconds 2
+ }
+ & $a -s $s shell 'getprop sys.boot_completed; cat /proc/asound/cards; dumpsys media.audio_flinger | grep -m 1 "Frames written"; sleep 2; dumpsys media.audio_flinger | grep -m 1 "Frames written"'
+}finally{Stop-Transcript|Out-Null;$log}
+Process ID: 46508
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+product: spinel
+Finished. Total time: 0.002s
+current-slot: a
+Finished. Total time: 0.002s
+unlocked: yes
+Finished. Total time: 0.005s
+is-userspace: no
+Finished. Total time: 0.003s
+partition-size:boot_a:  0x6000000
+Finished. Total time: 0.003s
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.487s]
+Writing 'boot_a'                                   OKAY [  0.479s]
+Finished. Total time: 2.995s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+d9f0edc8063414812d75ed943fbd9f9a50c0fdd8f2c2922871e727f807426ba4  /dev/block/by-name/boot_a
+
+
+
+LOOP_CONFIRMED
+
+**********************
+PowerShell transcript end
+End time: 20261205193705
+**********************

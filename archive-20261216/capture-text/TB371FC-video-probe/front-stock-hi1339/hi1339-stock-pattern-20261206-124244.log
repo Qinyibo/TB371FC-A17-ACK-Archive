@@ -1,0 +1,112 @@
+**********************
+PowerShell transcript start
+Start time: 20261206124244
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop';$a='E:\android-sdk\platform-tools\adb.exe';$s='TB371FC-LINUX618-DIAG';$d='D:\capture\TB371FC-video-probe\front-stock-hi1339';$log=Join-Path $d ('hi1339-stock-pattern-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log');Start-Transcript -LiteralPath $log|Out-Null
+function A($q){& $a -s $s shell $q}
+function M($q){A $q;if($LASTEXITCODE -ne 0){throw "Device status $LASTEXITCODE"}}
+function P($m,$h){$p=Join-Path $d $m;if((Get-FileHash -LiteralPath $p).Hash -ne $h){throw 'Local hash mismatch'};& $a -s $s push $p "/dev/$m";if($LASTEXITCODE -ne 0 -or (A "sha256sum /dev/$m") -notmatch "^$h\s"){throw 'Device hash mismatch'}}
+$down='timeout 10 sh -c "printf %s ac6a000.camss > /sys/bus/platform/drivers/qcom-camss/unbind"'
+$up='timeout 10 sh -c "printf %s ac6a000.camss > /sys/bus/platform/drivers/qcom-camss/bind"'
+$perm='for f in /dev/media[0-9]* /dev/video[0-9]* /dev/v4l-subdev[0-9]*; do if [ -c "$f" ]; then chown root:camera "$f" && chmod 0660 "$f" || exit; fi; done'
+$paused=$false;$change=$false
+try{
+ $v=A 'getprop ro.boot.serialno; getprop sys.boot_completed; grep "^hi1339_raw " /proc/modules; readlink /sys/bus/i2c/devices/22-0020/driver'
+ if($v[0] -ne 'TB371FC-UNIT-A' -or $v[1] -ne '1' -or $v[2] -notmatch '^hi1339_raw ' -or $v[3] -notmatch '/hi1339$'){throw 'Unexpected front driver'}
+ P 'hi1339-stock-pattern.ko' '8f2675680787a057d49a0abab328b4c8345dd7ffa2fba2c34725c5ca1b8eedc6'
+ P 'tb371fc-front-pattern-read' '46609cbfd023aa5894b1b93eb5cf5e2f207420247c23a846fffced1491372175'
+ P 'hi1339-raw.ko' 'f39596d932657a732b44de4f634f478e20eeefb9154c05a6657c909416b46355'
+ M 'chmod 700 /dev/tb371fc-front-pattern-read; am force-stop org.lineageos.aperture; stop vendor.camera-provider-2-4';$paused=$true;Start-Sleep 2
+ if((A 'getprop init.svc.vendor.camera-provider-2-4') -ne 'stopped'){throw 'Provider did not stop'}
+ if(A 'lsof 2>/dev/null | grep -E "/dev/(media[0-9]|v4l-subdev[0-9]|video[0-9])" | head -8'){throw 'Camera nodes still in use'}
+ $change=$true
+ M $down
+ M 'rmmod hi1339_raw && timeout 12 insmod /dev/hi1339-stock-pattern.ko && readlink /sys/bus/i2c/devices/22-0020/driver'
+ M $up
+ Start-Sleep 1
+ $out=A 'timeout 14 /dev/tb371fc-front-pattern-read /dev/media0 msm_vfe1_video0';$rc=$LASTEXITCODE;$out | Select-String 'BAND |RAW10|route |STRIDE'
+ if($rc -ne 0){throw 'Pattern sampling failed'}
+}finally{
+ try{
+  if($change){
+   if((A 'readlink /sys/bus/platform/devices/ac6a000.camss/driver') -match 'qcom-camss'){M $down}
+   if(A 'grep "^hi1339_stock_pattern " /proc/modules'){M 'rmmod hi1339_stock_pattern'}
+   if(!(A 'grep "^hi1339_raw " /proc/modules')){M 'timeout 12 insmod /dev/hi1339-raw.ko'}
+   M $up; M $perm
+   A 'readlink /sys/bus/i2c/devices/22-0020/driver; getprop sys.boot_completed'
+  }
+ }finally{
+  if($paused){A 'start vendor.camera-provider-2-4';Start-Sleep 2;A 'am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n org.lineageos.aperture/.CameraLauncher'}
+  Stop-Transcript|Out-Null;"LOG=$log"
+ }
+}
+Process ID: 41500
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+
+
+
+
+
+
+route hi1339 22-0020:0 -> msm_csiphy1:0
+route msm_csiphy1:1 -> msm_csid1:0
+route msm_csid1:1 -> msm_vfe1_rdi0:0
+route msm_vfe1_rdi0:1 -> msm_vfe1_video0:0
+STRIDE 5264
+RAW10 sites TL,TR,BL,BR 0.0[0,0] dark=100.0% hit=0.0% 0.0[0,0] dark=100.0% hit=0.0% 0.0[0,0] dark=100.0% hit=0.0% 0.0[0
+,0] dark=100.0% hit=0.0%
+BAND 0 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 1 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 2 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 3 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 4 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 5 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 6 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 7 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+RAW10 sites TL,TR,BL,BR 0.0[0,0] dark=100.0% hit=0.0% 0.0[0,0] dark=100.0% hit=0.0% 0.0[0,0] dark=100.0% hit=0.0% 0.0[0
+,0] dark=100.0% hit=0.0%
+BAND 0 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 1 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 2 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 3 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 4 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 5 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 6 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 7 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+RAW10 sites TL,TR,BL,BR 0.0[0,0] dark=100.0% hit=0.0% 0.0[0,0] dark=100.0% hit=0.0% 0.0[0,0] dark=100.0% hit=0.0% 0.0[0
+,0] dark=100.0% hit=0.0%
+BAND 0 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 1 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 2 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 3 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 4 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 5 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 6 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+BAND 7 TL=0.0 TR=0.0 BL=0.0 BR=0.0
+FRONT_3_RAW10_FRAMES_OK 4208x3120
+
+
+
+
+
+
+
+
+**********************
+PowerShell transcript end
+End time: 20261206124256
+**********************

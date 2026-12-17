@@ -1,0 +1,61 @@
+
+########## ls -l /dev/block/bootdevice/by-name/metadata /dev/block/bootdevice/by-name/misc /dev/block/bootdevice/by-name/userdata /dev/block/bootdevice/by-name/super ##########
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 /dev/block/bootdevice/by-name/metadata -> /dev/block/sda11
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 /dev/block/bootdevice/by-name/misc -> /dev/block/sda3
+lrwxrwxrwx 1 root root 15 1970-02-02 22:22 /dev/block/bootdevice/by-name/super -> /dev/block/sda6
+lrwxrwxrwx 1 root root 16 1970-02-02 22:22 /dev/block/bootdevice/by-name/userdata -> /dev/block/sda15
+
+
+########## cat /mnt/vendor/etc/fstab.qcom ##########
+cat: /mnt/vendor/etc/fstab.qcom: No such file or directory
+
+
+########## ls -l /mnt/vendor/etc/fstab* ##########
+ls: /mnt/vendor/etc/fstab*: No such file or directory
+
+
+########## cat /mnt/vendor/etc/fstab.tb371fc 2>/dev/null || echo 'NO fstab.tb371fc' ##########
+NO fstab.tb371fc
+
+
+########## ls -l /mnt/vendor/etc/init/init.tb371fc-native.rc 2>/dev/null && cat /mnt/vendor/etc/init/init.tb371fc-native.rc ##########
+
+
+########## cat /sys/block/sda15/ro 2>/dev/null; echo '--- sda ro:'; cat /sys/block/sda/ro 2>/dev/null ##########
+--- sda ro:
+0
+
+
+########## cat /sys/block/sda14/ro 2>/dev/null; echo '--- sda14 size:'; cat /sys/block/sda14/size ##########
+--- sda14 size:
+cat: /sys/block/sda14/size: No such file or directory
+
+
+########## df -h /data 2>/dev/null; echo '--- ls /data:'; ls -la /data 2>/dev/null | head -30 ##########
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/sda15 104G 936M  104G   1% /data
+--- ls /data:
+total 7
+drwxr-xr-x  3 root root 4096 2026-12-03 04:43 .
+drwxrwxrwt 36 root root 1420 1970-02-02 22:22 ..
+drwxrwxrwx  2 root root 3452 2026-12-03 08:01 recovery
+
+
+########## dmesg | grep -i -E 'f2fs|fscrypt|encrypt|metadata|sda14|sda15|misc' | head -60 ##########
+[    0.800062] ctn730: ctn730_probe: misc_register success
+[    0.908686] sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15
+[    1.492132] Key type ._fscrypt registered
+[    1.492136] Key type .fscrypt registered
+[    1.492139] Key type fscrypt-provisioning registered
+[    4.334309] F2FS-fs (sda15): Mounted with checkpoint version = 18c2c958
+
+
+########## ls -la /mnt/vendor/ | head -20; echo '--- vendor fstab sha:'; sha256sum /mnt/vendor/etc/fstab.qcom 2>/dev/null ##########
+total 0
+drwxr-xr-x 2 root root    40 1970-02-02 22:22 .
+drwxr-xr-x 8 root system 160 1970-02-02 22:22 ..
+--- vendor fstab sha:
+
+
+########## ls /sbin/ | grep -i -E 'fsck|mke2fs|mkfs' | head -20; ls /sbin/fsck* 2>/dev/null ##########
+

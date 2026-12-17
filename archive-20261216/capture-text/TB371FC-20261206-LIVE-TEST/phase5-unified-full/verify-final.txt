@@ -1,0 +1,331 @@
+﻿=== BASIC & CMDLINE ===
+118.81 744.36
+Linux localhost 6.18.65-tb371fc-android16-firststage #2 SMP PREEMPT Sun Dec  6 18:35:17 CST 2026 aarch64 Toybox
+rdinit=/init log_buf_len=4M clk_ignore_unused panic=10 console=ttyGS0 lsm=landlock,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive loglevel=8 androidboot.boot_devices=soc@0/1d84000.ufshc androidboot.verifiedbootstate=orange androidboot.tb371fc_usb_adb=1 firmware_class.path=/vendor/firmware androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=TB371FC-UNIT-A androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc androidboot.pcbaverinfo=SOVP androidboot.hwboardid=SOVP_Prc androidboot.secureboot=1
+sys.boot_completed=1
+init.svc.tb371fc_boot_media=stopped
+=== CPUFREQ & CPUIDLE ===
+policy0 driver=qcom-cpufreq-hw gov=schedutil cur=787200 min=300000 max=1804800
+policy4 driver=qcom-cpufreq-hw gov=schedutil cur=710400 min=710400 max=2419200
+policy7 driver=qcom-cpufreq-hw gov=schedutil cur=844800 min=844800 max=2841600
+cpuidle_driver=psci_idle
+state0: name=WFI usage=105051
+state1: name=cpu-sleep-0-0 usage=5318
+=== DISPLAY, TOUCH, CAMERA, WIFI ===
+/sys/class/drm/card0-DSI-1 status=connected modes=2944x1840 2944x1840 
+  peak-refresh-rate         : 144.00 Hz
+use_known_refresh_rate_for_fps_consistency: false
+input: pm8941_pwrkey
+input: pm8941_resin
+input: gpio-keys
+input: NVTCapacitiveTouchScreen
+input: NVTCapacitivePen
+input: hid-over-i2c 17EF:6175 Touchpad
+input: hid-over-i2c 17EF:6175 Keyboard
+input: hid-over-i2c 17EF:6175 Consumer Control
+input: TB371FC Hall Lid Switch
+Number of camera devices: 1
+  Resource cost: 50
+camcc.ko: OK
+cci.ko: OK
+fuse.ko: OK
+mc.ko: OK
+qcom-camss.ko: OK
+qs-card.ko: OK
+qs-tfa.ko: OK
+s5k4h7.ko: OK
+v4l2-async.ko: OK
+v4l2-cci.ko: OK
+v4l2-fwnode.ko: OK
+videobuf2-common.ko: OK
+videobuf2-dma-sg.ko: OK
+videobuf2-memops.ko: OK
+videobuf2-v4l2.ko: OK
+videodev.ko: OK
+camera-provider: OK
+camera.so: OK
+start.sh: OK
+TB371FC_BOOT_MEDIA AUDIO_RESULT=0
+Failed to write while dumping service media.camera: Broken pipe
+TB371FC_BOOT_MEDIA CAMERA_RESULT=0
+/vendor/etc/tb371fc-boot-media/start.sh[145]: can't open /proc/3778/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[145]: can't open /proc/3784/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[145]: can't open /proc/7012/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[145]: can't open /proc/7605/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[145]: can't open /proc/7607/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[145]: can't open /proc/8266/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[145]: can't open /proc/8537/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[145]: can't open /proc/8575/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[145]: can't open /proc/8576/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[145]: can't open /proc/8580/cmdline: No such file or directory
+TB371FC_BOOT_MEDIA DEADLINE_ALREADY_RELEASED
+wlan0            UP             <MAC> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+=== REMOTEPROCS ===
+remoteproc0: name=slpi state=running
+remoteproc1: name=adsp state=running
+=== VENUS & CODEC2 ===
+crw-rw-rw- 1 system camera 81,   0 1969-12-31 13:00 /dev/video0
+crw-rw---- 1 root   camera 81,   1 2026-01-08 20:56 /dev/video1
+crw-rw---- 1 system camera 81,  10 2026-01-08 20:56 /dev/video10
+crw-rw---- 1 system camera 81,  11 2026-01-08 20:56 /dev/video11
+crw-rw---- 1 system camera 81,  12 2026-01-08 20:56 /dev/video12
+crw-rw---- 1 system camera 81,  13 2026-01-08 20:56 /dev/video13
+crw-rw---- 1 system camera 81,  14 2026-01-08 20:56 /dev/video14
+crw-rw---- 1 system camera 81,   2 2026-01-08 20:56 /dev/video2
+crw-rw---- 1 system camera 81,   3 2026-01-08 20:56 /dev/video3
+crw-rw---- 1 system camera 81,   4 2026-01-08 20:56 /dev/video4
+crw-rw---- 1 system camera 81,   5 2026-01-08 20:56 /dev/video5
+crw-rw---- 1 system camera 81,   6 2026-01-08 20:56 /dev/video6
+crw-rw---- 1 system camera 81,   7 2026-01-08 20:56 /dev/video7
+crw-rw---- 1 system camera 81,   8 2026-01-08 20:56 /dev/video8
+crw-rw---- 1 system camera 81,   9 2026-01-08 20:56 /dev/video9
+Service android.hardware.media.c2.IComponentStore/v4l2: found
+   94 root         [irq/130-c263000.thermal-sensor]
+   95 root         [irq/131-c263000.thermal-sensor]
+   96 root         [irq/132-c265000.thermal-sensor]
+   97 root         [irq/133-c265000.thermal-sensor]
+ 1000 root         tb371fc-c2-v4l2-service
+ 1179 mediacodec   media.hwcodec /vendor.qti.media.c2@1.0-service
+ 1437 mediacodec   media.swcodec oid.media.swcodec/bin/mediaswcodec
+  Decoder "c2.v4l2.avc.decoder" supports
+    hal name: "c2.v4l2.avc.decoder"
+  Decoder "c2.v4l2.hevc.decoder" supports
+    hal name: "c2.v4l2.hevc.decoder"
+=== 4x TFA9894 QS AUDIO ===
+ 0 [TB371FCFirstTFA]: tb371fc-firsttf - TB371FCFirstTFA
+                      TB371FCFirstTFA
+15-0034 driver=../../../../../../../bus/i2c/drivers/tfa98xx
+15-0035 driver=../../../../../../../bus/i2c/drivers/tfa98xx
+15-0036 driver=../../../../../../../bus/i2c/drivers/tfa98xx
+15-0037 driver=../../../../../../../bus/i2c/drivers/tfa98xx
+4c88a253750f8455170a348ab9ba07a801ed0516d2b1d4523f597f566c08e74d  /vendor/lib/hw/audio.primary.kona.so
+a3f641609cbb617ea2c3169e5a9edc6c04f89a342e99fd96dacc44f216cdfa81  /vendor/firmware/tfa98xx_QS.cnt
+PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1: On
+=== SENSORS & HALL LID ===
+/mnt/vendor/persist/sensors/registry
+  777 system       pd-mapper
+  778 root         hexagonrpcd -f /dev/fastrpc-sdsp -d sdsp -s -R /vendor/etc/hexagonrpcd-root
+ 1159 system       vendor.qti.hardware.sensorscalibrate@1.0-service
+ 1197 system       sensors.qti
+ 6584 system       pd-mapper
+ 6821 system       android.hardware.sensors@2.0-service.multihal
+ 9035 root         tb371fc-hall-lid
+crw------- 1 root root 10, 260 1969-12-31 13:00 /dev/fastrpc-adsp
+crw------- 1 root root 10, 259 1969-12-31 13:00 /dev/fastrpc-sdsp
+crw-rw-rw- 1 uhid uhid 10, 223 1969-12-31 13:00 /dev/uinput
+Total 41 h/w sensors, 41 running 0 disabled clients:
+0x0000000b) bmi3x0 Accelerometer Non-wakeup | BOSCH           | ver: 65536 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000980
+0x0000000c) bmi3x0 Accelerometer Wakeup | BOSCH           | ver: 65536 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000981
+0x00000029) bmi3x0 Gyroscope Non-wakeup | BOSCH           | ver: 65536 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x000009c0
+0x0000002a) bmi3x0 Gyroscope Wakeup   | BOSCH           | ver: 65536 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x000009c1
+0x00000033) tcs3408 Ambient Light Sensor Non-wakeup | ams AG          | ver: 256 | type: android.sensor.light(5) | perm: n/a | flags: 0x00000002
+0x00000034) tcs3408 Ambient Light Sensor Wakeup | ams AG          | ver: 256 | type: android.sensor.light(5) | perm: n/a | flags: 0x00000003
+0x000000a1) bmi3x0 Gyroscope-Uncalibrated Non-wakeup | BOSCH           | ver: 65536 | type: android.sensor.gyroscope_uncalibrated(16) | perm: n/a | flags: 0x000009c0
+0x000000a2) bmi3x0 Gyroscope-Uncalibrated Wakeup | BOSCH           | ver: 65536 | type: android.sensor.gyroscope_uncalibrated(16) | perm: n/a | flags: 0x000009c1
+0x0000015f) bmi3x0 Accelerometer-Uncalibrated Non-wakeup | BOSCH           | ver: 65536 | type: android.sensor.accelerometer_uncalibrated(35) | perm: n/a | flags: 0x00000980
+0x00000160) bmi3x0 Accelerometer-Uncalibrated Wakeup | BOSCH           | ver: 65536 | type: android.sensor.accelerometer_uncalibrated(35) | perm: n/a | flags: 0x00000981
+0x000003f5) tcs3408 RGB Sensor Non-wakeup | ams AG          | ver: 256 | type:       qti.sensor.rgb(33171001) | perm: n/a | flags: 0x00000002
+0x000003f6) tcs3408 RGB Sensor Wakeup | ams AG          | ver: 256 | type:       qti.sensor.rgb(33171001) | perm: n/a | flags: 0x00000003
+0x000003fd) bu52053nvx Hall Effect Sensor Non-wakeup | ROHM            | ver: 393224 | type: qti.sensor.hall_effect(33171002) | perm: n/a | flags: 0x00000002
+0x000003fe) bu52053nvx Hall Effect Sensor Wakeup | ROHM            | ver: 393224 | type: qti.sensor.hall_effect(33171002) | perm: n/a | flags: 0x00000003
+bu52053nvx Hall Effect Sensor Wakeup: last 1 events
+bmi3x0 Accelerometer Non-wakeup: last 41 events
+bu52053nvx Hall Effect Sensor Wakeup (handle=0x000003fe, connections=1)
+	 bu52053nvx Hall Effect Sensor Wakeup 0x000003fe | first flush pending: false | pending flush events 0 
+00:16:18 - 0x0000000b pid= 7158 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (bmi3x0 Accelerometer Non-wakeup, com.android.server.power.FaceDownDetector)
+00:16:17 + 0x000003fe pid= 9035 uid=    0 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (bu52053nvx Hall Effect Sensor Wakeup, unknown_package_pid_9035)
+00:16:09 + 0x0000000b pid= 7158 uid= 1000 samplingPeriod=  200000us batchingPeriod= 2000000us result=OK (sensor, package): (bmi3x0 Accelerometer Non-wakeup, com.android.server.power.FaceDownDetector)
+add device 1: /dev/input/event8
+  name:     "TB371FC Hall Lid Switch"
+    SW  (0005): SW_LID*              
+add device 2: /dev/input/event3
+  name:     "NVTCapacitiveTouchScreen"
+add device 3: /dev/input/event2
+  name:     "gpio-keys"
+add device 4: /dev/input/event7
+  name:     "hid-over-i2c 17EF:6175 Consumer Control"
+add device 5: /dev/input/event6
+  name:     "hid-over-i2c 17EF:6175 Keyboard"
+add device 6: /dev/input/event5
+  name:     "hid-over-i2c 17EF:6175 Touchpad"
+add device 7: /dev/input/event4
+  name:     "NVTCapacitivePen"
+add device 8: /dev/input/event1
+  name:     "pm8941_resin"
+add device 9: /dev/input/event0
+  name:     "pm8941_pwrkey"
+=== SLPI / TFA98XX / PERSIST DMESG DETAILS ===
+[    0.000000] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: [Firmware Bug]: failed to set PC mode: -3
+[    0.000000] Kernel command line: rdinit=/init log_buf_len=4M clk_ignore_unused panic=10 console=ttyGS0 lsm=landlock,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive loglevel=8 androidboot.boot_devices=soc@0/1d84000.ufshc androidboot.verifiedbootstate=orange androidboot.tb371fc_usb_adb=1 firmware_class.path=/vendor/firmware androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=TB371FC-UNIT-A androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc androidboot.pcbaverinfo=SOVP \
+[    0.109650] qcom_scm firmware:scm: qseecom: found qseecom with version 0x1402000
+[    0.109673] qcom_scm firmware:scm: qseecom: untested machine, skipping
+[    0.773051] TB371FC_PHY0: usecase=0 pll_on=1 en_cnt=1 slave=0 vco=1127663818 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0xc0 lockovr=0x80
+[    0.773306] TB371FC_PHY0: usecase=0 pll_on=1 en_cnt=1 slave=0 vco=1127663818 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0xc0 lockovr=0x80
+[    3.670565] [drm] Loaded GMU firmware v2.1.8
+[    3.693356] TB371FC_PHY0: usecase=1 pll_on=0 en_cnt=1 slave=1 vco=1127663818 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x10(dsisel=0 bitsel=0 clken=0 ensel=1) rbuf=0x0 sysmux=0x0 lockovr=0x80
+[    3.693692] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=1 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x14(dsisel=0 bitsel=1 clken=0 ensel=1) rbuf=0x0 sysmux=0x0 lockovr=0x80
+[    3.694185] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.694197] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.694352] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.694363] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.694545] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.694556] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.694576] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.694587] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.716246] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.716265] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.800760] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.800786] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.800850] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.800869] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.801201] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.801220] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.801275] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.801293] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.801544] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.801562] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.801617] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.801636] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.801886] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.801903] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.801958] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.801975] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.802089] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.802107] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.802159] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.802177] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.802282] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.802300] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.802354] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.802373] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.802670] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.802688] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.802741] TB371FC_PHY0: usecase=1 pll_on=1 en_cnt=2 slave=1 vco=1127663964 st1=0x51 locked=1 pll_ctrl=0x1 cmn_ctrl0=0x7f cfg0=0x31 cfg1=0x31(dsisel=1 bitsel=0 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    3.802760] TB371FC_PHY1: usecase=2 pll_on=0 en_cnt=2 slave=0 vco=2500000048 st1=0x22 locked=0 pll_ctrl=0x0 cmn_ctrl0=0x7f cfg0=0xf1 cfg1=0x34(dsisel=0 bitsel=1 clken=1 ensel=1) rbuf=0x1 sysmux=0x0 lockovr=0x80
+[    4.091993] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[    4.112969] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[    4.112979] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[    4.319827] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <206816 us>
+[    4.842004] remoteproc remoteproc0: slpi is available
+[    4.842493] remoteproc remoteproc0: powering up slpi
+[    4.842500] remoteproc remoteproc0: Booting fw image qcom/sm8250/slpi.mdt, size 8380
+[    4.848778] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    4.978229] remoteproc remoteproc0: remote processor slpi is now up
+[    5.072312] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    5.113969] SELinux:  Permission firmware_load in class system not defined in policy.
+=== BLUETOOTH (BTLINUX + HCI0) ===
+/sys/class/bluetooth:
+total 0
+drwxr-xr-x  2 root root 0 1969-12-31 13:00 .
+drwxr-xr-x 82 root root 0 1969-12-31 13:00 ..
+lrwxrwxrwx  1 root root 0 2026-12-06 00:16 hci0 -> ../../devices/platform/soc@0/9c0000.geniqup/998000.serial/998000.serial:0/998000.serial:0.0/serial0/serial0-0/bluetooth/hci0
+
+/sys/class/rfkill:
+total 0
+drwxr-xr-x  2 root root 0 1969-12-31 13:00 .
+drwxr-xr-x 82 root root 0 1969-12-31 13:00 ..
+lrwxrwxrwx  1 root root 0 2026-12-06 00:16 rfkill0 -> ../../devices/platform/soc@0/9c0000.geniqup/998000.serial/998000.serial:0/998000.serial:0.0/serial0/serial0-0/bluetooth/hci0/rfkill0
+lrwxrwxrwx  1 root root 0 2026-12-06 00:16 rfkill1 -> ../../devices/platform/soc@0/1c00000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0/ieee80211/phy0/rfkill1
+ 1116 audioserver  android.hardware.bluetooth.audio-service-system
+ 1120 bluetooth    android.hardware.bluetooth-service.btlinux
+ 7667 bluetooth    com.android.bluetooth
+Service android.hardware.bluetooth.IBluetoothHci/default: found
+Bluetooth Status
+  enabled: true
+  state: ON
+  address: XX:XX:XX:XX:37:02
+  name: TrebleDroid
+  time since enabled: 00:00:37.004
+
+Enable log:
+  12-06 00:16:10.278 	Package [android] requested to [Enable]. 	Reason is SYSTEM_BOOT
+
+Bluetooth crashed 0 times
+
+Number of Ble app registered: 0
+
+BluetoothManagerService:
+  mEnable:true
+  mQuietEnable:false
+  mEnableExternal:true
+  mQuietEnableExternal:false
+
+🚩Flag dump:
+	[■]: a2dp_cleanup_on_remove_device
+	[ ]: a2dp_ignore_started_when_responder
+	[ ]: a2dp_lhdc_api
+	[■]: a2dp_sm_ignore_connect_events_in_connecting_state
+	[ ]: a2dp_variable_aac_capability
+	[ ]: a2dp_version14
+	[ ]: abs_volume_sdp_conflict
+	[ ]: adapter_suspend_mgmt
+	[ ]: adm_remove_handling_wired
+	[■]: advertise_thread
+	[■]: aics_api
+	[■]: allow_free_last_scn
+	[■]: allow_gatt_connect_from_the_apps_without_making_leaudio_device_active
+	[■]: allow_switching_hid_and_hogp
+	[■]: android_os_identifier
+	[■]: associate_browse_l2cap_request_with_active_control_channel
+	[■]: auto_connect_on_multiple_hfp_when_no_a2dp_device
+	[ ]: auto_transport_pairing
+	[■]: av_stream_reconfigure_fix
+	[■]: avdt_handle_signaling_on_peer_failure
+	[■]: avdt_handle_suspend_cfm_bad_state
+	[ ]: avdt_wait_for_initial_delay_report_as_initiator
+	[ ]: avdtp_prevent_double_suspend
+	[ ]: avoid_l2c_processing_while_stack_shutdown
+=== AUTOCONFIG & CLEAN INIT CHECK ===
+51
+[   88.615704] TB371FC_BOOT_MEDIA AUDIO_RESULT=0
+[   88.655453] TB371FC_DIAG PROC up=87.68 zy=7010 ss=7158 sf=7007 ba=
+[   88.704593] TB371FC_BOOT_MEDIA CAMERA_RESULT=0
+[   88.933421] TB371FC_DIAG USB up=87.68 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+[   89.325128] TB371FC_DIAG FRAME up=87.68 boot_completed=1 phase=1 zygote=running bootanim=stopped
+[   90.054308] input: TB371FC Hall Lid Switch as /devices/virtual/input/input9
+[   90.371622] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294914888 commit=6170 fdone=3944 fdt=0 gmu=22
+[   90.907635] TB371FC_D116 trig id=1 sync=1 dsi0=1 len=4 base=0x2000
+[   90.916342] TB371FC_D116 trig id=1 sync=1 dsi0=1 len=4 base=0x2000
+[   90.991693] [drm:msm_disp_snapshot_capture_state:154] TB371FC_SNAP step=dsi idx=0
+[   90.992214] [drm:msm_disp_snapshot_capture_state:154] TB371FC_SNAP step=dsi idx=1
+[   90.992585] [drm:msm_disp_snapshot_capture_state:159] TB371FC_SNAP step=kms
+[   91.000288] [drm:msm_disp_snapshot_capture_state:163] TB371FC_SNAP step=atomic
+[   91.044455] [drm:msm_disp_snapshot_capture_state:165] TB371FC_SNAP step=done
+[   91.479972] TB371FC_DIAG BEACON up=91.38 boot=09404699 tag=android link=ok tf=off trace=on
+[   91.713552] TB371FC_DIAG WDT up=91.38 watchdog0=active/30/? trace=on pings_ok=[watchdog0@86.456928] fail=[]
+[   92.055064] TB371FC_DIAG PROC up=91.38 zy=7010 ss=7158 sf=7007 ba=
+[   92.289031] TB371FC_DIAG USB up=91.38 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+[   92.391607] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294915393 commit=6272 fdone=4015 fdt=0 gmu=23
+[   92.535397] TB371FC_DIAG FRAME up=91.38 boot_completed=1 phase=1 zygote=running bootanim=stopped
+[   94.403607] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294915896 commit=6272 fdone=4015 fdt=0 gmu=23
+[   94.739447] TB371FC_DIAG BEACON up=94.63 boot=09404699 tag=android link=ok tf=off trace=on
+[   95.564290] TB371FC_BOOT_MEDIA DEADLINE_ALREADY_RELEASED
+[   96.011946] TB371FC_DIAG WDT up=94.63 watchdog0=active/30/? trace=on pings_ok=[watchdog0@86.456928] fail=[]
+[   96.423606] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294916401 commit=6272 fdone=4015 fdt=0 gmu=24
+[   97.369631] TB371FC_DIAG PROC up=94.63 zy=7010 ss=7158 sf=7007 ba=
+[   98.435607] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294916904 commit=6272 fdone=4015 fdt=0 gmu=24
+[   98.578016] TB371FC_DIAG USB up=94.63 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+[   99.899576] TB371FC_DIAG FRAME up=94.63 boot_completed=1 phase=1 zygote=running bootanim=stopped
+[  100.451619] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=0 jif=4294917408 commit=6272 fdone=4015 fdt=0 gmu=24
+[  102.467833] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=3 jif=4294917912 commit=6272 fdone=4015 fdt=0 gmu=24
+[  103.058181] TB371FC_DIAG BEACON up=101.97 boot=09404699 tag=android link=lost tf=off trace=on
+[  104.231276] TB371FC_DIAG WDT up=101.97 watchdog0=active/30/? trace=on pings_ok=[watchdog0@96.457320] fail=[]
+[  104.483604] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294918416 commit=6272 fdone=4015 fdt=0 gmu=24
+[  105.491245] TB371FC_DIAG PROC up=101.97 zy=7010 ss=7158 sf=7007 ba=
+[  106.499639] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=0 jif=4294918920 commit=6272 fdone=4015 fdt=0 gmu=25
+[  106.780652] TB371FC_DIAG USB up=101.97 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+[  108.080641] TB371FC_DIAG FRAME up=101.97 boot_completed=1 phase=1 zygote=running bootanim=stopped
+[  108.515618] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=3 jif=4294919424 commit=6272 fdone=4015 fdt=0 gmu=25
+[  109.340998] TB371FC_DIAG GFX up=101.97 allocator=found composer=found sf=found drm=card0,renderD128,
+[  110.531622] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=0 jif=4294919928 commit=6272 fdone=4015 fdt=0 gmu=25
+[  112.492937] TB371FC_DIAG BEACON up=111.43 boot=09404699 tag=android link=lost tf=off trace=on
+[  112.547605] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294920432 commit=6272 fdone=4015 fdt=0 gmu=26
+[  113.722055] TB371FC_DIAG WDT up=111.43 watchdog0=active/30/? trace=on pings_ok=[watchdog0@106.457653] fail=[]
+[  114.563617] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=0 jif=4294920936 commit=6272 fdone=4015 fdt=0 gmu=26
+[  115.062350] TB371FC_DIAG PROC up=111.43 zy=7010 ss=7158 sf=7007 ba=
+[  116.293428] TB371FC_DIAG USB up=111.43 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+[  116.579606] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294921440 commit=6272 fdone=4015 fdt=0 gmu=26
+[  117.535042] TB371FC_DIAG FRAME up=111.43 boot_completed=1 phase=1 zygote=running bootanim=stopped
+[  118.595615] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294921944 commit=6272 fdone=4015 fdt=0 gmu=26

@@ -1,0 +1,25 @@
+work=/var/tmp/tb371fc-ack-usb-data1g.Y3Qoz8
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+TB371FC_DATA: 37/65536 files (5.4% non-contiguous), 103374/262144 blocks
+28 entries match: file hashes, sizes, types, modes, uid/gid, mtime and xattrs
+Image: OK
+board.dtb: OK
+initramfs.cpio.gz: OK
+cmdline: OK
+data transport 153329664 bytes sha256 d0649df16a842b37fce53408008958a6984254ee946598f0731dae58ac3be7f9; first 4096 sha256 70cc204f745edf3510d5e6162ab2b15443fc43971bccc7c7dfaf7d2de755d29e
+replaced init <- /var/tmp/tb371fc-ack-usb-data1g.Y3Qoz8/inputs/init (16608 bytes, mode 755)
+replaced tb371fc-image-list <- /var/tmp/tb371fc-ack-usb-data1g.Y3Qoz8/inputs/tb371fc-image-list (245 bytes, mode 444)
+listing entries: 71
+wrote /var/tmp/tb371fc-ack-usb-data1g.Y3Qoz8/payload/initramfs.cpio.gz (7300668 bytes)
+boot image header version: 2
+Image: OK
+board.dtb: OK
+initramfs.cpio.gz: OK
+cmdline: OK
+(/bin/busybox sleep 140; /bin/tb371fc-reboot; /bin/busybox reboot -f) &
+b4f3fadd91c8bff995dfbbf5586dfa85eb1de805f4820daef81ca7765b677f3a  tb371fc-android16-firststage.img

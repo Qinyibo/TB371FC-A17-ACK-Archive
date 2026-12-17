@@ -1,0 +1,22 @@
+228:         44          0          0          0          0          0          0          0  msmgpio  68 Edge      NVT-ts-spi
+ User "机主" (id=0, flags=0x4c13) (current): trustState=UNTRUSTED, trustManaged=1, deviceLocked=1, isActiveUnlockRunning=0, strongAuthRequired=0x0
+1260.35 9491.37
+TB371FC-UNIT-A
+tb371fc
+_a
+spinel
+2944x1840
+2944x1840
+2944x1840
+add device 1: /dev/input/event3
+  name:     "NVTCapacitiveTouchScreen"
+  events:
+    KEY (0001): BTN_TOUCH*           
+    ABS (0003): ABS_MT_SLOT           : value 0, min 0, max 9, fuzz 0, flat 0, resolution 0
+                ABS_MT_TOUCH_MAJOR    : value 0, min 0, max 255, fuzz 0, flat 0, resolution 0
+                ABS_MT_POSITION_X     : value 0, min 0, max 18400, fuzz 0, flat 0, resolution 0
+                ABS_MT_POSITION_Y     : value 0, min 0, max 29440, fuzz 0, flat 0, resolution 0
+                ABS_MT_TRACKING_ID    : value 0, min 0, max 65535, fuzz 0, flat 0, resolution 0
+                ABS_MT_PRESSURE       : value 0, min 0, max 1000, fuzz 0, flat 0, resolution 0
+  input props:
+    INPUT_PROP_DIRECT

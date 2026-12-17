@@ -1,0 +1,41 @@
+19	android.hardware.audio.core.IConfig/default: [android.hardware.audio.core.IConfig]
+20	android.hardware.audio.core.IModule/bluetooth: [android.hardware.audio.core.IModule]
+21	android.hardware.audio.core.IModule/default: [android.hardware.audio.core.IModule]
+22	android.hardware.audio.core.IModule/r_submix: [android.hardware.audio.core.IModule]
+23	android.hardware.audio.effect.IFactory/default: [android.hardware.audio.effect.IFactory]
+153	media.audio_flinger: [android.media.IAudioFlingerService]
+154	media.audio_policy: [android.media.IAudioPolicyService]
+[init.svc.audioserver]: [running]
+[init.svc.vendor.audio-effect-hal-aidl]: [running]
+[init.svc.vendor.audio-hal-aidl]: [running]
+[init.svc.vendor.tb371fc-bluetooth]: [running]
+[init.svc_debug_pid.audioserver]: [1281]
+[init.svc_debug_pid.vendor.audio-effect-hal-aidl]: [1272]
+[init.svc_debug_pid.vendor.audio-hal-aidl]: [1269]
+[init.svc_debug_pid.vendor.tb371fc-bluetooth]: [1187]
+/vendor/etc/init/hw/init.qcom.factory.rc:141:service vendor.audio_tc53 /vendor/bin/mm-audio-ftm -tc 53
+/vendor/etc/init/hw/init.qcom.factory.rc:148:service vendor.audio_tc51 /vendor/bin/mm-audio-ftm -tc 51
+/vendor/etc/init/hw/init.qcom.factory.rc:154:service vendor.audio_tc56 /vendor/bin/mm-audio-ftm -tc 56
+/vendor/etc/init/hw/init.qcom.factory.rc:160:service vendor.audio_tc222 /vendor/bin/mm-audio-ftm -tc 222
+/vendor/etc/init/hw/init.qcom.factory.rc:166:service vendor.audio_tc228 /vendor/bin/mm-audio-ftm -tc 228
+/vendor/etc/init/hw/init.qcom.factory.rc:172:service vendor.audio_tc229 /vendor/bin/mm-audio-ftm -tc 229
+/vendor/etc/init/hw/init.qcom.factory.rc:178:service vendor.audio_tc230 /vendor/bin/mm-audio-ftm -tc 230
+/vendor/etc/init/hw/init.qcom.factory.rc:184:service vendor.audio_tc225 /vendor/bin/mm-audio-ftm -tc 225
+/vendor/etc/init/hw/init.qcom.factory.rc:190:service vendor.audio_tc246 /vendor/bin/mm-audio-ftm -tc 246
+/vendor/etc/init/hw/init.qcom.factory.rc:196:service vendor.audio_tc247 /vendor/bin/mm-audio-ftm -tc 247
+/vendor/etc/init/hw/init.qcom.factory.rc:202:service vendor.audio_tc250 /vendor/bin/mm-audio-ftm -tc 250
+/vendor/etc/init/hw/init.qcom.factory.rc:208:service vendor.audio_tc251 /vendor/bin/mm-audio-ftm -tc 251
+/vendor/etc/init/hw/init.qcom.factory.rc:214:service vendor.audio_tc252 /vendor/bin/mm-audio-ftm -tc 252
+/vendor/etc/init/hw/init.qcom.factory.rc:220:service vendor.audio_tc253 /vendor/bin/mm-audio-ftm -tc 253
+/vendor/etc/init/hw/init.qcom.factory.rc:226:service vendor.audio_tc11 /vendor/bin/mm-audio-ftm -tc 11 -file /data/vendor/audio/ftm_headset_mic_record.wav
+/vendor/etc/init/hw/init.qcom.factory.rc:232:service vendor.audio_tc101 /vendor/bin/mm-audio-ftm -tc 101 -file /data/vendor/audio/ftm_mic1_record.wav
+/vendor/etc/init/hw/init.qcom.factory.rc:238:service vendor.audio_tc102 /vendor/bin/mm-audio-ftm -tc 102 -file /data/vendor/audio/ftm_mic2_record.wav
+/vendor/etc/init/hw/init.qcom.factory.rc:244:service vendor.audio_tc103 /vendor/bin/mm-audio-ftm -tc 103 -file /data/vendor/audio/ftm_mic3_record.wav
+/vendor/etc/init/hw/init.qcom.factory.rc:250:service vendor.audio_tc104 /vendor/bin/mm-audio-ftm -tc 104 -file /data/vendor/audio/ftm_mic4_record.wav
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0    9248 2008-12-31 13:00 /vendor/lib/hw/audio.primary.default.so
+-rw-r--r-- 1 root root u:object_r:unlabeled:s0     19300 2008-12-31 13:00 /vendor/lib/hw/audio.primary.kona.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0   12088 2008-12-31 13:00 /vendor/lib64/hw/audio.primary.default.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  798256 2008-12-31 13:00 /vendor/lib64/hw/audio.primary.kona.so
+00-00: MultiMedia1 (*) :  : playback 1
+ 0 [TB371FCFirstTFA]: tb371fc-firsttf - TB371FCFirstTFA
+                      TB371FCFirstTFA

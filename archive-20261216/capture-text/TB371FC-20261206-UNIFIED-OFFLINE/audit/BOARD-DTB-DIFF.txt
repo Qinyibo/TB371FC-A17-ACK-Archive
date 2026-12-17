@@ -1,0 +1,168 @@
+--- /var/tmp/tb371fc-step1-audit/v10.dts	2026-12-06 15:54:13.057947578 +0800
++++ /var/tmp/tb371fc-step1-audit/ufs.dts	2026-12-06 15:54:12.924712131 +0800
+@@ -745,6 +745,37 @@
+ 		android {
+ 			compatible = "android,firmware";
+ 
++			fstab {
++
++				misc {
++					fsmgr_flags = "defaults";
++					mnt_flags = "defaults";
++					type = "emmc";
++					dev = "/dev/block/by-name/misc";
++				};
++
++				metadata {
++					fsmgr_flags = "wait,first_stage_mount,formattable";
++					mnt_flags = "noatime,nosuid,nodev";
++					type = "ext4";
++					dev = "/dev/block/by-name/metadata";
++				};
++
++				vendor {
++					fsmgr_flags = "wait,slotselect,logical,first_stage_mount";
++					mnt_flags = "ro";
++					type = "erofs";
++					dev = "vendor";
++				};
++
++				system {
++					fsmgr_flags = "wait,slotselect,logical,first_stage_mount";
++					mnt_flags = "ro";
++					type = "ext4";
++					dev = "system";
++				};
++			};
++
+ 			vbmeta {
+ 				parts = "vbmeta,vbmeta_system,boot";
+ 			};
+@@ -1155,6 +1186,8 @@
+ 
+ 				touchscreen@0 {
+ 					compatible = "novatek,NVT-ts-spi";
++					novatek,pen-support;
++					novatek,stylus-resol-double;
+ 					reg = <0x00>;
+ 					spi-max-frequency = <0x927c00>;
+ 					reset-gpios = <0x4a 0x38 0x01>;
+@@ -1975,6 +2008,7 @@
+ 			};
+ 
+ 			i2c@a94000 {
++				clock-frequency = <0xf4240>;
+ 				compatible = "qcom,geni-i2c";
+ 				reg = <0x00 0xa94000 0x00 0x4000>;
+ 				clock-names = "se";
+@@ -1989,7 +2023,19 @@
+ 				interconnect-names = "qup-core\0qup-config\0qup-memory";
+ 				#address-cells = <0x01>;
+ 				#size-cells = <0x00>;
+-				status = "disabled";
++				status = "okay";
++
++				keyboard@60 {
++					post-reset-deassert-delay-ms = <0x78>;
++					post-power-on-delay-ms = <0x64>;
++					hid-descr-addr = <0x01>;
++					wake-gpios = <0x4a 0x6c 0x00>;
++					reset-gpios = <0x4a 0x72 0x01>;
++					interrupts = <0x6e 0x08>;
++					interrupt-parent = <0x4a>;
++					reg = <0x60>;
++					compatible = "hid-over-i2c";
++				};
+ 			};
+ 
+ 			spi@a94000 {
+@@ -2733,6 +2779,7 @@
+ 		};
+ 
+ 		remoteproc@5c00000 {
++			firmware-name = "qcom/sm8250/slpi.mdt";
+ 			compatible = "qcom,sm8250-slpi-pas";
+ 			reg = <0x00 0x5c00000 0x00 0x4000>;
+ 			interrupts-extended = <0x76 0x09 0x01 0x77 0x00 0x01 0x77 0x01 0x01 0x77 0x02 0x01 0x77 0x03 0x01>;
+@@ -2745,7 +2792,7 @@
+ 			qcom,qmp = <0x79>;
+ 			qcom,smem-states = <0x7a 0x00>;
+ 			qcom,smem-state-names = "stop";
+-			status = "disabled";
++			status = "okay";
+ 
+ 			glink-edge {
+ 				interrupts-extended = <0x2d 0x04 0x00 0x01>;
+@@ -3945,6 +3992,7 @@
+ 		};
+ 
+ 		video-codec@aa00000 {
++			firmware-name = "qcom/tb371fc/venus.mdt";
+ 			compatible = "qcom,sm8250-venus";
+ 			reg = <0x00 0xaa00000 0x00 0x100000>;
+ 			interrupts = <0x00 0xae 0x04>;
+@@ -3959,7 +4007,7 @@
+ 			memory-region = <0xbf>;
+ 			resets = <0x30 0x2b 0xbc 0x02>;
+ 			reset-names = "bus\0core";
+-			status = "disabled";
++			status = "okay";
+ 
+ 			opp-table {
+ 				compatible = "operating-points-v2";
+@@ -3997,7 +4045,7 @@
+ 			#clock-cells = <0x01>;
+ 			#reset-cells = <0x01>;
+ 			#power-domain-cells = <0x01>;
+-			status = "disabled";
++			status = "okay";
+ 			phandle = <0xbc>;
+ 		};
+ 
+@@ -5447,6 +5495,7 @@
+ 		};
+ 
+ 		remoteproc@17300000 {
++			firmware-name = "qcom/sm8250/adsp.mdt";
+ 			compatible = "qcom,sm8250-adsp-pas";
+ 			reg = <0x00 0x17300000 0x00 0x100>;
+ 			interrupts-extended = <0x76 0x06 0x01 0xd9 0x00 0x01 0xd9 0x01 0x01 0xd9 0x02 0x01 0xd9 0x03 0x01>;
+@@ -5832,6 +5881,7 @@
+ 			regulators-1 {
+ 				vdd-l2-l3-supply = <0xe0>;
+ 				compatible = "qcom,pm8150l-rpmh-regulators";
++				vdd-l1-l8-supply = <0xde>;
+ 				qcom,pmic-id = "c";
+ 				vdd-s8-supply = <0xde>;
+ 				vdd-bob-supply = <0xde>;
+@@ -5883,6 +5933,30 @@
+ 					regulator-initial-mode = <0x02>;
+ 					phandle = <0xe1>;
+ 				};
++
++				ldo1 {
++					regulator-name = "vreg_l1c";
++					regulator-min-microvolt = <0x1b7740>;
++					regulator-max-microvolt = <0x1b7740>;
++					regulator-initial-mode = <0x03>;
++					regulator-always-on;
++				};
++
++				ldo8 {
++					regulator-name = "vreg_l8c";
++					regulator-min-microvolt = <0x1b7740>;
++					regulator-max-microvolt = <0x1b7740>;
++					regulator-initial-mode = <0x03>;
++					regulator-always-on;
++				};
++
++				ldo10 {
++					regulator-name = "vreg_l10c";
++					regulator-min-microvolt = <0x2dc6c0>;
++					regulator-max-microvolt = <0x328980>;
++					regulator-initial-mode = <0x03>;
++					regulator-always-on;
++				};
+ 			};
+ 		};
+ 

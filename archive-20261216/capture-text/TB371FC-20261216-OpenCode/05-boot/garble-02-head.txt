@@ -1,0 +1,35 @@
+==UPTIME==
+14271.22 112695.94
+5c5d3b36-b5e4-44ff-8b38-0c1f9de37b73
+==POWER_FOCUS==
+mWakefulness=Awake
+mCurrentFocus=Window{555ceec u0 NotificationShade}
+mShowingDream=false mDreamingLockscreen=true
+/sys/class/drm/card0-DP-1/status=disconnected
+/sys/class/drm/card0-DP-1/enabled=disabled
+/sys/class/drm/card0-DSI-1/status=connected
+/sys/class/drm/card0-DSI-1/enabled=enabled
+==PROCS==
+388 android.hardware.composer.hwc3-service.drm
+572 android.hardware.graphics.allocator-service.minigbm
+607 surfaceflinger
+789 system_server
+6248 mediaserver
+==DMESG_GARBLE_WINDOW==
+[14114.680750] videobuf2_memops videobuf2_v4l2 videobuf2_common videodev mc q6asm_dai q6routing q6asm q6adm q6afe_clocks q6afe_dai snd_soc_core snd_pcm_dmaengine snd_compress snd_pcm snd_timer snd soundcore snd_q6dsp_common q6afe q6core apr pdr_interface qcom_pdr_msg fastrpc qrtr_smd i2c_hid_of i2c_hid hid_multitouch qcom_pil_info qcom_common qcom_glink_smem qcom_q6v5 qcom_sysmon rtc_pm8xxx mm8013 nt36523_ts(O) panel_novatek_nt36523 tb371fc_ktz8866 hci_uart btqca btbcm bluetooth ecdh_generic ecc ath11k_pci ath11k qmi_helpers mac80211 libarc4 cfg80211 rfkill qrtr_mhi qrtr mhi michael_mic pci_pwrctrl_pwrseq
+[14114.680775] CPU: 7 UID: 0 PID: 196 Comm: c440000.spmi:pm Tainted: G        W  O        6.18.65-tb371fc-android16-firststage #4 PREEMPT
+[14114.680778] Tainted: [W]=WARN, [O]=OOT_MODULE
+[14114.680779] Hardware name: Qualcomm Technologies, Inc. kona QRD (DT)
+[14114.680781] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[14114.680783] pc : clk_core_unprepare+0xc0/0x1d8
+[14114.680786] lr : clk_core_unprepare+0xc0/0x1d8
+[14114.680789] sp : ffff800089b5bb70
+[14114.680790] x29: ffff800089b5bb70 x28: 0000000000000000 x27: ffff80007c07a628
+[14114.680793] x26: 0000000000000001 x25: 0000000000000000 x24: 0000000000000000
+[14114.680796] x23: ffff80007c07a628 x22: ffff00008bb8b480 x21: ffff80008390f000
+[14114.680799] x20: ffff80008390f000 x19: ffff0000810d2e00 x18: 000000000000dd44
+[14114.680802] x17: 00000000fa83b2da x16: ffff800081729ab8 x15: 0000000000000003
+[14114.680805] x14: ffff0001f5c00000 x13: 0000000000000003 x12: 0000000000000003
+[14114.680808] x11: 00000000fffdffff x10: c0000000fffdffff x9 : 5d215c8bb45fbd00
+[14114.680810] x8 : 5d215c8bb45fbd00 x7 : 205d343137303836 x6 : 362e34313134315b
+[14114.680813] x5 : ffff8000838de948 x4 : ffff800089b5b767 x3 : 0000000000000000

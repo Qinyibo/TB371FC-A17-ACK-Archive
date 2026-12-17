@@ -1,0 +1,12 @@
+[    6.444743] init: Parsing file /system/etc/init/update_verifier.rc...
+[    6.446186] init: Parsing file /vendor/etc/init/bootctrl.rc...
+[   32.329505] init: [libfs_mgr] Skipping '/dev/block/bootdevice/by-name/persist' during mount_all
+[   52.375588] init: [libfs_mgr] Skipping '/dev/block/bootdevice/by-name/modem_a' during mount_all
+[   72.380467] init: [libfs_mgr] Skipping '/dev/block/bootdevice/by-name/dsp_a' during mount_all
+[   92.428870] init: [libfs_mgr] Skipping '/dev/block/bootdevice/by-name/bluetooth_a' during mount_all
+[   92.429546] init: Command 'mount_all /vendor/etc/fstab.qcom --early' action=fs (/vendor/etc/init/hw/init.target.rc:89) took 80144ms and succeeded
+[   92.947363] init: starting service 'vendor.boot-tb371fc'...
+[   92.965976] init: ... started service 'vendor.boot-tb371fc' has pid 1023
+[   92.991170] servicemanager: Caller(pid=1023,uid=0,sid=u:r:hal_bootctl_default:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
+[   93.060441] servicemanager: Caller(pid=993,uid=0,sid=u:r:vold:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
+[   96.505995] servicemanager: Caller(pid=1497,uid=0,sid=u:r:update_engine:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.

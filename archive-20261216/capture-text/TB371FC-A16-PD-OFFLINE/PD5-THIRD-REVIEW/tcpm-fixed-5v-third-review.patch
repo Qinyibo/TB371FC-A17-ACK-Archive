@@ -1,0 +1,99 @@
+diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -4435,6 +4435,13 @@
+ #define min_power(x, y) min(pdo_max_power(x), pdo_max_power(y))
+ #define min_current(x, y) min(pdo_max_current(x), pdo_max_current(y))
+ 
++/* Board-scoped qualification mode. This does NOT enforce charger ICL. */
++static bool tcpm_fixed_5v_test_only(struct tcpm_port *port)
++{
++	return fwnode_property_read_bool(port->tcpc->fwnode,
++					 "lenovo,fixed-5v-test-only");
++}
++
+ static int tcpm_pd_select_pdo(struct tcpm_port *port, int *sink_pdo,
+ 			      int *src_pdo)
+ {
+@@ -4454,6 +4461,10 @@
+ 	for (i = 0; i < port->nr_source_caps; i++) {
+ 		u32 pdo = port->source_caps[i];
+ 		enum pd_pdo_type type = pdo_type(pdo);
++
++		if (tcpm_fixed_5v_test_only(port) &&
++		    (type != PDO_TYPE_FIXED || pdo_fixed_voltage(pdo) != 5000))
++			continue;
+ 
+ 		switch (type) {
+ 		case PDO_TYPE_FIXED:
+@@ -4767,6 +4778,10 @@
+ 	struct pd_message msg;
+ 	int ret;
+ 	u32 rdo;
++
++	/* Do not enter a contract that this board cannot enforce in hardware. */
++	if (tcpm_fixed_5v_test_only(port) && !port->tcpc->set_current_limit)
++		return -EOPNOTSUPP;
+ 
+ 	ret = tcpm_pd_build_request(port, &rdo);
+ 	if (ret < 0)
+@@ -4908,6 +4923,10 @@
+ 	struct pd_message msg;
+ 	int ret;
+ 	u32 rdo;
++
++	/* Last line of defense for retry, update and state-machine paths. */
++	if (tcpm_fixed_5v_test_only(port))
++		return -EOPNOTSUPP;
+ 
+ 	if (type == PD_PPS) {
+ 		ret = tcpm_pd_build_pps_request(port, &rdo);
+@@ -7641,6 +7660,12 @@
+ 	mutex_lock(&port->swap_lock);
+ 	mutex_lock(&port->lock);
+ 
++	if (activate && tcpm_fixed_5v_test_only(port)) {
++		mutex_unlock(&port->lock);
++		mutex_unlock(&port->swap_lock);
++		return -EOPNOTSUPP;
++	}
++
+ 	if (!port->pps_data.supported) {
+ 		ret = -EOPNOTSUPP;
+ 		goto port_unlock;
+@@ -7698,6 +7723,12 @@
+ 
+ 	mutex_lock(&port->swap_lock);
+ 	mutex_lock(&port->lock);
++
++	if (activate && tcpm_fixed_5v_test_only(port)) {
++		mutex_unlock(&port->lock);
++		mutex_unlock(&port->swap_lock);
++		return -EOPNOTSUPP;
++	}
+ 
+ 	if (port->spr_avs_data.port_snk_status == SPR_AVS_NOT_SUPPORTED ||
+ 	    port->spr_avs_data.port_partner_src_status == SPR_AVS_NOT_SUPPORTED) {
+@@ -8633,6 +8664,10 @@
+ 	struct tcpm_port *port = power_supply_get_drvdata(psy);
+ 	int ret;
+ 
++	/* The qualification sink must not offer userspace power control. */
++	if (tcpm_fixed_5v_test_only(port))
++		return -EOPNOTSUPP;
++
+ 	/*
+ 	 * All the properties below are related to USB PD. The check needs to be
+ 	 * property specific when a non-pd related property is added.
+@@ -8661,6 +8696,11 @@
+ static int tcpm_psy_prop_writeable(struct power_supply *psy,
+ 				   enum power_supply_property psp)
+ {
++	struct tcpm_port *port = power_supply_get_drvdata(psy);
++
++	if (tcpm_fixed_5v_test_only(port))
++		return 0;
++
+ 	switch (psp) {
+ 	case POWER_SUPPLY_PROP_ONLINE:
+ 	case POWER_SUPPLY_PROP_VOLTAGE_NOW:

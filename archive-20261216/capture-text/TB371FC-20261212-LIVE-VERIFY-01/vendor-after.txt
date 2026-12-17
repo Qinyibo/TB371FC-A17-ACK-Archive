@@ -1,0 +1,29 @@
+
+34
+3709000
+ 0 [TB371FCFirstTFA]: tb371fc-firsttf - TB371FCFirstTFA
+                      TB371FCFirstTFA
+00-00: MultiMedia1 (*) :  : playback 1
+00-02: MultiMedia2 (*) :  : capture 1
+running
+running
+u:object_r:hal_audio_default_exec:s0 android.hardware.audio.effect.service-aidl.tb371fc
+u:object_r:hal_audio_default_exec:s0 android.hardware.audio.service-aidl.tb371fc
+private mounted null
+CE unlocked users: []
+System unlocked users: []
+Active default network: none
+20	android.hardware.audio.core.IModule/bluetooth: [android.hardware.audio.core.IModule]
+21	android.hardware.audio.core.IModule/default: [android.hardware.audio.core.IModule]
+22	android.hardware.audio.core.IModule/r_submix: [android.hardware.audio.core.IModule]
+23	android.hardware.audio.core.IModule/usb: [android.hardware.audio.core.IModule]
+30	android.hardware.media.c2.IComponentStore/software: [android.hardware.media.c2.IComponentStore]
+156	media.audio_flinger: [android.media.IAudioFlingerService]
+Output thread 0xb400ff8a0a434790, name AudioOut_D, tid 1346, type 0 (MIXER):
+  Standby: yes
+  Sample rate: 48000 Hz
+[    7.012165] init: Command 'insmod /vendor/lib/modules/audio_tfa98xx.ko' action=early-init (/vendor/etc/init/hw/init.target.rc:60) took 1ms and failed: finit_module for "/vendor/lib/modules/audio_tfa98xx.ko" failed: Exec format error
+[   92.935276] TB371FC_QS_CARD: enabled VA_CODEC_DMA_TX_0 capture (MultiMedia2)
+[   92.935313] TB371FC_QS_CARD: enabled TX_CODEC_DMA_TX_3 capture (wcd938x+swr2+txmacro)
+[   93.003157] TB371FC_QS_CARD: registered TB371FCFirstTFA links=5 codecs=4 qs_group=1 android_media=1
+[   93.003393] init: Command 'insmod /vendor/lib/modules/tb371fc_firstcard_listen.ko qs_group=1 permit_test_pcm=1 android_media=1' action=post-fs (/vendor/etc/init/init.tb371fc.audio.rc:5) took 72ms and succeeded

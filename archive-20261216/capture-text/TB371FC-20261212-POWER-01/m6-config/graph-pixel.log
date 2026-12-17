@@ -1,0 +1,102 @@
+[W][2026-12-13T05:58:37+0800][242685] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T05:58:37+0800][242685] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+Environment variable ANDROID_JAVA_HOME was modified (/mnt/aosp17/aosp17-qpr2-work/prebuilts/jdk/jdk21/linux-x86 => ), regenerating...
+[W][2026-12-13T05:58:39+0800][242728] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T05:58:39+0800][242728] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+No need to regenerate ninja file
+
+============================================
+PLATFORM_VERSION_CODENAME=DEV
+PLATFORM_VERSION=DEV
+TARGET_PRODUCT=tb371fc
+TARGET_BUILD_VARIANT=userdebug
+TARGET_ARCH=arm64
+TARGET_ARCH_VARIANT=armv8-a
+TARGET_CPU_VARIANT=generic
+TARGET_2ND_ARCH=arm
+TARGET_2ND_ARCH_VARIANT=armv7-a-neon
+TARGET_2ND_CPU_VARIANT=cortex-a15
+HOST_OS=linux
+HOST_OS_EXTRA=Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-Ubuntu-24.04-LTS
+HOST_CROSS_OS=windows
+BUILD_ID=CP4A.261205.010
+OUT_DIR=/var/tmp/tb371fc-power-1212a/m6-config/out
+SOONG_ONLY=false
+SOONG_SISO_RACING=true
+SOONG_INCREMENTAL_ANALYSIS=true
+============================================
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  Wondering whether to use user, userdebug or eng?
+
+  user        The builds that ship to users. Reduced debugability.
+  userdebug   High fidelity to user builds but with some debugging options
+              enabled. Best suited for performance testing or day-to-day use
+              with debugging enabled.
+  eng         More debugging options enabled and faster build times, but
+              runtime performance tradeoffs. Best suited for day-to-day
+              local development when not doing performance testing.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+05:58:39 ========================================================================
+05:58:39 Notice: Soong automatically calculates optimal build parallelism (CPU cores + 2)
+05:58:39 when no '-j' argument is provided. Your specified '-j 4' is below
+05:58:39 the available CPU cores (20). On high-core workstations with ample RAM, this may
+05:58:39 significantly slow down builds. (To silence this notice, omit '-j' or pass '--force-low-j'.)
+05:58:39 ========================================================================
+Starting CIPD proxy server...
+[W][2026-12-13T05:58:39+0800][242972] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T05:58:39+0800][242972] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+Environment variable TARGET_BUILD_TYPE was set, regenerating...
+05:58:39 cipd: [P242969 05:58:39.841 cmd_proxy.go:154 W] Failed to initialize authenticated client: interactive login is required
+05:58:39 cipd: [P242969 05:58:39.841 cmd_proxy.go:155 W] Starting proxy in anonymous mode. Package fetches requiring authentication will fail.
+Running product configuration...
+[W][2026-12-13T05:58:40+0800][243018] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T05:58:40+0800][243018] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+/var/tmp/tb371fc-power-1212a/m6-config/out/soong/release-config/release_config-tb371fc.vars was modified, regenerating...
+============================================
+PLATFORM_VERSION_CODENAME=DEV
+PLATFORM_VERSION=DEV
+TARGET_PRODUCT=tb371fc
+TARGET_BUILD_VARIANT=userdebug
+TARGET_ARCH=arm64
+TARGET_ARCH_VARIANT=armv8-a
+TARGET_CPU_VARIANT=generic
+TARGET_2ND_ARCH=arm
+TARGET_2ND_ARCH_VARIANT=armv7-a-neon
+TARGET_2ND_CPU_VARIANT=cortex-a15
+HOST_OS=linux
+HOST_OS_EXTRA=Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-Ubuntu-24.04-LTS
+HOST_CROSS_OS=windows
+BUILD_ID=CP4A.261205.010
+OUT_DIR=/var/tmp/tb371fc-power-1212a/m6-config/out
+SOONG_ONLY=false
+SOONG_SISO_RACING=true
+SOONG_INCREMENTAL_ANALYSIS=true
+============================================
+[100% 1/1] bootstrap blueprint
+Running globs...
+[W][2026-12-13T05:59:18+0800][243378] logParams():315 Process will be UID/EUID=0 in the global user namespace, and will have user root-level access to files
+[W][2026-12-13T05:59:18+0800][243378] logParams():325 Process will be GID/EGID=0 in the global user namespace, and will have group root-level access to files
+ninja: 
+ninja: SISO_EXPERIMENTS=ignore-missing-out-in-depfile enabled
+
+ninja: ignore missing out error in depfile 
+
+[100% 2/2] analyzing Android.bp files and generating ninja file at /var/tmp/tb371fc-power-1212a/m6-config/out/soong/build.tb371fc.ninja
+FAILED: /var/tmp/tb371fc-power-1212a/m6-config/out/soong/build.tb371fc.ninja
+TOP="$PWD" && BUILDER="$(prebuilts/build-tools/linux-x86/bin/toybox realpath "/var/tmp/tb371fc-power-1212a/m6-config/out/host/linux-x86/bin/soong_build")" && TOYBOX="$(prebuilts/build-tools/linux-x86/bin/toybox realpath "prebuilts/build-tools/linux-x86/bin/toybox")" && cd / && "$TOYBOX" env -i  "$BUILDER"     --top "$TOP"     --soong_out "/var/tmp/tb371fc-power-1212a/m6-config/out/soong"     --out "/var/tmp/tb371fc-power-1212a/m6-config/out"     --soong_variables /var/tmp/tb371fc-power-1212a/m6-config/out/soong/soong.tb371fc.variables -o /var/tmp/tb371fc-power-1212a/m6-config/out/soong/build.tb371fc.ninja --incremental-build-actions --kati_suffix -tb371fc --kati_enabled -l /var/tmp/tb371fc-power-1212a/m6-config/out/.module_paths/Android.bp.list --available_env /var/tmp/tb371fc-power-1212a/m6-config/out/soong/soong.environment.available Android.bp
+stderr:
+error: platform_testing/Android.bp:723:1: module "continuous_instrumentation_metric_tests" variant "android_common": Path is outside directory: /var/tmp/tb371fc-power-1212a/m6-config/out/host/linux-x86/bin/perfetto_trace_processor_shell
+FAILED: ninja: 
+4m18.69s Build Failure: 1 done, 1 failed, 0 remaining - 0.00/s
+ 1 steps failed: exit=1
+
+warning: ninja: see /var/tmp/tb371fc-power-1212a/m6-config/out/soong/siso_output for full command line and output
+ or /var/tmp/tb371fc-power-1212a/m6-config/out/soong/siso.INFO
+use /var/tmp/tb371fc-power-1212a/m6-config/out/soong/siso_failed_commands.sh to re-run failed commands
+
+06:03:37 soong bootstrap failed with: exit status 1
+
+#### failed to build some targets (04:59 (mm:ss)) ####
+

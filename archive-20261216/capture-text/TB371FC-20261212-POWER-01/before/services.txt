@@ -1,0 +1,20 @@
+1
+
+
+
+
+feature:android.hardware.fingerprint
+69	auth: [android.hardware.biometrics.IAuthService]
+79	biometric: [android.hardware.biometrics.IBiometricService]
+125	fingerprint: [android.hardware.fingerprint.IFingerprintService]
+[    4.981267] tb371fc_goodix_fp: version V1.2.11
+[    4.981390] tb371fc_goodix_fp: status = 0x0
+[   95.461072] init: Command 'exec - root root -- /system/bin/sh /vendor/bin/tb371fc_fp_early.sh' action=early-boot (/vendor/etc/init/init.tb371fc.fingerprint.rc:17) took 0ms and failed: Could not start exec service: File /system/bin/sh(labeled "u:object_r:shell_exec:s0") has incorrect label or no domain transition from u:r:init:s0 to another SELinux domain defined. Have you configured your service correctly? https://source.android.com/security/selinux/device-policy#label_new_services_and_address_denials. Note: this error shows up even in permissive mode in order to make auditing denials possible.
+[  102.281033] init: starting service 'vendor.tb371fc_fp_bringup'...
+[  102.309339] init: ... started service 'vendor.tb371fc_fp_bringup' has pid 4874
+[  102.342594] type=1400 audit(1796893167.803:704): avc:  denied  { getattr } for  comm="sh" path="/dev/goodix_fp" dev="tmpfs" ino=1218 scontext=u:r:init:s0 tcontext=u:object_r:vendor_goodix_fp_device:s0 tclass=chr_file permissive=1
+[  102.350289] type=1400 audit(1796893167.811:705): avc:  denied  { getattr } for  comm="chown" path="/dev/goodix_fp" dev="tmpfs" ino=1218 scontext=u:r:toolbox:s0 tcontext=u:object_r:vendor_goodix_fp_device:s0 tclass=chr_file permissive=1
+[  102.350416] type=1400 audit(1796893167.811:706): avc:  denied  { setattr } for  comm="chown" name="goodix_fp" dev="tmpfs" ino=1218 scontext=u:r:toolbox:s0 tcontext=u:object_r:vendor_goodix_fp_device:s0 tclass=chr_file permissive=1
+[  102.666270] init: Service 'vendor.tb371fc_fp_bringup' (pid 4874) exited with status 0 oneshot service took 0.383000 seconds in background
+[  102.666279] init: Sending SIGKILL to service 'vendor.tb371fc_fp_bringup' (pid 4874) process group...
+107.99 779.36

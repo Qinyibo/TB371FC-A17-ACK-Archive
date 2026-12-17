@@ -1,0 +1,10 @@
+{
+  "rev": 228,
+  "time": "2026-12-16T18:11:31+08:00",
+  "id": "48",
+  "action": "note",
+  "status": "active",
+  "result": "复核闭环：ioerr_cnt=0x3重新定性为正常开机探测基线（新启动0s起dmesg无SCSI/UFS报错且开机即0x3，fsync写入窗口内不变），仅>0x3才视为新增错误；CP: Good为主健康指标；上次触发重点怀疑UFS Hibern8/autosuspend、ICE/fscrypt密钥状态或F2FS后台GC/checkpoint；设备已回到干净A槽QMP01/PNO01/MEDIA32在线态，无写入",
+  "next": "以0x3为基线观察ioerr_cnt与CP:Good；下次长稳/带机前在主机侧启用轻量只读dmesg实时落盘流保留F2FS|ufshcd|scsi|dm-|ice|fscrypt关键行（当前未启动）；既有离线候选#03等节奏不变",
+  "git": null
+}

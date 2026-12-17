@@ -1,0 +1,194 @@
+--------- beginning of system
+     6.699   337   337 I vold    : Vold 3.0 (the awakening) firing up
+     6.701   337   337 I vold    : [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+--------- beginning of main
+     7.095   371   371 I BootControlTB371FC: registered android.hardware.boot.IBootControl/default
+     7.152   337   337 I vold    : Using AIDL version of IBootControl
+     7.214   337   337 I vold    : [libfs_mgr] __mount(source=/dev/block/mapper/userdata,target=/data,type=f2fs)=0: Success
+     7.291   337   337 I vold    : fscrypt_initialize_systemwide_keys
+     7.298   337   337 I vold    : Wrote system DE key reference to:/data/unencrypted/ref
+     7.299   337   337 I vold    : Wrote per boot key reference to:/data/unencrypted/per_boot_ref
+     7.958   337   337 I vold    : Verified that /data/system_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     7.958   337   337 I vold    : Verified that /data/vendor_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     7.959   337   337 I vold    : Verified that /data/misc_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     7.961   337   337 I vold    : Verified that /data/user_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     9.888   907   907 W PackageManager: No package known for package restrictions com.android.configinfrastructure
+     9.888   907   907 W PackageManager: No package known for package restrictions com.android.appsearch
+     9.888   907   907 W PackageManager: No package known for package restrictions com.android.telephonycore
+     9.888   907   907 W PackageManager: No package known for package restrictions com.android.hardware.audio
+     9.889   907   907 W PackageManager: No package known for package restrictions com.android.adservices
+     9.889   907   907 W PackageManager: No package known for package restrictions com.android.scheduling
+     9.889   907   907 W PackageManager: No package known for package restrictions com.android.permission
+     9.889   907   907 W PackageManager: No package known for package restrictions com.android.profiling
+     9.890   907   907 W PackageManager: No package known for package restrictions com.android.art
+     9.890   907   907 W PackageManager: No package known for package restrictions com.android.uwb
+     9.890   907   907 W PackageManager: No package known for package restrictions com.android.tethering
+     9.890   907   907 W PackageManager: No package known for package restrictions com.android.media.swcodec
+     9.890   907   907 W PackageManager: No package known for package restrictions com.android.conscrypt
+     9.890   907   907 W PackageManager: No package known for package restrictions com.android.bt
+     9.890   907   907 W PackageManager: No package known for package restrictions com.android.adbd
+     9.890   907   907 W PackageManager: No package known for package restrictions com.android.i18n
+     9.891   907   907 W PackageManager: No package known for package restrictions com.android.rkpd
+     9.891   907   907 W PackageManager: No package known for package restrictions com.android.virt
+     9.891   907   907 W PackageManager: No package known for package restrictions com.android.wifi
+     9.891   907   907 W PackageManager: No package known for package restrictions com.android.runtime
+     9.891   907   907 W PackageManager: No package known for package restrictions com.android.devicelock
+     9.891   907   907 W PackageManager: No package known for package restrictions com.android.apex.cts.shim
+     9.891   907   907 W PackageManager: No package known for package restrictions com.android.compos
+     9.891   907   907 W PackageManager: No package known for package restrictions com.android.neuralnetworks
+     9.891   907   907 W PackageManager: No package known for package restrictions com.android.healthfitness
+     9.891   907   907 W PackageManager: No package known for package restrictions com.android.hardware.biometrics.fingerprint.virtual
+     9.892   907   907 W PackageManager: No package known for package restrictions com.android.resolv
+     9.892   907   907 W PackageManager: No package known for package restrictions com.android.sdkext
+     9.892   907   907 W PackageManager: No package known for package restrictions com.android.tzdata
+     9.892   907   907 W PackageManager: No package known for package restrictions com.android.webapp
+     9.892   907   907 W PackageManager: No package known for package restrictions com.android.os.statsd
+     9.892   907   907 W PackageManager: No package known for package restrictions com.android.extservices
+     9.892   907   907 W PackageManager: No package known for package restrictions com.android.cellbroadcast
+     9.892   907   907 W PackageManager: No package known for package restrictions com.android.ipsec
+     9.892   907   907 W PackageManager: No package known for package restrictions com.android.media
+     9.892   907   907 W PackageManager: No package known for package restrictions com.android.npumanager
+     9.893   907   907 W PackageManager: No package known for package restrictions com.android.crashrecovery
+     9.893   907   907 W PackageManager: No package known for package restrictions com.android.mediaprovider
+     9.893   907   907 W PackageManager: No package known for package restrictions com.android.uprobestats
+     9.893   907   907 W PackageManager: No package known for package restrictions com.android.nfcservices
+     9.893   907   907 W PackageManager: No package known for package restrictions com.android.ondevicepersonalization
+     9.897   907   907 W PackageManager: Could not find package com.android.companiondevicemanager
+    10.082   907   907 W PackageManager: Failed to parse /system/framework/arm: Missing base APK in /system/framework/arm
+    10.082   907   907 W PackageManager: Failed to parse /system/framework/arm64: Missing base APK in /system/framework/arm64
+    10.106   907   907 W PackageManager: Failed to parse /system/framework/oat: Missing base APK in /system/framework/oat
+    10.154   907   907 W PackageManager: Failed to parse /vendor/app/TrustZoneAccessService: /vendor/app/TrustZoneAccessService/TrustZoneAccessService.apk (at Binary XML file line #17): com.qualcomm.qti.qms.service.trustzoneaccess.TZAccessService: Targeting S+ (version 31 and above) requires that an explicit value for android:exported be defined when intent filters are present
+    10.162   907   907 W PackageManager: Skipping provider name com.android.gallery3d.provider (in package com.android.gallery3d): name already used by com.android.gallery3d
+    10.165   907   907 W PackageManager: Failed to scan /system/product/app/webview: Package com.android.webview at /system/product/app/webview ignored: updated version 782700501 better than this 782700501
+    10.231   907   907 W PackageManager: Relax SCAN_REQUIRE_KNOWN requirement for package com.android.webview
+    10.233   907   907 W PackageManager: There should probably be a verifier, but, none were found
+    10.235   907   907 W PackageManager: Missing required system package: .
+    10.235   907   907 W PackageManager: Missing required system package: .
+    10.395   907   907 W PackageManager: Domain verification agent not found
+    10.399   907   907 W PackageManager: updateFlags: Removing GET_APP_LOCK_INFO due to likely sign extension of the deprecated GET_ATTRIBUTIONS flag. Please use GET_ATTRIBUTIONS_LONG
+    10.525   907   987 W PackageManager: Skipping preparing app data for com.android.configinfrastructure
+    10.526   907   987 W PackageManager: Skipping preparing app data for com.android.appsearch
+    10.526   907   987 W PackageManager: Skipping preparing app data for com.android.telephonycore
+    10.526   907   987 W PackageManager: Skipping preparing app data for com.android.hardware.audio
+    10.526   907   987 W PackageManager: Skipping preparing app data for com.android.adservices
+    10.526   907   987 W PackageManager: Skipping preparing app data for com.android.scheduling
+    10.526   907   987 W PackageManager: Skipping preparing app data for com.android.permission
+    10.526   907   987 W PackageManager: Skipping preparing app data for com.android.profiling
+    10.526   907   987 W PackageManager: Skipping preparing app data for com.android.art
+    10.526   907   987 W PackageManager: Skipping preparing app data for com.android.uwb
+    10.526   907   987 W PackageManager: Skipping preparing app data for com.android.tethering
+    10.526   907   987 W PackageManager: Skipping preparing app data for com.android.media.swcodec
+    10.526   907   987 W PackageManager: Skipping preparing app data for com.android.conscrypt
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.bt
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.adbd
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.i18n
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.rkpd
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.virt
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.wifi
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.runtime
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.devicelock
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.apex.cts.shim
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.compos
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.neuralnetworks
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.healthfitness
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.hardware.biometrics.fingerprint.virtual
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.resolv
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.sdkext
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.tzdata
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.webapp
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.os.statsd
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.extservices
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.cellbroadcast
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.ipsec
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.media
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.npumanager
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.sdksandbox
+    10.527   907   987 W PackageManager: Skipping preparing app data for com.android.crashrecovery
+    10.528   907   987 W PackageManager: Skipping preparing app data for com.android.mediaprovider
+    10.528   907   987 W PackageManager: Skipping preparing app data for com.android.uprobestats
+    10.528   907   987 W PackageManager: Skipping preparing app data for com.android.nfcservices
+    10.528   907   987 W PackageManager: Skipping preparing app data for com.android.ondevicepersonalization
+    10.709   907   907 W PackageManager: Failed to get SupervisionManager.
+1793232551.625   337   337 I vold    : max_lock_elapsed_time is already set to 500
+1793232551.812   907  1397 W PackageManager: Invalid dex load report. loadingPackageName=null, uid=1037
+1793232551.812   907  1397 W PackageManager: Invalid dex load report. loadingPackageName=null, uid=1037
+1793232552.042   907   962 W VintfObject: VintfObject.verifyBuildAtBoot() returns 1: Device manifest and framework compatibility matrix are incompatible: Sepolicy version 30.0 doesn't satisify the requirements.
+1793232552.042   907   962 E Build   : Vendor interface is incompatible, error=1
+1793232553.855   337   337 I vold    : Using AIDL version of IBootControl
+1793232553.916   371   371 I BootControlTB371FC: markBootSuccessful caller=337 slot=0 readback=1
+1793232553.921   337  4582 I vold    : Committing upgraded Keystore keys
+1793232553.922   337  4582 I vold    : Done committing upgraded Keystore keys
+1793232553.931   337   337 I vold    : onUserAdded: 0
+1793232553.996   337   337 I vold    : Verified that /data/system_ce/0 has the encryption policy 9603851ee189fde7d978ee3ddd69067a v2 modes 1/4 flags 0x2
+1793232553.999   337   337 I vold    : Verified that /data/vendor_ce/0 has the encryption policy 9603851ee189fde7d978ee3ddd69067a v2 modes 1/4 flags 0x2
+1793232553.999   337   337 I vold    : Verified that /data/media/0 has the encryption policy 9603851ee189fde7d978ee3ddd69067a v2 modes 1/4 flags 0x2
+1793232554.000   337   337 I vold    : Verified that /data/misc_ce/0 has the encryption policy 9603851ee189fde7d978ee3ddd69067a v2 modes 1/4 flags 0x2
+1793232554.000   337   337 I vold    : Verified that /data/user/0 has the encryption policy 9603851ee189fde7d978ee3ddd69067a v2 modes 1/4 flags 0x2
+1793232554.076   907   952 W PackageManager: Skipping preparing app data for com.android.configinfrastructure
+1793232554.076   907   952 W PackageManager: Skipping preparing app data for com.android.appsearch
+1793232554.076   907   952 W PackageManager: Skipping preparing app data for com.android.telephonycore
+1793232554.076   907   952 W PackageManager: Skipping preparing app data for com.android.hardware.audio
+1793232554.076   907   952 W PackageManager: Skipping preparing app data for com.android.adservices
+1793232554.076   907   952 W PackageManager: Skipping preparing app data for com.android.scheduling
+1793232554.076   907   952 W PackageManager: Skipping preparing app data for com.android.permission
+1793232554.076   907   952 W PackageManager: Skipping preparing app data for com.android.profiling
+1793232554.076   907   952 W PackageManager: Skipping preparing app data for com.android.art
+1793232554.076   907   952 W PackageManager: Skipping preparing app data for com.android.uwb
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.tethering
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.media.swcodec
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.conscrypt
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.bt
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.adbd
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.i18n
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.rkpd
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.virt
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.wifi
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.runtime
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.devicelock
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.apex.cts.shim
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.compos
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.neuralnetworks
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.healthfitness
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.hardware.biometrics.fingerprint.virtual
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.resolv
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.sdkext
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.tzdata
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.webapp
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.os.statsd
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.extservices
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.cellbroadcast
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.ipsec
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.media
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.npumanager
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.sdksandbox
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.crashrecovery
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.mediaprovider
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.uprobestats
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.nfcservices
+1793232554.077   907   952 W PackageManager: Skipping preparing app data for com.android.ondevicepersonalization
+1793232554.112   337   337 I vold    : onUserStarted: 0
+1793232554.117   337   337 I vold    : Mounting emulated fuse volume
+1793232554.120   337   337 I vold    : Creating mount directory /mnt/user/0
+1793232554.123   337   337 I vold    : Bind mounting /data/media to /mnt/pass_through/0/emulated
+1793232554.914   337   337 I vold    : fuse-bpf is disabled because /sys/fs/fuse/features/fuse_bpf cannot be read
+1793232554.914   337   337 I vold    : Setting ro.fuse.bpf.is_running to false
+1793232554.915   337   337 I vold    : Bind mounting //data/media/0/Android/data on /mnt/user/0/emulated/0/Android/data
+1793232554.917   337   337 I vold    : Bind mounted //data/media/0/Android/data on /mnt/user/0/emulated/0/Android/data
+1793232554.917   337   337 I vold    : Bind mounting //data/media/0/Android/obb on /mnt/user/0/emulated/0/Android/obb
+1793232554.918   337   337 I vold    : Bind mounted //data/media/0/Android/obb on /mnt/user/0/emulated/0/Android/obb
+1793232554.919   337   337 I vold    : Configuring read_ahead of /mnt/user/0/emulated fuse filesystem to 256kb
+1793232554.919   337   337 I vold    : Writing 256 to /sys/class/bdi/0:83/read_ahead_kb
+1793232554.919   337   337 I vold    : Configuring max_ratio of /mnt/user/0/emulated fuse filesystem to 40
+1793232554.919   337   337 I vold    : Writing 40 to /sys/class/bdi/0:83/max_ratio
+1793232555.111  5672  5672 D TimeService: Receivedandroid.intent.action.LOCKED_BOOT_COMPLETED intent. Current Time is 1796893168416
+1793232555.125  5672  5672 D TimeService: Set time successfully!
+1793232558.143   907   945 W PackageManager: MATCH_ANY_USER flag requires INTERACT_ACROSS_USERS permission: UID 10209 requires android.permission.INTERACT_ACROSS_USERS_FULL or android.permission.INTERACT_ACROSS_USERS_SINGLETON or android.permission.INTERACT_ACROSS_USERS to access user 0.
+1793232560.089   907   946 W PackageManager: MATCH_ANY_USER flag requires INTERACT_ACROSS_USERS permission: UID 10209 requires android.permission.INTERACT_ACROSS_USERS_FULL or android.permission.INTERACT_ACROSS_USERS_SINGLETON or android.permission.INTERACT_ACROSS_USERS to access user 0.
+1793232562.064   907   945 W PackageManager: MATCH_ANY_USER flag requires INTERACT_ACROSS_USERS permission: UID 10209 requires android.permission.INTERACT_ACROSS_USERS_FULL or android.permission.INTERACT_ACROSS_USERS_SINGLETON or android.permission.INTERACT_ACROSS_USERS to access user 0.
+1793232563.652   907   946 W PackageManager: MATCH_ANY_USER flag requires INTERACT_ACROSS_USERS permission: UID 10209 requires android.permission.INTERACT_ACROSS_USERS_FULL or android.permission.INTERACT_ACROSS_USERS_SINGLETON or android.permission.INTERACT_ACROSS_USERS to access user 0.
+1793232565.175   907   945 W PackageManager: MATCH_ANY_USER flag requires INTERACT_ACROSS_USERS permission: UID 10209 requires android.permission.INTERACT_ACROSS_USERS_FULL or android.permission.INTERACT_ACROSS_USERS_SINGLETON or android.permission.INTERACT_ACROSS_USERS to access user 0.
+1793232566.290   907   945 W PackageManager: MATCH_ANY_USER flag requires INTERACT_ACROSS_USERS permission: UID 10209 requires android.permission.INTERACT_ACROSS_USERS_FULL or android.permission.INTERACT_ACROSS_USERS_SINGLETON or android.permission.INTERACT_ACROSS_USERS to access user 0.
+1793232567.597   907   945 W PackageManager: MATCH_ANY_USER flag requires INTERACT_ACROSS_USERS permission: UID 10209 requires android.permission.INTERACT_ACROSS_USERS_FULL or android.permission.INTERACT_ACROSS_USERS_SINGLETON or android.permission.INTERACT_ACROSS_USERS to access user 0.
+1793232568.827   907   946 W PackageManager: MATCH_ANY_USER flag requires INTERACT_ACROSS_USERS permission: UID 10209 requires android.permission.INTERACT_ACROSS_USERS_FULL or android.permission.INTERACT_ACROSS_USERS_SINGLETON or android.permission.INTERACT_ACROSS_USERS to access user 0.
+1793443175.279  5672  5672 D TimeService: Receivedandroid.intent.action.TIME_SET intent. Current Time is 1797103788583
+1793443175.284  5672  5672 D TimeService: Set time successfully!

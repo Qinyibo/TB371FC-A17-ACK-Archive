@@ -1,0 +1,78 @@
+[ 5558.030128] init: starting service 'vendor.camera-provider-2-4'...
+[ 5558.037694] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1047/pid_15549
+[ 5558.037745] init: failed to write pid to files: couldn't write 15549 to /dev/stune/foreground/tasks: No such file or directory
+[ 5558.058251] init: ... started service 'vendor.camera-provider-2-4' has pid 15549
+[ 5558.076612] init: Service 'vendor.camera-provider-2-4' (pid 15549) exited with status 1
+[ 5558.076676] init: Sending SIGKILL to service 'vendor.camera-provider-2-4' (pid 15549) process group...
+[ 5558.077680] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1047/pid_15549
+[ 5558.077742] init: process with updatable components 'vendor.camera-provider-2-4' exited 4 times in 4 minutes
+[ 5558.079472] init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+[ 5558.079990] init: starting service 'exec 1039 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[ 5558.086394] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1000/pid_15554
+[ 5558.090372] init: ... started service 'exec 1039 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 15554
+[ 5558.090477] init: SVC_EXEC service 'exec 1039 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 15554 (uid 1000 gid 1000+0 context default) started; waiting...
+[ 5558.107209] init: Service 'exec 1039 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 15554) exited with status 0 waiting took 0.021000 seconds
+[ 5558.107276] init: Sending SIGKILL to service 'exec 1039 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 15554) process group...
+[ 5558.108318] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_15554
+[ 5558.245359] type=1400 audit(1797120427.618:4355): avc:  denied  { setattr } for  comm="kdevtmpfs" name="v4l-subdev24" dev="devtmpfs" ino=422 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+[ 5558.245520] type=1400 audit(1797120427.622:4356): avc:  denied  { write } for  comm="kdevtmpfs" name="/" dev="devtmpfs" ino=1 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+[ 5558.245660] type=1400 audit(1797120427.622:4357): avc:  denied  { remove_name } for  comm="kdevtmpfs" name="v4l-subdev24" dev="devtmpfs" ino=422 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+[ 5558.245757] type=1400 audit(1797120427.622:4358): avc:  denied  { unlink } for  comm="kdevtmpfs" name="v4l-subdev24" dev="devtmpfs" ino=422 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+[ 5558.245940] type=1400 audit(1797120427.622:4359): avc:  denied  { write } for  comm="kdevtmpfs" name="/" dev="devtmpfs" ino=1 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+[ 5558.246029] type=1400 audit(1797120427.622:4360): avc:  denied  { write } for  comm="kdevtmpfs" name="/" dev="devtmpfs" ino=1 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+[ 5558.246113] type=1400 audit(1797120427.622:4361): avc:  denied  { write } for  comm="kdevtmpfs" name="/" dev="devtmpfs" ino=1 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+[ 5558.246228] type=1400 audit(1797120427.622:4362): avc:  denied  { write } for  comm="kdevtmpfs" name="/" dev="devtmpfs" ino=1 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+[ 5558.246563] audit: audit_lost=1515 audit_rate_limit=5 audit_backlog_limit=64
+[ 5558.246572] audit: rate limit exceeded
+[ 5558.305389] ------------[ cut here ]------------
+[ 5558.305395] cam_cc_mclk0_clk status stuck at 'off'
+[ 5558.305412] WARNING: CPU: 7 PID: 15567 at drivers/clk/qcom/clk-branch.c:88 clk_branch_toggle+0x120/0x168
+[ 5558.305423] Modules linked in: tb371fc_ctn730(O) tb371fc_smb1396_pps(O) tb371fc_firstcard_listen(O) snd_soc_tfa98xx(O) videobuf2_dma_sg s5k4h7(O-) i2c_qcom_cci camcc_sm8250 fuse v4l2_cci v4l2_fwnode v4l2_async snd_soc_qcom_sdw leds_qcom_flash(O) led_class_flash(O) snd_soc_lpass_va_macro snd_usb_audio snd_usbmidi_lib snd_hwdep snd_rawmidi snd_soc_wcd938x snd_soc_wcd938x_sdw snd_soc_wcd_classh snd_soc_wcd_mbhc snd_soc_wcd_common soundwire_qcom regmap_sdw slimbus soundwire_bus snd_soc_lpass_tx_macro snd_soc_lpass_rx_macro snd_soc_lpass_macro_common pinctrl_sm8250_lpass_lpi pinctrl_lpass_lpi qcom_q6v5_pas tb371fc_goodix_fp(O) tb371fc_qseecom_compat(O) tb371fc_charge_report(O) icc_bwmon qcom_stats sg(O) tb371fc_torch(O) qcom_pmic_tcpm(O) tcpm typec aux_hpd_bridge qcom_usb_vbus_regulator qcom_spmi_adc5 qcom_vadc_common venus_dec(O) venus_core(O) v4l2_mem2mem videobuf2_dma_contig videobuf2_memops videobuf2_v4l2 videobuf2_common videodev mc q6asm_dai q6routing q6asm q6adm q6afe_clocks q6afe_dai snd_soc_core snd_pcm_dmaengine
+[ 5558.305506] snd_compress snd_pcm snd_timer snd soundcore snd_q6dsp_common q6afe q6core apr pdr_interface qcom_pdr_msg fastrpc qrtr_smd i2c_hid_of(O) i2c_hid(O) hid_multitouch qcom_pil_info qcom_common qcom_glink_smem qcom_q6v5 qcom_sysmon rtc_pm8xxx mm8013(O) nt36523_ts(O) panel_novatek_nt36523 tb371fc_ktz8866 hci_uart btqca btbcm bluetooth ecdh_generic ecc ath11k_pci ath11k qmi_helpers mac80211 libarc4 cfg80211 rfkill qrtr_mhi qrtr mhi michael_mic pci_pwrctrl_pwrseq [last unloaded: qcom_camss]
+[ 5558.305566] CPU: 7 UID: 0 PID: 15567 Comm: rmmod Tainted: G        W  O        6.18.65-tb371fc-android16-firststage #4 PREEMPT 
+[ 5558.305571] Tainted: [W]=WARN, [O]=OOT_MODULE
+[ 5558.305573] Hardware name: Qualcomm Technologies, Inc. kona QRD (DT)
+[ 5558.305575] pstate: 604000c5 (nZCv daIF +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[ 5558.305577] pc : clk_branch_toggle+0x120/0x168
+[ 5558.305580] lr : clk_branch_toggle+0x11c/0x168
+[ 5558.305583] sp : ffff80008572bac0
+[ 5558.305584] x29: ffff80008572bad0 x28: 0000000000000001 x27: ffff0000991904f8
+[ 5558.305588] x26: ffff0000991904f8 x25: 0000000000000004 x24: 0000000000000000
+[ 5558.305592] x23: 0000000000000000 x22: ffff00009a592660 x21: ffff80007c2f6ab8
+[ 5558.305597] x20: ffff800080a3d730 x19: 0000000000000001 x18: 0000000000f3a710
+[ 5558.305601] x17: 0000000000000f9c x16: 0000000000f28e69 x15: 0000000000000003
+[ 5558.305605] x14: ffff0001f5ce37c0 x13: 0000000000000003 x12: 0000000000000003
+[ 5558.305608] x11: 00000000fffdffff x10: 0000000000000001 x9 : 9d31c59f6572ae00
+[ 5558.305612] x8 : 9d31c59f6572ae00 x7 : 7461206b63757473 x6 : 0000000000000027
+[ 5558.305616] x5 : ffff0001f6da6496 x4 : ffff800082331b5a x3 : 0000000000000000
+[ 5558.305619] x2 : 0000000000000000 x1 : ffff80008572b890 x0 : 00000000fffffff0
+[ 5558.305623] Call trace:
+[ 5558.305625] clk_branch_toggle+0x120/0x168 (P)
+[ 5558.305629] clk_branch2_enable+0x1c/0x28
+[ 5558.305632] clk_core_enable+0x64/0x1b0
+[ 5558.305636] clk_enable+0x28/0x98
+[ 5558.305639] s5k4h7_power_on+0x8c/0xf0 [s5k4h7]
+[ 5558.305645] __rpm_callback+0x7c/0x2dc
+[ 5558.305650] rpm_resume+0x3c0/0x59c
+[ 5558.305654] __pm_runtime_resume+0x48/0x8c
+[ 5558.305657] device_release_driver_internal+0x6c/0x268
+[ 5558.305662] driver_detach+0x94/0xd4
+[ 5558.305665] bus_remove_driver+0xdc/0x11c
+[ 5558.305667] driver_unregister+0x34/0x58
+[ 5558.305671] i2c_del_driver+0x50/0x60
+[ 5558.305676] cleanup_module+0x18/0xe2c [s5k4h7]
+[ 5558.305679] __arm64_sys_delete_module+0x1d4/0x250
+[ 5558.305685] invoke_syscall+0x54/0xe4
+[ 5558.305691] el0_svc_common+0xa8/0xd4
+[ 5558.305696] do_el0_svc+0x1c/0x28
+[ 5558.305700] el0_svc+0x40/0xb8
+[ 5558.305705] el0t_64_sync_handler+0x68/0xdc
+[ 5558.305708] el0t_64_sync+0x1c0/0x1c4
+[ 5558.305712] ---[ end trace 0000000000000000 ]---
+[ 5558.309166] init: processing action (bootreceiver.enable=1 && dmesgd.start=1 && ro.product.cpu.abilist64=*) from (/system/etc/init/dmesgd.rc:12)
+[ 5558.309568] init: starting service 'dmesgd'...
+[ 5558.316428] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1086/pid_15570
+[ 5558.334459] init: ... started service 'dmesgd' has pid 15570
+[ 5558.407562] init: Service 'dmesgd' (pid 15570) exited with status 0 oneshot service took 0.091000 seconds in background
+[ 5558.407601] init: Sending SIGKILL to service 'dmesgd' (pid 15570) process group...
+[ 5558.408232] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1086/pid_15570

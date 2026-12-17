@@ -1,0 +1,87 @@
+--- /var/tmp/tb371fc-adsp-early.Uz3fo3/init.original	2026-12-05 10:52:28.453275017 +0800
++++ /var/tmp/tb371fc-adsp-early.Uz3fo3/init.early	2026-12-05 10:52:28.652884984 +0800
+@@ -239,4 +239,84 @@
+     log 'TB371FC_NATIVE_FUEL_GAUGE_MODULE_FAILED'
+ fi
+ log 'TB371FC_NATIVE_FIRSTSTAGE_HANDOFF Android init with physical userdata and metadata'
++# TB371FC_ADSP_EARLY_PROBE: one bounded PAS-only experiment, no amps.
++log 'TB371FC_ADSP_EARLY_PROBE begin'
++adsp_probe_ok=1
++if [ ! -r /lib/firmware/adsp.mdt ]; then
++    log 'TB371FC_ADSP_EARLY_PROBE adsp.mdt absent'
++    adsp_probe_ok=0
++fi
++if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qmi_helpers ' /proc/modules; then
++    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qmi_helpers.ko" 2>/dev/kmsg; then
++        log 'TB371FC_ADSP_EARLY_MODULE qmi_helpers ok'
++    else
++        log 'TB371FC_ADSP_EARLY_MODULE qmi_helpers failed'
++        adsp_probe_ok=0
++    fi
++fi
++if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_sysmon ' /proc/modules; then
++    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_sysmon.ko" 2>/dev/kmsg; then
++        log 'TB371FC_ADSP_EARLY_MODULE qcom_sysmon ok'
++    else
++        log 'TB371FC_ADSP_EARLY_MODULE qcom_sysmon failed'
++        adsp_probe_ok=0
++    fi
++fi
++if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_q6v5 ' /proc/modules; then
++    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_q6v5.ko" 2>/dev/kmsg; then
++        log 'TB371FC_ADSP_EARLY_MODULE qcom_q6v5 ok'
++    else
++        log 'TB371FC_ADSP_EARLY_MODULE qcom_q6v5 failed'
++        adsp_probe_ok=0
++    fi
++fi
++if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_glink_smem ' /proc/modules; then
++    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_glink_smem.ko" 2>/dev/kmsg; then
++        log 'TB371FC_ADSP_EARLY_MODULE qcom_glink_smem ok'
++    else
++        log 'TB371FC_ADSP_EARLY_MODULE qcom_glink_smem failed'
++        adsp_probe_ok=0
++    fi
++fi
++if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_common ' /proc/modules; then
++    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_common.ko" 2>/dev/kmsg; then
++        log 'TB371FC_ADSP_EARLY_MODULE qcom_common ok'
++    else
++        log 'TB371FC_ADSP_EARLY_MODULE qcom_common failed'
++        adsp_probe_ok=0
++    fi
++fi
++if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_pil_info ' /proc/modules; then
++    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_pil_info.ko" 2>/dev/kmsg; then
++        log 'TB371FC_ADSP_EARLY_MODULE qcom_pil_info ok'
++    else
++        log 'TB371FC_ADSP_EARLY_MODULE qcom_pil_info failed'
++        adsp_probe_ok=0
++    fi
++fi
++if [ "$adsp_probe_ok" = 1 ] && ! "$bb" grep -q '^qcom_q6v5_pas ' /proc/modules; then
++    if "$bb" timeout -s KILL 3 "$bb" insmod "/bin/tb371fc-adsp-probe/qcom_q6v5_pas.ko" 2>/dev/kmsg; then
++        log 'TB371FC_ADSP_EARLY_MODULE qcom_q6v5_pas ok'
++    else
++        log 'TB371FC_ADSP_EARLY_MODULE qcom_q6v5_pas failed'
++        adsp_probe_ok=0
++    fi
++fi
++if [ "$adsp_probe_ok" = 1 ]; then
++    adsp_probe_ticks=0
++    while [ "$adsp_probe_ticks" -lt 5 ]; do
++        for remote in /sys/class/remoteproc/remoteproc*; do
++            [ -r "$remote/name" ] && [ -r "$remote/state" ] || continue
++            read -r adsp_probe_name < "$remote/name" || continue
++            [ "$adsp_probe_name" = adsp ] || continue
++            read -r adsp_probe_state < "$remote/state" || continue
++            log "TB371FC_ADSP_EARLY_STATE $adsp_probe_state"
++            [ "$adsp_probe_state" != running ] || adsp_probe_ticks=5
++        done
++        [ "$adsp_probe_ticks" -lt 5 ] || break
++        "$bb" sleep 1
++        adsp_probe_ticks=$((adsp_probe_ticks+1))
++    done
++fi
++log 'TB371FC_ADSP_EARLY_PROBE handing off'
+ exec /bin/tb371fc-android-guard handoff

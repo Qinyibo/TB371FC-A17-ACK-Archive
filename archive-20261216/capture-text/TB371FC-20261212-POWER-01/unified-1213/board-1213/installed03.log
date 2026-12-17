@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/mnt/c/Users/<HOSTUSER>/.codex/worktrees/tb371fc-a17-batch3/TB371FC-Kernel-Evolution/aosp17/device/lenovo/tb371fc/vintf/check-board.py", line 117, in <module>
+    check_install(args.vendor, policy)
+  File "/mnt/c/Users/<HOSTUSER>/.codex/worktrees/tb371fc-a17-batch3/TB371FC-Kernel-Evolution/aosp17/device/lenovo/tb371fc/vintf/check-board.py", line 98, in check_install
+    raise ValueError(("service installation", name, services[name]))
+ValueError: ('service installation', '/vendor/bin/hw/android.hardware.boot-service.tb371fc', [('vendor.boot-tb371fc', 'bootctrl.rc')])

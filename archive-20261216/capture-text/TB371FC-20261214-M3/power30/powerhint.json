@@ -1,0 +1,103 @@
+{
+  "Nodes": [
+    {
+      "Name": "Cpu0Min",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
+      "Values": [
+        "1171200",
+        "0"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "Cpu4Min",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq",
+      "Values": [
+        "1766400",
+        "1171200",
+        "0"
+      ],
+      "DefaultIndex": 2,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "Cpu7Min",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq",
+      "Values": [
+        "1862400",
+        "0"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "GpuMin",
+      "Path": "/sys/class/devfreq/3d00000.gpu/min_freq",
+      "Values": [
+        "490000000",
+        "400000000",
+        "305000000",
+        "0"
+      ],
+      "DefaultIndex": 3,
+      "ResetOnInit": true
+    }
+  ],
+  "Actions": [
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "Cpu4Min",
+      "Duration": 80,
+      "Value": "1171200"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "GpuMin",
+      "Duration": 80,
+      "Value": "305000000"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "Cpu4Min",
+      "Duration": 14,
+      "Value": "1171200"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "GpuMin",
+      "Duration": 14,
+      "Value": "400000000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "Cpu0Min",
+      "Duration": 600,
+      "Value": "1171200"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "Cpu4Min",
+      "Duration": 600,
+      "Value": "1766400"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "Cpu7Min",
+      "Duration": 600,
+      "Value": "1862400"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "GpuMin",
+      "Duration": 600,
+      "Value": "490000000"
+    },
+    {
+      "PowerHint": "ADPF_CPU",
+      "Node": "Cpu4Min",
+      "Duration": 14,
+      "Value": "1171200"
+    }
+  ]
+}

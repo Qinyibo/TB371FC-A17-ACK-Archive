@@ -1,0 +1,76 @@
+
+	msm_dp_ctrl_mainlink_disable(ctrl);
+
+	dev_pm_opp_set_rate(ctrl->dev, 0);
+	msm_dp_ctrl_link_clk_disable(&ctrl->msm_dp_ctrl);
+
+	DRM_DEBUG_DP("Before, phy=%p init_count=%d power_on=%d\n",
+		phy, phy->init_count, phy->power_count);
+
+	phy_power_off(phy);
+
+	DRM_DEBUG_DP("After, phy=%p init_count=%d power_on=%d\n",
+		phy, phy->init_count, phy->power_count);
+}
+
+void msm_dp_ctrl_off(struct msm_dp_ctrl *msm_dp_ctrl)
+{
+	struct msm_dp_ctrl_private *ctrl;
+	struct phy *phy;
+
+	ctrl = container_of(msm_dp_ctrl, struct msm_dp_ctrl_private, msm_dp_ctrl);
+	phy = ctrl->phy;
+
+	msm_dp_panel_disable_vsc_sdp(ctrl->panel);
+
+	msm_dp_ctrl_mainlink_disable(ctrl);
+
+	msm_dp_ctrl_reset(&ctrl->msm_dp_ctrl);
+
+	if (ctrl->stream_clks_on) {
+		clk_disable_unprepare(ctrl->pixel_clk);
+		ctrl->stream_clks_on = false;
+	}
+
+	msm_dp_ctrl_link_clk_disable(&ctrl->msm_dp_ctrl);
+
+	phy_power_off(phy);
+	drm_dbg_dp(ctrl->drm_dev, "phy=%p init=%d power_on=%d\n",
+			phy, phy->init_count, phy->power_count);
+}
+
+irqreturn_t msm_dp_ctrl_isr(struct msm_dp_ctrl *msm_dp_ctrl)
+{
+	struct msm_dp_ctrl_private *ctrl;
+	u32 isr;
+	irqreturn_t ret = IRQ_NONE;
+
+	if (!msm_dp_ctrl)
+		return IRQ_NONE;
+
+	ctrl = container_of(msm_dp_ctrl, struct msm_dp_ctrl_private, msm_dp_ctrl);
+
+	if (ctrl->panel->psr_cap.version) {
+		isr = msm_dp_ctrl_get_psr_interrupt(ctrl);
+
+		if (isr)
+			complete(&ctrl->psr_op_comp);
+
+		if (isr & PSR_EXIT_INT)
+			drm_dbg_dp(ctrl->drm_dev, "PSR exit done\n");
+
+		if (isr & PSR_UPDATE_INT)
+			drm_dbg_dp(ctrl->drm_dev, "PSR frame update done\n");
+
+		if (isr & PSR_CAPTURE_INT)
+			drm_dbg_dp(ctrl->drm_dev, "PSR frame capture done\n");
+	}
+
+	isr = msm_dp_ctrl_get_interrupt(ctrl);
+
+	if (isr & DP_CTRL_INTR_READY_FOR_VIDEO) {
+		drm_dbg_dp(ctrl->drm_dev, "dp_video_ready\n");
+		complete(&ctrl->video_comp);
+		ret = IRQ_HANDLED;
+	}
+

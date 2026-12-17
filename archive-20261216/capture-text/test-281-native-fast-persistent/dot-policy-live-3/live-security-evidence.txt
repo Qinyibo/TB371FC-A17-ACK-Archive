@@ -1,0 +1,42 @@
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0
+40.03 191.54
+Permissive
+35orange
+36
+
+=== AIDL services ===
+19	android.hardware.gatekeeper.IGatekeeper/default: [android.hardware.gatekeeper.IGatekeeper]
+25	android.hardware.security.keymint.IKeyMintDevice/default: [android.hardware.security.keymint.IKeyMintDevice]
+26	android.hardware.security.keymint.IRemotelyProvisionedComponent/default: [android.hardware.security.keymint.IRemotelyProvisionedComponent]
+27	android.hardware.security.secureclock.ISecureClock/default: [android.hardware.security.secureclock.ISecureClock]
+28	android.hardware.security.sharedsecret.ISharedSecret/default: [android.hardware.security.sharedsecret.ISharedSecret]
+29	android.hardware.security.sharedsecret.ISharedSecret/gatekeeper: [android.hardware.security.sharedsecret.ISharedSecret]
+38	android.security.maintenance: [android.security.maintenance.IKeystoreMaintenance]
+40	android.service.gatekeeper.IGateKeeperService: [android.service.gatekeeper.IGateKeeperService]
+
+=== matching process labels ===
+u:r:hal_keymaster_default:s0   nobody         475     1   10816952   9352 binder_ioctl_write_read 0 S android.hardware.security.keymint-service
+u:r:hal_gatekeeper_default:s0  system         481     1   10903216   7896 binder_ioctl_write_read 0 S android.hardware.gatekeeper-service.nonsecure
+u:r:init:s0                    root          1136     1   10832556   6776 binder_ioctl_write_read 0 S poweropt-service
+u:r:gatekeeperd:s0             system        1184     1   10856908   6644 binder_ioctl_write_read 0 S gatekeeperd
+
+=== path labels ===
+u:object_r:hal_keymaster_default_exec:s0 /vendor/bin/hw/android.hardware.security.keymint-service
+u:object_r:vendor_file:s0                /vendor/bin/poweropt-service
+
+=== relevant policy messages ===
+[    4.385516] init: Parsing file /vendor/etc/init/poweropt-service.rc...
+[   10.652978] SELinux: avc:  denied  { add } for pid=481 uid=1000 name=android.hardware.security.sharedsecret.ISharedSecret/gatekeeper scontext=u:r:hal_gatekeeper_default:s0 tcontext=u:object_r:hal_sharedsecret_service:s0 tclass=service_manager permissive=1
+[   10.653705] type=1400 audit(10.647:106): avc:  denied  { write } for  comm="android.hardwar" name="kmsg" dev="tmpfs" ino=5 scontext=u:r:hal_gatekeeper_default:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[   10.653875] type=1400 audit(10.647:107): avc:  denied  { open } for  comm="android.hardwar" path="/dev/kmsg" dev="tmpfs" ino=5 scontext=u:r:hal_gatekeeper_default:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=1
+[   10.670131] SELinux: avc:  denied  { add } for pid=475 uid=9999 name=android.hardware.security.keymint.IKeyMintDevice/default scontext=u:r:hal_keymaster_default:s0 tcontext=u:object_r:hal_keymint_service:s0 tclass=service_manager permissive=1
+[   10.671097] SELinux: avc:  denied  { add } for pid=475 uid=9999 name=android.hardware.security.sharedsecret.ISharedSecret/default scontext=u:r:hal_keymaster_default:s0 tcontext=u:object_r:hal_sharedsecret_service:s0 tclass=service_manager permissive=1
+[   10.671555] SELinux: avc:  denied  { add } for pid=475 uid=9999 name=android.hardware.security.keymint.IRemotelyProvisionedComponent/default scontext=u:r:hal_keymaster_default:s0 tcontext=u:object_r:hal_remotelyprovisionedcomponent_service:s0 tclass=service_manager permissive=1
+[   10.680553] SELinux: avc:  denied  { find } for pid=472 uid=1017 name=android.hardware.security.sharedsecret.ISharedSecret/default scontext=u:r:keystore:s0 tcontext=u:object_r:hal_sharedsecret_service:s0 tclass=service_manager permissive=1
+[   10.682369] type=1400 audit(10.675:110): avc:  denied  { call } for  comm="keystore2" scontext=u:r:keystore:s0 tcontext=u:r:hal_gatekeeper_default:s0 tclass=binder permissive=1
+[   16.438818] init: File /vendor/bin/poweropt-service (labeled "u:object_r:vendor_file:s0") has incorrect label or no domain transition from u:r:init:s0 to another SELinux domain defined. Have you configured your service correctly? https://source.android.com/security/selinux/device-policy#label_new_services_and_address_denials
+[   16.438861] init: starting service 'poweropt-service'...
+[   16.443765] init: ... started service 'poweropt-service' has pid 1136
+[   16.445600] type=1400 audit(16.439:445): avc:  denied  { execute } for  comm="init" name="poweropt-service" dev="overlay" ino=16741015 scontext=u:r:init:s0 tcontext=u:object_r:vendor_file:s0 tclass=file permissive=1
+[   16.449313] type=1400 audit(16.439:446): avc:  denied  { execute_no_trans } for  comm="init" path="/vendor/bin/poweropt-service" dev="overlay" ino=16741015 scontext=u:r:init:s0 tcontext=u:object_r:vendor_file:s0 tclass=file permissive=1
+ls: /apex/com.android.hardware.gatekeeper.nonsecure/bin/hw/*: No such file or directory

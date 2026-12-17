@@ -1,0 +1,11 @@
+48: * usb_udc_connect_control_locked(), usb_gadget_udc_start_locked() and
+49: * usb_gadget_udc_stop_locked() are called with this lock held.
+1208: * usb_gadget_udc_start_locked - tells usb device controller to start up
+1222:static inline int usb_gadget_udc_start_locked(struct usb_udc *udc)
+1240: * usb_gadget_udc_stop_locked - tells usb device controller we don't need it anymore
+1252:static inline void usb_gadget_udc_stop_locked(struct usb_udc *udc)
+1661:	ret = usb_gadget_udc_start_locked(udc);
+1682:	usb_gadget_udc_stop_locked(udc);
+1721:	usb_gadget_udc_stop_locked(udc);
+1812:		usb_gadget_udc_start_locked(udc);
+1818:		usb_gadget_udc_stop_locked(udc);

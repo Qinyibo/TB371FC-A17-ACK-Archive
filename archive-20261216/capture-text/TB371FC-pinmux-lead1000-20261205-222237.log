@@ -1,0 +1,130 @@
+**********************
+PowerShell transcript start
+Start time: 20261205222237
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop'; $s=[IO.File]::ReadAllText('D:\capture\TB371FC-pinmux-lead1000-run.ps1'); if(!$s.Contains('PINCTRL_DEFAULT_BINDING_VERIFIED') -or !$s.Contains('Real gauge below 20%') -or !$s.Contains('Start-Sleep -Seconds 22')){throw 'Guard missing'}; & ([ScriptBlock]::Create($s))
+Process ID: 54368
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.547s]
+Writing 'boot_a'                                   OKAY [  0.295s]
+Finished. Total time: 2.861s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+PINCTRL_DEFAULT_BINDING_VERIFIED
+pin 138 (GPIO_138): device 17300000.remoteproc:glink-edge:apr:service@4:dais function mi2s0_sck group gpio138
+pin 139 (GPIO_139): device 17300000.remoteproc:glink-edge:apr:service@4:dais function mi2s0_data0 group gpio139
+pin 140 (GPIO_140): device 17300000.remoteproc:glink-edge:apr:service@4:dais function mi2s0_data1 group gpio140
+pin 141 (GPIO_141): device 17300000.remoteproc:glink-edge:apr:service@4:dais function mi2s0_ws group gpio141
+34=okay
+35=disabled
+36=disabled
+37=disabled
+
+
+
+
+
+
+[   36.743663] tfa98xx 15-0034: TB371FC: QS valid; await supervised PCM before DSP start
+AUDITION_READY_WAITING_FOR_NOTICE
+state: RUNNING
+hw_ptr      : 2880
+state: RUNNING
+hw_ptr      : 6720
+state: RUNNING
+hw_ptr      : 10560
+state: RUNNING
+hw_ptr      : 14400
+state: RUNNING
+hw_ptr      : 18240
+state: RUNNING
+hw_ptr      : 21120
+state: RUNNING
+hw_ptr      : 24960
+state: RUNNING
+hw_ptr      : 28800
+state: RUNNING
+hw_ptr      : 31680
+state: RUNNING
+hw_ptr      : 35520
+state: RUNNING
+hw_ptr      : 39360
+state: RUNNING
+hw_ptr      : 43200
+state: RUNNING
+hw_ptr      : 47040
+state: RUNNING
+hw_ptr      : 50880
+state: RUNNING
+hw_ptr      : 54720
+state: RUNNING
+hw_ptr      : 58560
+state: RUNNING
+hw_ptr      : 62400
+state: RUNNING
+hw_ptr      : 66240
+state: RUNNING
+hw_ptr      : 70080
+Playing sample: 4 ch, 48000 hz, 16 bit 576000 bytes
+Draining... Wait 80000 us
+PLAYER_EXIT=0
+closed
+[    0.000793] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=76800)
+[   33.166093] servicemanager: Caller(pid=1324,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IDisplayColorCalibration/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   36.743663] tfa98xx 15-0034: TB371FC: QS valid; await supervised PCM before DSP start
+[   53.423143] TB371FC_PCM: FE startup allowed task=tb371fc-beep
+[   53.423466] TB371FC_PCM: FE startup allowed task=tb371fc-beep
+[   53.424549] TB371FC_PCM: BE clock rc=0
+[   53.424565] tfa98xx 15-0034: TB371FC: factory music profile=0 rate=48000 width=32
+[   53.430414] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=0 direction=0
+[   53.430439] tfa98xx 15-0034: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[   53.432501] tfa98xx 15-0034: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[   53.809013] tfa98xx 15-0034: TB371FC_TRACE: DSP start returned 0
+[   53.811727] tfa98xx 15-0034: TB371FC_TRACE: UNMUTE returned 0
+[   54.917720] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=1 direction=0
+[   54.923083] tfa98xx 15-0034: TB371FC: supervised stream stopped; mute requested
+
+
+
+AUDITION_COMPLETE_NO_REBOOT_YET
+
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.532s]
+Writing 'boot_a'                                   OKAY [  0.454s]
+Finished. Total time: 3.002s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+
+Starting: Intent { act=android.intent.action.VIEW dat=http://127.0.0.1:8767/... cmp=org.lineageos.jelly/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: org.lineageos.jelly/.MainActivity
+TotalTime: 2044
+WaitTime: 2048
+Complete
+
+state: RUNNING
+hw_ptr      : 210240
+state: RUNNING
+hw_ptr      : 260640
+LOOP_CONFIRMED
+**********************
+PowerShell transcript end
+End time: 20261205222542
+**********************

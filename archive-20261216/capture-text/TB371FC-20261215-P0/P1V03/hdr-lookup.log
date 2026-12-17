@@ -1,0 +1,13 @@
+source hdr.mp4 {max-bitrate=15336576, sar-width=1, track-id=1, level=16384, mime=video/hevc, frame-count=30, profile=4096, bitrate=15336576, language=und, color-standard=6, display-width=3840, color-transfer=6, sar-height=1, durationUs=1000000, display-height=2160, width=3840, color-range=2, max-input-size=131727, frame-rate=30, height=2160, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2530 cap=2530]} selected=null
+c2.v4l2.hevc.decoder supports=false 4k30=true br=[1, 120000000] fps=[1, 120] bps=[128, 3840] align=2x2
+profile=1 level=16777216
+profile=2 level=16777216
+rejection field=profile
+c2.android.hevc.decoder supports=false 4k30=false br=[1, 10000000] fps=[1, 960] bps=[2, 4096] align=2x2
+profile=1 level=524288
+profile=4 level=524288
+profile=8 level=524288
+OMX.google.hevc.decoder supports=false 4k30=false br=[1, 10000000] fps=[1, 960] bps=[2, 4096] align=2x2
+profile=1 level=524288
+profile=4 level=524288
+profile=8 level=524288

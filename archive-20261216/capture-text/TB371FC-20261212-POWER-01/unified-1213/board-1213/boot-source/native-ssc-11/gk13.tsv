@@ -1,0 +1,16 @@
+path	arch	cls	page16	min_align	sha256	soname	needed
+bin/hw/android.hardware.gatekeeper-service.nonsecure	EM_AARCH64	64	1	0x4000	4dce66f434ea0e5191c3c28511e06a39059749fb4d06da424e02a2f904238808		android.hardware.gatekeeper-V1-ndk.so,android.hardware.security.sharedsecret-V1-ndk.so,libbase.so,libbinder_ndk.so,libcrypto.so,libcutils.so,libgatekeeper.so,libhardware.so,libkeymaster_portable.so,liblog.so,libutils.so,libc++.so,libc.so,libm.so,libdl.so
+lib64/android.hardware.gatekeeper-V1-ndk.so	EM_AARCH64	64	1	0x4000	f6d9d26ba3fa357467b116de450ab72cecdc6da4d41e3b3896affdf765409138	android.hardware.gatekeeper-V1-ndk.so	libbinder_ndk.so,android.hardware.security.keymint-V6-ndk.so,libc++.so,libc.so,libm.so,libdl.so
+lib64/android.hardware.security.keymint-V6-ndk.so	EM_AARCH64	64	1	0x4000	36a1a3f7c8bc45fd83a7aecb85ce229f7469f890b13df7b5a230c95708ca77fa	android.hardware.security.keymint-V6-ndk.so	libbinder_ndk.so,android.hardware.security.secureclock-V1-ndk.so,libc++.so,libc.so,libm.so,libdl.so
+lib64/android.hardware.security.secureclock-V1-ndk.so	EM_AARCH64	64	1	0x4000	9dea923e3cbe57c183759fe487fc28564595e8091929589008546fa536ed3ece	android.hardware.security.secureclock-V1-ndk.so	libbinder_ndk.so,libc++.so,libc.so,libm.so,libdl.so
+lib64/android.hardware.security.sharedsecret-V1-ndk.so	EM_AARCH64	64	1	0x4000	0970dddc5326b06b1154b361d1d61de3f16fb1576fd28ee7bed0b2bfd1af8fc7	android.hardware.security.sharedsecret-V1-ndk.so	libbinder_ndk.so,libc++.so,libc.so,libm.so,libdl.so
+lib64/libbase.so	EM_AARCH64	64	1	0x4000	5496fc6e151ce7c517b58b4a522dae1b4c54410c7dbf91963297233f0cfc8aee	libbase.so	liblog.so,libc++.so,libc.so,libm.so,libdl.so
+lib64/libc++.so	EM_AARCH64	64	1	0x4000	c2b72fa9b5c3dd375e331439ce78276836a758a942632f27d766533365fd6f8f	libc++.so	libc.so,libm.so,libdl.so
+lib64/libcppbor.so	EM_AARCH64	64	1	0x4000	fd0855ed1690c4642a7f5cbc1c3bc0e002aa03583141fe3d844aa96997b57459	libcppbor.so	libbase.so,libcrypto.so,libc++.so,libc.so,libm.so,libdl.so
+lib64/libcppcose_rkp.so	EM_AARCH64	64	1	0x4000	e46d75f49668d3e45949dea35038cad4038b22c59ae05549c9e19bd2397a0929	libcppcose_rkp.so	libcppbor.so,libcrypto.so,liblog.so,libc++.so,libc.so,libm.so,libdl.so
+lib64/libcrypto.so	EM_AARCH64	64	1	0x4000	91ee1dde2bcbd0de7d423f4880750c5d1257a62aa54e9f8ab72149501e42a37d	libcrypto.so	libc.so,libm.so,libdl.so
+lib64/libcutils.so	EM_AARCH64	64	1	0x4000	0c6fdca78aa55375a246f6e1303021b0df68c2d56be259e408a11e4c48a7f3bc	libcutils.so	liblog.so,libbase.so,libc++.so,libc.so,libm.so,libdl.so
+lib64/libgatekeeper.so	EM_AARCH64	64	1	0x4000	f16f192f7a9874baaac7dea7012f3a8d94a2f082d6e4603a1fd97c57efe382ad	libgatekeeper.so	libc++.so,libc.so,libm.so,libdl.so
+lib64/libhardware.so	EM_AARCH64	64	1	0x4000	abd54a395b0ad356a13d2b6620fc70066946954f867dbf335e7c2eee4dbe06dc	libhardware.so	libapexsupport.so,libcutils.so,liblog.so,libvndksupport.so,libc++.so,libc.so,libm.so,libdl.so
+lib64/libkeymaster_portable.so	EM_AARCH64	64	1	0x4000	ca74ec221bdf4c45f7d6519173e269e1d14dfcf8829495e6500714200de6d8c2	libkeymaster_portable.so	libcrypto.so,libcppbor.so,libcppcose_rkp.so,libc++.so,libc.so,libm.so,libdl.so
+lib64/libutils.so	EM_AARCH64	64	1	0x4000	f88eb8e79647be34ec0b1f59d828bf6b8a09641a6485ed5caf832ae45c122510	libutils.so	libcutils.so,liblog.so,libvndksupport.so,libc++.so,libc.so,libm.so,libdl.so

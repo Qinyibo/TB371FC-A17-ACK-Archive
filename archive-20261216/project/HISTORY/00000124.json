@@ -1,0 +1,10 @@
+{
+  "rev": 124,
+  "time": "2026-12-16T16:58:33+08:00",
+  "id": "41",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 #41：clean .config CONFIG_ARM64_4K_PAGES=y/PAGE_SIZE_4KB=y/PA_BITS_48，16K/64K未开；BoardConfig使用预打包统一内核未改页大小；当前4KiB运行证据不能外推16KiB，26例外原始对齐清单/全ELF PT_LOAD/OOT vermagic/EROFS布局未在本次证据复核标缺证；无故障要求升级，保持4KiB与全局对齐门禁，不做无人值守切换",
+  "next": "仅在专项/未来16KiB目标下做隔离只读全ELF对齐/OOT/EROFS/闭源库可装载审计与独立构建；当前不改配置/镜像/设备",
+  "git": null
+}

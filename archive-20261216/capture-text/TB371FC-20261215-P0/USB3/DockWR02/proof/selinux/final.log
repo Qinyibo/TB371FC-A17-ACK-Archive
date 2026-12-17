@@ -1,0 +1,6 @@
+(genfscon sysfs "/devices/platform/soc@0/a6f8800.usb/a600000.usb/udc/a600000.usb/current_speed" (u object_r sysfs_udc ((s0) (s0))))
+(allow hal_usb_gadget_default self (netlink_kobject_uevent_socket (read create bind getopt setopt)))
+(allow hal_usb_gadget_default functionfs_202704 (dir (watch)))
+(allow hal_usb_gadget_default sysfs_udc_202704 (dir (search)))
+(allow hal_usb_gadget_default sysfs_udc_202704 (file (read open)))
+POLICY_CHECK_PASS

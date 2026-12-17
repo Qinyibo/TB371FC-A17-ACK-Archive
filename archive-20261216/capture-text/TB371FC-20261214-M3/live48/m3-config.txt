@@ -1,0 +1,32 @@
+e12107fa-604f-4aad-a871-beab87fce13e
+1862.37 14754.56
+c214b7dd12acfec39d8174894101cf713d322674349c0e29f1694202cbb5fd05  -
+CONFIG_UCLAMP_TASK=y
+CONFIG_UCLAMP_TASK_GROUP=y
+CONFIG_PM_WAKELOCKS=y
+CONFIG_TRANSPARENT_HUGEPAGE_MADVISE=y
+CONFIG_LRU_GEN=y
+CONFIG_LRU_GEN_ENABLED=y
+CONFIG_ZRAM_BACKEND_LZ4=y
+CONFIG_ZRAM_BACKEND_ZSTD=y
+CONFIG_UHID=y
+CONFIG_FUSE_BPF=y
+CONFIG_EXFAT_FS=y
+CONFIG_DEBUG_INFO_BTF=y
+CONFIG_KPROBE_EVENTS=y
+crw-rw---- 1 uhid  uhid     10, 239 1970-02-13 02:53 /dev/uhid
+-rw-rw---- 1 radio wakelock    4096 1970-02-13 02:53 /sys/power/wake_lock
+-rw-rw---- 1 radio wakelock    4096 1970-02-13 02:53 /sys/power/wake_unlock
+0x0003
+always [madvise] never
+[lzo-rle] lzo lz4 zstd 
+0
+Filename				Type		Size		Used		Priority
+max
+max
+1024
+1024
+some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+[stderr]
+Error: failed to get the resource android:bool/config_show_smooth_display

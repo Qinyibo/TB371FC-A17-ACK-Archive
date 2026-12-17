@@ -1,0 +1,346 @@
+
+TB371FC-R108-STAGE1
+kernel: 4.19.325-perf+-recovery-kexec
+online CPUs: 0
+boot ID: d00fcec9-88f2-498d-a010-e1691f91f53a
+partitions:
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   8       32       8192 sdc
+   8       33       3584 sdc1
+   8       34        128 sdc2
+   8       80      32768 sdf
+   8       81        104 sdf1
+   8       82       2048 sdf2
+   8       83       2048 sdf3
+   8       84       2048 sdf4
+   8       85        128 sdf5
+   8       86       2048 sdf6
+   8       87       2048 sdf7
+   8       88       2048 sdf8
+   8       89          4 sdf9
+   8        0  122773504 sda
+   8        1          8 sda1
+   8        2      32768 sda2
+   8        3       1024 sda3
+   8        4        512 sda4
+   8        5        512 sda5
+   8        6   12582912 sda6
+   8        7     102400 sda7
+   8        8     102400 sda8
+   8        9         64 sda9
+   8       10         64 sda10
+   8       11      16384 sda11
+   8       12     131072 sda12
+   8       13     131072 sda13
+   8       14     131072 sda14
+   8       15  109541196 sda15
+   8       48      32768 sdd
+   8       49        104 sdd1
+   8       50        128 sdd2
+   8       51       2048 sdd3
+   8       52       1024 sdd4
+   8       64    2097152 sde
+   8       65        512 sde1
+   8       66       4096 sde2
+   8       67       8192 sde3
+   8       68     404480 sde4
+   8       69       1024 sde5
+   8       70       4096 sde6
+   8       71      32768 sde7
+   8       72       1024 sde8
+   8       73      65536 sde9
+   8       74        512 sde10
+   8       75      98304 sde11
+   8       76        512 sde12
+   8       77        512 sde13
+   8       78        128 sde14
+   8       79         80 sde15
+ 259        0         64 sde16
+ 259        1      24576 sde17
+ 259        2       2048 sde18
+ 259        3         32 sde19
+ 259        4         32 sde20
+ 259        5      32768 sde21
+ 259        6        128 sde22
+ 259        7       2048 sde23
+ 259        8        512 sde24
+ 259        9       4096 sde25
+ 259       10       8192 sde26
+ 259       11     404480 sde27
+ 259       12       1024 sde28
+ 259       13       4096 sde29
+ 259       14      32768 sde30
+ 259       15       1024 sde31
+ 259       16      65536 sde32
+ 259       17        512 sde33
+ 259       18      98304 sde34
+ 259       19        512 sde35
+ 259       20        512 sde36
+ 259       21        128 sde37
+ 259       22         80 sde38
+ 259       23         64 sde39
+ 259       24      24576 sde40
+ 259       25       2048 sde41
+ 259       26         32 sde42
+ 259       27         32 sde43
+ 259       28      32768 sde44
+ 259       29        128 sde45
+ 259       30       2048 sde46
+ 259       31          4 sde47
+ 259       32       1024 sde48
+ 259       33        256 sde49
+ 259       34        256 sde50
+ 259       35          4 sde51
+ 259       36          4 sde52
+ 259       37       8192 sde53
+ 259       38      65536 sde54
+ 259       39        128 sde55
+ 259       40        512 sde56
+ 259       41         28 sde57
+ 259       42        128 sde58
+ 259       43       4096 sde59
+   8       16       8192 sdb
+   8       17       3584 sdb1
+   8       18        128 sdb2
+ 179        0   61069312 mmcblk0
+ 179        1    8388608 mmcblk0p1
+interrupts:
+           CPU0       
+  3:       2038     GICv3  27 Level     arch_timer
+  5:         34     GICv3  38 Level     arch_mem_timer
+  7:          0     GICv3  23 Level     arm-pmu
+  8:          0     GICv3  62 Level     dcvsh-irq-0
+ 11:          0     GICv3 195 Level     ngd_slim_irq
+ 13:          0     GICv3  82 Level     arm_dsu_0
+ 21:        415     GICv3 297 Level     1d84000.ufshc
+ 22:       1480     GICv3 236 Level     mmc0
+ 23:          6     GICv3 254 Level     8804000.sdhci
+ 24:          6     GICv3 261 Level     ipcc_1
+ 27:        414     GICv3  37 Level     apps_rsc
+ 28:          0     GICv3 161 Level     disp_rsc
+ 29:          0     GICv3  16 Level     KRYO L1-L2 ECC FAULTIRQ
+ 30:          0     GICv3  67 Level     KRYO L3-SCU ECC FAULTIRQ
+ 31:          0     GICv3 380 Level     qsee_irq
+ 32:          0     GICv3 381 Level     qsee_irq
+ 33:          0       PDC  11 Level     eud_irq
+ 34:          0       PDC   6 Edge      adsp
+ 35:          0     GICv3 610 Edge      cdsp
+ 36:          0     GICv3 384 Level     spss
+ 37:          0     GICv3 304 Level     sps
+ 38:          0       PDC   9 Edge      slpi
+ 39:          0     GICv3 538 Level     tsens-upper-lower
+ 40:          0     GICv3 540 Level     tsens-critical
+ 41:          0     GICv3 539 Level     tsens-upper-lower
+ 42:          0     GICv3 541 Level     tsens-critical
+ 80:          0     GICv3 172 Edge      int_global_int
+186:          0     GICv3 704 Level     arm-smmu global fault
+187:          0     GICv3 705 Level     arm-smmu global fault
+188:          0     GICv3 710 Level     arm-smmu-context-fault
+189:          0     GICv3 711 Level     arm-smmu-context-fault
+190:          0     GICv3 712 Level     arm-smmu-context-fault
+191:          0     GICv3 713 Level     arm-smmu-context-fault
+196:          0     GICv3  96 Level     arm-smmu global fault
+197:          0     GICv3  97 Level     arm-smmu global fault
+202:          0     GICv3 133 Level     arm-smmu-context-fault
+203:          0     GICv3 134 Level     arm-smmu-context-fault
+204:          0     GICv3 135 Level     arm-smmu-context-fault
+205:          0     GICv3 136 Level     arm-smmu-context-fault
+206:          0     GICv3 137 Level     arm-smmu-context-fault
+207:          0     GICv3 138 Level     arm-smmu-context-fault
+208:          0     GICv3 139 Level     arm-smmu-context-fault
+209:          0     GICv3 140 Level     arm-smmu-context-fault
+210:          0     GICv3 141 Level     arm-smmu-context-fault
+211:          0     GICv3 142 Level     arm-smmu-context-fault
+212:          0     GICv3 143 Level     arm-smmu-context-fault
+213:          0     GICv3 144 Level     arm-smmu-context-fault
+214:          0     GICv3 145 Level     arm-smmu-context-fault
+215:          0     GICv3 146 Level     arm-smmu-context-fault
+216:          0     GICv3 147 Level     arm-smmu-context-fault
+217:          0     GICv3 148 Level     arm-smmu-context-fault
+218:          0     GICv3 149 Level     arm-smmu-context-fault
+219:          0     GICv3 150 Level     arm-smmu-context-fault
+220:          0     GICv3 213 Level     arm-smmu-context-fault
+221:          0     GICv3 214 Level     arm-smmu-context-fault
+222:          0     GICv3 215 Level     arm-smmu-context-fault
+223:          0     GICv3 216 Level     arm-smmu-context-fault
+224:          0     GICv3 217 Level     arm-smmu-context-fault
+225:          0     GICv3 218 Level     arm-smmu-context-fault
+226:          0     GICv3 219 Level     arm-smmu-context-fault
+227:          0     GICv3 220 Level     arm-smmu-context-fault
+228:          0     GICv3 221 Level     arm-smmu-context-fault
+229:          0     GICv3 222 Level     arm-smmu-context-fault
+230:          0     GICv3 223 Level     arm-smmu-context-fault
+231:          0     GICv3 224 Level     arm-smmu-context-fault
+232:          0     GICv3 347 Level     arm-smmu-context-fault
+233:          0     GICv3 348 Level     arm-smmu-context-fault
+234:          0     GICv3 349 Level     arm-smmu-context-fault
+235:          0     GICv3 350 Level     arm-smmu-context-fault
+236:          0     GICv3 351 Level     arm-smmu-context-fault
+237:          0     GICv3 352 Level     arm-smmu-context-fault
+238:          0     GICv3 353 Level     arm-smmu-context-fault
+239:          0     GICv3 354 Level     arm-smmu-context-fault
+240:          0     GICv3 355 Level     arm-smmu-context-fault
+241:          0     GICv3 356 Level     arm-smmu-context-fault
+242:          0     GICv3 357 Level     arm-smmu-context-fault
+243:          0     GICv3 358 Level     arm-smmu-context-fault
+244:          0     GICv3 359 Level     arm-smmu-context-fault
+245:          0     GICv3 360 Level     arm-smmu-context-fault
+246:          0     GICv3 361 Level     arm-smmu-context-fault
+295:          0       PDC  14 Edge      dp_hs_phy_irq
+296:          1     GICv3 162 Level     pwr_event_irq
+297:          0       PDC  17 Level     ss_phy_irq
+298:          0       PDC  15 Edge      dm_hs_phy_irq
+299:          0       PDC  12 Edge      dp_hs_phy_irq
+300:          1     GICv3 167 Level     pwr_event_irq
+301:          0       PDC  16 Level     ss_phy_irq
+302:          0       PDC  13 Edge      dm_hs_phy_irq
+303:          0     GICv3 302 Edge      tmc-etr
+304:          0     GICv3 115 Level     msm_drm
+305:          0     GICv3 509 Edge      csiphy
+306:          0     GICv3 510 Edge      csiphy
+307:          0     GICv3 511 Edge      csiphy
+308:          0     GICv3 480 Edge      csiphy
+309:          0     GICv3 118 Edge      csiphy
+310:          0     GICv3 121 Edge      csiphy
+311:          0     GICv3 492 Edge      cci
+312:          0     GICv3 303 Edge      cci
+313:          0     GICv3 491 Edge      cpas_camnoc
+314:          1     GICv3 493 Edge      cpas-cdm
+315:          0     GICv3 496 Edge      csid
+316:          2     GICv3 497 Edge      ife
+317:          0     GICv3 498 Edge      csid
+318:          2     GICv3 499 Edge      ife
+319:          0     GICv3 500 Edge      csid-lite
+320:          2     GICv3 501 Edge      ife-lite
+321:          0     GICv3 391 Edge      csid-lite
+322:          2     GICv3 392 Edge      ife-lite
+323:          0     GICv3 495 Edge      a5
+324:          0     GICv3 506 Edge      jpeg
+325:          0     GICv3 507 Edge      jpegdma
+326:          2     GICv3 494 Edge      fd
+327:          0     GICv3 639 Level     msm_serial_geni0
+328:         17     GICv3 634 Level     i2c_geni
+329:        137     GICv3 636 Level     i2c_geni
+330:         15     GICv3 638 Level     i2c_geni
+332:          0     GICv3 386 Level     i2c_geni
+333:         23     GICv3 388 Level     i2c_geni
+334:         24     GICv3 390 Level     i2c_geni
+335:         16     GICv3 615 Level     i2c_geni
+336:        593     GICv3 616 Level     i2c_geni
+337:         24     GICv3 619 Level     i2c_geni
+338:         18     GICv3 405 Level     spi_geni
+339:          0     GICv3 206 Level     msm_vidc
+340:          0     GICv3 266 Level     msm_cvp
+341:          0     GICv3 396 Level     error_irq
+342:          0     GICv3 398 Edge      wdg_bite_irq
+343:          0     GICv3 400 Edge      ipc_irq
+344:          0     GICv3 397 Level     general_irq
+345:          0     GICv3 332 Level     kgsl_3d0_irq
+346:          0     GICv3 336 Level     kgsl_hfi_irq
+347:          0     GICv3 337 Level     kgsl_gmu_irq
+348:          0  pmic_arb 8388621 Edge      pon_kpdpwr_status
+349:          0  pmic_arb 8454157 Edge      pon_resin_status
+350:          0  pmic_arb 37748750 Edge      qcom,temp-alarm
+353:          0  pmic_arb 206569497 Edge      volume_up
+357:          0  pmic_arb 101777427 Edge      pm8xxx_rtc_alarm
+358:          6  pmic_arb 51380239 Edge      pm-adc5
+359:          0  pmic_arb 55574544 Edge      thr-int-en
+360:          0  pmic_arb 574619691 Edge      qcom,temp-alarm
+361:          0  pmic_arb 721485883 Edge      ptrain-done
+365:          0  pmic_arb 743440447 Level     i2c_pmic_stat_irq
+371:          3  pmic_arb 560988197 Edge      sig-tx
+372:          0  pmic_arb 561053733 Edge      sig-rx
+373:          0  pmic_arb 561119269 Edge      msg-tx
+374:          0  pmic_arb 561184805 Edge      msg-rx
+375:          0  pmic_arb 561250341 Edge      msg-tx-failed
+376:          0  pmic_arb 561315877 Edge      msg-tx-discarded
+377:          0  pmic_arb 561381413 Edge      msg-rx-discarded
+379:          0  pmic_arb 567279658 Edge      bcl-lvl0
+380:          0  pmic_arb 567345194 Edge      bcl-lvl1
+381:          0  pmic_arb 567410730 Edge      bcl-lvl2
+382:         26  pmic_arb 588251180 Edge      pm-adc5
+383:          0  pmic_arb 592445485 Edge      thr-int-en
+384:          0  pmic_arb 1006633032 Edge      hap_sc_irq
+385:          0  pmic_arb 1006698568 Edge      hap_play_irq
+386:          0  pmic_arb 1111490635 Edge      qcom,temp-alarm
+396:         10  pmic_arb 1125122124 Edge      pm-adc5
+397:          0  pmic_arb 1137705038 Edge      bcl-lvl0
+398:          0  pmic_arb 1137770574 Edge      bcl-lvl1
+399:          0  pmic_arb 1137836110 Edge      bcl-lvl2
+400:          0  pmic_arb 1129316429 Edge      thr-int-en
+401:          0  pmic_arb 1589706852 Edge      qpnp_lcdb_sc_irq
+402:          0  pmic_arb 1563426913 Edge      qpnp_flash_led_fault_irq
+403:          0  pmic_arb 1563623521 Edge      qpnp_flash_led_all_ramp_down_done_irq
+404:          0  pmic_arb 1563689057 Edge      qpnp_flash_led_all_ramp_up_done_irq
+409:          6      ipcc   0 Edge      qcom,qmp-aop
+410:          0   msmgpio  81 Edge      msm_pcie_wake
+411:          0      ipcc 196610 Edge      smp2p
+412:          0      ipcc 262146 Edge      smp2p
+413:          0      ipcc 393218 Edge      smp2p
+414:          0      ipcc 458754 Edge      smp2p
+415:          0     smp2p   2 Edge      adsp
+416:          0     smp2p   0 Edge      adsp
+417:          0     smp2p   1 Edge      error_ready_interrupt
+418:          0     smp2p   3 Edge      adsp
+419:          0     smp2p   2 Edge      cdsp
+420:          0     smp2p   0 Edge      cdsp
+421:          0     smp2p   1 Edge      error_ready_interrupt
+422:          0     smp2p   3 Edge      cdsp
+423:          0     smp2p   2 Edge      slpi
+424:          0     smp2p   0 Edge      slpi
+425:          0     smp2p   1 Edge      error_ready_interrupt
+426:          0     smp2p   3 Edge      slpi
+427:          0     smp2p   0 Edge      smp2p_sleepstate
+428:          0      qsee  32 Level     qsee_ipc_irq_spss
+430:         95     GICv3 165 Level     dwc3
+432:          0     GICv3 170 Level     dwc3
+433:          5   msmgpio 111 Level     ctn730
+435:          0  i2c_pmic_irq_chip 9736 Edge      div2-irev
+436:          0  i2c_pmic_irq_chip 9760 Edge      usbin-uv
+437:          0  i2c_pmic_irq_chip 9856 Edge      usbin-ov
+438:          0  i2c_pmic_irq_chip 10016 Edge      div2-ilim
+439:          0  i2c_pmic_irq_chip 10048 Edge      div2-win-uv
+440:          0  i2c_pmic_irq_chip 10112 Edge      div2-win-ov
+441:          4   msmgpio 110 Level     hid-over-i2c
+442:          0   msmgpio  14 Edge      8804000.sdhci cd
+443:          0  pmic_arb 553648158 Edge      chgr-error
+444:          0  pmic_arb 553713694 Edge      chg-state-change
+450:          0  pmic_arb 554696735 Edge      otg-fail
+453:          0  pmic_arb 554958879 Edge      high-duty-cycle
+454:          0  pmic_arb 555024415 Edge      input-current-limiting
+456:          0  pmic_arb 555155487 Edge      switcher-power-ok
+457:          0  pmic_arb 555745312 Edge      bat-temp
+458:          0  pmic_arb 555876384 Edge      bat-ov
+459:          0  pmic_arb 555941920 Edge      bat-low
+460:          0  pmic_arb 556007456 Edge      bat-therm-or-id-missing
+461:          0  pmic_arb 556072992 Edge      bat-terminal-missing
+464:          0  pmic_arb 556793889 Edge      usbin-collapse
+465:          0  pmic_arb 556859425 Edge      usbin-vashdn
+466:          0  pmic_arb 556924961 Edge      usbin-uv
+467:          0  pmic_arb 556990497 Edge      usbin-ov
+468:          0  pmic_arb 557056033 Edge      usbin-plugin
+470:          2  pmic_arb 557187105 Edge      usbin-src-change
+471:          8  pmic_arb 557252641 Edge      usbin-icl-change
+473:          0  pmic_arb 557973538 Edge      dcin-uv
+474:          0  pmic_arb 558039074 Edge      dcin-ov
+475:          0  pmic_arb 558104610 Edge      dcin-plugin
+477:          0  pmic_arb 558235682 Edge      dcin-pon
+478:          0  pmic_arb 558301218 Edge      dcin-en
+479:          0  pmic_arb 558891043 Ed

@@ -1,0 +1,38 @@
+-CHARGER_TB371FC_PM8150B m
+-CHARGER_TB371FC_SMB1396 m
+-EXFAT_DEFAULT_IOCHARSET "utf8"
+-INPUT_TB371FC_CTN730 m
+-INPUT_TB371FC_GOODIX_FP m
+-PAHOLE_HAS_BTF_TAG y
+-PAHOLE_HAS_LANG_EXCLUDE y
+-SND_SOC_TFA98XX m
+-TB371FC_QSEECOM_COMPAT m
+-TOUCHSCREEN_NT36523_SPI m
+-VIDEO_TB371FC_GT9772 m
+-VIDEO_TB371FC_HI1339 m
+-VIDEO_TB371FC_S5K4H7 m
+ BLK_DEV_NBD y -> m
+ DEBUG_INFO_REDUCED y -> n
+ EXFAT_FS y -> n
+ EXTRA_FIRMWARE "a650_sqe.fw a650_gmu.bin novatek_ts_tm_fw_6.bin qcom/sm8250/lenovo/tb371fc/a650_zap.mdt qcom/sm8250/lenovo/tb371fc/a650_zap.b00 qcom/sm8250/lenovo/tb371fc/a650_zap.b01 qcom/sm8250/lenovo/tb371fc/a650_zap.b02 qca/htbtfw20.tlv qca/htnv20.bin" -> "a650_sqe.fw a650_gmu.bin qcom/sm8250/lenovo/tb371fc/a650_zap.mdt qcom/sm8250/lenovo/tb371fc/a650_zap.b00 qcom/sm8250/lenovo/tb371fc/a650_zap.b01 qcom/sm8250/lenovo/tb371fc/a650_zap.b02 novatek_ts_tm_fw_6.bin qca/htbtfw20.tlv qca/htnv20.bin"
+ EXTRA_FIRMWARE_DIR "firmware/tb371fc" -> "/var/tmp/tb371fc-sync-full-build/fw-embedded"
+ NETFILTER_XT_MATCH_LIMIT n -> y
+ NETFILTER_XT_MATCH_POLICY n -> y
+ NETFILTER_XT_MATCH_STATE n -> y
+ NETFILTER_XT_MATCH_TCPMSS n -> y
+ NETFILTER_XT_MATCH_U32 n -> y
+ NET_KEY n -> y
+ PAHOLE_VERSION 125 -> 122
+ TYPEC_MUX_PS5169 n -> m
+ VSOCKETS n -> y
+ XFRM_MIGRATE n -> y
++DEBUG_INFO_BTF y
++DEBUG_INFO_BTF_MODULES n
++GENDWARFKSYMS n
++NET_KEY_MIGRATE y
++NET_SCH_BPF n
++SCHED_CLASS_EXT n
++VHOST_VSOCK n
++VIRTIO_VSOCKETS n
++VSOCKETS_DIAG n
++VSOCKETS_LOOPBACK n

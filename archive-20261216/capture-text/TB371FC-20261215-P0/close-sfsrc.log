@@ -1,0 +1,31 @@
+454:int64_t SurfaceFlinger::maxFrameBufferAcquiredBuffers;
+455:int64_t SurfaceFlinger::minAcquiredBuffers = 1;
+456:std::optional<int64_t> SurfaceFlinger::maxAcquiredBuffersOpt;
+545:    maxFrameBufferAcquiredBuffers = max_frame_buffer_acquired_buffers(2);
+546:    minAcquiredBuffers =
+547:            SurfaceFlingerProperties::min_acquired_buffers().value_or(minAcquiredBuffers);
+548:    maxAcquiredBuffersOpt = SurfaceFlingerProperties::max_acquired_buffers();
+566:        mLayerCachingEnabled =
+1043:    // Sending maxFrameBufferAcquiredBuffers as the cache size is tightly tuned to single-display.
+1048:                        .setImageCacheSize(maxFrameBufferAcquiredBuffers)
+4952:    compositionDisplay->setLayerCachingEnabled(mLayerCachingEnabled);
+5882:                            uint32_t currentMaxAcquiredBufferCount =
+5883:                                    getMaxAcquiredBufferCountForCurrentRefreshRate(
+5894:                                                      currentMaxAcquiredBufferCount,
+7335:                  maxFrameBufferAcquiredBuffers);
+8440:                    mLayerCachingEnabled = n != 0;
+8442:                        display->enableLayerCaching(mLayerCachingEnabled);
+8670:void SurfaceFlinger::enableLayerCachingTexturePool(DisplayIdVariant displayId, bool enable) {
+8673:        display->getCompositionDisplay()->setLayerCachingTexturePoolEnabled(enable);
+10033:int SurfaceFlinger::calculateMaxAcquiredBufferCount(Fps refreshRate,
+10039:    const int64_t maxAcquiredBuffers =
+10040:            std::min(pipelineDepth - 1, maxAcquiredBuffersOpt.value_or(pipelineDepth - 1));
+10041:    return std::max(minAcquiredBuffers, maxAcquiredBuffers);
+10044:status_t SurfaceFlinger::getMaxAcquiredBufferCount(int* buffers) const {
+10055:    *buffers = getMaxAcquiredBufferCountForRefreshRate(maxRefreshRate);
+10059:uint32_t SurfaceFlinger::getMaxAcquiredBufferCountForCurrentRefreshRate(uid_t uid) const {
+10072:    return getMaxAcquiredBufferCountForRefreshRate(refreshRate);
+10075:int SurfaceFlinger::getMaxAcquiredBufferCountForRefreshRate(Fps refreshRate) const {
+10078:    return calculateMaxAcquiredBufferCount(refreshRate, presentLatency);
+11558:binder::Status SurfaceComposerAIDL::getMaxAcquiredBufferCount(int32_t* buffers) {
+11559:    status_t status = mFlinger->getMaxAcquiredBufferCount(buffers);

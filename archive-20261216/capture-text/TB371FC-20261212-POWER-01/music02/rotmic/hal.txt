@@ -1,0 +1,205 @@
+--------- beginning of main
+   123.950  1263  1313 D AHAL_Module: updateScreenRotation: bluetooth: DEG_0
+   147.681  1263  1313 D AHAL_Module: getMmapPolicyInfos: default: mmap policy type EXCLUSIVE
+   147.681  1263  1313 D AHAL_Module: getMmapPolicyInfos: usb: mmap policy type EXCLUSIVE
+   147.682  1263  1313 D AHAL_Module: getMmapPolicyInfos: r_submix: mmap policy type EXCLUSIVE
+   147.682  1263  1313 D AHAL_Module: getMmapPolicyInfos: bluetooth: mmap policy type EXCLUSIVE
+   147.692  1263  1313 D AHAL_Stream: updateMetadataCommon
+   147.692  1263  1337 D AHAL_Stream: cycle: received command Command{start: Void{}} in writer
+   147.696  1263  1313 D AHAL_Module: resetAudioPortConfig: default: in_portConfigId 8 configs size: 3
+   147.696  1263  1313 D AHAL_Module: resetAudioPortConfig: default: erased port config 8
+   147.696  1263  1313 D AHAL_Module: setAudioPortConfigImpl: default: requested AudioPortConfig{id: 0, portId: 2, sampleRate: Int{value: 48000}, channelMask: AudioChannelLayout{layoutMask: 1}, format: AudioFormatDescription{type: PCM, pcm: INT_16_BIT, encoding: }, gain: (null), flags: (null), ext: AudioPortExt{unspecified: false}}
+   147.696  1263  1313 W AHAL_Module: setAudioPortConfigImpl: default: requested format AudioFormatDescription{type: PCM, pcm: INT_16_BIT, encoding: } is not found in the profiles of port 2
+   147.696  1263  1313 W AHAL_Module: setAudioPortConfigImpl: default: requested channel mask AudioChannelLayout{layoutMask: 1} is not supported for the format AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: } by the port 2
+   147.696  1263  1313 W AHAL_Module: setAudioPortConfigImpl: default: requested sample rate 48000 is not supported for the format AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: } by the port 2
+   147.696  1263  1313 D AHAL_Module: setAudioPortConfigImpl: default: not applied; existing config ? 0; requested is valid? 0, fully specified? 0
+   147.696  1263  1313 D AHAL_Module: setAudioPortConfigImpl: default: requested AudioPortConfig{id: 0, portId: 2, sampleRate: Int{value: 0}, channelMask: AudioChannelLayout{none: 0}, format: AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{device: AudioPortDeviceExt{device: AudioDevice{type: AudioDeviceDescription{type: IN_MICROPHONE, connection: }, address: AudioDeviceAddress{id: bottom}}, flags: 1, encodedFormats: [], encapsulationModes: 0, encapsulationMetadataTypes: 0, speakerLayout: (null)}}}
+   147.696  1263  1313 D AHAL_Module: setAudioPortConfigImpl: default: created new port config AudioPortConfig{id: 9, portId: 2, sampleRate: Int{value: 0}, channelMask: AudioChannelLayout{none: 0}, format: AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{device: AudioPortDeviceExt{device: AudioDevice{type: AudioDeviceDescription{type: IN_MICROPHONE, connection: }, address: AudioDeviceAddress{id: bottom}}, flags: 1, encodedFormats: [], encapsulationModes: 0, encapsulationMetadataTypes: 0, speakerLayout: (null)}}}
+   147.696  1263  1313 D AHAL_Module: setAudioPortConfigImpl: default: requested AudioPortConfig{id: 0, portId: 4, sampleRate: Int{value: 48000}, channelMask: AudioChannelLayout{layoutMask: 1}, format: AudioFormatDescription{type: PCM, pcm: INT_16_BIT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{mix: AudioPortMixExt{handle: 30, usecase: AudioPortMixExtUseCase{source: CAMCORDER}, maxOpenStreamCount: 0, maxActiveStreamCount: 0, recommendedMuteDurationMs: 0}}}
+   147.697  1263  1313 D AHAL_Module: setAudioPortConfigImpl: default: created new port config AudioPortConfig{id: 10, portId: 4, sampleRate: Int{value: 48000}, channelMask: AudioChannelLayout{layoutMask: 1}, format: AudioFormatDescription{type: PCM, pcm: INT_16_BIT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{mix: AudioPortMixExt{handle: 30, usecase: AudioPortMixExtUseCase{source: CAMCORDER}, maxOpenStreamCount: 0, maxActiveStreamCount: 1, recommendedMuteDurationMs: 0}}}
+   147.697  1263  1313 D AHAL_Module: setAudioPatch: default: requested patch AudioPatch{id: 0, sourcePortConfigIds: [9], sinkPortConfigIds: [10], minimumStreamBufferSizeFrames: 0, latenciesMs: []}
+   147.697  1263  1313 D AHAL_Module: setAudioPatch: default: created patch AudioPatch{id: 3, sourcePortConfigIds: [9], sinkPortConfigIds: [10], minimumStreamBufferSizeFrames: 4096, latenciesMs: [85]}
+   147.697  1263  1313 D AHAL_Module: openInputStream: default: port config id 10, buffer size 4096 frames
+   147.697  1263  1313 D AHAL_Module: createStreamContext: default: frame size 2 bytes
+   147.697  1263  1313 D AHAL_Module: getSoundDose: default: returning instance of ISoundDose: 0xb400f446e0c0e450
+   147.697  1263  1313 D AHAL_Stream: StreamIn
+   147.698  1263 25422 D AHAL_Stream: [in|ioHandle:30] init
+   147.698  1263  1313 D AHAL_StreamPrimary: setConnectedDevices: [AudioDevice{type: AudioDeviceDescription{type: IN_MICROPHONE, connection: }, address: AudioDeviceAddress{id: bottom}}]
+   147.698  1263  1337 D audio_route: Apply path: speaker
+   147.698  1263  1337 D AHAL_StreamAlsaNonBlock: start
+   147.698  1263  1337 D alsa_device_proxy: proxy_prepare_from_default_config(c:0, d:0)
+   147.698  1263  1337 D alsa_device_proxy: proxy_open(card:0 device:0 PCM_OUT)
+   147.691  1263  1263 I binder:1263_1: type=1400 audit(0.0:1030): avc:  denied  { write } for  name="memfd:MessageQueue" dev="tmpfs" ino=6290 scontext=u:r:hal_audio_default:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+   147.698  1263  1313 D AHAL_Stream: getStreamCommonCommon: returning 0xb400f44850c6a740
+--------- beginning of events
+   147.691  1263  1263 I auditd  : type=1400 audit(0.0:1031): avc:  denied  { map } for  comm="binder:1263_1" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=6290 scontext=u:r:hal_audio_default:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+   147.691  1263  1263 I binder:1263_1: type=1400 audit(0.0:1031): avc:  denied  { map } for  path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=6290 scontext=u:r:hal_audio_default:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+   147.691  1263  1263 I auditd  : type=1400 audit(0.0:1032): avc:  denied  { read } for  comm="binder:1263_1" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=6290 scontext=u:r:hal_audio_default:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+   147.691  1263  1263 I binder:1263_1: type=1400 audit(0.0:1032): avc:  denied  { read } for  path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=6290 scontext=u:r:hal_audio_default:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+   147.691  1263  1263 I auditd  : type=1400 audit(0.0:1033): avc:  denied  { read write } for  comm="binder:1263_1" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=6290 scontext=u:r:audioserver:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+   147.691  1263  1263 I binder:1263_1: type=1400 audit(0.0:1033): avc:  denied  { read write } for  path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=6290 scontext=u:r:audioserver:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+   147.702  1263  1313 D AHAL_Stream: updateMetadataCommon
+   147.705  1263  1313 D AHAL_Stream: updateMetadataCommon
+   147.705  1263  1314 D AHAL_Module: setAudioPortConfigImpl: default: requested AudioPortConfig{id: 9, portId: 2, sampleRate: Int{value: 48000}, channelMask: AudioChannelLayout{layoutMask: 1}, format: AudioFormatDescription{type: PCM, pcm: INT_16_BIT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{device: AudioPortDeviceExt{device: AudioDevice{type: AudioDeviceDescription{type: IN_MICROPHONE, connection: }, address: AudioDeviceAddress{id: bottom}}, flags: 1, encodedFormats: [], encapsulationModes: 0, encapsulationMetadataTypes: 0, speakerLayout: (null)}}}
+   147.705  1263  1314 W AHAL_Module: setAudioPortConfigImpl: default: requested format AudioFormatDescription{type: PCM, pcm: INT_16_BIT, encoding: } is not found in the profiles of port 2
+   147.705  1263  1314 W AHAL_Module: setAudioPortConfigImpl: default: requested channel mask AudioChannelLayout{layoutMask: 1} is not supported for the format AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: } by the port 2
+   147.705  1263  1314 W AHAL_Module: setAudioPortConfigImpl: default: requested sample rate 48000 is not supported for the format AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: } by the port 2
+   147.705  1263  1314 D AHAL_Module: setAudioPortConfigImpl: default: not applied; existing config ? 1; requested is valid? 0, fully specified? 1
+   147.706  1263  1313 D AHAL_Module: setAudioPortConfigImpl: default: requested AudioPortConfig{id: 9, portId: 2, sampleRate: Int{value: 0}, channelMask: AudioChannelLayout{none: 0}, format: AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{device: AudioPortDeviceExt{device: AudioDevice{type: AudioDeviceDescription{type: IN_MICROPHONE, connection: }, address: AudioDeviceAddress{id: bottom}}, flags: 1, encodedFormats: [], encapsulationModes: 0, encapsulationMetadataTypes: 0, speakerLayout: (null)}}}
+   147.706  1263  1313 D AHAL_Module: setAudioPortConfigImpl: default: updated port config AudioPortConfig{id: 9, portId: 2, sampleRate: Int{value: 0}, channelMask: AudioChannelLayout{none: 0}, format: AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{device: AudioPortDeviceExt{device: AudioDevice{type: AudioDeviceDescription{type: IN_MICROPHONE, connection: }, address: AudioDeviceAddress{id: bottom}}, flags: 1, encodedFormats: [], encapsulationModes: 0, encapsulationMetadataTypes: 0, speakerLayout: (null)}}}
+   147.706  1263  1313 D AHAL_Module: setAudioPatch: default: requested patch AudioPatch{id: 3, sourcePortConfigIds: [9], sinkPortConfigIds: [10], minimumStreamBufferSizeFrames: 0, latenciesMs: []}
+   147.706  1263  1313 D AHAL_Module: setAudioPatch: default: updated patch AudioPatch{id: 3, sourcePortConfigIds: [9], sinkPortConfigIds: [10], minimumStreamBufferSizeFrames: 4096, latenciesMs: [85]}
+   147.707  1263  1313 D AHAL_Stream: updateMetadataCommon
+   147.708  1263  1313 D AHAL_Stream: setMicrophoneDirection: direction UNSPECIFIED
+   147.708  1263 25422 D AHAL_Stream: cycle: received command Command{start: Void{}} in reader
+   147.708  1263 25422 D audio_route: Apply path: builtin-mic
+   147.708  1263  1313 D AHAL_Stream: setMicrophoneFieldDimension: zoom 0
+   147.714  1263  1337 D AHAL_Stream: cycle: writing reply Reply{status: 0, fmqByteCount: 0, observable: Position{frames: 0, timeNs: 147714550099}, hardware: Position{frames: -1, timeNs: -1}, latencyMs: 0, xrunFrames: 0, state: IDLE, flushFromPosition: 0}
+   147.714  1263 25422 D AHAL_StreamAlsaNonBlock: start
+   147.715  1263 25422 D alsa_device_proxy: proxy_prepare_from_default_config(c:0, d:2)
+   147.715  1263 25422 D alsa_device_proxy: proxy_open(card:0 device:2 PCM_IN)
+   147.716  1263  1313 D AHAL_Stream: updateMetadataCommon
+   147.744  1263 25422 D AHAL_Stream: cycle: writing reply Reply{status: 0, fmqByteCount: 0, observable: Position{frames: 0, timeNs: 147744172339}, hardware: Position{frames: -1, timeNs: -1}, latencyMs: 0, xrunFrames: 0, state: IDLE, flushFromPosition: 0}
+   147.801  1263  1337 W alsa_device_proxy: available frames(4320) > buffer size(4096), clamped
+   147.879  1263  1337 W alsa_device_proxy: available frames(4320) > buffer size(4096), clamped
+   147.933  1263  1313 D AHAL_Stream: updateMetadataCommon
+   147.935  1263  1337 I android.hardware.audio.service-aidl.tb371fc: external/tinyalsa_new/src/pcm.c:1290:78: runtime error: unsigned integer overflow: 6976 - 8192 cannot be represented in type 'unsigned long'
+   147.939  1263  1337 I android.hardware.audio.service-aidl.tb371fc: SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior external/tinyalsa_new/src/pcm.c:1290:78 
+   147.940  1263  1337 I android.hardware.audio.service-aidl.tb371fc: external/tinyalsa_new/src/pcm.c:1294:15: runtime error: unsigned integer overflow: 18446744073709550400 + 6485183463413514240 cannot be represented in type 'unsigned long'
+   147.940  1263  1337 I android.hardware.audio.service-aidl.tb371fc: SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior external/tinyalsa_new/src/pcm.c:1294:15 
+   147.940  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.008  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.098  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.120  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.187  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.209  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.278  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.300  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.338  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.361  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.429  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.452  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.518  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.540  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.608  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.630  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.698  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.720  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.788  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.810  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.848  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.870  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.938  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   148.960  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.028  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.050  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.118  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.140  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.208  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.230  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.298  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.319  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.388  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.410  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.448  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.470  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.538  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.560  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.628  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.650  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.718  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.740  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.808  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.830  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.898  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.920  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.958  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   149.980  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.048  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.070  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.138  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.160  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.228  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.250  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.317  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.339  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.408  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.429  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.497  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.519  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.558  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.580  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.648  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.670  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.737  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.759  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.828  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.850  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.918  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   150.940  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.008  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.030  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.068  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.090  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.158  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.180  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.248  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.270  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.338  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.360  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.428  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.449  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.518  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.540  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.578  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.600  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.668  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.690  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.758  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.782  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.848  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.854  1263  1313 D AHAL_Stream: updateMetadataCommon
+   151.855  1263 25422 D AHAL_Stream: cycle: received command Command{pause: Void{}} in reader
+   151.855  1263 25422 D AHAL_Stream: cycle: writing reply Reply{status: 0, fmqByteCount: 0, observable: Position{frames: 197280, timeNs: 151854211087}, hardware: Position{frames: -1, timeNs: -1}, latencyMs: 0, xrunFrames: 0, state: PAUSED, flushFromPosition: 0}
+   151.856  1263 25422 D AHAL_Stream: cycle: received command Command{flush: Void{}} in reader
+   151.856  1263 25422 D alsa_device_proxy: proxy_close() [pcm:0xb400f446e0c0d270]
+   151.869  1263 25422 W AHAL_StreamAlsaBase: refinePosition: no opened devices
+   151.869  1263 25422 D AHAL_Stream: cycle: writing reply Reply{status: 0, fmqByteCount: 0, observable: Position{frames: -1, timeNs: -1}, hardware: Position{frames: -1, timeNs: -1}, latencyMs: 0, xrunFrames: 0, state: STANDBY, flushFromPosition: 0}
+   151.870  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.873  1263  1313 D AHAL_StreamPrimary: setConnectedDevices: []
+   151.873  1263  1313 D AHAL_Module: updateStreamsConnectedState: The stream on port config id 10 has been disconnected
+   151.873  1263  1313 D AHAL_Module: resetAudioPatch: default: erased patch 3
+   151.874  1263  1313 D AHAL_Module: resetAudioPortConfig: default: in_portConfigId 9 configs size: 4
+   151.874  1263  1313 D AHAL_Module: resetAudioPortConfig: default: erased port config 9
+   151.885  1263  1313 D AHAL_Stream: updateMetadataCommon
+   151.886  1263  1313 D AHAL_Stream: close
+   151.886  1263  1313 D AHAL_Stream: stopWorker: asking the worker to exit...
+   151.886  1263  1313 D AHAL_Stream: stopWorker: done
+   151.886  1263  1313 D AHAL_Stream: stopAndJoinWorker: joining the worker thread...
+   151.887  1263 25422 D AHAL_StreamAlsaNonBlock: shutdown
+   151.887  1263 25422 D AHAL_Stream: [in|ioHandle:30] shutdown
+   151.887  1263  1313 D AHAL_Stream: stopAndJoinWorker: worker thread joined
+   151.937  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   151.939  1263  1313 D AHAL_Stream: updateMetadataCommon
+   152.028  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   152.118  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   152.178  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   152.221  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   152.268  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   152.358  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   152.448  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   152.538  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   152.628  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   152.689  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   152.732  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   152.778  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   152.868  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   152.958  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   153.047  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   153.138  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   153.228  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   153.288  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   153.332  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   153.378  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   153.468  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+   153.558  1263  1337 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1

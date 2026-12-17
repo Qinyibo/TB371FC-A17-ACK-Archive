@@ -1,0 +1,47 @@
+--- /mnt/c/Users/<HOSTUSER>/.codex/worktrees/tb371fc-a17-batch3/TB371FC-Kernel-Evolution/aosp17/device/lenovo/tb371fc/migration/first-stage/build.sh	2026-12-13 03:21:34.714728100 +0800
++++ build.sh	2026-12-13 03:27:41.871876369 +0800
+@@ -10,6 +10,18 @@
+ umask 022
+ echo "7211dae63149ade9271575734043c5f294eb93188b48d006f6f3d16d3b6d7191  $image" | sha256sum -c -
+ unpack_bootimg --boot_img "$image" --out orig --format=mkbootimg > base.args
++# Compile the board resource delta and prove that removing it restores
++# all original DT bytes, including phandles and memory reservations.
++dtc -I dtb -O dts -o board.dts orig/dtb 2>decompile.log
++dtc -I dts -O dtb -o replay.dtb board.dts 2>before.log
++cmp orig/dtb replay.dtb
++cat "$src/pm8150-rtc.dtsi" >>board.dts
++dtc -I dts -O dtb -o board.dtb board.dts 2>after.log
++diff -u before.log after.log
++echo '/delete-node/ &{/soc@0/spmi@c440000/pmic@0/rtc@6000};' >>board.dts
++dtc -I dts -O dtb -o stripped.dtb board.dts 2>remove.log
++cmp orig/dtb stripped.dtb
++
+ mkdir input rd audit
+ (cd input; gzip -dc ../orig/ramdisk | cpio -idm --quiet --no-absolute-filenames)
+ sha256sum -c <<'SUM'
+@@ -46,7 +58,7 @@
+ m = Path("rd/lib/modules")
+ order = (m / "modules.load").read_text().splitlines()
+ index = {"/lib/modules/" + s: i for i, s in enumerate(order)}
+-assert len(index) == len(order) == 100
++assert len(index) == len(order) == 101
+ seen = set()
+ for line in (m / "modules.dep").read_text().splitlines():
+     key, dependencies = line.split(":")
+@@ -64,6 +76,7 @@
+ args = shlex.split(Path("base.args").read_text())
+ assert args[args.index("--header_version")+1] == "2"
+ subprocess.run(["mkbootimg", *args, "-o", "replay.img"], check=True)
++args[args.index("--dtb")+1] = "board.dtb"
+ args[args.index("--ramdisk")+1] = "ramdisk"
+ subprocess.run(["mkbootimg", *args, "-o", "boot.img"], check=True)
+ PY
+@@ -71,7 +84,7 @@
+ unpack_bootimg --boot_img boot.img --out verify --format=mkbootimg > check.args
+ sed 's@verify/@orig/@g' check.args | cmp - base.args
+ cmp orig/kernel verify/kernel
+-cmp orig/dtb verify/dtb
++cmp board.dtb verify/dtb
+ cmp ramdisk verify/ramdisk
+ (cd audit; gzip -dc ../verify/ramdisk | cpio --quiet -idm --no-absolute-filenames)
+ cmp input/android-init audit/init

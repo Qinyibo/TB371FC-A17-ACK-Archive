@@ -1,0 +1,32 @@
+00000000000066c4 <_ZN7android11wifi_system7HalTool19CanGetValidChannelsEP11wifi_hal_fn>:
+    66e8: 12800040     	mov	w0, #-0x3               // =-3
+    66ec: d65f03c0     	ret
+1370:            "board_wlan_device": "emulator"
+1371-        },
+1372-        "wpa_supplicant_8": {
+1373:            "board_wlan_device": "emulator",
+183:            emulator: {
+184-                whole_static_libs: ["//device/generic/goldfish:libwifi-hal-emu"],
+185-            },
+std::vector<std::shared_ptr<WifiLegacyHal>> WifiLegacyHalFactory::getHals() {
+    if (legacy_hals_.empty()) {
+        if (!initVendorHalDescriptorFromLinked()) initVendorHalsDescriptorList();
+        for (auto& desc : descs_) {
+            std::shared_ptr<WifiLegacyHal> hal =
+                    std::make_shared<WifiLegacyHal>(iface_tool_, desc.fn, desc.primary);
+            legacy_hals_.push_back(hal);
+    }
+    return WIFI_ERROR_NOT_SUPPORTED;
+}
+
+wifi_error init_wifi_vendor_hal_func_table(wifi_hal_fn* fn)
+{
+    if (fn == NULL) {
+        return WIFI_ERROR_UNKNOWN;
+    }
+    fn->wifi_initialize = wifi_initialize;
+427:        return WIFI_SUCCESS;
+439:        return WIFI_SUCCESS;
+514:    return WIFI_SUCCESS;
+    90: 000000000000e650     4 FUNC    GLOBAL DEFAULT   15 init_wifi_vendor_hal_func_table
+   101: 000000000000da60    12 FUNC    GLOBAL DEFAULT   15 _ZNK14NetlinkMessage8sequenceEv

@@ -1,0 +1,41 @@
+# TB371FC: A17 AIDL wpa_supplicant (nl80211 driver is selected per-interface by
+# the HAL; wlan0 is driven by ath11k_pci + mac80211 + cfg80211).
+service wpa_supplicant /vendor/bin/hw/wpa_supplicant \
+    -O/data/vendor/wifi/wpa/sockets -dd \
+    -g@android:wpa_wlan0
+    interface aidl android.hardware.wifi.supplicant.ISupplicant/default
+    class main
+    socket wpa_wlan0 dgram 660 wifi wifi
+    user wifi
+    group wifi net_raw net_admin
+    capabilities NET_RAW NET_ADMIN
+    setenv LD_LIBRARY_PATH /vendor/lib64/a17-hals
+    disabled
+    oneshot
+
+on post-fs-data
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+stopped
+--------- beginning of crash
+12-09 22:01:18.922  3538  3538 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/wpa_supplicant": library "android.hardware.wifi.supplicant-V6-ndk.so" not found: needed by main executable
+[  119.203538] init: Control message: Could not find 'android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default' for ctl.interface_start from pid: 977 (/system/system_ext/bin/hwservicemanager)
+[  121.735380] init: Control message: Could not find 'android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default' for ctl.interface_start from pid: 977 (/system/system_ext/bin/hwservicemanager)
+[  123.353870] init: Control message: Could not find 'android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default' for ctl.interface_start from pid: 977 (/system/system_ext/bin/hwservicemanager)
+[  135.635384] init: ... started service 'vendor.limits-hal' has pid 2338
+[  143.035389] init: SVC_EXEC service 'exec 171 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 2446 (uid 1000 gid 1000+0 context default) started; waiting...
+[  180.735383] init: Sending SIGKILL to service 'exec 331 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 3061) process group...
+[  213.461674] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_0/pid_3538
+[  213.483103] init: ... started service 'wpa_supplicant' has pid 3538
+[  213.499774] init: Service 'wpa_supplicant' (pid 3538) exited with status 1 oneshot service took 0.038000 seconds in background
+[  213.499840] init: Sending SIGKILL to service 'wpa_supplicant' (pid 3538) process group...
+[  213.500828] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_3538
+[  219.909903] logd: logdr: UID=0 GID=0 PID=3619 n tail=0 logMask=bf pid=3538 start=0ns deadline=0ns
+drwxrwx--- 7 wifi wifi u:object_r:vendor_wifi_vendor_data_file:s0  3452 1969-12-31 13:01 /data/vendor/wifi
+drwxrwx--- 3 wifi wifi u:object_r:wpa_data_file:s0                 3452 2026-12-04 19:51 /data/vendor/wifi/wpa
+drwxrwx--- 2 wifi wifi u:object_r:wpa_data_file:s0                 3452 2026-01-08 20:55 /data/vendor/wifi/wpa/sockets
+/dev/tb371fc-vendor-loop on /postinstall type erofs (ro,seclabel,nosuid,nodev,noexec,relatime,user_xattr,acl,cache_strategy=readaround)
+/dev/block/dm-4 on /vendor type erofs (ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround)
+overlay on /vendor type overlay (ro,seclabel,noatime,lowerdir=/postinstall:/vendor,redirect_dir=nofollow,userxattr)
+overlay on /apex/com.android.hardware.media.c2.v4l2 type overlay (ro,seclabel,noatime,lowerdir=/postinstall:/vendor,redirect_dir=nofollow,userxattr)

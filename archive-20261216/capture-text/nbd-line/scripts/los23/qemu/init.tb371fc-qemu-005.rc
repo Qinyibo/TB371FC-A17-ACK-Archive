@@ -1,0 +1,5 @@
+on late-fs
+    mount_all /fstab.tb371fc --late
+
+on property:sys.boot_completed=1
+    write /dev/kmsg "TB371FC_QEMU_SYS_BOOT_COMPLETED=1"

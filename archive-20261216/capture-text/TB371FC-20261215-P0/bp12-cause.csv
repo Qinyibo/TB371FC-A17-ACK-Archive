@@ -1,0 +1,17 @@
+start_ms,duration_ms,tid,thread,label
+-0.011,3.267,16363,droid.launcher3,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+0.017,3.231,16363,droid.launcher3,Choreographer#doFrame 404962
+1.949,3.005,16438,RenderThread,DrawFrames 404962
+-0.823,1.936,15810,surfaceflinger,composite 404953
+3.306,1.646,16438,RenderThread,Drawing  0.00  0.00 1840.00 2944.00
+-0.79,1.627,15810,surfaceflinger,present
+1.828,1.374,16363,droid.launcher3,draw-VRI[QuickstepLauncher]
+1.91,1.285,16363,droid.launcher3,postAndWait
+-0.475,0.827,15810,surfaceflinger,finishFrame
+3.946,0.663,16438,RenderThread,flush commands
+-0.403,0.552,15823,RenderEngine,REThreaded::drawLayers
+-0.398,0.541,15823,RenderEngine,drawLayersInternal for Primary display (0)
+1.779,0.504,15823,RenderEngine,REThreaded::drawLayers
+1.783,0.499,15823,RenderEngine,"drawLayersInternal for RegionSampling, Primary display (0)"
+0.359,0.461,15810,surfaceflinger,presentFrameAndReleaseLayers for Primary display (0)
+0.367,0.354,15810,surfaceflinger,presentAndGetReleaseFences

@@ -1,0 +1,10 @@
+init -> hal_health_default:process transition allow
+hal_health_default -> hal_health_default_exec:file entrypoint allow
+hal_health_default -> sysfs_batteryinfo:file open allow
+hal_health_default -> sysfs_batteryinfo:file read allow
+hal_health_default -> sysfs_batteryinfo:file getattr allow
+init -> charger_vendor:process transition allow
+charger_vendor -> hal_health_default_exec:file entrypoint allow
+charger_vendor -> sysfs_batteryinfo:file open allow
+charger_vendor -> sysfs_batteryinfo:file read allow
+charger_vendor -> sysfs_batteryinfo:file getattr allow

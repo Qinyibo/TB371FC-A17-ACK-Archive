@@ -1,0 +1,10 @@
+{
+  "rev": 26,
+  "time": "2026-12-16T12:34:04+08:00",
+  "id": "04",
+  "action": "note",
+  "status": "active",
+  "result": "完成隔离候选 qmp-return-count.patch（合并 force init_count 修复 + usb_pipe_clk_on 时钟所有权标志 + mux/switch 检查 power_on/com_init 返回值/失败回滚 mode/orientation + usb_exit 防下溢）。离线故障注入基线 51 项 28 失败，候选 51 项 0 失败；overlay 隔离树 clang -Werror 编译模块成功 SHA256=4a3bd0a5c568d098b2e6747913dcbc52013e100031e25925e49c9da1da09a446，原 clean/src 与 clean/out 哈希不变。未刷写未上机。",
+  "next": "交主控/机主审查候选；批准后再设计单变量 boot/vendor 验证（禁与 DWC3 混刷、禁带坞息屏）；首错 PHYSTATUS 超时本身未修",
+  "git": null
+}

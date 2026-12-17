@@ -1,0 +1,57 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 45/45   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+      link-cycle-7697    [005] d..3.  1830.920511: wakeup_source_deactivate: a600000.usb state=0x1dd20000
+ android.system.-3615    [001] .....  1830.921170: suspend_resume: suspend_enter[1] begin
+ android.system.-3615    [001] .....  1830.921173: suspend_resume: sync_filesystems[0] begin
+ android.system.-3615    [001] .....  1830.929912: suspend_resume: sync_filesystems[0] end
+ android.system.-3615    [001] .....  1830.935546: suspend_resume: freeze_processes[0] begin
+ android.system.-3615    [000] .....  1830.967151: suspend_resume: freeze_processes[0] end
+ android.system.-3615    [000] .....  1830.967155: suspend_resume: suspend_enter[1] end
+ android.system.-3615    [000] .....  1830.971852: suspend_resume: dpm_prepare[2] begin
+ android.system.-3615    [000] .....  1830.975208: suspend_resume: dpm_prepare[2] end
+ android.system.-3615    [000] .....  1830.975211: suspend_resume: dpm_suspend[2] begin
+  kworker/u32:13-6713    [002] .....  1830.988175: rdev_suspend: phy0, wow - any: 0, disconnect: 1, magic pkt: 0, gtk rekey failure: 0, eap identify req: 0, four way handshake: 0, rfkill release: 0.
+ android.system.-3615    [000] .....  1831.040380: suspend_resume: dpm_suspend[2] end
+ android.system.-3615    [000] .....  1831.040383: suspend_resume: dpm_suspend_late[2] begin
+ android.system.-3615    [000] .....  1831.046401: suspend_resume: dpm_suspend_late[2] end
+ android.system.-3615    [000] .....  1831.047101: suspend_resume: dpm_suspend_noirq[2] begin
+ android.system.-3615    [000] .....  1831.078846: suspend_resume: dpm_suspend_noirq[2] end
+ android.system.-3615    [000] .....  1831.078850: suspend_resume: machine_suspend[1] begin
+          <idle>-0       [007] d..2.  1831.079575: suspend_resume: timekeeping_freeze[7] begin
+          <idle>-0       [000] dN.2.  1839.304915: suspend_resume: timekeeping_freeze[0] end
+     kworker/0:9-124     [000] d..3.  1839.305134: wakeup_source_activate: [timerfd] state=0x1dd20001
+ android.system.-3615    [000] .....  1839.305203: suspend_resume: machine_suspend[1] end
+ android.system.-3615    [000] .....  1839.305271: suspend_resume: dpm_resume_noirq[16] begin
+ android.system.-3615    [000] .....  1839.336331: suspend_resume: dpm_resume_noirq[16] end
+ android.system.-3615    [000] dNs2.  1839.337113: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6000 state=0x1dd20002
+     kworker/0:9-124     [000] d..2.  1839.337521: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6000 state=0x1dd30001
+ irq/253-8804000-319     [000] d..1.  1839.337615: wakeup_source_activate: mmc0 state=0x1dd30002
+ android.system.-3615    [000] .....  1839.337726: suspend_resume: dpm_resume_early[16] begin
+ android.system.-3615    [000] .....  1839.341434: suspend_resume: dpm_resume_early[16] end
+ android.system.-3615    [000] .....  1839.341440: suspend_resume: dpm_resume[16] begin
+   kworker/u32:4-6707    [002] .....  1839.346732: rdev_resume: phy0
+ android.system.-3615    [000] .....  1839.634058: suspend_resume: dpm_resume[16] end
+ android.system.-3615    [000] .....  1839.634063: suspend_resume: dpm_complete[16] begin
+ android.system.-3615    [000] .....  1839.654309: suspend_resume: dpm_complete[16] end
+ android.system.-3615    [000] .....  1839.654312: suspend_resume: console_resume_all[1] begin
+ android.system.-3615    [000] .....  1839.657473: suspend_resume: console_resume_all[1] end
+ android.system.-3615    [000] .....  1839.657477: suspend_resume: thaw_processes[0] begin
+    AlarmManager-866     [006] d..1.  1839.660000: wakeup_source_activate: eventpoll state=0x1dd30003
+    AlarmManager-866     [006] d..1.  1839.660003: wakeup_source_deactivate: [timerfd] state=0x1dd40002
+    AlarmManager-866     [006] d..1.  1839.660006: wakeup_source_activate: [timerfd] state=0x1dd40003
+    AlarmManager-866     [006] d..2.  1839.660008: wakeup_source_deactivate: eventpoll state=0x1dd50002
+    AlarmManager-866     [006] d..1.  1839.660634: wakeup_source_activate: eventpoll state=0x1dd50003
+    AlarmManager-866     [006] d..1.  1839.660636: wakeup_source_deactivate: [timerfd] state=0x1dd60002
+    AlarmManager-866     [006] d..2.  1839.660638: wakeup_source_deactivate: eventpoll state=0x1dd70001
+ android.system.-3615    [000] .....  1839.662308: suspend_resume: thaw_processes[0] end
+    irq/243-dwc3-7698    [000] D..3.  1839.926799: wakeup_source_activate: a600000.usb state=0x1dd70002

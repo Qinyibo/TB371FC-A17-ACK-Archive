@@ -1,0 +1,16 @@
+﻿12-15 16:21:39.900   692  1569 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1569 (NPDecoder-CL), pid 692 (mediaserver)
+12-15 16:21:40.155  1582  1582 F DEBUG   : Build fingerprint: 'lenovo/tb371fc/tb371fc:DEV/CP4A.261205.010/eng:userdebug/test-keys'
+12-15 16:21:40.156  1582  1582 F DEBUG   : Executable: /system/bin/mediaserver
+12-15 16:21:40.156  1582  1582 F DEBUG   : Cmdline: /system/bin/mediaserver
+12-15 16:21:40.156  1582  1582 F DEBUG   : pid: 692, ppid: 1, tid: 1569, name: NPDecoder-CL  >>> /system/bin/mediaserver <<<
+12-15 16:21:40.156  1582  1582 F DEBUG   : Abort message: 'gralloc-mapper is missing'
+12-15 16:21:40.156  1582  1582 F DEBUG   :       #06 pc 0003eac5  /system/lib/libcodec2_vndk.so (android::C2AllocatorGralloc::Impl::newGraphicAllocation(unsigned int, unsigned int, unsigned int, C2MemoryUsage const&, std::__1::shared_ptr<C2GraphicAllocation>*)+108) (BuildId: e2cc6bb502551c57c2f5c64d6b6101bb)
+12-15 16:21:40.156  1582  1582 F DEBUG   :       #07 pc 0003eff1  /system/lib/libcodec2_vndk.so (android::C2AllocatorGralloc::newGraphicAllocation(unsigned int, unsigned int, unsigned int, C2MemoryUsage, std::__1::shared_ptr<C2GraphicAllocation>*)+32) (BuildId: e2cc6bb502551c57c2f5c64d6b6101bb)
+12-15 17:14:24.800  1588  6184 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6184 (NPDecoder-CL), pid 1588 (mediaserver)
+12-15 17:14:25.003  6191  6191 F DEBUG   : Build fingerprint: 'lenovo/tb371fc/tb371fc:DEV/CP4A.261205.010/eng:userdebug/test-keys'
+12-15 17:14:25.003  6191  6191 F DEBUG   : Executable: /system/bin/mediaserver
+12-15 17:14:25.003  6191  6191 F DEBUG   : Cmdline: /system/bin/mediaserver
+12-15 17:14:25.003  6191  6191 F DEBUG   : pid: 1588, ppid: 1, tid: 6184, name: NPDecoder-CL  >>> /system/bin/mediaserver <<<
+12-15 17:14:25.003  6191  6191 F DEBUG   : Abort message: 'gralloc-mapper is missing'
+12-15 17:14:25.003  6191  6191 F DEBUG   :       #06 pc 0003eac5  /system/lib/libcodec2_vndk.so (android::C2AllocatorGralloc::Impl::newGraphicAllocation(unsigned int, unsigned int, unsigned int, C2MemoryUsage const&, std::__1::shared_ptr<C2GraphicAllocation>*)+108) (BuildId: e2cc6bb502551c57c2f5c64d6b6101bb)
+12-15 17:14:25.003  6191  6191 F DEBUG   :       #07 pc 0003eff1  /system/lib/libcodec2_vndk.so (android::C2AllocatorGralloc::newGraphicAllocation(unsigned int, unsigned int, unsigned int, C2MemoryUsage, std::__1::shared_ptr<C2GraphicAllocation>*)+32) (BuildId: e2cc6bb502551c57c2f5c64d6b6101bb)

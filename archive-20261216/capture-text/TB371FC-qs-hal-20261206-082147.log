@@ -1,0 +1,62 @@
+**********************
+PowerShell transcript start
+Start time: 20261206082147
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop'
+$a='E:\android-sdk\platform-tools\adb.exe'; $s='TB371FC-LINUX618-DIAG'
+$state=(& $a -s $s shell 'cat /proc/asound/card0/pcm0p/sub0/status'|Out-String).Trim()
+if($LASTEXITCODE -or $state -ne 'closed'){throw "PCM not verified closed: $state"}
+$p='D:\capture\TB371FC-qs-prepare-android-media.ps1'
+$next='D:\capture\TB371FC-qs-prepare-android-hal.ps1'
+$old='81836d3f817273145c22336decf5fa933340c48f4ba61e3be0477b0e866aeb48'
+$script=[IO.File]::ReadAllText($p).Replace('TB371FC-QS-FOUR-SEQUENTIAL-DIAG.img','TB371FC-QS-Android-media-DIAG.img').Replace($old,'07adf92ecdb9034fd642c6ce5afa64cac2a171a29f91df5cb382c5d8ca6bc55a').Replace('28c66bc271a00a6dff71465449636c5bc80aae5ee239c91d5fa9c131d466b109','face6e04cbe4ae8d63b1d33562071e7e96ef2d2982cec12449da4fbe18d6532f').Replace('TB371FC-qs-media-','TB371FC-qs-hal-')
+$i=$script.IndexOf('WaitBoot $rh')
+if($i -lt 0){throw 'Initial readback guard not present'}
+$script=$script.Remove($i,('WaitBoot $rh').Length).Insert($i,"WaitBoot '$old'")
+[IO.File]::WriteAllText($next,$script)
+& $next
+Process ID: 10904
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.547s]
+Writing 'boot_a'                                   OKAY [  0.201s]
+Finished. Total time: 2.788s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+
+
+
+
+
+
+
+
+
+
+[   36.726880] tfa98xx 15-0034: TB371FC_SEQ: QS_INDEX_OK idx=0
+[   36.727735] tfa98xx 15-0035: TB371FC_SEQ: QS_INDEX_OK idx=3
+[   36.728620] tfa98xx 15-0036: TB371FC_SEQ: QS_INDEX_OK idx=2
+[   36.729648] tfa98xx 15-0037: TB371FC_SEQ: QS_INDEX_OK idx=1
+PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1: On
+ 0 [TB371FCFirstTFA]: tb371fc-physica - TB371FC-First-TFA9894-Listen
+                      TB371FC-First-TFA9894-Listen
+00-00: MultiMedia1 (*) :  : playback 1
+QS_ANDROID_READY_NO_AUDIO_PLAYED
+**********************
+PowerShell transcript end
+End time: 20261206082253
+**********************

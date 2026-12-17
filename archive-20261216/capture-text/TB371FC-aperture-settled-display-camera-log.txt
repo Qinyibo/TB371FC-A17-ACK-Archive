@@ -1,0 +1,226 @@
+--------- beginning of main
+12-05 15:30:40.443  1128  3519 I CameraService: CameraService::connect call (PID 7754 "org.lineageos.aperture", camera ID 0) and Camera API version 2
+12-05 15:30:40.446  1128  3519 I CameraService: makeClient: Camera2 API, rotationOverride 0
+12-05 15:30:40.446  1128  3519 I CameraService: onTorchStatusChangedLocked: Torch status changed for cameraId=0, newStatus=0
+12-05 15:30:40.446  1128  3519 I CameraService: onTorchStatusChangedLocked: Torch status changed for cameraId=0, newStatus=0
+12-05 15:30:40.447  5388  5388 I tb371fc_camera: Opened camera 0 (s5k4h7)
+12-05 15:30:40.516  5388  5388 I tb371fc_camera: TB371FC_IMPORT_CLONED planes=2
+12-05 15:30:40.519  5388  7956 I tb371fc_camera: TB371FC_IMPORT_CLONED planes=2
+12-05 15:30:40.524  5388  5394 I tb371fc_camera: TB371FC_IMPORT_CLONED planes=2
+12-05 15:30:40.525  5388  5393 I tb371fc_camera: TB371FC_IMPORT_CLONED planes=2
+12-05 15:30:40.583  5388  7954 I tb371fc_camera: Camera 0 streaming active (3264x2448 stride=4080)
+12-05 15:30:40.724  5388  7954 I tb371fc_camera: TB371FC_CAMERA_REAL_PREVIEW 1600x1200
+--------- beginning of crash
+12-05 15:30:40.725   909   959 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 959 (RenderEngine), pid 909 (surfaceflinger)
+12-05 15:30:40.726  5388  5394 I tb371fc_camera: TB371FC_IMPORT_CLONED planes=2
+12-05 15:30:40.813  5388  5393 I tb371fc_camera: TB371FC_IMPORT_CLONED planes=2
+12-05 15:30:40.868  5388  5394 I tb371fc_camera: TB371FC_IMPORT_CLONED planes=2
+12-05 15:30:40.930  5388  5393 I tb371fc_camera: TB371FC_IMPORT_CLONED planes=2
+12-05 15:30:40.983  7980  7980 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-05 15:30:40.983  7980  7980 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+12-05 15:30:40.983  7980  7980 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+12-05 15:30:40.983  7980  7980 F DEBUG   : Revision: '0'
+12-05 15:30:40.983  7980  7980 F DEBUG   : ABI: 'arm64'
+12-05 15:30:40.983  7980  7980 F DEBUG   : Timestamp: 2026-12-05 15:30:40.809773720-1100
+12-05 15:30:40.983  7980  7980 F DEBUG   : Process uptime: 104s
+12-05 15:30:40.983  7980  7980 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-05 15:30:40.983  7980  7980 F DEBUG   : pid: 909, tid: 959, name: RenderEngine  >>> /system/bin/surfaceflinger <<<
+12-05 15:30:40.983  7980  7980 F DEBUG   : uid: 1000
+12-05 15:30:40.983  7980  7980 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-05 15:30:40.983  7980  7980 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-05 15:30:40.983  7980  7980 F DEBUG   : Abort message: 'Failed to create a valid texture. [0xb400fb601bc0e910]:[1600,1200] isProtected:0 isWriteable:0 format:34'
+12-05 15:30:40.983  7980  7980 F DEBUG   :     x0  0000000000000000  x1  00000000000003bf  x2  0000000000000006  x3  0000fb5e883f7fa0
+12-05 15:30:40.983  7980  7980 F DEBUG   :     x4  647174737764731f  x5  647174737764731f  x6  647174737764731f  x7  7f7f7f7f7f7f7f7f
+12-05 15:30:40.983  7980  7980 F DEBUG   :     x8  00000000000000f0  x9  dbf9acff73fe5051  x10 000000ff00000020  x11 000000003b9ac9ff
+12-05 15:30:40.983  7980  7980 F DEBUG   :     x12 0000fb6123414000  x13 000000007fffffff  x14 000000000000e556  x15 0000000098cc2a98
+12-05 15:30:40.983  7980  7980 F DEBUG   :     x16 0000fb612179a0f8  x17 0000fb6121781500  x18 0000fb5e87ed4000  x19 000000000000038d
+12-05 15:30:40.983  7980  7980 F DEBUG   :     x20 00000000000003bf  x21 00000000ffffffff  x22 b400fb608bc6a660  x23 0000fb5e883f87b0
+12-05 15:30:40.983  7980  7980 F DEBUG   :     x24 0000fb5e883f8e40  x25 0000000000000000  x26 0000fb5e883f86d0  x27 0000fb5e883f85d0
+12-05 15:30:40.983  7980  7980 F DEBUG   :     x28 0000fb5e882fc000  x29 0000fb5e883f8020
+12-05 15:30:40.983  7980  7980 F DEBUG   :     lr  0000fb612171fb40  sp  0000fb5e883f7fa0  pc  0000fb612171fb64  pst 0000000000001000
+12-05 15:30:40.983  7980  7980 F DEBUG   : 13 total frames
+12-05 15:30:40.983  7980  7980 F DEBUG   : backtrace:
+12-05 15:30:40.983  7980  7980 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:40.983  7980  7980 F DEBUG   :       #01 pc 000000000000cc78  /system/lib64/liblog.so (__android_log_default_aborter+12) (BuildId: 3ac8a0de13e46ddadf98d89d4e7cd24e)
+12-05 15:30:40.983  7980  7980 F DEBUG   :       #02 pc 000000000000cdc4  /system/lib64/liblog.so (__android_log_assert+288) (BuildId: 3ac8a0de13e46ddadf98d89d4e7cd24e)
+12-05 15:30:40.983  7980  7980 F DEBUG   :       #03 pc 000000000024af24  /system/bin/surfaceflinger (android::renderengine::skia::GaneshBackendTexture::GaneshBackendTexture(sk_sp<GrDirectContext>, AHardwareBuffer*, bool)+524) (BuildId: 047b879a01472529f8817c7681f5f2ca)
+12-05 15:30:40.983  7980  7980 F DEBUG   :       #04 pc 000000000024acb4  /system/bin/surfaceflinger (std::__1::__unique_if<android::renderengine::skia::GaneshBackendTexture>::__unique_single std::__1::make_unique[abi:nn200000]<android::renderengine::skia::GaneshBackendTexture, sk_sp<GrDirectContext> const&, AHardwareBuffer*&, bool&>(sk_sp<GrDirectContext> const&, AHardwareBuffer*&, bool&)+104) (BuildId: 047b879a01472529f8817c7681f5f2ca)
+12-05 15:30:40.983  7980  7980 F DEBUG   :       #05 pc 000000000038e6f8  /system/bin/surfaceflinger (android::renderengine::skia::GaneshGpuContext::makeBackendTexture(AHardwareBuffer*, bool)+48) (BuildId: 047b879a01472529f8817c7681f5f2ca)
+12-05 15:30:40.983  7980  7980 F DEBUG   :       #06 pc 00000000003c3d24  /system/bin/surfaceflinger (android::renderengine::skia::SkiaRenderEngine::mapExternalTextureBuffer(android::sp<android::GraphicBuffer> const&, bool)+640) (BuildId: 047b879a01472529f8817c7681f5f2ca)
+12-05 15:30:40.983  7980  7980 F DEBUG   :       #07 pc 0000000000382e60  /system/bin/surfaceflinger (android::renderengine::threaded::RenderEngineThreaded::mapExternalTextureBuffer(android::sp<android::GraphicBuffer> const&, bool)::$_0::operator()(android::renderengine::RenderEngine&) const (.__uniq.64102821644698991011622682901256404626)+56) (BuildId: 047b879a01472529f8817c7681f5f2ca)
+12-05 15:30:40.983  7980  7980 F DEBUG   :       #08 pc 00000000003b860c  /system/bin/surfaceflinger (android::renderengine::threaded::RenderEngineThreaded::threadMain(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>)+608) (BuildId: 047b879a01472529f8817c7681f5f2ca)
+12-05 15:30:40.983  7980  7980 F DEBUG   :       #09 pc 00000000004eb5c4  /system/bin/surfaceflinger (decltype(*std::declval<android::renderengine::threaded::RenderEngineThreaded*>().*std::declval<void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>)>()(std::declval<std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>())) std::__1::__invoke[abi:nn200000]<void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>, void>(void (android::renderengine::threaded::RenderEngineThreaded::*&&)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*&&, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>&&)+88) (BuildId: 047b879a01472529f8817c7681f5f2ca)
+12-05 15:30:40.983  7980  7980 F DEBUG   :       #10 pc 00000000004eb4f4  /system/bin/surfaceflinger (void* std::__1::__thread_proxy[abi:nn200000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (android::renderengine::threaded::RenderEngineThreaded::*)(std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>), android::renderengine::threaded::RenderEngineThreaded*, std::__1::function<std::__1::unique_ptr<android::renderengine::RenderEngine, std::__1::default_delete<android::renderengine::RenderEngine>> ()>>>(void*)+80) (BuildId: 047b879a01472529f8817c7681f5f2ca)
+12-05 15:30:40.983  7980  7980 F DEBUG   :       #11 pc 00000000000811ac  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+232) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:40.983  7980  7980 F DEBUG   :       #12 pc 000000000007418c  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:41.296  1128  3519 E CameraService: UidPolicy: Failed to remove uid from observer: 0xffffffe0
+12-05 15:30:41.376  5388  5393 I tb371fc_camera: Closed camera 0
+12-05 15:30:41.588  7998  7998 I CameraService: CameraService started (pid=7998)
+12-05 15:30:41.588  7998  7998 I CameraService: CameraService process starting
+12-05 15:30:41.599  7998  7998 I CameraService: onDeviceStatusChanged: Status changed for cameraId=0, newStatus=1
+12-05 15:30:41.599  7998  7998 I CameraService: onDeviceStatusChanged: Unknown camera ID 0, a new camera is added
+12-05 15:30:41.603  7998  7998 I CameraService: CameraService pinged cameraservice proxy
+12-05 15:30:42.446  8001  8130 W SurfaceFlinger: Failed to set thread name on dispatch thread
+12-05 15:30:47.726  7998  8017 I CameraService: onDeviceStatusChanged: Status changed for cameraId=0, newStatus=0
+12-05 15:30:47.726  7998  8017 I CameraService: onTorchStatusChangedLocked: Torch status changed for cameraId=0, newStatus=0
+12-05 15:30:47.804  8345  8345 I tb371fc_camera: Camera 0 (s5k4h7): /dev/v4l-subdev24 -> /dev/v4l-subdev0 -> /dev/v4l-subdev6 -> /dev/v4l-subdev10 -> /dev/video0 (lens=none)
+12-05 15:30:47.804  8345  8345 I tb371fc_camera: elish618 mainline Camera HAL3 initialized (cam0_ready=1 cam1_ready=0)
+12-05 15:30:47.810  7998  8018 I CameraService: onDeviceStatusChanged: Status changed for cameraId=0, newStatus=1
+12-05 15:30:47.810  7998  8018 I CameraService: onDeviceStatusChanged: Unknown camera ID 0, a new camera is added
+12-05 15:30:50.222  8652  8881 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 8881 (HwBinder:8652_1), pid 8652 (droid.bluetooth)
+12-05 15:30:50.912  8903  8903 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-05 15:30:50.912  8903  8903 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+12-05 15:30:50.912  8903  8903 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+12-05 15:30:50.912  8903  8903 F DEBUG   : Revision: '0'
+12-05 15:30:50.912  8903  8903 F DEBUG   : ABI: 'arm64'
+12-05 15:30:50.912  8903  8903 F DEBUG   : Timestamp: 2026-12-05 15:30:50.327304393-1100
+12-05 15:30:50.912  8903  8903 F DEBUG   : Process uptime: 0s
+12-05 15:30:50.912  8903  8903 F DEBUG   : Cmdline: com.android.bluetooth
+12-05 15:30:50.912  8903  8903 F DEBUG   : pid: 8652, tid: 8881, name: HwBinder:8652_1  >>> com.android.bluetooth <<<
+12-05 15:30:50.912  8903  8903 F DEBUG   : uid: 1002
+12-05 15:30:50.912  8903  8903 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-05 15:30:50.912  8903  8903 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-05 15:30:50.912  8903  8903 F DEBUG   : Abort message: 'system/gd/hal/hci_backend_hidl.cc:45 initializationComplete: status == HidlStatus::SUCCESS'
+12-05 15:30:50.912  8903  8903 F DEBUG   :     x0  0000000000000000  x1  00000000000022b1  x2  0000000000000006  x3  0000e0d80c11c5b0
+12-05 15:30:50.912  8903  8903 F DEBUG   :     x4  622d6b6368675e63  x5  622d6b6368675e63  x6  622d6b6368675e63  x7  7f7f7f7f7f7f7f7f
+12-05 15:30:50.912  8903  8903 F DEBUG   :     x8  00000000000000f0  x9  dd0011322258e155  x10 000000ff00000020  x11 000000008ff84386
+12-05 15:30:50.912  8903  8903 F DEBUG   :     x12 0000000000060006  x13 000000007fffffff  x14 000000000000f7dc  x15 00000000a3aa5c01
+12-05 15:30:50.912  8903  8903 F DEBUG   :     x16 0000e0daf45930f8  x17 0000e0daf457a500  x18 0000e0d79589c050  x19 00000000000021cc
+12-05 15:30:50.912  8903  8903 F DEBUG   :     x20 00000000000022b1  x21 00000000ffffffff  x22 0000e0d85480d000  x23 0000e0d85480ee20
+12-05 15:30:50.912  8903  8903 F DEBUG   :     x24 0000e0d80c11ccc0  x25 0000e0d80c11c778  x26 0000e0d80c11d880  x27 0000e0d80c11cbc0
+12-05 15:30:50.912  8903  8903 F DEBUG   :     x28 0000e0d80c11ccc8  x29 0000e0d80c11c630
+12-05 15:30:50.912  8903  8903 F DEBUG   :     lr  0000e0daf4518b40  sp  0000e0d80c11c5b0  pc  0000e0daf4518b64  pst 0000000000001000
+12-05 15:30:50.912  8903  8903 F DEBUG   : 15 total frames
+12-05 15:30:50.912  8903  8903 F DEBUG   : backtrace:
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #01 pc 00000000008a1ab4  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+620) (BuildId: 6c734cf93d8eb075025e8e2bee9f68d1)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #02 pc 0000000000016188  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*)+80) (BuildId: 5e1c2a9a9b42ab6e6a3f44738913b9f7)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #03 pc 0000000000c76578  /apex/com.android.bt/lib64/libbluetooth_jni.so (bluetooth::log_internal::vlog(bluetooth::log_internal::Level, char const*, bluetooth::log_internal::source_location, std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_format_args<std::__1::basic_format_context<std::__1::back_insert_iterator<std::__1::__format::__output_buffer<char>>, char>>)+1216) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #04 pc 0000000000b0995c  /apex/com.android.bt/lib64/libbluetooth_jni.so (bluetooth::hal::HidlHciCallbacks::initializationComplete(android::hardware::bluetooth::V1_0::Status)+112) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #05 pc 0000000000b15608  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::bluetooth::V1_0::BnHwBluetoothHciCallbacks::_hidl_initializationComplete(android::hidl::base::V1_0::BnHwBase*, android::hardware::Parcel const&, android::hardware::Parcel*, std::__1::function<void (android::hardware::Parcel&)>)+188) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #06 pc 0000000000b1a060  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::bluetooth::V1_1::BnHwBluetoothHciCallbacks::onTransact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+552) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #07 pc 0000000000b8c980  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::BHwBinder::transact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+164) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #08 pc 0000000000b8efc0  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::IPCThreadState::executeCommand(int)+1104) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #09 pc 0000000000b8f4e4  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::IPCThreadState::joinThreadPool(bool)+340) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #10 pc 0000000000b93fb4  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::PoolThread::threadLoop()+28) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #11 pc 0000000000c79468  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::Thread::_threadLoop(void*)+416) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #12 pc 0000000000c79008  /apex/com.android.bt/lib64/libbluetooth_jni.so (libutil_thread_trampoline(void*) (.__uniq.226528677032898775202282855395389835431)+24) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #13 pc 00000000000811ac  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+232) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:50.912  8903  8903 F DEBUG   :       #14 pc 000000000007418c  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:51.789  9078  9120 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 9120 (HwBinder:9078_1), pid 9078 (droid.bluetooth)
+12-05 15:30:52.361  9130  9130 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-05 15:30:52.361  9130  9130 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+12-05 15:30:52.361  9130  9130 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+12-05 15:30:52.361  9130  9130 F DEBUG   : Revision: '0'
+12-05 15:30:52.361  9130  9130 F DEBUG   : ABI: 'arm64'
+12-05 15:30:52.361  9130  9130 F DEBUG   : Timestamp: 2026-12-05 15:30:51.875194601-1100
+12-05 15:30:52.361  9130  9130 F DEBUG   : Process uptime: 0s
+12-05 15:30:52.361  9130  9130 F DEBUG   : Cmdline: com.android.bluetooth
+12-05 15:30:52.361  9130  9130 F DEBUG   : pid: 9078, tid: 9120, name: HwBinder:9078_1  >>> com.android.bluetooth <<<
+12-05 15:30:52.361  9130  9130 F DEBUG   : uid: 1002
+12-05 15:30:52.361  9130  9130 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-05 15:30:52.361  9130  9130 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-05 15:30:52.361  9130  9130 F DEBUG   : Abort message: 'system/gd/hal/hci_backend_hidl.cc:45 initializationComplete: status == HidlStatus::SUCCESS'
+12-05 15:30:52.361  9130  9130 F DEBUG   :     x0  0000000000000000  x1  00000000000023a0  x2  0000000000000006  x3  0000e0d80bdd55b0
+12-05 15:30:52.361  9130  9130 F DEBUG   :     x4  622d6b6368675e63  x5  622d6b6368675e63  x6  622d6b6368675e63  x7  7f7f7f7f7f7f7f7f
+12-05 15:30:52.361  9130  9130 F DEBUG   :     x8  00000000000000f0  x9  6c6c045dd1b705cd  x10 000000ff00000020  x11 0000000019a4d0b1
+12-05 15:30:52.361  9130  9130 F DEBUG   :     x12 0000000000060006  x13 000000007fffffff  x14 000000000000faec  x15 00000000a5755f0b
+12-05 15:30:52.361  9130  9130 F DEBUG   :     x16 0000e0daf45930f8  x17 0000e0daf457a500  x18 0000e0d795634050  x19 0000000000002376
+12-05 15:30:52.361  9130  9130 F DEBUG   :     x20 00000000000023a0  x21 00000000ffffffff  x22 0000e0d85480d000  x23 0000e0d85480ee20
+12-05 15:30:52.361  9130  9130 F DEBUG   :     x24 0000e0d80bdd5cc0  x25 0000e0d80bdd5778  x26 0000e0d80bdd6880  x27 0000e0d80bdd5bc0
+12-05 15:30:52.361  9130  9130 F DEBUG   :     x28 0000e0d80bdd5cc8  x29 0000e0d80bdd5630
+12-05 15:30:52.361  9130  9130 F DEBUG   :     lr  0000e0daf4518b40  sp  0000e0d80bdd55b0  pc  0000e0daf4518b64  pst 0000000000001000
+12-05 15:30:52.361  9130  9130 F DEBUG   : 15 total frames
+12-05 15:30:52.361  9130  9130 F DEBUG   : backtrace:
+12-05 15:30:52.361  9130  9130 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:52.361  9130  9130 F DEBUG   :       #01 pc 00000000008a1ab4  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+620) (BuildId: 6c734cf93d8eb075025e8e2bee9f68d1)
+12-05 15:30:52.361  9130  9130 F DEBUG   :       #02 pc 0000000000016188  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*)+80) (BuildId: 5e1c2a9a9b42ab6e6a3f44738913b9f7)
+12-05 15:30:52.361  9130  9130 F DEBUG   :       #03 pc 0000000000c76578  /apex/com.android.bt/lib64/libbluetooth_jni.so (bluetooth::log_internal::vlog(bluetooth::log_internal::Level, char const*, bluetooth::log_internal::source_location, std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_format_args<std::__1::basic_format_context<std::__1::back_insert_iterator<std::__1::__format::__output_buffer<char>>, char>>)+1216) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:52.361  9130  9130 F DEBUG   :       #04 pc 0000000000b0995c  /apex/com.android.bt/lib64/libbluetooth_jni.so (bluetooth::hal::HidlHciCallbacks::initializationComplete(android::hardware::bluetooth::V1_0::Status)+112) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:52.361  9130  9130 F DEBUG   :       #05 pc 0000000000b15608  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::bluetooth::V1_0::BnHwBluetoothHciCallbacks::_hidl_initializationComplete(android::hidl::base::V1_0::BnHwBase*, android::hardware::Parcel const&, android::hardware::Parcel*, std::__1::function<void (android::hardware::Parcel&)>)+188) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:52.361  9130  9130 F DEBUG   :       #06 pc 0000000000b1a060  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::bluetooth::V1_1::BnHwBluetoothHciCallbacks::onTransact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+552) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:52.361  9130  9130 F DEBUG   :       #07 pc 0000000000b8c980  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::BHwBinder::transact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+164) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:52.361  9130  9130 F DEBUG   :       #08 pc 0000000000b8efc0  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::IPCThreadState::executeCommand(int)+1104) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:52.361  9130  9130 F DEBUG   :       #09 pc 0000000000b8f4e4  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::IPCThreadState::joinThreadPool(bool)+340) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:52.362  9130  9130 F DEBUG   :       #10 pc 0000000000b93fb4  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::PoolThread::threadLoop()+28) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:52.362  9130  9130 F DEBUG   :       #11 pc 0000000000c79468  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::Thread::_threadLoop(void*)+416) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:52.362  9130  9130 F DEBUG   :       #12 pc 0000000000c79008  /apex/com.android.bt/lib64/libbluetooth_jni.so (libutil_thread_trampoline(void*) (.__uniq.226528677032898775202282855395389835431)+24) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:52.362  9130  9130 F DEBUG   :       #13 pc 00000000000811ac  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+232) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:52.362  9130  9130 F DEBUG   :       #14 pc 000000000007418c  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:54.065  9210  9238 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 9238 (bt_stack_manage), pid 9210 (droid.bluetooth)
+12-05 15:30:54.833  9273  9273 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-05 15:30:54.833  9273  9273 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+12-05 15:30:54.834  9273  9273 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+12-05 15:30:54.834  9273  9273 F DEBUG   : Revision: '0'
+12-05 15:30:54.834  9273  9273 F DEBUG   : ABI: 'arm64'
+12-05 15:30:54.834  9273  9273 F DEBUG   : Timestamp: 2026-12-05 15:30:54.172718611-1100
+12-05 15:30:54.834  9273  9273 F DEBUG   : Process uptime: 0s
+12-05 15:30:54.834  9273  9273 F DEBUG   : Cmdline: com.android.bluetooth
+12-05 15:30:54.834  9273  9273 F DEBUG   : pid: 9210, tid: 9238, name: bt_stack_manage  >>> com.android.bluetooth <<<
+12-05 15:30:54.834  9273  9273 F DEBUG   : uid: 1002
+12-05 15:30:54.834  9273  9273 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-05 15:30:54.834  9273  9273 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-05 15:30:54.834  9273  9273 F DEBUG   : Abort message: 'system/gd/hal/hci_backend_hidl.cc:110 operator(): Unable to get a Bluetooth service after 500ms, start the HAL before starting Bluetooth'
+12-05 15:30:54.834  9273  9273 F DEBUG   :     x0  0000000000000000  x1  0000000000002416  x2  0000000000000006  x3  0000e0d80c2e3500
+12-05 15:30:54.834  9273  9273 F DEBUG   :     x4  622d6b6368675e63  x5  622d6b6368675e63  x6  622d6b6368675e63  x7  7f7f7f7f7f7f7f7f
+12-05 15:30:54.834  9273  9273 F DEBUG   :     x8  00000000000000f0  x9  8698eb35dc668265  x10 000000ff00000020  x11 00000000e4acf3c8
+12-05 15:30:54.834  9273  9273 F DEBUG   :     x12 0000000000090008  x13 000000007fffffff  x14 0000000000000000  x15 00000000a8102cf1
+12-05 15:30:54.834  9273  9273 F DEBUG   :     x16 0000e0daf45930f8  x17 0000e0daf457a500  x18 0000e0d79b508038  x19 00000000000023fa
+12-05 15:30:54.834  9273  9273 F DEBUG   :     x20 0000000000002416  x21 00000000ffffffff  x22 0000e0d85480d000  x23 0000e0d85480ee20
+12-05 15:30:54.834  9273  9273 F DEBUG   :     x24 0000e0d80c2e3c10  x25 0000e0d80c2e36c8  x26 0000e0d80c2e4880  x27 0000e0d80c2e3b10
+12-05 15:30:54.834  9273  9273 F DEBUG   :     x28 0000e0d80c2e3c18  x29 0000e0d80c2e3580
+12-05 15:30:54.834  9273  9273 F DEBUG   :     lr  0000e0daf4518b40  sp  0000e0d80c2e3500  pc  0000e0daf4518b64  pst 0000000000001000
+12-05 15:30:54.834  9273  9273 F DEBUG   : 12 total frames
+12-05 15:30:54.834  9273  9273 F DEBUG   : backtrace:
+12-05 15:30:54.834  9273  9273 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:54.834  9273  9273 F DEBUG   :       #01 pc 00000000008a1ab4  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+620) (BuildId: 6c734cf93d8eb075025e8e2bee9f68d1)
+12-05 15:30:54.834  9273  9273 F DEBUG   :       #02 pc 0000000000016188  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*)+80) (BuildId: 5e1c2a9a9b42ab6e6a3f44738913b9f7)
+12-05 15:30:54.834  9273  9273 F DEBUG   :       #03 pc 0000000000c76578  /apex/com.android.bt/lib64/libbluetooth_jni.so (bluetooth::log_internal::vlog(bluetooth::log_internal::Level, char const*, bluetooth::log_internal::source_location, std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_format_args<std::__1::basic_format_context<std::__1::back_insert_iterator<std::__1::__format::__output_buffer<char>>, char>>)+1216) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:54.834  9273  9273 F DEBUG   :       #04 pc 0000000000b09774  /apex/com.android.bt/lib64/libbluetooth_jni.so (void bluetooth::log::fatal<unsigned int&>(std::__1::basic_format_string<char, std::__1::type_identity<unsigned int&>::type>, unsigned int&, bluetooth::log_internal::source_location)+96) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:54.834  9273  9273 F DEBUG   :       #05 pc 0000000000b0970c  /apex/com.android.bt/lib64/libbluetooth_jni.so (base::internal::Invoker<base::internal::BindState<bluetooth::hal::HidlHci::HidlHci(bluetooth::os::Handler*)::'lambda'(unsigned int), int>, void ()>::RunOnce(base::internal::BindStateBase*)+508) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:54.834  9273  9273 F DEBUG   :       #06 pc 0000000000afe684  /apex/com.android.bt/lib64/libbluetooth_jni.so (bluetooth::os::Alarm::on_fire()+444) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:54.834  9273  9273 F DEBUG   :       #07 pc 0000000000b00d50  /apex/com.android.bt/lib64/libbluetooth_jni.so (bluetooth::os::Reactor::Run()+776) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:54.834  9273  9273 F DEBUG   :       #08 pc 0000000000b01d48  /apex/com.android.bt/lib64/libbluetooth_jni.so (bluetooth::os::Thread::run(bluetooth::os::Thread::Priority)+244) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:54.834  9273  9273 F DEBUG   :       #09 pc 0000000000b01eec  /apex/com.android.bt/lib64/libbluetooth_jni.so (void* std::__1::__thread_proxy[abi:nn200000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (bluetooth::os::Thread::*)(bluetooth::os::Thread::Priority), bluetooth::os::Thread*, bluetooth::os::Thread::Priority>>(void*)+68) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:54.835  9273  9273 F DEBUG   :       #10 pc 00000000000811ac  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+232) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:54.835  9273  9273 F DEBUG   :       #11 pc 000000000007418c  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:56.986  9518  9713 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 9713 (HwBinder:9518_1), pid 9518 (droid.bluetooth)
+12-05 15:30:57.708  9733  9733 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-05 15:30:57.708  9733  9733 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+12-05 15:30:57.708  9733  9733 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+12-05 15:30:57.708  9733  9733 F DEBUG   : Revision: '0'
+12-05 15:30:57.708  9733  9733 F DEBUG   : ABI: 'arm64'
+12-05 15:30:57.708  9733  9733 F DEBUG   : Timestamp: 2026-12-05 15:30:57.153659391-1100
+12-05 15:30:57.708  9733  9733 F DEBUG   : Process uptime: 0s
+12-05 15:30:57.708  9733  9733 F DEBUG   : Cmdline: com.android.bluetooth
+12-05 15:30:57.708  9733  9733 F DEBUG   : pid: 9518, tid: 9713, name: HwBinder:9518_1  >>> com.android.bluetooth <<<
+12-05 15:30:57.708  9733  9733 F DEBUG   : uid: 1002
+12-05 15:30:57.708  9733  9733 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+12-05 15:30:57.708  9733  9733 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-05 15:30:57.708  9733  9733 F DEBUG   : Abort message: 'system/gd/hal/hci_backend_hidl.cc:45 initializationComplete: status == HidlStatus::SUCCESS'
+12-05 15:30:57.708  9733  9733 F DEBUG   :     x0  0000000000000000  x1  00000000000025f1  x2  0000000000000006  x3  0000e0d80bed95b0
+12-05 15:30:57.708  9733  9733 F DEBUG   :     x4  622d6b6368675e63  x5  622d6b6368675e63  x6  622d6b6368675e63  x7  7f7f7f7f7f7f7f7f
+12-05 15:30:57.708  9733  9733 F DEBUG   :     x8  00000000000000f0  x9  15574f8f4f6da1cd  x10 000000ff00000020  x11 000000009d6dbfb7
+12-05 15:30:57.708  9733  9733 F DEBUG   :     x12 0000000000060006  x13 000000007fffffff  x14 0000000000010510  x15 00000000ab67af69
+12-05 15:30:57.708  9733  9733 F DEBUG   :     x16 0000e0daf45930f8  x17 0000e0daf457a500  x18 0000e0d792f44050  x19 000000000000252e
+12-05 15:30:57.708  9733  9733 F DEBUG   :     x20 00000000000025f1  x21 00000000ffffffff  x22 0000e0d85480d000  x23 0000e0d85480ee20
+12-05 15:30:57.708  9733  9733 F DEBUG   :     x24 0000e0d80bed9cc0  x25 0000e0d80bed9778  x26 0000e0d80beda880  x27 0000e0d80bed9bc0
+12-05 15:30:57.708  9733  9733 F DEBUG   :     x28 0000e0d80bed9cc8  x29 0000e0d80bed9630
+12-05 15:30:57.708  9733  9733 F DEBUG   :     lr  0000e0daf4518b40  sp  0000e0d80bed95b0  pc  0000e0daf4518b64  pst 0000000000001000
+12-05 15:30:57.708  9733  9733 F DEBUG   : 15 total frames
+12-05 15:30:57.708  9733  9733 F DEBUG   : backtrace:
+12-05 15:30:57.708  9733  9733 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:57.708  9733  9733 F DEBUG   :       #01 pc 00000000008a1ab4  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+620) (BuildId: 6c734cf93d8eb075025e8e2bee9f68d1)
+12-05 15:30:57.708  9733  9733 F DEBUG   :       #02 pc 0000000000016188  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*)+80) (BuildId: 5e1c2a9a9b42ab6e6a3f44738913b9f7)
+12-05 15:30:57.709  9733  9733 F DEBUG   :       #03 pc 0000000000c76578  /apex/com.android.bt/lib64/libbluetooth_jni.so (bluetooth::log_internal::vlog(bluetooth::log_internal::Level, char const*, bluetooth::log_internal::source_location, std::__1::basic_string_view<char, std::__1::char_traits<char>>, std::__1::basic_format_args<std::__1::basic_format_context<std::__1::back_insert_iterator<std::__1::__format::__output_buffer<char>>, char>>)+1216) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:57.709  9733  9733 F DEBUG   :       #04 pc 0000000000b0995c  /apex/com.android.bt/lib64/libbluetooth_jni.so (bluetooth::hal::HidlHciCallbacks::initializationComplete(android::hardware::bluetooth::V1_0::Status)+112) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:57.709  9733  9733 F DEBUG   :       #05 pc 0000000000b15608  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::bluetooth::V1_0::BnHwBluetoothHciCallbacks::_hidl_initializationComplete(android::hidl::base::V1_0::BnHwBase*, android::hardware::Parcel const&, android::hardware::Parcel*, std::__1::function<void (android::hardware::Parcel&)>)+188) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:57.709  9733  9733 F DEBUG   :       #06 pc 0000000000b1a060  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::bluetooth::V1_1::BnHwBluetoothHciCallbacks::onTransact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+552) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:57.709  9733  9733 F DEBUG   :       #07 pc 0000000000b8c980  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::BHwBinder::transact(unsigned int, android::hardware::Parcel const&, android::hardware::Parcel*, unsigned int, std::__1::function<void (android::hardware::Parcel&)>)+164) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:57.709  9733  9733 F DEBUG   :       #08 pc 0000000000b8efc0  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::IPCThreadState::executeCommand(int)+1104) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:57.709  9733  9733 F DEBUG   :       #09 pc 0000000000b8f4e4  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::IPCThreadState::joinThreadPool(bool)+340) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:57.709  9733  9733 F DEBUG   :       #10 pc 0000000000b93fb4  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::hardware::PoolThread::threadLoop()+28) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:57.709  9733  9733 F DEBUG   :       #11 pc 0000000000c79468  /apex/com.android.bt/lib64/libbluetooth_jni.so (android::Thread::_threadLoop(void*)+416) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:57.709  9733  9733 F DEBUG   :       #12 pc 0000000000c79008  /apex/com.android.bt/lib64/libbluetooth_jni.so (libutil_thread_trampoline(void*) (.__uniq.226528677032898775202282855395389835431)+24) (BuildId: fc41146fbf503baf4e84ba5d46333fc8)
+12-05 15:30:57.709  9733  9733 F DEBUG   :       #13 pc 00000000000811ac  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+232) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+12-05 15:30:57.709  9733  9733 F DEBUG   :       #14 pc 000000000007418c  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)

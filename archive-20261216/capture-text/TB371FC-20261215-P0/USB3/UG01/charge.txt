@@ -1,0 +1,35 @@
+1
+Service usb: found
+Service android.hardware.usb.gadget.IUsbGadget/default: found
+0x4ee7
+lrwxrwxrwx 1 root root 0 2026-12-14 23:01 /config/usb_gadget/g1/configs/b.1/f1 -> ../../../../usb_gadget/g1/functions/ffs.adb
+high-speed
+super-speed-plus
+configured
+USB MANAGER STATE (dumpsys usb):
+{
+  device_manager={
+    handler={
+      current_functions_applied=true
+      screen_locked=false
+      connected=true
+      configured=true
+      host_connected=false
+      source_power=false
+      sink_power=true
+      usb_charging=true
+      hide_usb_notification=false
+      audio_accessory_connected=false
+    }
+--------- beginning of main
+12-14 22:59:49.401   570   583 I UsbGadgetTB371FC: mtp_adb state=2
+12-14 23:01:23.832   570   583 I UsbGadgetTB371FC: ptp_adb state=2
+12-14 23:01:48.302   570   583 I UsbGadgetTB371FC: adb state=2
+Service face: not found
+ ID(1), oemStrength: 15, updatedStrength: 15
+== Camera HAL device device@1.1/internal/0 (v1.4) static information: ==
+    Facing: Back
+== Camera HAL device device@1.1/internal/1 (v1.4) static information: ==
+    Facing: Front
+58
+0

@@ -1,0 +1,21 @@
+# content-level diff: dump206.txt -> dump211.txt
+# container header lines excluded from the content diff: 10 in A, 10 in B
+REMOVED=0
+ADDED=6
+--- removed content lines ---
+--- added content lines ---
++                metadata {
++                    fsmgr_flags = "wait,first_stage_mount";
++                    mnt_flags = "noatime,nosuid,nodev";
++                    type = "ext4";
++                    dev = "/dev/block/by-name/metadata";
++                };
+--- container header diff (informational) ---
+-// totalsize:		0x1c136 (114998)
++// totalsize:		0x1c1ce (115150)
+-// off_dt_strings:	0x1b190
++// off_dt_strings:	0x1b228
+-// size_dt_struct:	0x1b158
++// size_dt_struct:	0x1b1f0
+OK: added content lines match expected-added-206-vs-211.txt exactly
+RESULT: PASS

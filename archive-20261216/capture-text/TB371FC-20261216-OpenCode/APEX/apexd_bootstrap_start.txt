@@ -1,0 +1,41 @@
+        !status.has_value()) {
+      return Error() << "Failed to collect pre-installed public keys and "
+                        "blocklists for brand-new APEX: "
+                     << status.error();
+    }
+  }
+  return {};
+}
+
+int OnBootstrap() {
+  ATRACE_NAME("OnBootstrap");
+  auto time_started = boot_clock::now();
+
+  if (GetBoolProperty("ro.debuggable", false)) {
+    LoadTestHookProps();
+  }
+
+  ApexFileRepository& instance = ApexFileRepository::GetInstance();
+  if (auto st = AddPreinstalledData(instance); !st.has_value()) {
+    LOG(ERROR) << st.error();
+    return 1;
+  }
+
+  ActivationContext ctx;
+  std::vector<ApexFileRef> activation_list;
+  bool fallback_on_error = false;
+  bool revert_on_error = false;
+
+  if (IsMountBeforeDataEnabled()) {
+    // Data APEX is mapped as a dm-linear device on top of the block device
+    // backing /data (e.g. /dev/block/by-name/userdata). Hence, we need to make
+    // sure the block device is ready.
+    if (auto st = GetImageManager()->WaitForDataBlockDevice();
+        !st.has_value()) {
+      LOG(ERROR) << st.error();
+      return 1;
+    }
+
+    // Process sessions before scanning "active" data apexes because sessions
+    // can change the list of active data apexes:
+    // - if there's a pending revert, then reverts all active sessions.

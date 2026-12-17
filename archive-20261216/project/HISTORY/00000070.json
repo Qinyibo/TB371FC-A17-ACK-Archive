@@ -1,0 +1,10 @@
+{
+  "rev": 70,
+  "time": "2026-12-16T16:00:50+08:00",
+  "id": "06",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 #06：#06 为 TCPM/供电状态与 USB2/ADB 脱节的真实问题；异常启动 4.819 SNK_WAIT_CAPABILITIES→4.983 SNK_UNATTACHED→4.990 TOGGLING，方向 unknown、无 partner、pm8150b-usb-observed/online=0（该节点只读 0x1310 bit4 与 0x110b 路径位），缺同次异常启动的原始寄存器与父/子 IRQ trace；当前 qcom_pmic_typec_port.c 将 APSD FLOAT 映射1600mA，电脑口曾出现 APSD 0x10→floor1600mA 与 0x01→500mA 两态，属需受控验证的相关因素，不能离线定因；未改源码/未启泵",
+  "next": "等待现场/用户条件用无线只读采集同次异常 PMIC寄存器(0x1310/0x110b/0x1006/0x1007/0x1108/0x1370/0x1307/0x1308)+ftrace+MM8013；不写PMIC、不强制角色、不重启ADB、不启泵；#10/#06 联动用仪表验证APSDFLOAT",
+  "git": null
+}

@@ -1,0 +1,13 @@
+vendor_fs_type=erofs
+vendor_size=580661248
+vendor_selinux_fc=out/target/product/tb371fc/obj/ETC/file_contexts.bin_intermediates/file_contexts.bin
+building_vendor_image=true
+ext_mkuserimg=mkuserimg_mke2fs
+fs_type=ext4
+erofs_sparse_flag=-s
+f2fs_sparse_flag=-S
+erofs_default_compressor=lz4hc,9
+root_dir=out/target/product/tb371fc/root
+use_dynamic_partition_size=true
+use_fixed_timestamp=true
+skip_fsck=true

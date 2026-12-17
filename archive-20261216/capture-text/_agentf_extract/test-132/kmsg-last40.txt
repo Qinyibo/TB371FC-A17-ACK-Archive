@@ -1,0 +1,40 @@
+﻿14,9279,197651435,-;init: Sending signal 9 to service 'exec 248 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 8769) process group...
+14,9280,197652270,-;libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_8769
+14,9281,197765614,-;servicemanager: Caller(pid=7913,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+11,9282,197767044,-;init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 383 (/system/bin/servicemanager)
+14,9283,197767449,-;servicemanager: Caller(pid=7913,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+11,9284,197987781,-;TB371FC_DIAG GFX up=195.71 allocator=found composer=found sf=found drm=card0,renderD128,
+11,9285,198600721,-;init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 384 (/system/system_ext/bin/hwservicemanager)
+14,9286,198766544,-;servicemanager: Caller(pid=7913,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+11,9287,198767387,-;init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 383 (/system/bin/servicemanager)
+14,9288,198767663,-;servicemanager: Caller(pid=7913,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+14,9289,198835177,-;servicemanager: Notifying apexservice they do (previously: don't) have clients when service is guaranteed to be in use
+14,9290,198835314,-;AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification apexservice has clients: 1
+14,9291,198835338,-;AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
+14,9292,198835738,-;apexd: getActivePackages received by ApexService
+14,9293,198892689,-;servicemanager: Caller(pid=8519,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+14,9294,198896406,-;servicemanager: Caller(pid=8519,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.stats.IStats/default in framework VINTF manifest.
+14,9295,198897097,-;servicemanager: Caller(pid=8519,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.memtrack.IMemtrack/default in the VINTF manifest. No alternative instances declared in VINTF.
+14,9296,199088438,-;servicemanager: Caller(pid=8519,uid=1000,sid=u:r:system_server:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+14,9297,199090901,-;servicemanager: Caller(pid=8519,uid=1000,sid=u:r:system_server:s0) Found android.hardware.power.IPower/default in device VINTF manifest.
+14,9298,199101030,-;servicemanager: Caller(pid=8519,uid=1000,sid=u:r:system_server:s0) Found android.hardware.light.ILights/default in device VINTF manifest.
+14,9299,199226875,-;apexd: getAllPackages received by ApexService
+6,9300,199460100,-;[drm:tb371fc_hb_cb:28] TB371FC_HB cpu=3 jif=4294942161 commit=238 fdone=495 fdt=0 gmu=9
+11,9301,199601250,-;init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 384 (/system/system_ext/bin/hwservicemanager)
+14,9302,199767144,-;servicemanager: Caller(pid=7913,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+11,9303,199767944,-;init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 383 (/system/bin/servicemanager)
+14,9304,199768217,-;servicemanager: Caller(pid=7913,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+14,9305,199805793,-;init: starting service 'vendor.ims_rtp_daemon'...
+14,9306,199833896,-;init: ... started service 'vendor.ims_rtp_daemon' has pid 8875
+14,9307,199837792,-;init: starting service 'time_daemon'...
+14,9308,199847583,-;init: ... started service 'time_daemon' has pid 8876
+14,9309,199876234,-;init: Service 'time_daemon' (pid 8876) exited with status 234
+14,9310,199876277,-;init: Sending signal 9 to service 'time_daemon' (pid 8876) process group...
+14,9311,199876798,-;libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_8876
+11,9312,199876834,-;init: process with updatable components 'time_daemon' exited 4 times before boot completed
+14,9313,199878308,-;init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+14,9314,199878684,-;init: starting service 'exec 249 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+14,9315,199889128,-;init: ... started service 'exec 249 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 8878
+14,9316,199889208,-;init: SVC_EXEC service 'exec 249 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 8878 (uid 1000 gid 1000+0 context default) started; waiting...
+14,9317,199899957,-;init: starting service 'vendor.netmgrd'...
+14,9318,199906116,-;init: ... started service 'vendor.netmgrd' has pid 8882

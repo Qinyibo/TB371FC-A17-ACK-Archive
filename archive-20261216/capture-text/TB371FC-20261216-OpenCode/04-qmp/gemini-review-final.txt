@@ -1,0 +1,42 @@
+
+
+最终结论：可刷。允许现在执行 fastboot -s TB371FC-UNIT-A flash boot_a boot-qmp01.img。
+
+逐项复核结果
+产物与差异范围：通过
+
+empty repack identical=True 与重解包验证（args_same=True、kernel_same=True、dtb_same=True、metadata_same=True）证明打包链无额外漂移，仅 lib/modules/phy-qcom-qmp-combo.ko 单个 payload 发生变化。
+
+镜像大小 31657984 字节，远小于 boot_a 分区上限 0x6000000（100663296 字节）。
+
+Strip 后 ABI 与签名一致性：通过
+
+仅执行 llvm-strip --strip-debug 剥离调试段，且 strip 后已重新核对 vermagic、depends、.modinfo 哈希及 60/60 __versions CRC 全部匹配（VERSIONS_MATCH_OK），不会破坏 CONFIG_MODVERSIONS 加载。
+
+刷入命令与回退链路：通过
+
+指定了序列号 -s TB371FC-UNIT-A、仅刷当前活动槽 boot_a，刷前核对 current-slot=a、unlocked=yes、partition-size:boot_a=0x6000000，且手边保留已验可启的 boot-kb01.img（12738a66...）。
+
+执行 fastboot flash 时建议直接使用绝对路径或在命令前核对一次当前目录文件哈希与 3a376b41... 一致，防止误刷旧文件。
+
+启动后验收与立即回退标准
+通过判据（不带坞冷启）：lsmod 含 phy_qcom_qmp_combo；dmesg 无 Invalid module format、disagrees about version of symbol、deferred probe 或 hung task；直连电脑 USB 枚举（/sys/class/udc 为 configured）、无线 ADB、POGO 键盘均正常。
+
+立即回退条件：上述任意一项异常，直接 fastboot -s TB371FC-UNIT-A flash boot_a boot-kb01.img 退回基线。
+
+刷入并完成重启验证后，下一步需要我协助哪一项？
+
+启动成功，分析新 dmesg
+
+准备安全带坞验证 #04
+
+启动异常，需要排查
+
+
+
+
+
+
+Gemini 是一款 AI 工具，其回答未必正确无误。
+
+Verifying tablet firmware integrity before flashing

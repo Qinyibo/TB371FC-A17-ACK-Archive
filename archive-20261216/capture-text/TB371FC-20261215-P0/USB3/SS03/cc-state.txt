@@ -1,0 +1,37 @@
+unknown
+[device]
+[sink]
+default
+port0
+mm8013
+status Discharging
+voltage_now 3829000
+current_now 1150000
+pm8150b-usb-observed
+online 0
+smb1396-cp
+online 0
+status Not charging
+voltage_now 0
+tcpm-source-psy-c440000.spmi:pmic@2:typec@1500
+online 0
+voltage_now 0
+current_now 0
+usb_type [C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS
+[    7.996541] servicemanager: Caller(pid=568,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/usb in device VINTF manifest.
+[    8.342644] init: starting service 'usbd'...
+[    8.345141] init: ... started service 'usbd' has pid 680
+[    8.378684] init: Control message: Processed ctl.start for 'adbd' from pid: 680 (/system/bin/usbd)
+[    8.379338] servicemanager: Caller(pid=680,uid=0,sid=u:r:usbd:s0) Found android.hardware.usb.gadget.IUsbGadget/default in device VINTF manifest.
+[    8.380519] init: Service 'usbd' (pid 680) exited with status 0 oneshot service took 0.036000 seconds in background
+[    8.380538] init: Sending SIGKILL to service 'usbd' (pid 680) process group...
+[    8.476080] TB371FC_KDIAG: usb_irq registered irq=243
+[   10.931141] servicemanager: Caller(pid=767,uid=1000,sid=u:r:system_server:s0) Found android.hardware.usb.gadget.IUsbGadget/default in device VINTF manifest.
+[   10.936527] servicemanager: Caller(pid=767,uid=1000,sid=u:r:system_server:s0) Found android.hardware.usb.IUsb/default in device VINTF manifest.
+[  243.497691] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=0mA
+[  243.497849] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[  249.971785] dwc3 a600000.usb: request 00000000103d2acf was not queued to ep0out
+[  249.977308] TB371FC_KDIAG: usb_irq registered irq=243
+[  250.135349] dwc3 a600000.usb: request 00000000e306f7f7 was not queued to ep0out
+[  250.144516] TB371FC_KDIAG: usb_irq registered irq=243
+[  260.983219] dwc3-qcom-legacy a6f8800.usb: port-1 HS-PHY not in L2

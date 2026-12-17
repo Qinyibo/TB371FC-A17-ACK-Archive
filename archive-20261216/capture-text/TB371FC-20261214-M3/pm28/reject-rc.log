@@ -1,0 +1,5 @@
+load order: boot 100 vendor rc 12 optional ['hi1339_raw.ko', 'tb371fc_gt9772.ko']
+late FUSE rejected ('FUSE must precede fusectl and BpfLoader', PosixPath('/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/selfcheck28/gate.immRQjJj/negative/etc/init/hw/init.tb371fc.rc'), ['on', 'boot'])
+conditional FUSE rejected ('FUSE must precede fusectl and BpfLoader', PosixPath('/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/selfcheck28/gate.immRQjJj/negative/etc/init/hw/init.tb371fc.rc'), ['on', 'early-init', '&&', 'property:sys.boot_completed=1'])
+wrong path rejected ('invalid module action or path', PosixPath('/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/selfcheck28/gate.immRQjJj/negative/etc/init/hw/init.tb371fc.rc'), '    insmod /vendor/lib/modules/old/fuse.ko')
+missing PAS rejected ('vendor rc coverage', {'snd-soc-tfa98xx.ko', 'tb371fc_ctn730.ko', 'fuse.ko', 'tb371fc_firstcard_listen.ko', 'videobuf2-dma-sg.ko', 's5k4h7.ko', 'camcc-sm8250.ko', 'i2c-qcom-cci.ko', 'qcom_pd_mapper.ko', 'tb371fc_smb1396_pps.ko', 'qcom-camss.ko'})

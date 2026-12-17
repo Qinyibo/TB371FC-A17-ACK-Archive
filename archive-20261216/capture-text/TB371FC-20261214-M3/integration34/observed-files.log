@@ -1,0 +1,26 @@
+firmware/qcom/tb371fc/venus.b02: OK
+firmware/qcom/tb371fc/venus.b03: OK
+firmware/qcom/tb371fc/venus.b04: OK
+firmware/qcom/tb371fc/venus.b05: OK
+firmware/qcom/tb371fc/venus.b06: OK
+firmware/qcom/tb371fc/venus.b07: OK
+firmware/qcom/tb371fc/venus.b08: OK
+firmware/qcom/tb371fc/venus.b09: OK
+firmware/qcom/tb371fc/venus.b10: OK
+firmware/qcom/tb371fc/venus.b19: OK
+firmware/qcom/tb371fc/venus.mdt: OK
+bluetooth.profile.hid.host.enabled=true
+-rw-r--r--. 1 root root 0 Dec 11 12:34 lib/modules/modules.load
+/vendor/lib/modules/sdhci-msm.ko:
+/vendor/lib/modules/venus-dec.ko: /vendor/lib/modules/venus-core.ko
+/vendor/lib/modules/venus-core.ko:
+/vendor/lib/modules/venus-dec.ko: /vendor/lib/modules/venus-core.ko
+alias of:N*T*Cqcom,sdhci-msm-v5 sdhci_msm
+alias of:N*T*Cqcom,sdhci-msm-v5C* sdhci_msm
+/devices/platform/soc@0/8804000.mmc/mmc_host/mmc[0-9]/mmc[0-9]:????/block/mmcblk[0-9] auto auto defaults voldmanaged=sdcard1:auto
+7f40b9bf3940d90e492b2fb3d1e3c913997994c38607bd53f989edf37ae3d7b4  bin/hw/android.hardware.power-service.tb371fc
+a428ffb3cc846eff0ad171d9c971a5ac2f290564ca42ceee30a449ad403e8114  bin/hw/android.hardware.usb.gadget-service.tb371fc
+2b788bcfec885c429c2e9be8e1593bfa5834cf0d4a59fe49f820735fd7451b0c  lib64/libperfmgr.so
+bin/hw/android.hardware.usb.gadget-service.tb371fc u:object_r:hal_usb_gadget_default_exec:s0
+bin/hw/android.hardware.power-service.tb371fc u:object_r:hal_power_default_exec:s0
+lib/modules/sdhci-msm.ko u:object_r:vendor_file:s0

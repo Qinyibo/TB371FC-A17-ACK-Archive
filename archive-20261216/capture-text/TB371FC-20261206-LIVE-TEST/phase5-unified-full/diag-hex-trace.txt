@@ -1,0 +1,87 @@
+﻿=== HEX TRACE SNAPSHOT ===
+20.65 108.95
+-rw------- 1 root root 66026 1969-12-31 13:00 /dev/hexagonrpcd.err
+779 /dev/hexagonrpcd.err
+--- filtered TRACE lines ---
+TRACE[6.023s] stat path=/vendor/etc/sensors/sns_reg_config size=553 mtime=1230768000 mode=0100444
+TRACE[6.024s] stat path=/vendor/etc/sensors/sns_reg_config size=553 mtime=1230768000 mode=0100444
+TRACE[6.024s] fopen env=ADSP_LIBRARY_PATH path=/vendor/etc/sensors/sns_reg_config mode=r
+TRACE[6.024s] fread fd=3 req=512 got=512 eof=0
+TRACE[6.024s] fread fd=3 req=512 got=41 eof=1
+TRACE[6.025s] stat path=/sys/devices/soc0/hw_platform size=4 mtime=1230768000 mode=0100444
+TRACE[6.025s] fopen env=ADSP_LIBRARY_PATH path=/sys/devices/soc0/hw_platform mode=r
+TRACE[6.025s] fread fd=3 req=512 got=4 eof=1
+TRACE[6.026s] stat path=/sys/devices/soc0/platform_subtype size=2 mtime=1230768000 mode=0100444
+TRACE[6.026s] fopen env=ADSP_LIBRARY_PATH path=/sys/devices/soc0/platform_subtype mode=r
+TRACE[6.026s] fread fd=3 req=512 got=2 eof=1
+TRACE[6.026s] stat path=/sys/devices/soc0/platform_subtype_id size=2 mtime=1230768000 mode=0100444
+TRACE[6.027s] fopen env=ADSP_LIBRARY_PATH path=/sys/devices/soc0/platform_subtype_id mode=r
+TRACE[6.027s] fread fd=3 req=512 got=2 eof=1
+TRACE[6.027s] stat path=/sys/devices/soc0/platform_version size=6 mtime=1230768000 mode=0100444
+TRACE[6.027s] fopen env=ADSP_LIBRARY_PATH path=/sys/devices/soc0/platform_version mode=r
+TRACE[6.028s] fread fd=3 req=512 got=6 eof=1
+TRACE[6.028s] stat path=/sys/devices/soc0/soc_id size=4 mtime=1230768000 mode=0100444
+TRACE[6.028s] fopen env=ADSP_LIBRARY_PATH path=/sys/devices/soc0/soc_id mode=r
+TRACE[6.028s] fread fd=3 req=512 got=4 eof=1
+TRACE[6.029s] stat path=/sys/devices/soc0/revision size=4 mtime=1230768000 mode=0100444
+TRACE[6.029s] fopen env=ADSP_LIBRARY_PATH path=/sys/devices/soc0/revision mode=r
+TRACE[6.029s] fread fd=3 req=512 got=4 eof=1
+TRACE[6.031s] stat path=/mnt/vendor/persist/sensors/registry/registry size=20480 mtime=1795828626 mode=040555
+TRACE[6.031s] stat path=/mnt/vendor/persist/sensors/registry/registry/../sns_reg_version size=10 mtime=161 mode=0100444
+TRACE[6.031s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../sns_reg_version mode=r
+TRACE[6.032s] fread fd=3 req=512 got=10 eof=1
+TRACE[6.032s] opendir path=/mnt/vendor/persist/sensors/registry/registry rc=3
+TRACE[6.035s] fread fd=4 req=512 got=512 eof=0
+TRACE[6.035s] fread fd=4 req=512 got=216 eof=1
+TRACE[6.036s] fread fd=4 req=512 got=265 eof=1
+TRACE[6.038s] fread fd=4 req=512 got=162 eof=1
+TRACE[6.039s] fread fd=4 req=512 got=512 eof=0
+TRACE[6.040s] fread fd=4 req=512 got=106 eof=1
+TRACE[6.041s] fread fd=4 req=512 got=82 eof=1
+TRACE[6.042s] fread fd=4 req=512 got=83 eof=1
+TRACE[6.043s] fread fd=4 req=512 got=512 eof=0
+TRACE[6.043s] fread fd=4 req=512 got=2 eof=1
+TRACE[6.045s] fread fd=4 req=512 got=110 eof=1
+TRACE[6.046s] fread fd=4 req=512 got=90 eof=1
+TRACE[6.047s] fread fd=4 req=512 got=141 eof=1
+TRACE[6.048s] fread fd=4 req=512 got=83 eof=1
+TRACE[6.049s] fread fd=4 req=512 got=512 eof=0
+TRACE[6.050s] fread fd=4 req=512 got=115 eof=1
+TRACE[6.051s] fread fd=4 req=512 got=85 eof=1
+TRACE[6.052s] fread fd=4 req=512 got=89 eof=1
+TRACE[6.053s] fread fd=4 req=512 got=133 eof=1
+TRACE[6.054s] fread fd=4 req=512 got=230 eof=1
+TRACE[6.055s] fread fd=4 req=512 got=94 eof=1
+TRACE[6.221s] stat path=/mnt/vendor/persist/sensors/registry/registry/sns_reg_config size=5786 mtime=164 mode=0100444
+TRACE[6.221s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/sns_reg_config mode=r
+TRACE[6.433s] opendir path=/vendor/etc/sensors/config rc=3
+TRACE[6.434s] stat path=/vendor/etc/sensors/config/kona_ak991x_0.json size=5896 mtime=1230768000 mode=0100444
+TRACE[6.434s] fopen env=ADSP_LIBRARY_PATH path=/vendor/etc/sensors/config/kona_ak991x_0.json mode=r
+TRACE[6.437s] stat path=/vendor/etc/sensors/config/kona_amd_sw_disabled.json size=209 mtime=1230768000 mode=0100444
+TRACE[6.437s] fopen env=ADSP_LIBRARY_PATH path=/vendor/etc/sensors/config/kona_amd_sw_disabled.json mode=r
+TRACE[6.437s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.458s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.478s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.499s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.519s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.540s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.560s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.580s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.601s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.621s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.642s] stat path=/vendor/etc/sensors/config/kona_bu52053nvx_0.json size=2838 mtime=1230768000 mode=0100444
+TRACE[6.643s] fopen env=ADSP_LIBRARY_PATH path=/vendor/etc/sensors/config/kona_bu52053nvx_0.json mode=r
+TRACE[6.644s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.665s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.685s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.705s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[6.726s] fopen env=ADSP_LIBRARY_PATH path=/mnt/vendor/persist/sensors/registry/registry/../temp.json mode=w
+TRACE[7.865s] stat path=/vendor/etc/sensors/config/kona_default_sensors.json size=5483 mtime=1230768000 mode=0100444
+TRACE[7.866s] fopen env=ADSP_LIBRARY_PATH path=/vendor/etc/sensors/config/kona_default_sensors.json mode=r
+TRACE[16.012s] stat path=/vendor/etc/sensors/config/kona_dynamic_sensors.json size=329 mtime=1230768000 mode=0100444
+TRACE[16.013s] fopen env=ADSP_LIBRARY_PATH path=/vendor/etc/sensors/config/kona_dynamic_sensors.json mode=r
+TRACE[16.221s] stat path=/vendor/etc/sensors/config/kona_hdk_ak991x_0.json size=5881 mtime=1230768000 mode=0100444
+TRACE[16.222s] fopen env=ADSP_LIBRARY_PATH path=/vendor/etc/sensors/config/kona_hdk_ak991x_0.json mode=r
+TRACE[16.224s] stat path=/vendor/etc/sensors/config/kona_hdk_bmi3x0_0.json size=7860 mtime=1230768000 mode=0100444
+TRACE[16.224s] fopen env=ADSP_LIBRARY_PATH path=/vendor/etc/sensors/config/kona_hdk_bmi3x0_0.json mode=r
+--- sensors-hal:V ---

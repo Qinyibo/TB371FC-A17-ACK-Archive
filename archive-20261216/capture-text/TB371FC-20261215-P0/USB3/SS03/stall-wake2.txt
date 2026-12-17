@@ -1,0 +1,15 @@
+224.05 1678.19
+0
+243:       3981          0          0          0          0          0          0          0    GICv3 165 Level     dwc3
+configured
+-rw-rw-rw- 1 2000 2000 18939904 2026-12-14 23:12 /dev/tbtransfer.xQ9saL8A/input.bin
+Control Usb state
+
+usage: svc usb setFunctions [function]
+         Set the current usb function. If function is blank, sets to charging.
+       svc usb setScreenUnlockedFunctions [function]
+         Sets the functions which, if the device was charging,
+         become current on screen unlock.
+         If function is blank, turn off this feature.
+       svc usb getFunctions
+         Gets the list of currently enabled functions

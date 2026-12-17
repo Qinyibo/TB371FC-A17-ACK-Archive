@@ -1,0 +1,8 @@
+kernel -> vendor_firmware_file:dir search allow
+kernel -> vendor_firmware_file:system firmware_load deny
+kernel -> vendor_tb_ath11k_firmware:file read allow
+kernel -> vendor_tb_ath11k_firmware:file open allow
+kernel -> vendor_tb_ath11k_firmware:file getattr allow
+kernel -> vendor_tb_ath11k_firmware:system firmware_load allow
+kernel -> vendor_tb_ath11k_firmware:file write deny
+vendor_init -> vendor_tb_ath11k_firmware:system firmware_load deny

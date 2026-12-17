@@ -1,0 +1,82 @@
+**********************
+PowerShell transcript start
+Start time: 20261212002259
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1209-1414-0_26.1209.1414.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$ErrorActionPreference='Stop'
+$tools='D:/capture/TB371FC-JELLY-FIX/android-sdk/platform-tools'
+$adb=Join-Path $tools 'adb.exe'
+$fastboot=Join-Path $tools 'fastboot.exe'
+$id='TB371FC-UNIT-A'
+$cap='D:/capture/TB371FC-20261211-CODEX-A17-WIFI'
+$img=Join-Path $cap 'collab-batch3-inputs/boot_a_RC12-ion-heap-guard.img'
+$rollback=Join-Path $cap 'native-audio/boot_a_RC12-native-qs-capture-v2.img'
+$expected='d2d387ce1e1eafa524698d1231326d68ede7797ae8eb5f198252b2f7f615d820'
+$previous='3518a784260fb3532c859fb7ca943e1001343971fb49906e822141ec368afb96'
+if ((Get-FileHash $img).Hash -ne $expected -or (Get-FileHash $rollback).Hash -ne $previous) { throw 'Image SHA-256 verification failed' }
+$bytes=(Get-Item $img).Length
+if ($bytes -ne 66764800) { throw 'Unexpected candidate size' }
+function RunAdb { & $adb -s $id @args; if ($LASTEXITCODE -ne 0) { throw "ADB exit $LASTEXITCODE" } }
+function ReadVar([string]$key) {
+    $out=(& $fastboot -s $id getvar $key 2>&1 | Out-String)
+    if ($LASTEXITCODE -ne 0 -or $out -notmatch "(?m)^${key}:\s*(\S+)\s*$") { throw "Cannot read fastboot $key : $out" }
+    return $Matches[1]
+}
+$log=Join-Path $cap 'collab-batch3-inputs/guard-only-flash.log'
+Start-Transcript -Path $log
+try {
+    $initial=@(RunAdb shell 'getprop ro.serialno; getprop ro.product.device; getprop ro.boot.slot_suffix; getprop sys.boot_completed')
+    if (($initial -join '|') -ne 'TB371FC-UNIT-A|tb371fc|_a|1') { throw 'Unexpected Android device' }
+    $before=RunAdb shell 'set -o pipefail; head -c 66650112 /dev/block/by-name/boot_a | sha256sum'
+    if (($before -split '\s+')[0] -ne $previous) { throw 'Active boot_a does not match rollback image' }
+    RunAdb shell 'setprop sys.powerctl reboot,bootloader'
+    $checks=[ordered]@{product='spinel';serialno=$id;'current-slot'='a';unlocked='yes';'battery-soc-ok'='yes'}
+    foreach ($k in $checks.Keys) {
+        $value=ReadVar $k
+        "$k=$value"
+        if ($value -ne $checks[$k]) { throw "Unexpected bootloader $k" }
+    }
+    $size=ReadVar 'partition-size:boot_a'
+    if ($size -notmatch '^0x[0-9a-f]+$' -or [Convert]::ToInt64($size.Substring(2),16) -lt $bytes) { throw 'Capacity check failed' }
+    & $fastboot -s $id flash boot_a $img
+    if ($LASTEXITCODE -ne 0) { throw 'Fastboot flash failed' }
+    & $fastboot -s $id reboot
+    if ($LASTEXITCODE -ne 0) { throw 'Fastboot reboot failed' }
+    RunAdb wait-for-device
+    $read=RunAdb shell "set -o pipefail; head -c $bytes /dev/block/by-name/boot_a | sha256sum"
+    if (($read -split '\s+')[0] -ne $expected) { throw 'Device boot_a hash differs' }
+    "Readback SHA-256 $read over $bytes bytes"
+    RunAdb shell 'od -An -tx1 -j 16 /sys/module/tb371fc_qseecom_compat/notes/.note.gnu.build-id'
+} finally {
+    Stop-Transcript
+}
+Process ID: 35048
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is D:\capture\TB371FC-20261211-CODEX-A17-WIFI\collab-batch3-inputs\guard-only-flash.log
+
+product=spinel
+serialno=TB371FC-UNIT-A
+current-slot=a
+unlocked=yes
+battery-soc-ok=yes
+
+
+
+Readback SHA-256 d2d387ce1e1eafa524698d1231326d68ede7797ae8eb5f198252b2f7f615d820  - over 66764800 bytes
+
+**********************
+PowerShell transcript end
+End time: 20261212002505
+**********************

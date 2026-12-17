@@ -1,0 +1,211 @@
+--- a/aosp17/vendor/lenovo/tb371fc/Android.bp
++++ b/aosp17/vendor/lenovo/tb371fc/Android.bp
+@@ -354,3 +354,208 @@
+     src: "proprietary/lib64/rfsa/adsp/libsns_low_lat_stream_skel.so",
+     filename_from_src: true,
+ }
++
++// ZUI Goodix and QSEECom inputs pinned by proprietary-files.txt.
++cc_prebuilt_binary {
++    name: "qseecomd",
++    vendor: true,
++    compile_multilib: "64",
++    licenses: ["tb371fc_ssc_license"],
++    strip: {
++        none: true,
++    },
++    srcs: ["proprietary/bin/qseecomd"],
++    shared_libs: [
++        "libc++",
++        "libcutils",
++        "libdrmfs",
++        "liblog",
++        "libQSEEComAPI",
++        "libutils",
++    ],
++}
++
++cc_prebuilt_library_shared {
++    name: "libQSEEComAPI",
++    defaults: ["tb371fc_ssc_blob"],
++    licenses: ["tb371fc_ssc_license"],
++    srcs: ["proprietary/lib64/libQSEEComAPI.so"],
++    shared_libs: [
++        "libc++",
++        "libcutils",
++        "libion.tb371fc",
++        "liblog",
++        "libutils",
++    ],
++}
++
++cc_prebuilt_library_shared {
++    name: "libdrmfs",
++    defaults: ["tb371fc_ssc_blob"],
++    licenses: ["tb371fc_ssc_license"],
++    srcs: ["proprietary/lib64/libdrmfs.so"],
++    shared_libs: [
++        "libc++",
++        "libcutils",
++        "libdiag",
++        "liblog",
++        "libQSEEComAPI",
++        "libutils",
++        "libxml2",
++    ],
++}
++
++cc_prebuilt_library_shared {
++    name: "librpmb",
++    defaults: ["tb371fc_ssc_blob"],
++    licenses: ["tb371fc_ssc_license"],
++    srcs: ["proprietary/lib64/librpmb.so"],
++    shared_libs: [
++        "libc++",
++        "liblog",
++        "libQSEEComAPI",
++        "libutils",
++    ],
++}
++
++cc_prebuilt_library_shared {
++    name: "libssd",
++    defaults: ["tb371fc_ssc_blob"],
++    licenses: ["tb371fc_ssc_license"],
++    srcs: ["proprietary/lib64/libssd.so"],
++    shared_libs: [
++        "libc++",
++        "libcutils",
++        "libdiag",
++        "liblog",
++        "libQSEEComAPI",
++        "libutils",
++    ],
++}
++
++cc_prebuilt_library_shared {
++    name: "libqisl",
++    defaults: ["tb371fc_ssc_blob"],
++    licenses: ["tb371fc_ssc_license"],
++    srcs: ["proprietary/lib64/libqisl.so"],
++    shared_libs: [
++        "libc++",
++        "libcutils",
++        "liblog",
++        "libQSEEComAPI",
++    ],
++}
++
++cc_prebuilt_library_shared {
++    name: "libspl",
++    defaults: ["tb371fc_ssc_blob"],
++    licenses: ["tb371fc_ssc_license"],
++    srcs: ["proprietary/lib64/libspl.so"],
++    shared_libs: [
++        "libc++",
++        "libcutils",
++        "liblog",
++        "libQSEEComAPI",
++    ],
++}
++
++cc_prebuilt_library_shared {
++    name: "libgf_ca",
++    defaults: ["tb371fc_ssc_blob"],
++    licenses: ["tb371fc_ssc_license"],
++    srcs: ["proprietary/lib64/libgf_ca.so"],
++    shared_libs: [
++        "libcutils",
++        "libhardware",
++        "libion.tb371fc",
++        "liblog",
++        "libQSEEComAPI",
++    ],
++}
++
++cc_prebuilt_library_shared {
++    name: "libgf_hal",
++    defaults: ["tb371fc_ssc_blob"],
++    licenses: ["tb371fc_ssc_license"],
++    srcs: ["proprietary/lib64/libgf_hal.so"],
++    shared_libs: [
++        "libbinder",
++        "libcutils",
++        "libgf_ca",
++        "liblog",
++        "libutils",
++    ],
++}
++
++cc_prebuilt_library_shared {
++    name: "libvendor.goodix.hardware.biometrics.fingerprint@2.1",
++    defaults: ["tb371fc_ssc_blob"],
++    licenses: ["tb371fc_ssc_license"],
++    srcs: ["proprietary/lib64/libvendor.goodix.hardware.biometrics.fingerprint@2.1.so"],
++    shared_libs: [
++        "libbase",
++        "libc++",
++        "libcgrouprc",
++        "libcutils",
++        "libhardware",
++        "libhidlbase",
++        "libion.tb371fc",
++        "liblog",
++        "liblzma",
++        "libprocessgroup",
++        "libunwindstack",
++        "libutils",
++        "libvndksupport",
++    ],
++}
++
++cc_prebuilt_library_shared {
++    name: "libgoodixhwfingerprint",
++    defaults: ["tb371fc_ssc_blob"],
++    licenses: ["tb371fc_ssc_license"],
++    srcs: ["proprietary/lib64/libgoodixhwfingerprint.so"],
++    shared_libs: [
++        "libbase",
++        "libc++",
++        "libcgrouprc",
++        "libcutils",
++        "libgf_ca",
++        "libgf_hal",
++        "libhardware",
++        "libhidlbase",
++        "libion.tb371fc",
++        "liblog",
++        "liblzma",
++        "libprocessgroup",
++        "libQSEEComAPI",
++        "libunwindstack",
++        "libutils",
++        "libvendor.goodix.hardware.biometrics.fingerprint@2.1",
++        "libvndksupport",
++    ],
++}
++
++cc_prebuilt_library_shared {
++    name: "fingerprint.goodix.tb371fc",
++    stem: "libfingerprint.default",
++    required: ["tb371fc.fingerprint.hwlink"],
++    defaults: ["tb371fc_ssc_blob"],
++    relative_install_path: "hw",
++    licenses: ["tb371fc_ssc_license"],
++    srcs: ["proprietary/lib64/hw/fingerprint.default.so"],
++    shared_libs: [
++        "libbinder",
++        "libgf_hal",
++        "libgoodixhwfingerprint",
++        "liblog",
++    ],
++}
++
++// libhardware looks up fingerprint.default.so. Install the vendor DSO
++// under its real SONAME, avoiding the AOSP sample of the same module name.
++install_symlink {
++    name: "tb371fc.fingerprint.hwlink",
++    vendor: true,
++    installed_location: "lib64/hw/fingerprint.default.so",
++    symlink_target: "libfingerprint.default.so",
++}

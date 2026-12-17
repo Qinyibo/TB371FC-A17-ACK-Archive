@@ -1,0 +1,168 @@
+044071 /home/<HOSTUSER>/jenkins_build/spinelu_mp_user/vendor/out/target/product/spinel/obj/ABL_OBJ/Build/DEBUG_CLANG35/AARCH64/QcomModulePkg/Application/LinuxLoader/LinuxLoader/DEBUG/AutoGen.c
+0441a6 LinuxLoader Load Address to debug ABL: 0x%llx
+044354 RecoveryInit failed ignore: %r
+0443b5 Fastboot=%d, Recovery:%d
+044406 Launching fastboot
+04441a Failed to Launch Fastboot App: %d
+044534 /home/<HOSTUSER>/jenkins_build/spinelu_mp_user/vendor/bootable/bootloader/edk2/MdeModulePkg/Library/PeiDxeDebugLibReportStatusCode/DebugLib.c
+0455ca Booting Into Recovery Mode
+0455e6 Booting Into Mission Mode
+0456e5 GetCertFingerPrint: Invalid parameters
+04570d GetCertFingerPrint
+0459b5 Recovery HeaderVersion %d 
+045bc6 No bootable slots found enter fastboot mode
+045bf3 Non Multi-slot: Unbootable entering fastboot mode
+0469cc : DEBUG: 
+046f18 : Kernel cmdline descriptor is invalid.
+046f45 : Kernel cmdline is not valid UTF-8.
+04989e /home/<HOSTUSER>/jenkins_build/spinelu_mp_user/vendor/bootable/bootloader/edk2/QcomModulePkg/Library/avb/libavb/avb_kernel_cmdline_descriptor.c
+04992e Invalid tag for kernel cmdline descriptor.
+04a380 BoardSerialNum,enter
+04a396 BoardSerialNum,get sninfo.serialno=0x%x
+04a3bf BoardSerialNum,get ufsid
+04a3d9 Error calculating Crc of the unicode serial number: %x
+04a7aa Recovery
+04a7dc Integer Overflow: PageSize=%u, KernelSizeActual=%u
+04a810 Kernel Load Address: 0x%x
+04a82b Kernel Size Actual: 0x%x
+04aa60 KernelSize: %u, PageSize=%u
+04aac1 Integer Overflow: Kernel Size = %u
+04ab2a Integer Overflow: Actual Kernel size = %u
+04abdf Recovery Dtbo Size too big %x, Allowed size %x
+04ac0f Integer Overflow: RecoveryDtboOffset=%u RecoveryDtboActual=%u
+04ac4e Integer Overflow: ImgSizeActual=%u, RecoveryDtboActual=%u
+04acc5 Kernel Size 1            : 0x%x
+04ace6 Kernel Size 2            : 0x%x
+04ad28 DTB Size                 : 0x%x
+04ae09 Failed Kernel Size   : 0x%x
+04af53 Not Enough space left to load kernel image
+04afb7 Decompressing kernel image failed!!!
+04afdd Decompress kernel size is smaller than image header size
+04b017 Decompressing kernel image total time: %lu ms
+04b046 Patched kernel detected
+04b05f DTB offset goes beyond kernel size.
+04b084 DTB header can get corrupted due to runtime kernel size
+04b0bd Dtb offset goes beyond the image size
+04b0e4 Not the single appended DTB
+04b101 Single appended DTB found
+04b11c Integer Overflow: in single dtb header addition
+04b1a0 Error: Board Dtbo blob not found
+04b20a HypInfo: Not overlaying hyp dtboDtbo :%d is null or Bad DT header
+04b282 Error: Dtb overlay failed
+04b344 ApplyOverlay: After overlay DTB size exceeded than supported
+04b425 Integer Overflow: while Kernel image copy
+04b450 Kernel size is over the limit
+04b607 DTB offset is NULL
+04b61b Error while DTB parse continue with next DTB
+04b649 Error while DTB parsing RTIC prop continue with next DTB
+04b683 Best match DTB tags %u/%08x/0x%08x/%x/%x/%x/%x/%x/(offset)0x%08x/(size)0x%08x
+04b791 DTB offset is incorrect, kernel image does not have appended DTB
+04b7d3 Exact DTB match found. DTBO search is not required
+04b817 No match found for Soc Dtb type
+04b838 GetOvrdDtb
+04b843 Override DTB: GetBlkIOHandles failed loading user_dtbo!
+04b87c Override DTB: Buffer allocation failure
+04b8a5 Override DTB: DtboImgBuffer loading falied
+04b8d1 Override DTB: Integer overflow detected Dtbo address
+04b907 Override DTB: No proper DtTable
+04b928 Override DTB: Exceeding maximum supported dtb count in Image
+04b966 Override DTB: No Valid DTB in image
+04b98b Dtbo Img buffer is NULL
+04b9a4 Integer overflow deteced with Dtbo address
+04b9d0 Integer overflow detected with Dtbo address
+04b9fd No Valid Dtb
+04ba0b Dtbo count = %u LocalBoardDtMatch = %x
+04ba33 Unable to find the Board Dtb
+04ba51 DT Total number of entries: %d, DTB version: %d
+04bab5 Delete don't fit DTB entry %u/%08x/0x%08x/%x/%x/%x/%x/%x/%x/%x
+04bdda Add DTB entry 0x%x/%08x/0x%08x/0x%x/0x%x/0x%x/0x%x/0x%x/0x%x/0x%x
+04bf73 CurDtbInfo->DtMatchVal : 0x%llx  BestPmicInfo.DtMatchVal :0x%llx
+04c29a ERROR: Couldn't find the suitable DTB!
+04c3a0 ERROR: Failed to move/resize dtb buffer ...
+04d965 Error Finding board serial num: %x
+04da14 BatteryStatus = %d  IsChargingScreenEnable =%d Recovery =%d
+04db80  androidboot.serialno=
+04dc4a  androidboot.dtbo_idx=
+04dc61  androidboot.dtb_idx=
+04df08 Recovery command: %d %a
+04df9a GetSnInfo,sninfo->serialno=0x%x
+04e12a BootStats: ID-%d: Kernel Load Start:%u
+04e152 BootStats: ID-%d: Kernel Load Done:%u
+04e596 Failed to update fastboot option item
+04e8e1 Unable to show fastboot menu on screen: %r
+04e90d Creating fastboot menu keys detect event
+04ef7b HandleActiveSlotUnbootable: Rebooting
+04f144 BootLinux: failed to get dtbo image
+04f169 DtboImgBuffer is NULL
+04f17f Dtbo hdr magic mismatch %x, with %x
+04f1a4 Dtbo Table TotalSize got corrupted
+04f1c8 Dtbo Table HeaderSize got corrupted
+04f1ed Dtbo Table DtEntrySize got corrupted
+04f213 Dtbo Table DtEntryOffset got corrupted
+04f23b DTB header is corrupted, DtEntryCount %x, DtEntrySize %x, DtboImgSize %x
+04f285 DTB header is corrupted, DtEntryOffset %x, DtEntryCount %x,DtEntrySize %x, DtboImgSize %x
+04fb16 Booting from slot (%s)
+04fb85 Integer Overflow: RecoveryDtboOffset=%u RecoveryDtboSize=%u
+04fbc2 Invalid recovery dtbo: RecoveryDtboOffset=%u, RecoveryDtboSize=%u, ImageSize=%u
+04fc2f Recovery Dtbo Offset: 0x%x
+04fc4b Recovery Dtbo Size: 0x%x
+04fca2 Error fastboot set charge screen: %r
+04fd6d recovery
+0500db Kernel base address (%x)
+0500f5 Kernel mode check 32/64: KernelLoadAddr->magic_64 (%x) KERNEL64_HDR_MAGIC = %x
+050cb6 returned Smc call to disable Uart logging from Hyp: 0x%x
+050d4b HypInfo: Invalid number of dtbos: %d max supported : %d
+050d84 HypInfo: Failed to allocate memory for DtboBaseAddr
+05135e SetThreadStackEnv () kernel version = 0x%x 
+0515d2 failed to allocate memory for DTB blob with overlays
+051854 Couldn't find '%s' symbol in main dtb
+05187b Couldn't find '%s' path in main dtb
+051bdc Fastboot USB: Unable to free Tx Buffer
+051c04 Fastboot USB: Unable to free Rx Buffer
+051c2c Fastboot Device connected
+051c47 Fastboot Device disconnected
+051c99 Fastboot Build Info: %a %a
+051cbe couldnt Start fastboot usb device, exiting
+051d2f couldnt uninit fastboot
+051e08 couldnt init fastboot , exiting
+051e28 Error start the usb device, cannot enter fastboot mode
+051e60 Error Allocate RX buffer, cannot enter fastboot mode
+051e96 Error Allocate TX buffer, cannot enter fastboot mode
+051ecc Fastboot: Processing commands
+0521ec Failed to free up fastboot buffer
+05227a Fastboot: Initializing...
+052295 Fastboot: Couldn't disable watchdog timer: %r
+0522c4 Couldn't create Fastboot protocol send event: %r
+0522f6 Failed to get free memory for fastboot buffer
+052325 ERROR: Allocation fail for minimim buffer for fastboot
+05235d Not enough memory to Allocate Fastboot Buffer
+05238c Fastboot Buffer Size allocated: %ld
+052bab fastboot: battery voltage: %d
+052c0a Fastboot Send Fail
+052c2e ERROR: Cannot read_flash_lock_info for FastbootCommandSetup
+052d44 reboot-recovery
+052d54 reboot-fastboot
+052de4 kernel
+052e32 serialno
+05399b Enter fastboot oem off-mode-charge 0/1
+053ae5 rebooting the device
+053b0c Failed to reboot to recovery mode
+053b2e rebooting the device to recovery
+053b50 Failed to reboot to fastboot mode
+053b72 rebooting the device to fastbootd
+053be8 Rebooting the device into bootloader mode
+0546ff Serial number not matched
+054719 run fastboot oem unlock-go
+054ab5 /home/<HOSTUSER>/jenkins_build/spinelu_mp_user/vendor/bootable/bootloader/edk2/MdePkg/Library/BasePrintLib/PrintLib.c
+054e27 /home/<HOSTUSER>/jenkins_build/spinelu_mp_user/vendor/bootable/bootloader/edk2/MdePkg/Library/BasePrintLib/PrintLibInternal.c
+0558d7 /home/<HOSTUSER>/jenkins_build/spinelu_mp_user/vendor/bootable/bootloader/edk2/MdePkg/Library/UefiLib/UefiLibPrint.c
+0588c0 Recovery mode
+058e38 FastBoot Mode
+0593b0 SERIAL NUMBER - 
+073154 /home/<HOSTUSER>/jenkins_build/spinelu_mp_user/vendor/out/target/product/spinel/obj/ABL_OBJ/Build/DEBUG_CLANG35/AARCH64/QcomModulePkg/Application/LinuxLoader/LinuxLoader/DEBUG/LinuxLoader.dll
+0454d8 )EFIDebug
+045dae recovery
+04b4a2 KernelBaseAddr
+04b4c0 KernelSize
+04dd20 recoveryfs
+051f76 fastboot

@@ -1,0 +1,30 @@
+MODE=ORIGINAL (unpatched baseline)
+FAIL: com_init(force) failure preserves init_count
+FAIL: mux_set propagates power_on -110 (USB3DP)
+FAIL: mux_set restores old mode on power_on failure
+FAIL: mux_set DP_ONLY does not double-disable pipe_clk
+FAIL: usb_exit after DP_ONLY does not double-disable pipe_clk
+FAIL: usb_exit after DP_ONLY has no usb_init_count underflow
+FAIL: mux_set from DP-only propagates power_on error
+FAIL: mux_set from DP-only failure does not increment usb_init_count
+FAIL: mux_set from DP-only restores mode on failure
+FAIL: mux_set retry USB3_ONLY succeeds and enables pipe_clk once
+FAIL: switch_set propagates power_on -110
+FAIL: switch_set restores old orientation on failure
+FAIL: switch_set no-op after failure does not double-disable pipe_clk
+FAIL: switch_set retry has no double disable
+FAIL: switch_set propagates com_init(force) error
+FAIL: switch_set com_init failure skips power_on/dp_aux
+FAIL: switch_set com_init failure restores orientation
+FAIL: switch_set com_init failure keeps counts consistent
+FAIL: switch_set com_init failure has pipe_clk off cleanly
+FAIL: mux_set propagates com_init(force) error
+FAIL: mux_set com_init failure skips power_on/dp_aux
+FAIL: mux_set com_init failure restores qmpphy_mode
+FAIL: mux_set com_init failure keeps counts consistent
+FAIL: mux_set com_init failure leaves pipe_clk off cleanly
+FAIL: mux_set can retry and succeed after com_init(force) failure
+FAIL: com_init(force) failure leaves common resources off with counts preserved
+FAIL: usb_exit after com_init failure releases com ownership cleanly
+FAIL: usb_exit after com_init failure has no double disable or underflow
+SUMMARY: checks=56 failures=28

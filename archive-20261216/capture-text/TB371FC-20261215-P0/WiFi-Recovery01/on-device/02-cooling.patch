@@ -1,0 +1,25 @@
+Subject: wifi: ath11k: preserve the cooling device across recovery
+
+Adapted from Julius Bairaktaris, ath-next v3, for ACK 6.18.65.
+Link: https://lore.kernel.org/r/<EMAIL>
+
+--- a/drivers/net/wireless/ath/ath11k/core.c
++++ b/drivers/net/wireless/ath/ath11k/core.c
+@@ -2042,7 +2042,8 @@
+ 	return 0;
+ 
+ err_thermal_unregister:
+-	ath11k_thermal_unregister(ab);
++	if (!test_bit(ATH11K_FLAG_REGISTERED, &ab->dev_flags))
++		ath11k_thermal_unregister(ab);
+ err_mac_unregister:
+ 	if (!test_bit(ATH11K_FLAG_REGISTERED, &ab->dev_flags))
+ 		ath11k_mac_unregister(ab);
+@@ -2306,7 +2307,6 @@
+ 	mutex_lock(&ab->core_lock);
+ 	ath11k_hif_irq_disable(ab);
+ 	ath11k_hif_ce_irq_disable(ab);
+-	ath11k_thermal_unregister(ab);
+ 	ath11k_dp_pdev_free(ab);
+ 	ath11k_spectral_deinit(ab);
+ 	ath11k_ce_cleanup_pipes(ab);

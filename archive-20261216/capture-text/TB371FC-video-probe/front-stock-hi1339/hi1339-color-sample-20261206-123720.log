@@ -1,0 +1,64 @@
+**********************
+PowerShell transcript start
+Start time: 20261206123721
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop';$a='E:\android-sdk\platform-tools\adb.exe';$s='TB371FC-LINUX618-DIAG';$d='D:\capture\TB371FC-video-probe\front-stock-hi1339';$m='tb371fc-front-probe-color';$h='2519a7015b5d98d07a527aa6b74c345fbce1d88c2422f3c4dc232e041ce98965';$log=Join-Path $d ('hi1339-color-sample-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log');Start-Transcript -LiteralPath $log|Out-Null
+function A($q){& $a -s $s shell $q};$pause=$false
+try{
+ $v=A 'getprop ro.boot.serialno; getprop sys.boot_completed; readlink /sys/bus/i2c/devices/22-0020/driver';if($v[0] -ne 'TB371FC-UNIT-A' -or $v[1] -ne '1' -or $v[2] -notmatch 'hi1339$'){throw 'Unknown state'}
+ $p=Join-Path $d $m;if((Get-FileHash -LiteralPath $p).Hash -ne $h){throw 'Host hash mismatch'}
+ & $a -s $s push $p "/dev/$m";if($LASTEXITCODE -ne 0 -or (A "sha256sum /dev/$m") -notmatch "^$h\s"){throw 'Copy mismatch'}
+ A "chmod 700 /dev/$m"
+ A 'am force-stop org.lineageos.aperture; stop vendor.camera-provider-2-4';$pause=$true;Start-Sleep 2
+ if((A 'getprop init.svc.vendor.camera-provider-2-4') -ne 'stopped'){throw 'Provider did not release camera'}
+ $r=A "timeout 13 /dev/$m /dev/media0 msm_vfe1_video0";$rc=$LASTEXITCODE
+ $r | Select-String 'RAW10|PACKED_BYTE|STRIDE|route |frame '
+ if($rc -ne 0){throw 'Sensor sample failed'}
+}finally{
+ if($pause){A 'start vendor.camera-provider-2-4';Start-Sleep 2;A 'am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n org.lineageos.aperture/.CameraLauncher'}
+ A 'rm -f /dev/tb371fc-front-probe-color'
+ Stop-Transcript|Out-Null;"LOG=$log"
+}
+Process ID: 37372
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+
+
+route hi1339 22-0020:0 -> msm_csiphy1:0
+route msm_csiphy1:1 -> msm_csid1:0
+route msm_csid1:1 -> msm_vfe1_rdi0:0
+route msm_vfe1_rdi0:1 -> msm_vfe1_video0:0
+STRIDE 5264
+frame 0 bytes=16423680
+RAW10 sites TL,TR,BL,BR 91.8[63,172] dark=2.4% hit=0.0% 79.1[63,129] dark=61.8% hit=0.0% 75.4[63,108] dark=93.1% hit=0.
+0% 91.7[63,171] dark=2.4% hit=0.0%
+PACKED_BYTE_MEANS 20.5 21.0 20.5 21.0 127.3
+frame 1 bytes=16423680
+RAW10 sites TL,TR,BL,BR 91.9[63,172] dark=2.4% hit=0.0% 79.2[62,130] dark=61.1% hit=0.0% 75.5[62,108] dark=92.9% hit=0.
+0% 91.8[63,173] dark=2.4% hit=0.0%
+PACKED_BYTE_MEANS 20.5 21.0 20.5 21.0 127.3
+frame 2 bytes=16423680
+RAW10 sites TL,TR,BL,BR 91.9[63,173] dark=2.4% hit=0.0% 79.2[63,131] dark=61.7% hit=0.0% 75.5[62,110] dark=93.0% hit=0.
+0% 91.8[63,170] dark=2.4% hit=0.0%
+PACKED_BYTE_MEANS 20.5 21.0 20.5 21.0 127.6
+FRONT_3_RAW10_FRAMES_OK 4208x3120
+
+
+
+**********************
+PowerShell transcript end
+End time: 20261206123727
+**********************

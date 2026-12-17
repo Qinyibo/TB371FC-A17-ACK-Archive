@@ -1,0 +1,65 @@
+df3ee2c4-7415-42c1-b6b8-01ba4d0af513
+31.48 122.17
+1
+running
+running
+u:r:kernel:s0                  root            96     2          0      0 irq_thread          0 S [irq/130-c263000.thermal-sensor]
+u:r:kernel:s0                  root            97     2          0      0 irq_thread          0 S [irq/131-c263000.thermal-sensor]
+u:r:kernel:s0                  root            98     2          0      0 irq_thread          0 S [irq/132-c265000.thermal-sensor]
+u:r:kernel:s0                  root            99     2          0      0 irq_thread          0 S [irq/133-c265000.thermal-sensor]
+u:r:hal_thermal_default:s0     system        1229     1   10889420   5560 do_wait_intr_irq    0 S android.hardware.thermal-service.tb371fc
+u:r:vendor_thermal-engine:s0   root          4722     1   11039880   6908 sigsuspend          0 S thermal-engine
+37	android.hardware.thermal.IThermal/default: [android.hardware.thermal.IThermal]
+267	thermalservice: [android.os.IThermalService]
+u:object_r:hal_thermal_default_exec:s0 /vendor/bin/hw/android.hardware.thermal-service.tb371fc
+937d8f5ac3c9c58474acab56fc745f838decc7d10a7f32f4942722438e1ddfc7  /vendor/bin/hw/android.hardware.thermal-service.tb371fc
+	Temperature{mValue=45.5, mType=0, mName=cpu0-thermal, mStatus=0}
+	Temperature{mValue=33.1, mType=1, mName=gpu-top-thermal, mStatus=0}
+	Temperature{mValue=20.8, mType=2, mName=mm8013, mStatus=0}
+HAL Ready: true
+HAL connection:
+	Temperature{mValue=52.6, mType=0, mName=cpu0-thermal, mStatus=0}
+	Temperature{mValue=40.1, mType=1, mName=gpu-top-thermal, mStatus=0}
+	Temperature{mValue=20.8, mType=2, mName=mm8013, mStatus=0}
+	CoolingDevice{mValue=0, mType=11, mName=ath11k_thermal}
+	CoolingDevice{mValue=0, mType=2, mName=cpufreq-cpu0}
+	CoolingDevice{mValue=0, mType=2, mName=cpufreq-cpu4}
+	CoolingDevice{mValue=0, mType=2, mName=cpufreq-cpu7}
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-3d00000.gpu}
+	TemperatureThreshold{mType=0, mName=cpu0-thermal, mHotThrottlingThresholds=[NaN, 90.0, 95.0, NaN, NaN, NaN, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=gpu-top-thermal, mHotThrottling
+cpufreq-cpu0
+0
+cpufreq-cpu4
+0
+cpufreq-cpu7
+0
+ath11k_thermal
+0
+devfreq-3d00000.gpu
+0
+/sys/devices/system/cpu/cpufreq/policy0
+1804800
+1804800
+/sys/devices/system/cpu/cpufreq/policy4
+2419200
+2419200
+/sys/devices/system/cpu/cpufreq/policy7
+844800
+2841600
+52600
+208
+linux-vdso.so.1 => [vdso] (0xfa25d11b6000)
+	libbinder_ndk.so => /system/lib64/libbinder_ndk.so (0xfa25cfd06000)
+	libbinder.so => /system/lib64/libbinder.so (0xfa25cbc4f000)
+	liblog.so => /system/lib64/liblog.so (0xfa25cfca3000)
+	libutils.so => /system/lib64/libutils.so (0xfa25cbdca000)
+	libc++.so => /system/lib64/libc++.so (0xfa25c9ac6000)
+	libc.so => /apex/com.android.runtime/lib64/bionic/libc.so (0xfa25c9c19000)
+	libm.so => /apex/com.android.runtime/lib64/bionic/libm.so (0xfa25cfd80000)
+	libdl.so => /apex/com.android.runtime/lib64/bionic/libdl.so (0xfa25cfc65000)
+	libcutils.so => /system/lib64/libcutils.so (0xfa25cfd40000)
+	libapexsupport.so => /system/lib64/libapexsupport.so (0xfa25c9d84000)
+	libvndksupport.so => /system/lib64/libvndksupport.so (0xfa25cfce8000)
+	libbase.so => /system/lib64/libbase.so (0xfa25c9dc8000)
+	libdl_android.so => /apex/com.android.runtime/lib64/bionic/libdl_android.so (0xfa25cbda0000)

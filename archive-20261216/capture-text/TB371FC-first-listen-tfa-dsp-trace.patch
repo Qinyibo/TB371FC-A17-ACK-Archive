@@ -1,0 +1,48 @@
+--- a/sound/soc/codecs/tfa98xx-downstream/tfa98xx.c
++++ b/sound/soc/codecs/tfa98xx-downstream/tfa98xx.c
+@@ -150,7 +150,12 @@
+ 	}
+ 
+ 	start_time = ktime_get_boottime();
++	if (tb371fc_audio_board())
++		dev_info(tfa98xx->dev, "TB371FC_TRACE: DSP start enter profile=%d vstep=%d\n",
++			 next_profile, vstep);
+ 	err = tfa_dev_start(tfa98xx->tfa, next_profile, vstep);
++	if (tb371fc_audio_board())
++		dev_info(tfa98xx->dev, "TB371FC_TRACE: DSP start returned %d\n", err);
+ 
+ 	if (0) {
+ 		stop_time = ktime_get_boottime();
+@@ -1414,6 +1419,10 @@
+ 	bool reschedule = false;
+ 	bool sync = false;
+ 
++	if (tb371fc_audio_board())
++		dev_info(tfa98xx->dev, "TB371FC_TRACE: init_work fw=%d init=%d pending=%d stream=%d\n",
++			 tfa98xx->dsp_fw_state, tfa98xx->dsp_init,
++			 tfa98xx->init_count, READ_ONCE(tfa98xx->pstream));
+ 	if (tfa98xx->dsp_fw_state != TFA98XX_DSP_FW_OK) {
+ 		/* pr_debug("Skipping tfa_dev_start (no FW: %d)\n", tfa98xx->dsp_fw_state); */
+ 		return;
+@@ -1493,8 +1502,10 @@
+ 			list_for_each_entry(tfa98xx, &tfa98xx_device_list,
+ 					    list) {
+ 				mutex_lock(&tfa98xx->dsp_lock);
+-				tfa_dev_set_state(tfa98xx->tfa,
+-						  TFA_STATE_UNMUTE, 0);
++				ret = tfa_dev_set_state(tfa98xx->tfa,
++							  TFA_STATE_UNMUTE, 0);
++				if (tb371fc_audio_board())
++					dev_info(tfa98xx->dev, "TB371FC_TRACE: UNMUTE returned %d\n", ret);
+ 
+ 				/*
+ 				 * start monitor thread to check IC status bit
+@@ -1754,6 +1765,8 @@
+ 	struct tfa98xx *tfa98xx = snd_soc_component_get_drvdata(codec);
+ 	dev_dbg(&tfa98xx->i2c->dev, "%s: state: %d\n", __func__, mute);
+ 
++	if (tb371fc_audio_board())
++		dev_info(tfa98xx->dev, "TB371FC_TRACE: mute_stream=%d direction=%d\n", mute, stream);
+ 	if (tb371fc_audio_board() &&
+ 	    (tb371fc_output_locked() || stream != SNDRV_PCM_STREAM_PLAYBACK))
+ 		return 0;

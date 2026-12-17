@@ -1,0 +1,104 @@
+--- a/aosp17/device/lenovo/tb371fc/usb/gadget/UsbGadget.cpp
++++ b/aosp17/device/lenovo/tb371fc/usb/gadget/UsbGadget.cpp
+@@ -75,9 +75,16 @@
+     return string(root) + "configs/b.1/f" + std::to_string(n);
+ }
+ 
++bool readController(string& udc) {
++    if (!readValue(string(root) + "UDC", udc)) return false;
++    if (udc.empty() || udc == controller) return true;
++    __android_log_print(ANDROID_LOG_ERROR, tag, "Unexpected UDC: %s", udc.c_str());
++    return false;
++}
++
+ bool disconnect() {
+     string udc;
+-    if (!readValue(string(root) + "UDC", udc)) return false;
++    if (!readController(udc)) return false;
+     return udc.empty() || setValue(string(root) + "UDC", "none");
+ }
+ 
+@@ -95,7 +102,13 @@
+     for (const char* fn : {p.media, (p.mask & F::ADB) ? "adb" : nullptr}) {
+         if (!fn) continue;
+         string target = string(root) + "functions/ffs." + fn;
+-        if (symlink(target.c_str(), linkPath(n++).c_str())) return failure(target);
++        const string link = linkPath(n);
++        if (symlink(target.c_str(), link.c_str())) {
++            failure(link + " -> " + target);
++            if (n == 2 && unlink(linkPath(1).c_str())) failure(linkPath(1));
++            return false;
++        }
++        ++n;
+     }
+     return true;
+ }
+@@ -105,7 +118,9 @@
+ class Gadget final : public BnUsbGadget {
+     std::mutex lock;
+     std::condition_variable changed;
+-    const Profile* current = &profiles[0];
++    // Null until configfs contains a complete configuration. A failed
++    // selection may leave a partial tree that must never be rebound.
++    const Profile* current = nullptr;
+     Status state = Status::FUNCTIONS_NOT_APPLIED;
+ 
+     Status reconcile() {
+@@ -120,7 +135,7 @@
+         }
+         if (!ready) return disconnect() ? Status::FUNCTIONS_NOT_APPLIED : Status::ERROR;
+         string udc;
+-        if (!readValue(string(root) + "UDC", udc)) return Status::ERROR;
++        if (!readController(udc)) return Status::ERROR;
+         if (udc.empty() && !setValue(string(root) + "UDC", controller)) return Status::ERROR;
+         return Status::FUNCTIONS_APPLIED;
+     }
+@@ -128,7 +143,7 @@
+ public:
+     void endpointsChanged() {
+         std::lock_guard guard(lock);
+-        if (state == Status::ERROR) return;
++        if (!current) return;
+         state = reconcile();
+         changed.notify_all();
+     }
+@@ -139,8 +154,8 @@
+         for (const Profile& p : profiles) {
+             if (p.mask != mask) continue;
+             std::unique_lock guard(lock);
+-            current = &p;
+-            state = selectProfile(p) ? reconcile() : Status::ERROR;
++            current = selectProfile(p) ? &p : nullptr;
++            state = current ? reconcile() : Status::ERROR;
+             if (cb && state == Status::FUNCTIONS_NOT_APPLIED) {
+                 changed.wait_for(guard, std::chrono::milliseconds(timeoutMs),
+                                  [this] { return state != Status::FUNCTIONS_NOT_APPLIED; });
+@@ -154,14 +169,23 @@
+     }
+ 
+     ScopedAStatus getCurrentUsbFunctions(const Callback& cb, int64_t id) override {
+-        std::lock_guard guard(lock);
+-        return cb->getCurrentUsbFunctionsCb(current->mask, state, id);
++        std::unique_lock guard(lock);
++        const int64_t mask = current ? current->mask : F::NONE;
++        const Status result = state;
++        guard.unlock();
++        return cb->getCurrentUsbFunctionsCb(mask, result, id);
+     }
+ 
+     ScopedAStatus reset(const Callback& cb, int64_t id) override {
+-        std::lock_guard guard(lock);
+-        state = disconnect() ? reconcile() : Status::ERROR;
+-        return cb->resetCb(state == Status::FUNCTIONS_APPLIED ? Status::SUCCESS : Status::ERROR, id);
++        Status result = Status::ERROR;
++        {
++            std::lock_guard guard(lock);
++            if (current && current->mask != F::NONE) {
++                state = disconnect() ? reconcile() : Status::ERROR;
++                if (state == Status::FUNCTIONS_APPLIED) result = Status::SUCCESS;
++            }
++        }
++        return cb->resetCb(result, id);
+     }
+ 
+     ScopedAStatus getUsbSpeed(const Callback& cb, int64_t id) override {

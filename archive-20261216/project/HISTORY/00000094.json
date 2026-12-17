@@ -1,0 +1,10 @@
+{
+  "rev": 94,
+  "time": "2026-12-16T16:33:23+08:00",
+  "id": "09",
+  "action": "note",
+  "status": "active",
+  "result": "已用 Gemini 桌面 APP 对 #09/#07/#36/#03/#10/#01 等离线成果完成交叉复核并剪贴板留档：Gemini 判 #09 需补证(暂不送上机；需核AVB/PNG6帧/先用只读判据分流并正式Soong)；#07 可保留暂缓改码(regmap_read静默为潜在隐患/AVC仅观测)；#36 需修改(on_stream deinitialize双重关钟/OPP泄漏/跨层回滚，不可直接上机)；#03 可保留需静态核soft_connect失败IRQ清理；#10 需修改(半初始化跳过停泵/并发竞态，改三态+锁+cancel work，继续禁泵)；#01 可保留但暂缓等#03；#43/#APEX/#HALL/#05/#02/#06 可保留",
+  "next": "按 Gemini 优先顺序：先静态核对 #03 soft_connect 失败路径 IRQ 清理；随后修改 #10/#36 隔离候选并补夹具/静态验证；#09 补 PNG6帧/AVB/只读分流证据，暂缓上机；所有真机/刷写仍等待现场与再次Gemini刷前复核",
+  "git": null
+}

@@ -1,0 +1,171 @@
+/dev/block/by-name/misc /misc emmc defaults first_stage_mount
+/dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev wait,first_stage_mount
+vendor /vendor erofs ro wait,slotselect,logical,first_stage_mount,avb
+system /system erofs ro wait,slotselect,logical,first_stage_mount,avb=vbmeta_system
+tb371fc-vendor-ram /vendor overlay ro,lowerdir=/postinstall:/vendor first_stage_mount
+-rw-r--r--. 1 root root  433 Jan  1  2009 /var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/etc/fstab.qcom
+-rw-r--r--. 1 root root  433 Jan  1  2009 /var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/etc/fstab.tb371fc
+-rw-r--r--  2 root root 3759 Jan  1  2009 overlay/etc/fstab.qcom
+-rw-r--r--  2 root root 3759 Jan  1  2009 overlay/etc/fstab.tb371fc
+on fs
+    mkdir /mnt/vendor 0755 root root
+    mkdir /mnt/vendor/persist 0771 root system
+    wait /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist 5
+    mount ext4 /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist /mnt/vendor/persist ro noatime nosuid nodev
+    mkdir /dev/sns_reg_rw 0775 root system
+    mkdir /dev/sns_reg_rw/registry 0775 root system
+    exec u:r:su:s0 root root -- /vendor/bin/sh -c 'if [ -x /vendor/bin/toybox_vendor ]; then /vendor/bin/toybox_vendor cp -a /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/; else /system/bin/cp -a /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/; fi'
+    start vendor.tb371fc_pd_mapper
+    wait /dev/fastrpc-sdsp 5
+    start vendor.tb371fc_hexagonrpcd_sdsp
+
+on post-fs-data
+    copy /vendor/bin/tb371fc-hall-lid /data/misc/tb371fc-hall-lid
+    chmod 0755 /data/misc/tb371fc-hall-lid
+
+on boot
+    start vendor.sensors.qti
+    start vendor.sensors-hal-2-0-multihal
+
+on property:sys.boot_completed=1
+    start vendor.tb371fc_hall_lid
+
+service vendor.tb371fc_pd_mapper /vendor/bin/pd-mapper
+    user root
+    group root system
+    disabled
+
+service vendor.tb371fc_hexagonrpcd_sdsp /vendor/bin/hexagonrpcd -f /dev/fastrpc-sdsp -d sdsp -s -R /vendor/etc/hexagonrpcd-root
+    user root
+    group root system
+    disabled
+
+service vendor.tb371fc_hall_lid /data/misc/tb371fc-hall-lid
+    class main
+    user root
+    group root system input
+    setenv TB371FC_HALL_INVERT 1
+    disabled
+# TB371FC runtime fixes (A17). ASCII only to avoid encoding issues.
+# 1) kernel has no /dev/ashmem -> force memfd in libcutils
+on early-init
+    setprop sys.use_memfd true
+
+on post-fs-data
+    setprop sys.use_memfd true
+    # Bluetooth: AIDL btlinux service (standard Linux HCI socket, no QTI deps).
+    start vendor.tb371fc-bluetooth
+
+# A16 ueventd points bootdevice at soc/1d84000.ufshc (missing @0).
+on post-fs
+    rm /dev/block/bootdevice
+    symlink /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+    chown system system /dev/block/sda5
+    chmod 0660 /dev/block/sda5
+    mount vfat /dev/block/by-name/modem_a /vendor/firmware_mnt
+
+# Real panel backlight node (lights HAL runs as system).
+on boot
+    chown system system /sys/class/backlight/panel0-backlight/brightness
+    chmod 0664 /sys/class/backlight/panel0-backlight/brightness
+    write /dev/stune/top-app/schedtune.sched_boost_no_override 1
+    write /dev/stune/schedtune.colocate 0
+    write /dev/stune/background/schedtune.colocate 0
+    write /dev/stune/system-background/schedtune.colocate 0
+    write /dev/stune/foreground/schedtune.colocate 0
+    write /dev/stune/top-app/schedtune.colocate 1
+    wait /dev/block/platform/soc/1d84000.ufshc
+    symlink /dev/block/platform/soc/1d84000.ufshc /dev/block/bootdevice
+    chown system system /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
+    chmod 0660 /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
+    start logd
+    #Spinel code for OSPINEL-5678 by zhangyue65 at 2023/06/08 start
+    write /sys/module/block/parameters/events_dfl_poll_msecs 1000
+    #Spinel code for OSPINEL-5678 by zhangyue65 at 2023/06/08 end
+
+on early-fs
+    start vold
+
+on fs
+    start hwservicemanager
+    mkdir /mnt/vendor/spunvm 0660 system system
+    mount_all /vendor/etc/fstab.qcom --early
+    chown root system /mnt/vendor/persist
+    chmod 0771 /mnt/vendor/persist
+    restorecon_recursive /mnt/vendor/persist
+    mkdir /mnt/vendor/persist/data 0700 system system
+
+# Spinel code for update kernel patch by zhangyd22 at 2023/4/6 start
+on property:sys.boot_completed=1
+    chmod 0444 /dev/lenovo_penraw
+# Spinel code for update kernel patch by zhangyd22 at 2023/4/6 end
+
+on post-fs
+    # set RLIMIT_MEMLOCK to 64MB
+    setrlimit 8 67108864 67108864
+    write /dev/ipa 1
+
+on late-fs
+    wait_for_prop hwservicemanager.ready true
+    exec_start wait_for_keymaster
+    mount_all /vendor/etc/fstab.qcom --late
+
+on post-fs-data
+    mkdir /vendor/data/tombstones 0771 system system
+    # Enable WLAN cold boot calibration
+    write /sys/devices/platform/soc/b0000000.qcom,cnss-qca6390/fs_ready 1
+    insmod /vendor/lib/modules/qca_cld3_qca6390.ko
+
+    #Spinel code for OSPURCET-199 by houbo at 2023/3/16 start
+# Copyright (c) 2018-2019 The Linux Foundation. All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted (subject to the limitations in the
+# disclaimer below) provided that the following conditions are met:
+#
+#    * Redistributions of source code must retain the above copyright
+#      notice, this list of conditions and the following disclaimer.
+#
+#    * Redistributions in binary form must reproduce the above
+#      copyright notice, this list of conditions and the following
+#      disclaimer in the documentation and/or other materials provided
+#      with the distribution.
+#
+#    * Neither the name of The Linux Foundation nor the names of its
+#      contributors may be used to endorse or promote products derived
+#      from this software without specific prior written permission.
+#
+# NO EXPRESS OR IMPLIED LICENSES TO ANY PARTY'S PATENT RIGHTS ARE
+# GRANTED BY THIS LICENSE. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT
+# HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+# IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+# ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+# DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
+# GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
+# IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+# OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+# IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+# Android fstab file.
+# The filesystem that contains the filesystem checker binary (typically /system) cannot
+# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+
+#<src>                                                 <mnt_point>            <type>  <mnt_flags and options>                            <fs_mgr_flags>
+/dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev wait,first_stage_mount
+/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard latemount,wait,fileencryption=aes-256-xts:aes-256-cts:v2,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/tb371fc/metadata_encryption
+/dev/block/bootdevice/by-name/persist                   /mnt/vendor/persist    ext4    noatime,nosuid,nodev,barrier=1                       wait
+/dev/block/by-name/misc                      /misc                  emmc    defaults                                             defaults
+/devices/platform/soc/8804000.sdhci/mmc_host*           /storage/sdcard1       vfat    nosuid,nodev                                         wait,voldmanaged=sdcard1:auto,encryptable=footer
+/devices/platform/soc/1da4000.ufshc_card/host*          /storage/sdcard1       vfat    nosuid,nodev                                         wait,voldmanaged=sdcard1:auto,encryptable=footer
+/devices/platform/soc/*.ssusb/*.dwc3/xhci-hcd.*.auto*   /storage/usbotg        vfat    nosuid,nodev                                         wait,voldmanaged=usbotg:auto
+/dev/block/bootdevice/by-name/modem                     /vendor/firmware_mnt   vfat    ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0 wait,slotselect
+/dev/block/bootdevice/by-name/dsp                       /vendor/dsp            ext4    ro,nosuid,nodev,barrier=1                            wait,slotselect
+/dev/block/bootdevice/by-name/bluetooth                 /vendor/bt_firmware    vfat    ro,shortname=lower,uid=1002,gid=3002,dmask=227,fmask=337,context=u:object_r:bt_firmware_file:s0 wait,slotselect
+
+163:"$bb" losetup -r /dev/tb371fc-vendor-loop /bin/vendor-overlay.erofs || abort_transfer 'vendor overlay loop setup failed'
+drwxr-xr-x. 2 root 2000 4096 Jan  1  2009 /var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/bt_firmware
+drwxr-xr-x. 2 root 2000 4096 Jan  1  2009 /var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/dsp
+drwxr-xr-x. 3 root 2000 4096 Jan  1  2009 /var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/firmware_mnt

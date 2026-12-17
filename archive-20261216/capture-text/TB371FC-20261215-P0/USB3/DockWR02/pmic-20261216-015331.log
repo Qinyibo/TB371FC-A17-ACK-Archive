@@ -1,0 +1,47 @@
+READY tb37_12645 irq == 128 || irq == 233 || irq == 235 || irq == 236
+972.83 7438.88
+          <idle>-0       [000] d.h1.   989.675314: parent: (pmic_arb_chained_irq+0x0/0x2a0)
+          <idle>-0       [000] d.h1.   989.675332: dispatch: (periph_interrupt+0x0/0x1cc)
+          <idle>-0       [000] d.h1.   989.675358: irq_handler_entry: irq=233 name=cc-state-change
+          <idle>-0       [000] d.h1.   989.675381: irq_handler_entry: irq=236 name=attach-detach
+ irq/233-cc-stat-179     [004] d....   989.676098: typec: (pmic_typec_port_isr+0x0/0xec [qcom_pmic_tcpm])
+ irq/236-attach--182     [007] d....   989.676111: typec: (pmic_typec_port_isr+0x0/0xec [qcom_pmic_tcpm])
+ irq/233-cc-stat-179     [004] d....   989.676145: cc: (tcpm_cc_change+0x0/0x4c [tcpm])
+ irq/236-attach--182     [007] d....   989.676158: cc: (tcpm_cc_change+0x0/0x4c [tcpm])
+ c440000.spmi:pm-192     [005] d....   989.676940: dp_remove: (dp_altmode_remove+0x0/0x68 [typec_displayport])
+ c440000.spmi:pm-192     [005] d....   989.676965: hpd: (drm_connector_oob_hotplug_event+0x0/0xc8)
+          <idle>-0       [000] d.h1.   989.693502: parent: (pmic_arb_chained_irq+0x0/0x2a0)
+          <idle>-0       [000] d.h1.   989.693516: dispatch: (periph_interrupt+0x0/0x1cc)
+          <idle>-0       [000] d.h1.   989.693540: irq_handler_entry: irq=235 name=vbus-change
+ irq/235-vbus-ch-181     [007] d....   989.693577: typec: (pmic_typec_port_isr+0x0/0xec [qcom_pmic_tcpm])
+ irq/235-vbus-ch-181     [007] d....   989.693599: vbus: (tcpm_vbus_change+0x0/0x4c [tcpm])
+     kworker/7:4-630     [007] d....   989.980068: cc: (tcpm_cc_change+0x0/0x4c [tcpm])
+ PowerManagerSer-850     [000] d.h..   994.979137: parent: (pmic_arb_chained_irq+0x0/0x2a0)
+ PowerManagerSer-850     [000] d.h..   994.979154: dispatch: (periph_interrupt+0x0/0x1cc)
+ PowerManagerSer-850     [000] d.h..   994.979183: irq_handler_entry: irq=235 name=vbus-change
+ irq/235-vbus-ch-181     [007] d....   994.979235: typec: (pmic_typec_port_isr+0x0/0xec [qcom_pmic_tcpm])
+ irq/235-vbus-ch-181     [007] d....   994.979258: vbus: (tcpm_vbus_change+0x0/0x4c [tcpm])
+          <idle>-0       [000] d.h1.   995.105481: parent: (pmic_arb_chained_irq+0x0/0x2a0)
+          <idle>-0       [000] d.h1.   995.105499: dispatch: (periph_interrupt+0x0/0x1cc)
+          <idle>-0       [000] d.h1.   995.105526: irq_handler_entry: irq=233 name=cc-state-change
+ irq/233-cc-stat-179     [007] d....   995.105542: typec: (pmic_typec_port_isr+0x0/0xec [qcom_pmic_tcpm])
+          <idle>-0       [000] d.h1.   995.105553: irq_handler_entry: irq=236 name=attach-detach
+ irq/233-cc-stat-179     [007] d....   995.105564: cc: (tcpm_cc_change+0x0/0x4c [tcpm])
+ irq/237-legacy--183     [007] d....   995.105595: typec: (pmic_typec_port_isr+0x0/0xec [qcom_pmic_tcpm])
+ irq/236-attach--182     [001] d....   995.105668: typec: (pmic_typec_port_isr+0x0/0xec [qcom_pmic_tcpm])
+ irq/236-attach--182     [001] d....   995.105683: cc: (tcpm_cc_change+0x0/0x4c [tcpm])
+         sugov:0-107     [000] d.h1.   995.631794: parent: (pmic_arb_chained_irq+0x0/0x2a0)
+         sugov:0-107     [000] d.h1.   995.631813: dispatch: (periph_interrupt+0x0/0x1cc)
+    binder:705_B-1139    [000] d.h..   995.632286: parent: (pmic_arb_chained_irq+0x0/0x2a0)
+    binder:705_B-1139    [000] d.h..   995.632300: dispatch: (periph_interrupt+0x0/0x1cc)
+          <idle>-0       [000] d.h1.   996.598444: parent: (pmic_arb_chained_irq+0x0/0x2a0)
+          <idle>-0       [000] d.h1.   996.598463: dispatch: (periph_interrupt+0x0/0x1cc)
+          <idle>-0       [000] d.h1.   996.599016: parent: (pmic_arb_chained_irq+0x0/0x2a0)
+          <idle>-0       [000] d.h1.   996.599025: dispatch: (periph_interrupt+0x0/0x1cc)
+          <idle>-0       [000] d.h1.   997.565730: parent: (pmic_arb_chained_irq+0x0/0x2a0)
+          <idle>-0       [000] d.h1.   997.565753: dispatch: (periph_interrupt+0x0/0x1cc)
+      8 commit overrun: 0
+      8 dropped events: 0
+      8 overrun: 0
+1152.98 8854.99
+STOP tb37_12645 rc=0

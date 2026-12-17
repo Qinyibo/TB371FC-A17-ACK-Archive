@@ -1,0 +1,125 @@
+**********************
+PowerShell transcript start
+Start time: 20261206111908
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $a='E:\android-sdk\platform-tools\adb.exe'; $o='D:\capture\TB371FC-boot-media-r1'
+& $a logcat -d -b crash -T '12-05 16:18:30.000' | Select-String '18934|surfaceflinger' | Select-Object -First 35 | Set-Content "$o\storage-playback-render-crash.log"
+& "$o\verify-v7.ps1"
+Process ID: 36468
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Starting: Intent { cmp=com.tb371fc.storageprobe/.Probe (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.tb371fc.storageprobe/.Probe
+TotalTime: 580
+WaitTime: 583
+Complete
+STORAGE_WRITE_READ_OK bytes=43 uid=10207
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.499s]
+Writing 'boot_a'                                   OKAY [  0.302s]
+Finished. Total time: 2.818s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+BOOT_MEDIA_INTEGRATED_BOOT_OK
+qcom-camss.ko: OK
+qs-card.ko: OK
+qs-tfa.ko: OK
+s5k4h7.ko: OK
+v4l2-async.ko: OK
+v4l2-cci.ko: OK
+v4l2-fwnode.ko: OK
+videobuf2-common.ko: OK
+videobuf2-dma-sg.ko: OK
+videobuf2-memops.ko: OK
+videobuf2-v4l2.ko: OK
+videodev.ko: OK
+camera.so: OK
+camera-provider: OK
+start.sh: OK
+TB371FC_BOOT_MEDIA AUDIO_RESULT=0
+Failed to write while dumping service media.camera: Broken pipe
+TB371FC_BOOT_MEDIA CAMERA_RESULT=0
+/vendor/etc/tb371fc-boot-media/start.sh[137]: can't open /proc/3197/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[137]: can't open /proc/4429/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[137]: can't open /proc/4546/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[137]: can't open /proc/4551/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[137]: can't open /proc/4552/cmdline: No such file or directory
+TB371FC_BOOT_MEDIA DEADLINE_RELEASED_HARDWARE_WATCHDOG_ACTIVE
+stopped
+PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1: On
+BOOT_MEDIA_AUTOCONFIG_VERIFIED
+fuse 184320 3 - Live 0x0000000000000000
+private mounted null
+emulated;0 mounted null
+NATIVE_FUSE_COLD_BOOT_MOUNT_VERIFIED
+Starting: Intent { cmp=com.tb371fc.storageprobe/.Probe (has extras) }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.tb371fc.storageprobe/.Probe
+WaitTime: 388
+Complete
+STORAGE_WRITE_READ_OK bytes=43 uid=10207
+STORAGE_PERSIST_READ_DELETE_OK bytes=43 uid=10207
+COLD_BOOT_VIDEO_SETTINGS /vendor/etc/media_profiles.xml
+-1
+851968
+Starting: Intent { cmp=com.tb371fc.videoprobe/.Probe }
+Status: ok
+LaunchState: COLD
+Activity: com.tb371fc.videoprobe/.Probe
+TotalTime: 631
+WaitTime: 634
+Complete
+CAMERA=0 CODEC_SIZES=[1920x1440, 1920x1080, 1600x1200, 1440x1080, 1280x960, 1280x720, 960x720, 640x480, 320x240]
+PROFILE 4 720x480@30
+PROFILE 5 1280x720@30
+PROFILE 6 1920x1080@30
+ENCODER c2.android.avc.encoder surface=true software=true
+ENCODER OMX.google.h264.encoder surface=true software=true
+ENCODER c2.qti.avc.encoder surface=true software=false
+TRY default chosen=c2.android.avc.encoder
+CODEC_CONFIGURED default
+INPUT_SURFACE default
+ENCODE_PASS default n=40 bytes=586869 camera=40 errors=0
+TRY c2.android.avc.encoder chosen=c2.android.avc.encoder
+CODEC_CONFIGURED c2.android.avc.encoder
+INPUT_SURFACE c2.android.avc.encoder
+ENCODE_PASS c2.android.avc.encoder n=40 bytes=405047 camera=40 errors=0
+PROBE_END
+494
+VIDEO_AND_STORAGE_COLD_BOOT_PREFLIGHT_VERIFIED
+**********************
+PowerShell transcript end
+End time: 20261206112042
+**********************

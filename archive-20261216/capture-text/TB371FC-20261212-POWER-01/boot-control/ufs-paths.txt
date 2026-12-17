@@ -1,0 +1,54 @@
+overlay/etc/init/hw/init.target.rc
+overlay/etc/fstab.qcom
+overlay/etc/fstab.tb371fc
+-rw-r--r--. 1 root root 433 Jan  1  2009 /var/tmp/tb371fc-power-1212a/music02/rotpack/stage/vendor/etc/fstab.qcom
+/dev/block/by-name/misc /misc emmc defaults defaults
+/dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev wait,first_stage_mount
+/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard latemount,wait,fileencryption=aes-256-xts:aes-256-cts:v2,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/tb371fc/metadata_encryption
+/devices/platform/soc@0/a6f8800.usb* auto auto defaults voldmanaged=usbotg:auto
+overlay/etc/init/hw/init.target.rc:74:    wait /dev/block/platform/soc/1d84000.ufshc
+overlay/etc/init/hw/init.target.rc:75:    symlink /dev/block/platform/soc/1d84000.ufshc /dev/block/bootdevice
+overlay/etc/init/hw/init.target.rc:76:    chown system system /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
+overlay/etc/init/hw/init.target.rc:77:    chmod 0660 /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
+overlay/etc/init/hw/init.target.rc:89:    mount_all /vendor/etc/fstab.qcom --early
+overlay/etc/init/hw/init.target.rc:108:    mount_all /vendor/etc/fstab.qcom --late
+overlay/etc/fstab.qcom:40:/dev/block/bootdevice/by-name/persist                   /mnt/vendor/persist    ext4    noatime,nosuid,nodev,barrier=1                       wait
+overlay/etc/fstab.qcom:43:/devices/platform/soc/1da4000.ufshc_card/host*          /storage/sdcard1       vfat    nosuid,nodev                                         wait,voldmanaged=sdcard1:auto,encryptable=footer
+overlay/etc/fstab.qcom:45:/dev/block/bootdevice/by-name/modem                     /vendor/firmware_mnt   vfat    ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0 wait,slotselect
+overlay/etc/fstab.qcom:46:/dev/block/bootdevice/by-name/dsp                       /vendor/dsp            ext4    ro,nosuid,nodev,barrier=1                            wait,slotselect
+overlay/etc/fstab.qcom:47:/dev/block/bootdevice/by-name/bluetooth                 /vendor/bt_firmware    vfat    ro,shortname=lower,uid=1002,gid=3002,dmask=227,fmask=337,context=u:object_r:bt_firmware_file:s0 wait,slotselect
+500:    c7b4: 94004de3     	bl	0x1ff40 <gpt_disk_free@plt>
+552:    c884: 94004db7     	bl	0x1ff60 <gpt_disk_alloc@plt>
+557:    c898: 94004db6     	bl	0x1ff70 <gpt_disk_get_disk_info@plt>
+562:    c8ac: 94004db5     	bl	0x1ff80 <gpt_disk_get_pentry@plt>
+567:    c8c0: 94004db0     	bl	0x1ff80 <gpt_disk_get_pentry@plt>
+592:    c924: 94004d9b     	bl	0x1ff90 <gpt_disk_update_crc@plt>
+596:    c934: 94004d9b     	bl	0x1ffa0 <gpt_disk_commit@plt>
+666:    ca4c: 94004d3d     	bl	0x1ff40 <gpt_disk_free@plt>
+1198:    d29c: 94004b31     	bl	0x1ff60 <gpt_disk_alloc@plt>
+1203:    d2b0: 94004b30     	bl	0x1ff70 <gpt_disk_get_disk_info@plt>
+1208:    d2c4: 94004b2f     	bl	0x1ff80 <gpt_disk_get_pentry@plt>
+1213:    d2d8: 94004b2a     	bl	0x1ff80 <gpt_disk_get_pentry@plt>
+1218:    d2ec: 94004b25     	bl	0x1ff80 <gpt_disk_get_pentry@plt>
+1223:    d300: 94004b20     	bl	0x1ff80 <gpt_disk_get_pentry@plt>
+1307:    d450: 94004ad0     	bl	0x1ff90 <gpt_disk_update_crc@plt>
+1343:    d4e0: 94004ab0     	bl	0x1ffa0 <gpt_disk_commit@plt>
+1352:    d504: 94004a8f     	bl	0x1ff40 <gpt_disk_free@plt>
+1397:    d5b8: 94004a62     	bl	0x1ff40 <gpt_disk_free@plt>
+1466:    d6cc: 94004a1d     	bl	0x1ff40 <gpt_disk_free@plt>
+1695:    da50: 94004944     	bl	0x1ff60 <gpt_disk_alloc@plt>
+1700:    da64: 94004943     	bl	0x1ff70 <gpt_disk_get_disk_info@plt>
+1711:    da90: 9400492c     	bl	0x1ff40 <gpt_disk_free@plt>
+1727:    dad0: 9400492c     	bl	0x1ff80 <gpt_disk_get_pentry@plt>
+1748:    db24: 94004907     	bl	0x1ff40 <gpt_disk_free@plt>
+20320:000000000001ff40 <gpt_disk_free@plt>:
+20332:000000000001ff60 <gpt_disk_alloc@plt>:
+20338:000000000001ff70 <gpt_disk_get_disk_info@plt>:
+20344:000000000001ff80 <gpt_disk_get_pentry@plt>:
+20350:000000000001ff90 <gpt_disk_update_crc@plt>:
+20356:000000000001ffa0 <gpt_disk_commit@plt>:
+/mnt/aosp17/aosp17-qpr2-work/frameworks/base/services/java/com/android/server/SystemServer.java
+/mnt/aosp17/aosp17-qpr2-work/frameworks/base/services/core/java/com/android/server/StorageManagerService.java:3385:    public void commitChanges() throws RemoteException {
+/mnt/aosp17/aosp17-qpr2-work/frameworks/base/services/core/java/com/android/server/StorageManagerService.java:3390:        extendWatchdogTimeout("vold#commitChanges might be slow");
+/mnt/aosp17/aosp17-qpr2-work/frameworks/base/services/core/java/com/android/server/StorageManagerService.java:3391:        mVold.commitChanges();
+/mnt/aosp17/aosp17-qpr2-work/frameworks/base/services/core/java/com/android/server/am/ActivityManagerService.java:6396:            storageManager.commitChanges();

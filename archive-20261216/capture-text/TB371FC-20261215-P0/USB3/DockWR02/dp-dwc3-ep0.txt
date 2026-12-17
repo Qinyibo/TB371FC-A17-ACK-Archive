@@ -1,0 +1,38 @@
+[  989.699118] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=0mA
+[  989.699286] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[  989.704019] xhci-hcd xhci-hcd.2.auto: remove, state 4
+[  989.704056] usb usb2: USB disconnect, device number 1
+[  989.706108] xhci-hcd xhci-hcd.2.auto: USB bus 2 deregistered
+[  989.706122] xhci-hcd xhci-hcd.2.auto: remove, state 1
+[  989.706126] usb usb1: USB disconnect, device number 1
+[  989.735055] xhci-hcd xhci-hcd.2.auto: USB bus 1 deregistered
+[  989.958379] dwc3 a600000.usb: failed to enable ep0out
+[  995.322880] WARNING: CPU: 7 PID: 192 at drivers/clk/clk.c:1191 clk_core_disable+0x90/0x1a8
+[  995.322890] Modules linked in: qcom_camss videobuf2_dma_sg tb371fc_gt9772(O) hi1339_raw(O) s5k4h7(O) i2c_qcom_cci camcc_sm8250 tb371fc_ctn730(O) tb371fc_smb1396_pps(O) tb371fc_firstcard_listen(O) s
+[  995.322992] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  995.323040] qmp_combo_typec_mux_set+0xcc/0x2a8 [phy_qcom_qmp_combo]
+[  995.323049] typec_mux_set+0x5c/0x84 [typec]
+[  995.323068] typec_retimer_set+0x2c/0x38 [typec]
+[  995.323081] typec_set_mode+0x4c/0x88 [typec]
+[  995.323136] WARNING: CPU: 7 PID: 192 at drivers/clk/clk.c:1051 clk_core_unprepare+0xc0/0x1d8
+[  995.323140] Modules linked in: qcom_camss videobuf2_dma_sg tb371fc_gt9772(O) hi1339_raw(O) s5k4h7(O) i2c_qcom_cci camcc_sm8250 tb371fc_ctn730(O) tb371fc_smb1396_pps(O) tb371fc_firstcard_listen(O) s
+[  995.323194] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  995.323241] qmp_combo_typec_mux_set+0xd4/0x2a8 [phy_qcom_qmp_combo]
+[  995.323245] typec_mux_set+0x5c/0x84 [typec]
+[  995.323260] typec_retimer_set+0x2c/0x38 [typec]
+[  995.323272] typec_set_mode+0x4c/0x88 [typec]
+[  995.326087] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[  995.641595] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[  996.005857] binder: 760:825 transaction call to 0:0 failed 165498/29189/-22, code 44 size 76-0 line 3458
+[  996.292637] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[  996.361754] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 APSD result=0x01 floor=500mA
+[  996.361811] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[  996.608353] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[  997.259267] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+not attached
+g1
+UNKNOWN
+a600000.usb
+reverse
+host [device]
+[sink]

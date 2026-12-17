@@ -1,0 +1,648 @@
+--------- beginning of system
+-429512.294   769   769 I WindowManager: SAFE MODE not enabled
+-429512.284   769   769 I WindowManager: Override config changes=60007dfc {1.0 ?mcc0mnc [zh_CN] ldltr sw866dp w866dp h1385dp 340dpi xlrg compactNeeded port ?uimode ?night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1840, 2944) mAppBounds=Rect(0, 0 - 1840, 2944) mMaxBounds=Rect(0, 0 - 1840, 2944) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.2 ?fontWeightAdjustment} for displayId=0
+-429512.283   769   795 D WindowManager: DeferredDisplayUpdater: applying DisplayInfo(1840 x 2944) immediately
+-429512.261   769   769 I Watchdog: Pausing HandlerChecker: main thread for reason: dexopt. Pause count: 1
+-429512.261   769   769 I Watchdog: Resuming HandlerChecker: main thread for reason: dexopt. Pause count: 0
+-429512.229   769   769 D SystemServer: MusicRecognitionManagerService not defined by OEM or disabled by flag
+-429512.229   769   769 D SystemServer: ContentCaptureService disabled because resource is not overlaid
+-429512.229   769   769 D SystemServer: AttentionService is not configured on this device
+-429512.228   769   769 D SystemServer: RotationResolverService is not configured on this device
+-429512.228   769   769 D SystemServer: SystemCaptionsManagerService disabled because resource is not overlaid
+-429512.225   769   769 D SystemServer: AmbientContextManagerService not defined by OEM or disabled by flag
+-429512.224   769   769 D SystemServer: AppPredictionService not defined by OEM
+-429512.224   769   769 D SystemServer: ContentSuggestionsService not defined by OEM
+-429512.224   769   769 D SystemServer: SmartspaceManagerService not defined by OEM or disabled by flag
+-429512.224   769   769 D SystemServer: ContextualSearchManagerService not defined or disabled by flag
+-429512.034   769   769 W ActivityManager: Skipping saving the start info due to ongoing loading from storage
+-429511.909   769   769 D SystemServer: TranslationService not defined by OEM
+-429511.882   769   831 V WindowManager: Transition requested [FALLBACK] (#0): com.android.server.wm.Transition$Token@aad739c TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 0 }
+-429511.882   769   797 V WindowManager: Starting transition [FALLBACK] (#0): com.android.server.wm.Transition$Token@aad739c TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 0 }
+-429511.878   769   831 I WindowManager: Override config changes=200 {1.0 ?mcc0mnc [zh_CN] ldltr sw866dp w866dp h1385dp 340dpi xlrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1840, 2944) mAppBounds=Rect(0, 0 - 1840, 2944) mMaxBounds=Rect(0, 0 - 1840, 2944) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.4 ?fontWeightAdjustment} for displayId=0
+-429511.874   769   824 D WindowManager: Remove SleepToken: tag=Display-off, displayId=0
+-429511.874   769   824 D WindowManager: Remove non-existent sleep token: Display-off from com.android.server.wm.DisplayPolicy.screenTurningOn:967 com.android.server.policy.PhoneWindowManager.screenTurningOn:5730 com.android.server.display.DisplayPowerController.setScreenState:2167 com.android.server.display.DisplayPowerController.setScreenState:2083 com.android.server.display.DisplayPowerController.animateScreenStateChange:2286 com.android.server.display.DisplayPowerController.updatePowerStateInternal:1370 
+-429511.872   769   795 D WindowManager: DeferredDisplayUpdater: applying DisplayInfo(1840 x 2944) immediately
+-429511.747   769   769 E ActivityManager: Unable to find com.android.internal.display.cutout.emulation.noCutout/u0
+-429511.747   769   769 E ActivityManager: Unable to find org.lineageos.overlay.customization.blacktheme/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.theme.icon.pebble/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.providers.media/u0
+-429511.747   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.telephony.lte/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.stevesoltys.seedvault/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.theme.icon.square/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.telephony.qns/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.managedprovisioning.auto_generated_rro_product__/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.theme.icon.vessel/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.victor.settings/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.internal.display.cutout.emulation.noCutoutGSI/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.rounded.systemui/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.theme.icon.taperedrect/u0
+-429511.747   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.mtkims_telephony/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.providers.telephony.auto_generated_characteristics_rro/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.qualcomm.qti.gpudrivers.kona.api30/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.server.deviceconfig.resources/u0
+-429511.747   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.highpriomisc/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.qualcomm.qti.qms.service.connectionsecurity/u0
+-429511.747   769   769 E ActivityManager: Unable to find org.lineageos.lineageparts.auto_generated_rro_product__/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.systemui.auto_generated_rro_product__/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.rounded.android/u0
+-429511.747   769   769 E ActivityManager: Unable to find vendor.qti.hardware.cacert.server/u0
+-429511.747   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.tethering/u0
+-429511.747   769   769 E ActivityManager: Unable to find org.lineageos.lineagesettings.auto_generated_rro_product__/u0
+-429511.747   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.victor.systemui/u0
+-429511.747   769   769 E ActivityManager: Unable to find vendor.qti.iwlan/u0
+-429511.747   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.cafims_telephony/u0
+-429511.746   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.slsiims_telephony/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.android.systemui.plugin.globalactions.wallet/u0
+-429511.746   769   769 E ActivityManager: Unable to find org.protonaosp.deviceconfig.auto_generated_rro_product__/u0
+-429511.746   769   769 E ActivityManager: Unable to find org.lineageos.profiles/u0
+-429511.746   769   769 E ActivityManager: Unable to find me.phh.treble.app/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.android.networkstack.overlay/u0
+-429511.746   769   769 E ActivityManager: Unable to find org.lineageos.glimpse.frameworksbaseoverlay/u0
+-429511.746   769   769 E ActivityManager: Unable to find org.lineageos.recorder/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.rounded.launcher/u0
+-429511.746   769   769 E ActivityManager: Unable to find co.aospa.sense.auto_generated_rro_product__/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.kai.settings/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.goodix.gftest/u0
+-429511.746   769   769 E ActivityManager: Unable to find org.protonaosp.deviceconfig/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.android.internal.systemui.navbar.twobutton/u0
+-429511.746   769   769 E ActivityManager: Unable to find org.calyxos.backup.contacts/u0
+-429511.746   769   769 E ActivityManager: Unable to find android.overlay.target/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.sam.settings/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.qti.pasrservice/u0
+-429511.746   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.wifi/u0
+-429511.746   769   769 E ActivityManager: Unable to find co.aospa.sense/u0
+-429511.746   769   769 E ActivityManager: Unable to find org.lineageos.setupwizard/u0
+-429511.746   769   769 E ActivityManager: Unable to find org.lineageos.setupwizard.auto_generated_rro_product__/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.victor.launcher/u0
+-429511.746   769   769 E ActivityManager: Unable to find org.lineageos.overlay.font.googlesansflex/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.google.android.iwlan/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.android.emergency.auto_generated_rro_product__/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.filled.settings/u0
+-429511.746   769   769 E ActivityManager: Unable to find org.ifaa.aidl.manager/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.android.providers.settings.auto_generated_rro_product__/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.kai.systemui/u0
+-429511.746   769   769 E ActivityManager: Unable to find com.android.permissioncontroller.overlay/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.qualcomm.qti.biometrics.fingerprint.service/u0
+-429511.745   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.systemui.falselocks/u0
+-429511.745   769   769 E ActivityManager: Unable to find me.phh.qcrilam/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.launcher3.overlay/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.circular.settings/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.intentresolver.auto_generated_rro_product__/u0
+-429511.745   769   769 E ActivityManager: Unable to find android.auto_generated_characteristics_rro/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.sam.systemui/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.customization.themes/u0
+-429511.745   769   769 E ActivityManager: Unable to find org.lineageos.overlay.font.rubik/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.theme.icon.teardrop/u0
+-429511.745   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.hwims_telephony/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.phone.auto_generated_characteristics_rro/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.wifi.resources.overlay.target/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.filled.systemui/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.systemui.gsi.overlay/u0
+-429511.745   769   769 E ActivityManager: Unable to find org.lineageos.jelly/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.sam.android/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.filled.android/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.launcher3.auto_generated_rro_product__/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.circular.systemui/u0
+-429511.745   769   769 E ActivityManager: Unable to find org.lineageos.etar/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.kai.android/u0
+-429511.745   769   769 E ActivityManager: Unable to find org.lineageos.settingsconfig/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.tencent.soter.soterserver/u0
+-429511.745   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.nightmode/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.kai.launcher/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.devicediagnostics.auto_generated_rro_product__/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.smspush/u0
+-429511.745   769   769 E ActivityManager: Unable to find org.lineageos.overlay.font.lato/u0
+-429511.745   769   769 E ActivityManager: Unable to find org.lineageos.audiofx/u0
+-429511.745   769   769 E ActivityManager: Unable to find org.lineageos.aperture/u0
+-429511.745   769   769 E ActivityManager: Unable to find com.android.inputmethod.latin.auto_generated_rro_product__/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.sam.launcher/u0
+-429511.744   769   769 E ActivityManager: Unable to find org.lineageos.twelve/u0
+-429511.744   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.navbar/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.theme.icon.squircle/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.victor.android/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.qualcomm.qti.cne/u0
+-429511.744   769   769 E ActivityManager: Unable to find org.lineageos.mediatek.incallservice/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.filled.launcher/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.google.android.apps.googlecamera.fishfood/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.calculator2/u0
+-429511.744   769   769 E ActivityManager: Unable to find org.lineageos.lineageparts/u0
+-429511.744   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.misc.aod_systemui/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.circular.launcher/u0
+-429511.744   769   769 E ActivityManager: Unable to find org.lineageos.lineagesettings/u0
+-429511.744   769   769 E ActivityManager: Unable to find lineageos.platform/u0
+-429511.744   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.flossims_telephony/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.settings.auto_generated_rro_product__/u0
+-429511.744   769   769 E ActivityManager: Unable to find android.gsi.overlay/u0
+-429511.744   769   769 E ActivityManager: Unable to find org.lineageos.glimpse/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.companiondevicemanager.auto_generated_characteristics_rro/u0
+-429511.744   769   769 E ActivityManager: Unable to find co.aospa.sense.settings.overlay/u0
+-429511.744   769   769 E ActivityManager: Unable to find org.lineageos.backgrounds/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.storagemanager.auto_generated_rro_product__/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.imsserviceentitlement.auto_generated_rro_product__/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.phone.auto_generated_rro_product__/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.dialer.auto_generated_rro_product__/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.documentsui.overlay/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.qualcomm.timeservice/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.theme.icon.roundedrect/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.rounded.settings/u0
+-429511.744   769   769 E ActivityManager: Unable to find org.lineageos.camelot/u0
+-429511.744   769   769 E ActivityManager: Unable to find me.phh.treble.overlay.sprdims_telephony/u0
+-429511.744   769   769 E ActivityManager: Unable to find org.lineageos.aperture.frameworksbaseoverlay/u0
+-429511.744   769   769 E ActivityManager: Unable to find com.android.theme.icon_pack.circular.android/u0
+-429511.740   769   769 I ActivityManager: System now ready
+-429511.738   769   769 I WindowManager: Override config changes=10008100 {1.0 ?mcc0mnc [zh_CN] ldltr sw866dp w866dp h1385dp 340dpi xlrg port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1840, 2944) mAppBounds=Rect(0, 0 - 1840, 2944) mMaxBounds=Rect(0, 0 - 1840, 2944) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6 fontWeightAdjustment=0} for displayId=0
+-429511.737   769   769 I SystemServer: Making services ready
+-429511.727   769   827 W ActivityManager: Skipping saving the start info due to ongoing loading from storage
+-429511.727   769   797 I WindowManager: Override config changes=100 {1.0 ?mcc0mnc [zh_CN] ldltr sw866dp w866dp h1385dp 340dpi xlrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1840, 2944) mAppBounds=Rect(0, 0 - 1840, 2944) mMaxBounds=Rect(0, 0 - 1840, 2944) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0} for displayId=0
+-429511.705   769   804 I ActivityManager: Start proc 1022:com.android.systemui/u0a174 for bound-service {com.android.systemui/com.android.systemui.wallpapers.ImageWallpaper}
+-429511.492   769   830 I SystemServer: WebViewFactoryPreparation
+-429511.429   769   788 D ActivityManager: ThemeHomeDelay: Home launch is not delayable, skipping timeout creation
+-429511.428   769   804 I ActivityManager: Start proc 1060:WebViewLoader-arm64-v8a/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+-429511.402   769   769 I ActivityManager: Current user:0
+-429511.395   769   804 I ActivityManager: Start proc 1076:com.android.networkstack.process/1073 for bound-service {com.android.networkstack/com.android.server.NetworkStackService}
+-429511.371   769   769 D WindowManager: Cache the default home component for user 0
+-429511.300   769  1069 I ActivityManager: Process WebViewLoader-arm64-v8a (pid 1060) has died: psvc PER 
+-429511.295   769   769 I Watchdog: Watchdog timeout updated to 60000 millis
+-429511.289   769   804 W ActivityManager: Slow operation: 85ms so far, now at startProcess: returned from zygote!
+-429511.288   769   804 W ActivityManager: Slow operation: 85ms so far, now at startProcess: done updating battery stats
+-429511.288   769   804 W ActivityManager: Slow operation: 85ms so far, now at startProcess: building log message
+-429511.288   769   804 I ActivityManager: Start proc 1108:com.android.se/1068 for added application com.android.se
+-429511.288   769   804 W ActivityManager: Slow operation: 85ms so far, now at startProcess: starting to update pids map
+-429511.288   769   804 W ActivityManager: Slow operation: 85ms so far, now at startProcess: done updating pids map
+-429511.288   769   804 W ActivityManager: Slow operation: 84ms so far, now at startProcess: asking zygote to start proc
+-429511.281   769   804 W ActivityManager: Slow operation: 91ms so far, now at startProcess: returned from zygote!
+-429511.281   769   804 W ActivityManager: Slow operation: 91ms so far, now at startProcess: done updating battery stats
+-429511.281   769   804 I Watchdog: Interesting Java process com.android.phone started. Pid 1110
+-429511.281   769   804 W ActivityManager: Slow operation: 92ms so far, now at startProcess: building log message
+-429511.281   769   804 I ActivityManager: Start proc 1110:com.android.phone/1001 for added application com.android.phone
+-429511.281   769   804 W ActivityManager: Slow operation: 92ms so far, now at startProcess: starting to update pids map
+-429511.278   769   804 W ActivityManager: Slow operation: 94ms so far, now at startProcess: done updating pids map
+-429511.271   769   804 I ActivityManager: Start proc 1125:com.android.settings/1000 for top-activity {com.android.settings/com.android.settings.FallbackHome}
+-429511.152   769  1150 D WindowManager: setClientSurface Surface(name=VRI-com.android.settings/com.android.settings.FallbackHome#39)/@0xab08992 for 4c61856 com.android.settings/com.android.settings.FallbackHome
+-429511.140   769   798 V WindowManager: Playing [FALLBACK] animation for #0 @0
+-429511.139   769   797 D WindowManager: Remove SleepToken: tag=Display-off, displayId=0
+-429511.138   769   797 D WindowManager: Remove non-existent sleep token: Display-off from com.android.server.wm.DisplayPolicy.screenTurningOn:967 com.android.server.policy.PhoneWindowManager.screenTurningOn:5730 com.android.server.policy.PhoneWindowManager.systemBooted:6057 com.android.server.wm.WindowManagerService.enableScreenAfterBoot:4326 com.android.server.wm.ActivityTaskManagerService$LocalService.enableScreenAfterBoot:7494 com.android.server.wm.ActivityTaskManagerService.lambda$postFinishBooting$0:6193 
+-429511.137   769   797 V WindowManager: Transition animation [FALLBACK] finished #0 @0
+-429511.136   769   793 V WindowManager: Sent Transition (#0) createdAt=12-09 21:59:24.498 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 0 }
+-429511.136   769   793 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+-429511.135   769   793 V WindowManager:     info={id=0 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+-429511.135   769   793 V WindowManager:         {WCT{RemoteToken{3c0f96f DefaultTaskDisplayArea@213462182}} m=OPEN f=SHOW_WALLPAPER|FLAG_IS_TASK_DISPLAY_AREA leash=Surface(name=DefaultTaskDisplayArea#9)/@0xc9c66ee sb=Rect(0, 0 - 1840, 2944) eb=Rect(0, 0 - 1840, 2944) epz=Point(1840, 2944) d=0}
+-429511.135   769   793 V WindowManager:     ]}
+-429511.135   769   793 V WindowManager: Finish Transition (#0): created at 12-09 21:59:24.498 collect-started=0.267ms request-sent=0.484ms started=6.63ms ready=698.133ms sent=742.089ms finished=745.208ms
+-429511.124   769  1069 V WindowManager: Registering transition player android.os.BinderProxy@8b29a5 over 1 other players
+-429511.060   769   804 I ActivityManager: Start proc 1252:com.android.permissioncontroller/u0a191 for broadcast {com.android.permissioncontroller/com.android.permissioncontroller.privacysources.SafetyCenterReceiver}
+-429511.053   769   804 I ActivityManager: Start proc 1257:com.android.launcher3/u0a167 for bound-service {com.android.launcher3/com.android.quickstep.TouchInteractionService}
+-429511.042   769  1196 D WindowManager: setClientSurface Surface(name=WallpaperService-com.android.systemui#57)/@0x25019f5 for ec734ce com.android.systemui.wallpapers.ImageWallpaper
+-429511.024   769  1229 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+-429511.024   769   803 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+-429510.865   769   846 D WindowManager: Add SleepToken: tag=keyguard, displayId=0
+-429510.859   769   793 V WindowManager: Sent Transition (#3) createdAt=12-09 21:59:25.515 via request=TransitionRequestInfo { type = TO_FRONT, triggerTask = null, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 2048, debugId = 3 }
+-429510.859   769   793 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+-429510.859   769   793 V WindowManager:     info={id=3 t=TO_FRONT f=0x840 trk=0 r=[0@Point(0, 0)] c=[
+-429510.859   769   793 V WindowManager:         {WCT{RemoteToken{a5eeb10 Task{79939ed #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE p=WCT{RemoteToken{3c0f96f DefaultTaskDisplayArea@213462182}} leash=Surface(name=Task=1#35)/@0x5e38dd1 sb=Rect(0, 0 - 1840, 2944) eb=Rect(0, 0 - 1840, 2944) epz=Point(1840, 2944) d=0 taskParent=-1 winMode=1 userId=0},
+-429510.859   769   793 V WindowManager:         {WCT{RemoteToken{3c0f96f DefaultTaskDisplayArea@213462182}} m=TO_BACK f=SHOW_WALLPAPER|FLAG_IS_TASK_DISPLAY_AREA leash=Surface(name=DefaultTaskDisplayArea#9)/@0xc9c66ee sb=Rect(0, 0 - 1840, 2944) eb=Rect(0, 0 - 1840, 2944) epz=Point(1840, 2944) d=0},
+-429510.859   769   793 V WindowManager:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{680510}#48)/@0xbcb745b sb=Rect(0, 0 - 1840, 2944) eb=Rect(0, 0 - 1840, 2944) epz=Point(1840, 2944) d=0}
+-429510.859   769   793 V WindowManager:     ]}
+-429510.849   769   793 V WindowManager: Finish Transition (#3): created at 12-09 21:59:25.515 collect-started=0.053ms request-sent=0.072ms started=4.052ms ready=4.036ms sent=5.828ms commit=9.121ms finished=15.589ms
+-429510.823   769   793 I WindowManager: Override config changes=80000000 {1.0 ?mcc0mnc [zh_CN] ldltr sw866dp w866dp h1385dp 340dpi xlrg compactNeeded port finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1840, 2944) mAppBounds=Rect(0, 0 - 1840, 2944) mMaxBounds=Rect(0, 0 - 1840, 2944) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.10 fontWeightAdjustment=0} for displayId=0
+-429510.813   769  1229 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+-429510.811   769   803 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+-429510.811   769  1229 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+-429510.811   769   803 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+-429510.810   769   797 D WindowManager: DeferredDisplayUpdater: applying DisplayInfo(1840 x 2944) immediately
+-429510.798   769  1065 D WindowManager: setClientSurface Surface(name=VRI-Taskbar#70)/@0x4d86d07 for e2487f8 Taskbar
+-429510.712   769  1005 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+-429510.712   769   803 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+-429510.670   769  1075 D WindowManager: setClientSurface Surface(name=VRI-StatusBar#75)/@0xb504f8a for d001a7b StatusBar
+-429510.598   769   797 I ActivityManager: About to commit checkpoint
+-429510.598   769   797 I Watchdog: Pausing of HandlerChecker: monitor thread for reason: vold#commitChanges might be slow. Pause end time: 42724
+-429510.598   769   797 I Watchdog: Pausing of HandlerChecker: display thread for reason: vold#commitChanges might be slow. Pause end time: 42724
+-429510.550   769  1005 D WindowManager: setClientSurface Surface(name=VRI-NotificationShade#77)/@0xd98e99e for cc5f8c7 NotificationShade
+-429510.540   769   890 I Watchdog: Pausing of HandlerChecker: monitor thread for reason: #onReset might be slow. Pause end time: 42782
+-429510.517   769   804 I ActivityManager: Start proc 1374:android.ext.services/u0a205 for on-hold
+-429510.507   769   804 I ActivityManager: Start proc 1376:com.android.deskclock/u0a150 for broadcast {com.android.deskclock/com.android.deskclock.AlarmInitReceiver}
+-429510.372   769   804 I ActivityManager: Start proc 1416:com.android.devicelockcontroller/u0a186 for broadcast {com.android.devicelockcontroller/com.android.devicelockcontroller.receivers.RecordBootTimestampReceiver}
+-429508.821   769   793 V WindowManager: Sent Transition (#4) createdAt=12-09 21:59:25.557 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 4 }
+-429508.820   769   793 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+-429508.820   769   793 V WindowManager:     info={id=4 t=CHANGE f=0x40 trk=0 r=[0@Point(0, 0)] c=[
+-429508.820   769   793 V WindowManager:         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{680510}#48)/@0xbcb745b sb=Rect(0, 0 - 1840, 2944) eb=Rect(0, 0 - 1840, 2944) epz=Point(1840, 2944) d=0}
+-429508.820   769   793 V WindowManager:     ]}
+-429508.813   769   793 V WindowManager: Finish Transition (#4): created at 12-09 21:59:25.557 collect-started=0.037ms request-sent=0.049ms started=7.268ms ready=-12497.805ms sent=2001.78ms commit=6.222ms finished=2010.307ms
+    25.787   769   846 I WindowManager: sleepRelease() calling goToSleep(GO_TO_SLEEP_REASON_SLEEP_BUTTON)
+    26.251   769   824 D WindowManager: Add SleepToken: tag=Display-off, displayId=0
+    26.326   769   795 D WindowManager: DeferredDisplayUpdater: deferring DisplayInfo(1840 x 2944) update
+    26.326   769   795 D WindowManager: DeferredDisplayUpdater: applying DisplayInfo(1840 x 2944) after deferring
+    26.327   769   795 V WindowManager: Aborting Transition: 5
+    43.009   769   866 D ActivityManager: freezing 1416 com.android.devicelockcontroller
+    44.609   769   866 D ActivityManager: freezing 1376 com.android.deskclock
+    52.681   769   866 D ActivityManager: freezing 1252 com.android.permissioncontroller
+    71.525   769   994 D ActivityManager: sync unfroze 1252 com.android.permissioncontroller for 4
+    91.909   769   866 D ActivityManager: freezing 1252 com.android.permissioncontroller
+   884.049   769  1229 D WindowManager: setClientSurface Surface(name=VRI-Wired Charging Animation#85)/@0x9a16c58 for c9a3540 Wired Charging Animation
+   884.425   769   879 V WindowManager: Not support long press power when device is not interactive.
+   884.429   769   824 D WindowManager: Remove SleepToken: tag=Display-off, displayId=0
+   884.555   769   795 D WindowManager: DeferredDisplayUpdater: partially applying DisplayInfo(1840 x 2944) immediately
+   884.556   769   795 D WindowManager: DeferredDisplayUpdater: deferring DisplayInfo(1840 x 2944) update
+   884.556   769   795 D WindowManager: DeferredDisplayUpdater: applying DisplayInfo(1840 x 2944) after deferring
+   884.556   769   795 V WindowManager: Aborting Transition: 6
+   884.606   769   879 V WindowManager: Not support long press power when device is not interactive.
+   884.607   769   795 I WindowManager: Suppressed redundant power key press while already in the process of turning the screen on.
+   887.043   769  1075 D WindowManager: Remove SleepToken: tag=keyguard, displayId=0
+   887.046   769   890 I Watchdog: Pausing of HandlerChecker: monitor thread for reason: #mount might be slow. Pause end time: 917046
+   887.059   769   804 I Watchdog: Interesting Java process com.android.providers.media.module started. Pid 3170
+   887.059   769   804 I ActivityManager: Start proc 3170:com.android.providers.media.module/u0a188 for bound-service {com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl}
+   891.842   769   804 W ActivityManager: Slow operation: 4790ms so far, now at startProcess: done updating pids map
+   891.862   769   878 I WindowManager: ANR in input window owned by pid=769. Reason: PointerEventDispatcher0 is not responding. Waited 5413ms for MotionEvent(deviceId=3, eventTime=886426592000ns, source=TOUCHSCREEN, displayId=0,action=DOWN, actionButton=0x00000000, flags=0x0, metaState=0x00000000, buttonState=0x00000000, classification=NONE, xPrecision=10.0, yPrecision=10.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (930.8, 2073.9)]), policyFlags=TRUSTED | INTERACTIVE | PASS_TO_USER
+   891.867   769  3219 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_6279225436570285766.txt
+   891.867   769  3219 I ActivityManager: Collecting stacks for pid 769 into temporary file temp_anr_6279225436570285766.txt
+   891.877   769  3220 I ActivityManager: dumpStackTraces pids={1125=true, 1252=true, 1257=true, 1374=true, 1376=true, 1416=true, 3170=true}
+   891.878   769  3220 I ActivityManager: Dumping to /data/anr/anr_2026-12-14-21-32-47-259
+   891.927   769  1075 D WindowManager: setClientSurface Surface(name=VRI-com.android.settings/com.android.settings.FallbackHome#87)/@0x540288c for 47460a6 com.android.settings/com.android.settings.FallbackHome
+   891.941   769   785 I WindowManager: finishDrawing of relaunch: Window{47460a6 u0 com.android.settings/com.android.settings.FallbackHome} 110ms
+   891.947   769   793 V WindowManager: Sent Transition (#7) createdAt=12-14 21:32:42.424 via request=TransitionRequestInfo { type = TO_BACK, triggerTask = null, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 256, debugId = 7 }
+   891.947   769   793 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+   891.948   769   793 V WindowManager:     info={id=7 t=TO_BACK f=0x100 trk=0 r=[0@Point(0, 0)] c=[
+   891.948   769   793 V WindowManager:         {WCT{RemoteToken{a5eeb10 Task{79939ed #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE p=WCT{RemoteToken{3c0f96f DefaultTaskDisplayArea@213462182}} leash=Surface(name=Task=1#35)/@0x5e38dd1 sb=Rect(0, 0 - 1840, 2944) eb=Rect(0, 0 - 1840, 2944) epz=Point(1840, 2944) d=0 taskParent=-1 winMode=1 userId=0},
+   891.948   769   793 V WindowManager:         {WCT{RemoteToken{3c0f96f DefaultTaskDisplayArea@213462182}} m=TO_FRONT f=SHOW_WALLPAPER|FLAG_IS_TASK_DISPLAY_AREA leash=Surface(name=DefaultTaskDisplayArea#9)/@0xc9c66ee sb=Rect(0, 0 - 1840, 2944) eb=Rect(0, 0 - 1840, 2944) epz=Point(1840, 2944) d=0},
+   891.948   769   793 V WindowManager:         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{680510}#48)/@0xbcb745b sb=Rect(0, 0 - 1840, 2944) eb=Rect(0, 0 - 1840, 2944) epz=Point(1840, 2944) d=0}
+   891.948   769   793 V WindowManager:     ]}
+   891.977   769   804 I ActivityManager: Start proc 3242:com.bytedance.android.doubaoime/u0a210 for bound-service {com.bytedance.android.doubaoime/com.bytedance.android.doubaoime.ImeService}
+   891.987   769  1196 D WindowManager: setClientSurface Surface(name=VRI-NotificationShade#77)/@0x6ab0b45 for cc5f8c7 NotificationShade
+   892.022   769  3259 D ActivityManager: sync unfroze 1416 com.android.devicelockcontroller for 4
+   892.048   769   804 I ActivityManager: Start proc 3264:com.android.keychain/1000 for bound-service {com.android.keychain/com.android.keychain.KeyChainService}
+--------- beginning of main
+   892.051   769  3222 E system_server: No package ID 7f found for resource ID 0x7f080091.
+   892.051   769  3222 E system_server: No package ID 7f found for resource ID 0x7f110298.
+   892.094   769   793 V WindowManager: Finish Transition (#7): created at 12-14 21:32:42.424 collect-started=0.059ms request-sent=0.082ms started=4795.594ms ready=4795.536ms sent=4902.176ms commit=18.294ms finished=4919.083ms
+   892.095   769   804 I ActivityManager: Start proc 3285:com.android.quicksearchbox/u0a224 for broadcast {com.android.quicksearchbox/com.android.quicksearchbox.SearchWidgetProvider}
+   892.195   769  3221 I ActivityManager: Skipping next CPU consuming process, not a java proc: 769
+   892.195   769  3221 I ActivityManager: Skipping next CPU consuming process, not a java proc: 1022
+   892.195   769  3221 I ActivityManager: Skipping next CPU consuming process, not a java proc: 594
+   892.234   769   804 I ActivityManager: Start proc 3331:android.process.acore/u0a95 for content provider {com.android.providers.contacts/com.android.providers.contacts.CallLogProvider}
+   892.268   769   803 D ActivityManager: sync unfroze 1376 com.android.deskclock for 3
+   892.275   769   804 W ActivityManager: Slow operation: 52ms so far, now at startProcess: returned from zygote!
+   892.275   769   804 W ActivityManager: Slow operation: 52ms so far, now at startProcess: done updating battery stats
+   892.275   769   804 W ActivityManager: Slow operation: 52ms so far, now at startProcess: building log message
+   892.275   769   804 I ActivityManager: Start proc 3340:com.android.traceur/u0a218 for broadcast {com.android.traceur/com.android.traceur.Receiver}
+   892.275   769   804 W ActivityManager: Slow operation: 52ms so far, now at startProcess: starting to update pids map
+   892.275   769   804 W ActivityManager: Slow operation: 52ms so far, now at startProcess: done updating pids map
+   892.314   769   804 W ActivityManager: Slow operation: 69ms so far, now at startProcess: returned from zygote!
+   892.319   769   803 D ActivityManager: sync unfroze 1252 com.android.permissioncontroller for 3
+   892.321   769   804 W ActivityManager: Slow operation: 76ms so far, now at startProcess: done updating battery stats
+   892.321   769   804 W ActivityManager: Slow operation: 76ms so far, now at startProcess: building log message
+   892.321   769   804 I ActivityManager: Start proc 3355:android.process.media/u0a101 for content provider {com.android.providers.downloads/com.android.providers.downloads.DownloadProvider}
+   892.321   769   804 W ActivityManager: Slow operation: 76ms so far, now at startProcess: starting to update pids map
+   892.321   769   804 W ActivityManager: Slow operation: 76ms so far, now at startProcess: done updating pids map
+   892.341   769  1075 D WindowManager: setClientSurface Surface(name=VRI-com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher#101)/@0x7b5257a for 29aef0a com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher
+   892.370   769  1016 E system_server: poll() failed: Interrupted system call, sleeping 100ms
+   892.372   769   793 V WindowManager: Sent Transition (#8) createdAt=12-14 21:32:47.413 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=2 effectiveUid=1000 seqId=0 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.android.settings/.FallbackHome } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.android.settings/com.android.settings.FallbackHome} realActivityIsAppLockEnabled=false numActivities=0 lastActiveTime=887046 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=0 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{edb4d71 Task{399eec1 #2 type=home A=1000:com.android.settings.FallbackHome nonResizable}}} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(482, 694 - 1358, 2250) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 8 }
+   892.372   769   793 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+   892.372   769   793 V WindowManager:     info={id=8 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+   892.372   769   793 V WindowManager:         {WCT{RemoteToken{b5e9756 Task{b5426eb #60 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher}}} m=OPEN f=SHOW_WALLPAPER|MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=60#98)/@0xe8cd039 sb=Rect(0, 0 - 1840, 2944) eb=Rect(0, 0 - 1840, 2944) epz=Point(1840, 2944) d=0 taskParent=-1 winMode=1 userId=0},
+   892.372   769   793 V WindowManager:         {WCT{RemoteToken{edb4d71 Task{399eec1 #2 type=home A=1000:com.android.settings.FallbackHome nonResizable}}} m=CLOSE f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=2#36)/@0x45b2000 sb=Rect(0, 0 - 1840, 2944) eb=Rect(0, 0 - 1840, 2944) epz=Point(1840, 2944) d=0 taskParent=-1 winMode=1 userId=0}
+   892.372   769   793 V WindowManager:     ]}
+   892.409   769   804 I ActivityManager: Start proc 3412:.adservices/u0a205 for broadcast {android.ext.services/com.android.adservices.service.common.AdExtBootCompletedReceiver}
+   892.555   769   804 I ActivityManager: Start proc 3485:com.android.calendar/u0a221 for broadcast {com.android.calendar/com.android.calendar.alerts.AlertReceiver}
+   892.575   769  1075 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   892.705   769   804 I ActivityManager: Start proc 3530:com.android.camera2/u0a222 for broadcast {com.android.camera2/com.android.camera.SetActivitiesCameraReceiver}
+   892.716   769  1150 W ActivityManager: Unable to start service Intent { act=com.bun.msa.action.start.service xflg=0x4 cmp=com.mdid.msa/.service.MsaKlService (has extras) } U=0: not found
+   892.719   769  1100 W ActivityManager: Unable to start service Intent { act=com.bun.msa.action.bindto.service xflg=0x4 cmp=com.mdid.msa/.service.MsaIdService (has extras) } U=0: not found
+   892.745   769  1152 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   892.746   769  1152 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   892.746   769  1152 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   892.751   769   793 V WindowManager: Finish Transition (#8): created at 12-14 21:32:47.413 collect-started=0.121ms request-sent=0.258ms started=5.245ms ready=23.508ms sent=338.616ms commit=59.371ms finished=719.996ms
+   892.809   769  3354 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   892.814   769  1152 W Binder  : Caught a RuntimeException from the binder stub implementation.
+   892.814   769  1152 W Binder  : java.lang.SecurityException: Need REGISTER_STATS_PULL_ATOM permission.: Neither user 10167 nor current process has android.permission.REGISTER_STATS_PULL_ATOM.
+   892.814   769  1152 W Binder  : 	at android.app.ContextImpl.enforce(ContextImpl.java:2758)
+   892.814   769  1152 W Binder  : 	at android.app.ContextImpl.enforceCallingOrSelfPermission(ContextImpl.java:2789)
+   892.814   769  1152 W Binder  : 	at com.android.server.stats.StatsManagerService.enforceRegisterStatsPullAtomPermission(StatsManagerService.java:683)
+   892.814   769  1152 W Binder  : 	at com.android.server.stats.StatsManagerService.registerPullAtomCallback(StatsManagerService.java:225)
+   892.814   769  1152 W Binder  : 	at android.os.IStatsManagerService$Stub.onTransact(IStatsManagerService.java:446)
+   892.814   769  1152 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1347)
+   892.814   769  1152 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1301)
+   892.823   769   804 I ActivityManager: Start proc 3573:com.android.cellbroadcastreceiver.module/u0a206 for broadcast {com.android.cellbroadcastreceiver.module/com.android.cellbroadcastreceiver.CellBroadcastReceiver}
+   892.834   769  3219 I system_server: libdebuggerd_client: done dumping process 769
+   892.835   769   778 I system_server: Wrote stack traces to tombstoned
+   892.839   769  3220 I ActivityManager: Collecting stacks for pid 1108
+   892.842   769  3220 I system_server: libdebuggerd_client: started dumping process 1108
+   892.918   769  3220 I system_server: libdebuggerd_client: done dumping process 1108
+   892.920   769  3220 I ActivityManager: Collecting stacks for pid 1110
+   892.921   769  3220 I system_server: libdebuggerd_client: started dumping process 1110
+   892.949   769  3220 I system_server: libdebuggerd_client: done dumping process 1110
+   892.950   769  3220 I ActivityManager: Collecting stacks for pid 1076
+   892.951   769  3220 I system_server: libdebuggerd_client: started dumping process 1076
+   892.986   769  3220 I system_server: libdebuggerd_client: done dumping process 1076
+   892.987   769  3220 I ActivityManager: Collecting stacks for pid 1022
+   892.988   769  3220 I system_server: libdebuggerd_client: started dumping process 1022
+   893.012   769   804 I ActivityManager: Start proc 3638:com.android.contacts/u0a142 for broadcast {com.android.contacts/com.android.contacts.interactions.OnBootOrUpgradeReceiver}
+   893.079   769   803 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   893.080   769   803 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   893.080   769   803 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   893.080   769   803 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   893.081   769   803 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   893.136   769   804 I ActivityManager: Start proc 3682:com.android.devicediagnostics/u0a104 for broadcast {com.android.devicediagnostics/com.android.devicediagnostics.BootCompleteReceiver}
+   893.195   769   804 I ActivityManager: Start proc 3718:com.android.dynsystem/1000 for broadcast {com.android.dynsystem/com.android.dynsystem.BootCompletedReceiver}
+   893.218   769  1150 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   893.261   769   804 I ActivityManager: Start proc 3743:com.android.federatedcompute.services/u0a182 for broadcast {com.android.federatedcompute.services/com.android.federatedcompute.services.FederatedComputeBroadcastReceiver}
+   893.273   769   804 I ActivityManager: Start proc 3746:com.android.dynsystem:dynsystem/1000 for started-service {com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService}
+   893.321   769  3220 I system_server: libdebuggerd_client: done dumping process 1022
+   893.323   769  3220 I ActivityManager: dumpStackTraces nativepids=[337, 339, 550, 551, 581, 594, 669, 675, 677, 680, 3135]
+   893.323   769  3220 I ActivityManager: Collecting stacks for native pid 337
+   893.323   769  3220 I system_server: libdebuggerd_client: started dumping process 337
+   893.377   769  1193 W ActivityManager: Unable to start service Intent { act=com.tencent.soter.soterserver.ISoterService xflg=0x4 pkg=com.tencent.soter.soterserver cmp=com.tencent.soter.soterserver/.SoterService } U=0: not found
+   893.378   769  1193 W ActivityManager: Unable to start service Intent { xflg=0x4 cmp=com.zui.deviceidservice/.DeviceidService } U=0: not found
+   893.379   769  1075 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.ads.identifier.service.START xflg=0x4 pkg=com.google.android.gms } U=0: not found
+   893.384   769  3220 I system_server: libdebuggerd_client: done dumping process 337
+   893.384   769  3220 I ActivityManager: Collecting stacks for native pid 339
+   893.385   769  3220 I system_server: libdebuggerd_client: started dumping process 339
+   893.386   769   804 I ActivityManager: Start proc 3797:com.android.healthconnect.controller/u0a193 for broadcast {com.android.healthconnect.controller/com.android.healthconnect.controller.safetycenter.SafetySourceBroadcastReceiver}
+   893.443   769  3220 I system_server: libdebuggerd_client: done dumping process 339
+   893.444   769  3220 I ActivityManager: Collecting stacks for native pid 550
+   893.445   769  3220 I system_server: libdebuggerd_client: started dumping process 550
+   893.482   769   804 I ActivityManager: Start proc 3839:com.android.imsserviceentitlement/u0a141 for broadcast {com.android.imsserviceentitlement/com.android.imsserviceentitlement.fcm.FcmRegistrationReceiver}
+   893.491   769  3220 I system_server: libdebuggerd_client: done dumping process 550
+   893.491   769  3220 I ActivityManager: Collecting stacks for native pid 551
+   893.492   769  3220 I system_server: libdebuggerd_client: started dumping process 551
+   893.535   769  3220 I system_server: libdebuggerd_client: done dumping process 551
+   893.536   769  3220 I ActivityManager: Collecting stacks for native pid 581
+   893.537   769  3220 I system_server: libdebuggerd_client: started dumping process 581
+   893.553   769   804 I ActivityManager: Start proc 3864:com.bytedance.android.doubaoime:upgrade/u0a210 for bound-service {com.bytedance.android.doubaoime/com.bytedance.android.input.upgrade.AppUpgradeDownloadService}
+   893.570   769   804 I ActivityManager: Start proc 3869:com.android.inputmethod.latin/u0a158 for broadcast {com.android.inputmethod.latin/com.android.inputmethod.latin.SystemBroadcastReceiver}
+   893.596   769  3220 I system_server: libdebuggerd_client: done dumping process 581
+   893.597   769  3220 I ActivityManager: Collecting stacks for native pid 594
+   893.598   769  3220 I system_server: libdebuggerd_client: started dumping process 594
+   893.646   769  3220 I system_server: libdebuggerd_client: done dumping process 594
+   893.647   769  3220 I ActivityManager: Collecting stacks for native pid 669
+   893.648   769  3220 I system_server: libdebuggerd_client: started dumping process 669
+   893.660   769   804 I ActivityManager: Start proc 3921:com.android.managedprovisioning/u0a108 for broadcast {com.android.managedprovisioning/com.android.managedprovisioning.BootReminder}
+   893.676   769  3220 I system_server: libdebuggerd_client: done dumping process 669
+   893.677   769  3220 I ActivityManager: Collecting stacks for native pid 675
+   893.677   769  3220 I system_server: libdebuggerd_client: started dumping process 675
+   893.689   769  1005 I ActivityManager: Process com.android.inputmethod.latin (pid 3869) has died: fg  RCVR
+   893.718   769   803 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   893.733   769  3220 I system_server: libdebuggerd_client: done dumping process 675
+   893.733   769  3220 I ActivityManager: Collecting stacks for native pid 677
+   893.734   769  3220 I system_server: libdebuggerd_client: started dumping process 677
+   893.739   769   804 I ActivityManager: Start proc 3951:com.android.messaging/u0a160 for broadcast {com.android.messaging/com.android.messaging.receiver.BootAndPackageReplacedReceiver}
+   893.783   769  3220 I system_server: libdebuggerd_client: done dumping process 677
+   893.783   769  3220 I ActivityManager: Collecting stacks for native pid 680
+   893.784   769  3220 I system_server: libdebuggerd_client: started dumping process 680
+   893.839   769  1005 D WindowManager: setClientSurface Surface(name=VRI-NotificationShade#77)/@0x67888f8 for cc5f8c7 NotificationShade
+   893.866   769   804 I ActivityManager: Start proc 3970:com.android.ondevicepersonalization.services/u0a181 for broadcast {com.android.ondevicepersonalization.services/com.android.ondevicepersonalization.services.OnDevicePersonalizationBroadcastReceiver}
+   893.899   769   804 I ActivityManager: Start proc 3983:com.bytedance.android.doubaoime:sandboxed_process0/u0a210 for bound-service {com.bytedance.android.doubaoime/org.chromium.content.app.SandboxedProcessService0}
+   893.949   769   804 I ActivityManager: Start proc 3998:com.android.packageinstaller/u0a110 for broadcast {com.android.packageinstaller/com.android.packageinstaller.common.TemporaryFileManager}
+   894.022   769   804 I ActivityManager: Start proc 4031:com.android.providers.calendar/u0a97 for broadcast {com.android.providers.calendar/com.android.providers.calendar.CalendarReceiver}
+   894.073   769  1150 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   894.079   769  3220 I system_server: libdebuggerd_client: done dumping process 680
+   894.080   769  3220 I ActivityManager: Collecting stacks for native pid 3135
+   894.081   769  3220 I system_server: libdebuggerd_client: started dumping process 3135
+   894.120   769   804 I ActivityManager: Start proc 4109:com.android.rkpdapp/u0a203 for broadcast {com.android.rkpdapp/com.android.rkpdapp.BootReceiver}
+   894.155   769  3220 I system_server: libdebuggerd_client: done dumping process 3135
+   894.155   769  3220 I ActivityManager: dumpStackTraces extraPids=[1257, 3170]
+   894.155   769  3220 I ActivityManager: Collecting stacks for extra pid 1257
+   894.157   769  3220 I system_server: libdebuggerd_client: started dumping process 1257
+   894.225   769   804 I ActivityManager: Start proc 4147:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+   894.277   769  3220 I system_server: libdebuggerd_client: done dumping process 1257
+   894.279   769  3220 I ActivityManager: Collecting stacks for extra pid 3170
+   894.280   769  3220 I system_server: libdebuggerd_client: started dumping process 3170
+   894.285   769   804 I ActivityManager: Start proc 4159:com.android.statementservice/u0a171 for broadcast {com.android.statementservice/com.android.statementservice.domain.BootCompletedReceiver}
+   894.348   769   804 I ActivityManager: Start proc 4175:com.heytap.market/u0a209 for broadcast {com.heytap.market/com.heytap.cdo.client.receiver.BootReceiver}
+   894.376   769  3220 I system_server: libdebuggerd_client: done dumping process 3170
+   894.379   769  3220 I ActivityManager: Done dumping
+   894.383   769  3220 E ActivityManager: ANR in system
+   894.383   769  3220 E ActivityManager: PID: 769
+   894.383   769  3220 E ActivityManager: Reason: PointerEventDispatcher0 is not responding. Waited 5413ms for MotionEvent(deviceId=3, eventTime=886426592000ns, source=TOUCHSCREEN, displayId=0,action=DOWN, actionButton=0x00000000, flags=0x0, metaState=0x00000000, buttonState=0x00000000, classification=NONE, xPrecision=10.0, yPrecision=10.0, xCursorPosition=nan, yCursorPosition=nan, pointers=[0: (930.8, 2073.9)]), policyFlags=TRUSTED | INTERACTIVE | PASS_TO_USER
+   894.383   769  3220 E ActivityManager: ErrorId: 253ce0d2-45ac-470f-84cd-db1b4a4c4356
+   894.383   769  3220 E ActivityManager: Frozen: false
+   894.383   769  3220 E ActivityManager: Load: 0.33 / 0.15 / 0.1
+   894.383   769  3220 E ActivityManager: ----- Output from /proc/pressure/memory -----
+   894.383   769  3220 E ActivityManager: some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+   894.383   769  3220 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+   894.383   769  3220 E ActivityManager: ----- End output from /proc/pressure/memory -----
+   894.383   769  3220 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+   894.383   769  3220 E ActivityManager: some avg10=1.04 avg60=0.27 avg300=0.09 total=3488483
+   894.383   769  3220 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+   894.383   769  3220 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+   894.383   769  3220 E ActivityManager: ----- Output from /proc/pressure/io -----
+   894.383   769  3220 E ActivityManager: some avg10=0.00 avg60=0.03 avg300=0.14 total=1840146
+   894.383   769  3220 E ActivityManager: full avg10=0.00 avg60=0.02 avg300=0.12 total=1556384
+   894.383   769  3220 E ActivityManager: ----- End output from /proc/pressure/io -----
+   894.383   769  3220 E ActivityManager: 
+   894.383   769  3220 E ActivityManager: CPU usage from 10021ms to 0ms ago (2026-12-14 21:32:37.235 to 2026-12-14 21:32:47.257):
+   894.383   769  3220 E ActivityManager:   9.4% 1022/com.android.systemui: 6.5% user + 2.8% kernel / faults: 1504 minor 7 major
+   894.383   769  3220 E ActivityManager:   8.7% 769/system_server: 6.4% user + 2.2% kernel / faults: 1995 minor 4 major
+   894.383   769  3220 E ActivityManager:   0% 666/android.hardware.biometrics.fingerprint-service.tb371fc: 0% user + 0% kernel / faults: 911 minor
+   894.383   769  3220 E ActivityManager:   4.7% 594/surfaceflinger: 2.8% user + 1.8% kernel / faults: 224 minor
+   894.383   769  3220 E ActivityManager:   0% 1257/com.android.launcher3: 0% user + 0% kernel / faults: 37 minor
+   894.383   769  3220 E ActivityManager:   0% 680/media.swcodec: 0% user + 0% kernel / faults: 95 minor
+   894.383   769  3220 E ActivityManager:   1.1% 106/sugov:0: 0% user + 1.1% kernel
+   894.383   769  3220 E ActivityManager:   0% 377/android.hardware.composer.hwc3-service.drm: 0% user + 0% kernel / faults: 5300 minor
+   894.383   769  3220 E ActivityManager:   0.9% 335/logd: 0.5% user + 0.3% kernel / faults: 558 minor
+   894.383   769  3220 E ActivityManager:   0% 1/init: 0% user + 0% kernel / faults: 449 minor
+   894.383   769  3220 E ActivityManager: 8.5% TOTAL: 3.1% user + 4.4% kernel + 0.1% iowait + 0.6% irq + 0.1% softirq
+   894.383   769  3220 E ActivityManager: CPU usage from 14ms to 282ms later (2026-12-14 21:32:47.271 to 2026-12-14 21:32:47.539):
+   894.383   769  3220 E ActivityManager:   322% 769/system_server: 239% user + 82% kernel / faults: 2109 minor 243 major
+   894.383   769  3220 E ActivityManager:     33% 778/Signal Catcher: 28% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:     20% 793/android.fg: 20% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     20% 803/ActivityManager: 16% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:     16% 3222/Thread-15: 12% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:     12% 769/system_server: 12% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     12% 802/android.bg: 8.2% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:     12% 1069/binder:769_6: 8.2% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:     12% 1193/binder:769_B: 12% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     12% 3221/AnrAuxiliaryTas: 4.1% user + 8.2% kernel
+   894.383   769  3220 E ActivityManager:     8.2% 786/binder:769_2: 8.2% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     8.2% 811/OomAdjuster: 4.1% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:     8.2% 959/backup: 8.2% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     8.2% 1196/binder:769_C: 8.2% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     8.2% 1208/binder:769_D: 4.1% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:     4.1% 785/binder:769_1: 4.1% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     4.1% 791/socket_writer_q: 0% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:     4.1% 797/android.display: 4.1% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     4.1% 798/android.anim: 4.1% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     4.1% 857/eduling.default: 4.1% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     4.1% 945/audioserver_lif: 4.1% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     4.1% 968/FingerprintHand: 4.1% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     4.1% 1075/binder:769_7: 4.1% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     4.1% 1150/binder:769_9: 0% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3229/pool-94-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3230/pool-96-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3231/pool-95-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3232/pool-63-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3233/pool-97-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3234/pool-99-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3235/pool-22-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3236/LazyTaskWriterT: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3238/pool-96-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3239/AppFunctionSync: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3240/SharedPreferenc: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3241/pool-14-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3250/pool-147-thread: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3251/pool-49-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3254/pool-81-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3255/AppInteractionS: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3256/hc-int-bg-0: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3257/pool-70-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3258/pool-70-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3259/pool-72-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3262/Timer-0: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3265/DeviceLockContr: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3309/queued-work-loo: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3311/pool-23-thread-: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:   116% 1022/com.android.systemui: 82% user + 33% kernel / faults: 735 minor
+   894.383   769  3220 E ActivityManager:     58% 1022/ndroid.systemui: 45% user + 12% kernel
+   894.383   769  3220 E ActivityManager:     20% 1025/HeapTaskDaemon: 12% user + 8.2% kernel
+   894.383   769  3220 E ActivityManager:     16% 1248/RenderThread: 8.2% user + 8.2% kernel
+   894.383   769  3220 E ActivityManager:     8.2% 1090/BroadcastRunnin: 4.1% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:     4.1% 1106/binder:1022_4: 4.1% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     4.1% 1121/SystemUIBg-2: 4.1% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     4.1% 1214/pool-5-thread-1: 0% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3243/allocateBuffers: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3266/binder:1022_8: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3267/binder:1022_9: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:   33% 1257/com.android.launcher3: 20% user + 12% kernel / faults: 455 minor 1 major
+   894.383   769  3220 E ActivityManager:     12% 1257/droid.launcher3: 8.2% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:     8.2% 1283/TASKBAR_UI_THRE: 8.2% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3260/binder:1257_6: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3263/SharedPreferenc: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3270/binder:1257_7: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3280/queued-work-loo: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3287/OSEManager: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3306/pool-3-thread-1: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3319/pool-3-thread-2: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3320/pool-3-thread-3: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3326/async-allocatio: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:   24% 594/surfaceflinger: 16% user + 8.1% kernel / faults: 65 minor
+   894.383   769  3220 E ActivityManager:     12% 594/surfaceflinger: 8.1% user + 4% kernel
+   894.383   769  3220 E ActivityManager:     4% 622/binder:594_1: 4% user + 0% kernel
+   894.383   769  3220 E ActivityManager:     4% 626/RenderEngine: 4% user + 0% kernel
+   894.383   769  3220 E ActivityManager:   25% 3170/com.android.providers.media.module: 17% user + 8.5% kernel / faults: 798 minor 41 major
+   894.383   769  3220 E ActivityManager:     17% 3170/rs.media.module: 12% user + 4.2% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3282/MediaBackground: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3283/MediaDbOpsBackg: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3284/ackgroundThread: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3286/SharedPreferenc: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3315/DefaultDispatch: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3316/DefaultDispatch: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3317/fg: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3321/pool-6-thread-1: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3322/MediaCodec_loop: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:   11% 335/logd: 0% user + 11% kernel / faults: 45 minor
+   894.383   769  3220 E ActivityManager:     11% 352/logd.writer: 3.9% user + 7.8% kernel
+   894.383   769  3220 E ActivityManager:   12% 552/zygote64: 0% user + 12% kernel / faults: 120 minor
+   894.383   769  3220 E ActivityManager:   12% 1125/com.android.settings: 8.2% user + 4.1% kernel / faults: 114 minor 1 major
+   894.383   769  3220 E ActivityManager:     8.2% 1125/ndroid.settings: 4.1% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:     4.1% 1149/binder:1125_3: 0% user + 4.1% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3299/pool-4-thread-6: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3303/pool-4-thread-7: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3304/pool-4-thread-8: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3305/SharedPreferenc: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:   7.6% 158/irq/178-ufshcd: 0% user + 7.6% kernel
+   894.383   769  3220 E ActivityManager:   7.6% 162/kworker/u33:1-blk_crypto_wq: 0% user + 7.6% kernel
+   894.383   769  3220 E ActivityManager:   7.7% 225/kworker/u33:3-blk_crypto_wq: 0% user + 7.7% kernel
+   894.383   769  3220 E ActivityManager:   7.9% 377/android.hardware.composer.hwc3-service.drm: 3.9% user + 3.9% kernel / faults: 2 minor
+   894.383   769  3220 E ActivityManager:     3.9% 377/android.hardwar: 3.9% user + 0% kernel
+   894.383   769  3220 E ActivityManager:   8.2% 668/android.hardware.gatekeeper-service.tb371fc: 0% user + 8.2% kernel
+   894.383   769  3220 E ActivityManager:   3.6% 13/kworker/u32:0-ufs_clkscaling_0: 0% user + 3.6% kernel
+   894.383   769  3220 E ActivityManager:   3.7% 23/ksoftirqd/1: 3.7% user + 0% kernel
+   894.383   769  3220 E ActivityManager:   3.7% 30/kworker/2:0H-kblockd: 0% user + 3.7% kernel
+   894.383   769  3220 E ActivityManager:   3.7% 79/kworker/6:1H-kverityd: 0% user + 3.7% kernel
+   894.383   769  3220 E ActivityManager:   3.8% 146/kworker/u32:4-msm-vm-bind: 0% user + 3.8% kernel
+   894.383   769  3220 E ActivityManager:   3.9% 337/servicemanager: 3.9% user + 0% kernel / faults: 2 minor
+   894.383   769  3220 E ActivityManager:     3.9% 337/servicemanager: 3.9% user + 0% kernel
+   894.383   769  3220 E ActivityManager:   4% 512/kworker/4:2H-kverityd: 0% user + 4% kernel
+   894.383   769  3220 E ActivityManager:   4% 551/statsd: 4% user + 0% kernel
+   894.383   769  3220 E ActivityManager:   4% 595/qseecomd: 0% user + 4% kernel
+   894.383   769  3220 E ActivityManager:   4% 637/kworker/u33:6-f2fs_wq: 0% user + 4% kernel
+   894.383   769  3220 E ActivityManager:   4.1% 1374/android.ext.services: 4.1% user + 0% kernel / faults: 127 minor
+   894.383   769  3220 E ActivityManager:    +0% 3300/binder:1374_4: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3301/pool-5-thread-1: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:   4.1% 1416/com.android.devicelockcontroller: 4.1% user + 0% kernel / faults: 92 minor 294 major
+   894.383   769  3220 E ActivityManager:     4.1% 1416/elockcontroller: 4.1% user + 0% kernel
+   894.383   769  3220 E ActivityManager:    +0% 3261/binder:1416_4: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:   4.2% 3083/kworker/u33:0-f2fs_wq: 0% user + 4.2% kernel
+   894.383   769  3220 E ActivityManager:   4.2% 3089/kworker/u32:3-ufs_clkscaling_0: 0% user + 4.2% kernel
+   894.383   769  3220 E ActivityManager:   4.2% 3090/kworker/u32:5+events_unbound: 0% user + 4.2% kernel
+   894.383   769  3220 E ActivityManager:  +0% 3223/kworker/R-msm-vm-bind: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:  +0% 3224/kworker/R-msm-vm-bind: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:  +0% 3242/com.bytedance.android.doubaoime: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:  +0% 3264/com.android.keychain: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:  +0% 3285/com.android.quicksearchbox: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager:  +0% 3310/kworker/u33:2-f2fs_wq: 0% user + 0% kernel
+   894.383   769  3220 E ActivityManager: 94% TOTAL: 51% user + 35% kernel + 5.6% iowait + 1.4% irq + 0.4% softirq
+   894.386   769  3220 D ActivityManager: Completed ANR of system in 2519ms, latency 0ms
+   894.387   769   795 E system_server: Invalid resource ID 0x00000000.
+   894.404   769   795 D WindowManager: setClientSurface Surface(name=VRI-Application Not Responding: system#115)/@0xfea0653 for bd3bb19 Application Not Responding: system
+   894.573   769   803 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+   894.712   769  1193 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   894.712   769  1193 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   894.721   769  1193 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   894.725   769  1150 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   894.725   769  1150 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   894.760   769  1196 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   894.761   769  1196 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   894.761   769  1196 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   894.761   769  1196 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   894.761   769  1196 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   894.764   769   804 I ActivityManager: Start proc 4260:com.android.photopicker/u0a187 for broadcast {com.android.photopicker/com.android.photopicker.PhotopickerDeviceConfigReceiver}
+   894.840   769   804 I ActivityManager: Start proc 4283:com.android.externalstorage/u0a102 for broadcast {com.android.externalstorage/com.android.externalstorage.MountReceiver}
+   894.944   769  1196 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   894.944   769  1196 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   894.997   769   804 I ActivityManager: Start proc 4327:com.android.localtransport/1000 for bound-service {com.android.localtransport/com.android.localtransport.LocalTransportService}
+   895.444   769   803 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   895.444   769   803 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+   896.544   769   804 I ActivityManager: Start proc 4373:com.bytedance.android.doubaoime:push/u0a210 for bound-service {com.bytedance.android.doubaoime/com.ss.android.message.NotifyService}
+   896.931   769  1100 E ActivityManager: Sending non-protected broadcast com.android.systemui.growth.action.DEVICE_ENTERED_DIRECTLY from system 1022:com.android.systemui/u0a174 pkg com.android.systemui
+   896.931   769  1100 E ActivityManager: java.lang.Throwable
+   896.931   769  1100 E ActivityManager: 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2246)
+   896.931   769  1100 E ActivityManager: 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1741)
+   896.931   769  1100 E ActivityManager: 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:894)
+   896.931   769  1100 E ActivityManager: 	at com.android.server.am.BroadcastController.broadcastIntentWithFeature(BroadcastController.java:828)
+   896.931   769  1100 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15991)
+   896.931   769  1100 E ActivityManager: 	at android.app.IActivityManager$Stub.onTransact$broadcastIntentWithFeature$(IActivityManager.java:11376)
+   896.931   769  1100 E ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2952)
+   896.931   769  1100 E ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:3555)
+   896.931   769  1100 E ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1342)
+   896.931   769  1100 E ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1301)
+   901.238   769   795 D WindowManager: setClientSurface Surface(name=VRI-Application Not Responding: system#129)/@0x63fbd68 for 3ce9de4 Application Not Responding: system
+   902.250   769   866 D ActivityManager: freezing 3285 com.android.quicksearchbox
+   905.688   769   866 D ActivityManager: freezing 4283 com.android.externalstorage
+   905.689   769   866 D ActivityManager: freezing 4260 com.android.photopicker
+   922.280   769   866 D ActivityManager: freezing 1376 com.android.deskclock
+   923.293   769   866 D ActivityManager: freezing 1252 com.android.permissioncontroller
+   923.294   769   866 D ActivityManager: freezing 4327 com.android.localtransport
+   923.295   769   866 D ActivityManager: freezing 3746 com.android.dynsystem:dynsystem
+   923.295   769   866 D ActivityManager: freezing 3718 com.android.dynsystem
+   923.295   769   866 D ActivityManager: freezing 3682 com.android.devicediagnostics
+   923.296   769   866 D ActivityManager: freezing 3638 com.android.contacts
+   923.297   769   866 D ActivityManager: freezing 3573 com.android.cellbroadcastreceiver.module
+   923.297   769   866 D ActivityManager: freezing 3530 com.android.camera2
+   923.298   769   866 D ActivityManager: freezing 3485 com.android.calendar
+   923.299   769   866 D ActivityManager: freezing 3412 .adservices
+   923.299   769   866 D ActivityManager: freezing 1125 com.android.settings
+   923.300   769   866 D ActivityManager: freezing 3340 com.android.traceur
+   923.301   769   866 D ActivityManager: freezing 1416 com.android.devicelockcontroller
+   923.302   769   866 D ActivityManager: freezing 3264 com.android.keychain
+   924.287   769   866 D ActivityManager: freezing 4031 com.android.providers.calendar
+   924.288   769   866 D ActivityManager: freezing 4109 com.android.rkpdapp
+   924.288   769   866 D ActivityManager: freezing 4147 com.android.shell
+   924.289   769   866 D ActivityManager: freezing 3951 com.android.messaging
+   924.289   769   866 D ActivityManager: freezing 3998 com.android.packageinstaller
+   924.289   769   866 D ActivityManager: freezing 3970 com.android.ondevicepersonalization.services
+   924.290   769   866 D ActivityManager: freezing 3921 com.android.managedprovisioning
+   924.290   769   866 D ActivityManager: freezing 3839 com.android.imsserviceentitlement
+   924.291   769   866 D ActivityManager: freezing 3797 com.android.healthconnect.controller
+   924.292   769   866 D ActivityManager: freezing 3743 com.android.federatedcompute.services
+   925.286   769   866 D ActivityManager: freezing 4175 com.heytap.market
+   925.288   769   866 D ActivityManager: freezing 4159 com.android.statementservice
+   928.634   769   866 D ActivityManager: freezing 3331 android.process.acore
+   929.657   769   866 D ActivityManager: freezing 3355 android.process.media
+   935.076   660   660 I adbd    : authentication not required
+   941.872   769   803 D ActivityManager: sync unfroze 1125 com.android.settings for 3
+   951.946   769   866 D ActivityManager: freezing 1125 com.android.settings
+   955.069   660   660 I adbd    : authentication not required
+   958.071   660   660 I adbd    : adbd service requested 'shell,v2,raw:su 0 sh -c 'cat /proc/uptime /proc/sys/kernel/random/boot_id; getprop sys.boot_completed; getprop sys.usb.state; pidof system_server; pidof adbd; ls -la /dev/display.Y9mOHPHi; cat /sys/class/udc/*/{current_speed,state}; cat /sys/class/power_supply/mm8013/{capacity,temp,voltage_now,current_now}; cat /proc/pressure/{memory,io,cpu}; ls -lt /data/anr | head -9; ls /sys/fs/pstore; date''
+   958.325   660   660 I adbd    : adbd service requested 'shell,v2,raw:su 0 sh -c dmesg'
+   958.437   660   660 I adbd    : adbd service requested 'shell,v2,raw:su 0 sh -c 'logcat -b events -d -v monotonic -s am_anr am_watchdog am_crash am_kill am_proc_died boot_progress_enable_screen am_boot_anr''
+   958.560   660   660 I adbd    : adbd service requested 'shell,v2,raw:su 0 sh -c 'logcat -b system -b main -b crash -d -v monotonic -s Watchdog ActivityManager InputDispatcher WindowManager system_server AndroidRuntime UsbDeviceManager UsbPortManager UsbGadgetHal adbd init SystemServer SurfaceFlinger Binder''

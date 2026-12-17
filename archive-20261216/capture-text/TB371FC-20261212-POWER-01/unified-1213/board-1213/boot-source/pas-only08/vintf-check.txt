@@ -1,0 +1,21 @@
+live checkvintf exit 65
+[31mERROR: files are incompatible: Device manifest and framework compatibility matrix are incompatible: Sepolicy version 30.0 doesn't satisify the requirements.
+The following instances are in the device manifest but not specified in framework compatibility matrix: 
+    android.hardware.memtrack@1.0::IMemtrack/default
+    com.dsi.ant@1.0::IAnt/default
+3. For new platform HALs, add them to any framework compatibility matrix with FCM version >= 5 where applicable.
+4. For device-specific HALs, add to DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE or DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE.
+5. For `android.*` HALs that are using unexpected instance names, the instance names need to be added to the AOSP framework compatibility matrices. A regex wildcard can be used if the instance names are proprietary.
+: Success[0m
+INCOMPATIBLE
+pas-meta checkvintf exit 65
+[31mERROR: files are incompatible: Device manifest and framework compatibility matrix are incompatible: Sepolicy version 30.0 doesn't satisify the requirements.
+The following instances are in the device manifest but not specified in framework compatibility matrix: 
+    android.hardware.memtrack@1.0::IMemtrack/default
+    com.dsi.ant@1.0::IAnt/default
+3. For new platform HALs, add them to any framework compatibility matrix with FCM version >= 5 where applicable.
+4. For device-specific HALs, add to DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE or DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE.
+5. For `android.*` HALs that are using unexpected instance names, the instance names need to be added to the AOSP framework compatibility matrices. A regex wildcard can be used if the instance names are proprietary.
+: Success[0m
+INCOMPATIBLE
+same verdict and non-info lines True

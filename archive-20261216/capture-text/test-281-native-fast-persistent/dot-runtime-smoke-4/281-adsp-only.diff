@@ -1,0 +1,11 @@
+--- /mnt/d/capture/test-281-native-fast-persistent/dot-runtime-smoke-4/281-adsp-before.dts	2026-12-05 10:37:21.103834000 +0800
++++ /mnt/d/capture/test-281-native-fast-persistent/dot-runtime-smoke-4/281-adsp-after.dts	2026-12-05 10:37:21.123145600 +0800
+@@ -4778,7 +4778,7 @@
+ 			qcom,smem-state-names = "stop";
+ 			qcom,smem-states = <0xdb 0x00>;
+ 			reg = <0x00 0x17300000 0x00 0x100>;
+-			status = "disabled";
++			status = "okay";
+ 
+ 			glink-edge {
+ 				interrupts-extended = <0x2d 0x03 0x00 0x01>;

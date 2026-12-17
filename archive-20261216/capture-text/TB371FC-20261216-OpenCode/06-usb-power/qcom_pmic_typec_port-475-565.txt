@@ -1,0 +1,91 @@
+	if (!(status & TB371FC_SMB5_APSD_DONE_BIT)) {
+		if (port->apsd_retry < TB371FC_SMB5_APSD_MAX_RETRY) {
+			port->apsd_retry++;
+			mod_delayed_work(system_wq, &port->apsd_dwork,
+					 msecs_to_jiffies(TB371FC_SMB5_APSD_WORK_DELAY_MS));
+		} else {
+			dev_info(port->dev, "tb371fc smb5 APSD not done status=0x%02x\n",
+				 status);
+		}
+		goto out;
+	}
+
+	ret = regmap_read(port->regmap, TB371FC_SMB5_APSD_RESULT, &result);
+	if (ret)
+		goto out;
+
+	target_ma = tb371fc_smb5_apsd_icl_ma(result, &known);
+	if (!known) {
+		dev_info(port->dev, "tb371fc smb5 APSD unknown result=0x%02x\n",
+			 result);
+		goto out;
+	}
+	port->apsd_target_ma = target_ma;
+	dev_info(port->dev, "tb371fc smb5 APSD result=0x%02x floor=%umA\n",
+		 result, target_ma);
+	tb371fc_smb5_set_icl_ma(port, tcpc, port->requested_icl_ma);
+out:
+	mutex_unlock(&port->vbus_lock);
+}
+
+static int tb371fc_smb5_set_sink(struct pmic_typec_port *port,
+				 struct tcpc_dev *tcpc, bool sink)
+{
+	unsigned int val = sink ? 0 : TB371FC_SMB5_USBIN_SUSPEND_BIT;
+	unsigned int rb = 0;
+	int ret;
+
+	if (!tb371fc_smb5_verify(port))
+		return 0;
+
+	if (!sink) {
+		port->sink_enabled = false;
+		cancel_delayed_work(&port->apsd_dwork);
+		port->apsd_tcpc = NULL;
+		port->apsd_target_ma = 0;
+		port->requested_icl_ma = 0;
+		ret = regmap_write(port->regmap,
+				   TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE, 0);
+		if (ret)
+			return ret;
+		ret = regmap_update_bits(port->regmap,
+					 TB371FC_SMB5_USBIN_AICL_OPTIONS_CFG,
+					 TB371FC_SMB5_AICL_EN_BIT |
+					 TB371FC_SMB5_AICL_PERIODIC_RERUN_EN_BIT,
+					 TB371FC_SMB5_AICL_EN_BIT |
+					 TB371FC_SMB5_AICL_PERIODIC_RERUN_EN_BIT);
+		if (ret)
+			return ret;
+		tb371fc_smb5_set_icl_ma(port, tcpc, TB371FC_SMB5_SAFE_ICL_MA);
+		ret = regmap_update_bits(port->regmap,
+					 TB371FC_SMB5_CMD_ICL_OVERRIDE_REG,
+					 TB371FC_SMB5_ICL_OVERRIDE_BIT, 0);
+		if (ret)
+			return ret;
+		ret = regmap_update_bits(port->regmap,
+					 TB371FC_SMB5_USBIN_ICL_OPTIONS_REG,
+					 TB371FC_SMB5_USBIN_ICL_OPTIONS_MASK,
+					 TB371FC_SMB5_USBIN_ICL_OPTIONS_DEFAULT);
+		if (ret)
+			return ret;
+	} else {
+		port->sink_enabled = true;
+		port->apsd_tcpc = tcpc;
+		port->apsd_target_ma = 0;
+		port->apsd_retry = 0;
+		mod_delayed_work(system_wq, &port->apsd_dwork,
+				 msecs_to_jiffies(TB371FC_SMB5_APSD_WORK_DELAY_MS));
+	}
+
+	ret = regmap_update_bits(port->regmap, TB371FC_SMB5_USBIN_CMD_IL,
+				 TB371FC_SMB5_USBIN_SUSPEND_BIT, val);
+	if (ret)
+		return ret;
+	ret = regmap_read(port->regmap, TB371FC_SMB5_USBIN_CMD_IL, &rb);
+	if (ret)
+		return ret;
+	if ((rb & TB371FC_SMB5_USBIN_SUSPEND_BIT) != val)
+		return -EIO;
+	return 0;
+}
+

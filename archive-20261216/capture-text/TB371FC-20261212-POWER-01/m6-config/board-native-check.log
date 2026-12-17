@@ -1,0 +1,18 @@
+2ac50f913d5f8c37688ef84666aee03a2d2652610e77df4e7f9bccf0ad2d05e3  bin/hw/android.hardware.lights-service.tb371fc
+471dd72a44ac04145d322fea3b79e38d0da36e99be4695955ea0d1473f44759c  bin/hw/android.hardware.wifi-service
+87e7597f62a2bbcadbf80f083458e07c37b0387aa4645d10fd8d038193b9066c  bin/hw/wpa_supplicant
+2dacba9f0e8467fc6760ddcfeb707dcbbd99fd8947ef1018d518d7d7480e16b1  lib64/libwifi-hal.so
+14921a36ef1f90a4fb141eea7bd39b932e26ecedbd7f9d1bf768e698c65fa03d  lib64/a17-hals/libwifi-hal-emu.so
+69cf35214b4bd0c555724bcda2205d370c6ee4222c148e8e19ceaa8c56f0ce13  etc/wifi/vendor_hals/emu.xml
+000000000000b58c T init_wifi_vendor_hal_func_table
+ 0x0000000000000001 (NEEDED)             Shared library: [libwifi-hal.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libwifi-system-iface.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [android.hardware.wifi-V4-ndk.so]
+etc/vintf/manifest/android.hardware.wifi-service.xml
+etc/vintf/manifest/lights.tb371fc.xml
+etc/vintf/manifest/android.hardware.wifi.supplicant.xml
+bin/hw/android.hardware.lights-service.tb371fc 3 x PT_LOAD
+bin/hw/android.hardware.wifi-service 4 x PT_LOAD
+bin/hw/wpa_supplicant 4 x PT_LOAD
+lib64/libwifi-hal.so 4 x PT_LOAD
+lib64/a17-hals/libwifi-hal-emu.so 4 x PT_LOAD

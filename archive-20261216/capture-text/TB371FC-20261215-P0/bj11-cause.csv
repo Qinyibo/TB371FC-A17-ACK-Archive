@@ -1,0 +1,63 @@
+start_ms,duration_ms,tid,thread,label
+-0.007,30.835,16363,droid.launcher3,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+0.011,30.81,16363,droid.launcher3,Choreographer#doFrame 377878
+0.116,30.7,16363,droid.launcher3,Choreographer#doFrame - resynced to 377881 in 12.3ms
+1.414,29.302,16363,droid.launcher3,draw-VRI[QuickstepLauncher]
+1.537,29.163,16363,droid.launcher3,postAndWait
+-0.032,24.332,16415,TASKBAR_UI_THRE,Choreographer#doFrame 377907
+0.048,24.248,16415,TASKBAR_UI_THRE,Choreographer#doFrame - resynced to 377909 in 12.4ms
+-0.147,24.232,16438,RenderThread,DrawFrames 377885
+0.348,23.847,16415,TASKBAR_UI_THRE,draw-VRI[Taskbar]
+0.463,23.718,16415,TASKBAR_UI_THRE,postAndWait
+-0.102,23.358,16438,RenderThread,dequeueBuffer
+-0.099,23.339,16438,RenderThread,waitForBufferRelease
+7.116,16.229,15810,surfaceflinger,composite 377929
+7.22,15.346,15810,surfaceflinger,present
+8.177,13.15,15810,surfaceflinger,finishFrame
+31.268,13.074,16438,RenderThread,DrawFrames 377947
+31.5,13.009,16415,TASKBAR_UI_THRE,Choreographer#doFrame 377961
+8.378,12.681,15823,RenderEngine,REThreaded::drawLayers
+8.382,12.673,15823,RenderEngine,drawLayersInternal for Primary display (0)
+31.966,12.469,16415,TASKBAR_UI_THRE,draw-VRI[Taskbar]
+8.611,12.378,15823,RenderEngine,flushGL
+31.315,12.336,16438,RenderThread,dequeueBuffer
+8.622,12.324,15823,RenderEngine,st_context_flush
+8.624,12.321,15823,RenderEngine,st_flush
+31.317,12.32,16438,RenderThread,waitForBufferRelease
+8.626,12.214,15823,RenderEngine,tc_flush
+32.271,12.153,16415,TASKBAR_UI_THRE,postAndWait
+24.498,6.902,16415,TASKBAR_UI_THRE,Choreographer#doFrame 377945
+24.745,6.651,16415,TASKBAR_UI_THRE,Choreographer#doFrame - resynced to 377947 in 8.7ms
+24.104,6.471,16438,RenderThread,DrawFrames 377909
+25.328,6.016,16415,TASKBAR_UI_THRE,draw-VRI[Taskbar]
+24.154,5.665,16438,RenderThread,dequeueBuffer
+24.156,5.646,16438,RenderThread,waitForBufferRelease
+25.766,5.569,16415,TASKBAR_UI_THRE,postAndWait
+25.94,4.119,15810,surfaceflinger,composite 377951
+26.088,3.165,15810,surfaceflinger,present
+23.49,2.425,15810,surfaceflinger,commit 377951
+5.734,1.363,15810,surfaceflinger,commit 377929
+8.173,1.337,15926,android.anim,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+8.199,1.305,15926,android.anim,Choreographer#doFrame 377931
+21.335,1.199,15810,surfaceflinger,presentFrameAndReleaseLayers for Primary display (0)
+28.184,1.04,15810,surfaceflinger,presentFrameAndReleaseLayers for Primary display (0)
+21.344,1.003,15810,surfaceflinger,presentAndGetReleaseFences
+27.227,0.95,15810,surfaceflinger,finishFrame
+26.339,0.884,15810,surfaceflinger,prepareFrame
+28.193,0.846,15810,surfaceflinger,presentAndGetReleaseFences
+26.357,0.838,15810,surfaceflinger,NextFrameInterval 144_Hz
+7.34,0.832,15810,surfaceflinger,prepareFrame
+21.438,0.809,15810,surfaceflinger,binder transaction
+7.357,0.788,15810,surfaceflinger,NextFrameInterval 144_Hz
+28.256,0.678,15810,surfaceflinger,binder transaction
+30.578,0.663,16438,RenderThread,DrawFrames 377881
+26.456,0.65,15810,surfaceflinger,binder transaction
+7.434,0.635,15810,surfaceflinger,binder transaction
+23.464,0.62,16438,RenderThread,Drawing  0.00  0.00 1840.00 360.00
+8.708,0.57,15926,android.anim,binder transaction
+30.025,0.549,16438,RenderThread,Drawing  0.00  0.00 1840.00 360.00
+27.466,0.48,15823,RenderEngine,REThreaded::drawLayers
+30.756,0.48,16438,RenderThread,Drawing  0.00  0.00 1840.00 2944.00
+27.472,0.473,15823,RenderEngine,drawLayersInternal for Primary display (0)
+25.36,0.393,16415,TASKBAR_UI_THRE,Record View#draw()
+23.533,0.367,15810,surfaceflinger,TransactionHandler:flushTransactions

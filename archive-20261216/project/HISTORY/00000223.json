@@ -1,0 +1,10 @@
+{
+  "rev": 223,
+  "time": "2026-12-16T18:01:11+08:00",
+  "id": "48",
+  "action": "note",
+  "status": "active",
+  "result": "已用fastboot reboot recovery从bootloader进入TWRP 3.7.1_12-0（ADB recovery在线）；/proc/mounts确认/data/sda15/dm-46均未挂载，TWRP自动挂载因裸sda15为块级加密密文而Magic Mismatch失败（未写入）；TWRP内核4.19.157、fsck.f2fs 1.14.0(2020-08-24)、无dump.f2fs，判定与ACK6.18/AOSP17不兼容，未运行fsck（含dry-run）；已只读保存工具信息、dmesg、sda15头部64KiB；TWRP新启动ioerr_cnt=0x1；设备现留TWRP未修复未清数据",
+  "next": "等待机主决定下一步：保持TWRP或回系统；若需F2FS checkpoint级诊断须先获得兼容ACK6.18/AOSP17且具备dm-default-key/FBE映射的恢复环境并另行授权，禁止当前TWRP旧fsck修复/格式化/清数据",
+  "git": null
+}

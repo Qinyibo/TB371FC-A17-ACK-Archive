@@ -1,0 +1,226 @@
+**********************
+PowerShell transcript start
+Start time: 20261206104835
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop';$d='D:\capture\TB371FC-boot-media-r1';$a='E:\android-sdk\platform-tools\adb.exe';$s='TB371FC-LINUX618-DIAG'
+$l=Get-ChildItem $d -Filter 'verify-v4-*.log' | Select-Object -First 1
+$end=[DateTime]::UtcNow.AddSeconds(80)
+do{
+ $m=Select-String -LiteralPath $l.FullName -Pattern '^CAMCC_TEST_ROLLBACK_COMPLETE$' -Quiet
+ $p0=& $a -s $s shell 'pm list packages com.tb371fc.camerastability' 2>$null
+ if($m -and !$LASTEXITCODE -and !$p0){break}
+ if([DateTime]::UtcNow -ge $end){throw 'Prior rollback or cleanup did not complete'}
+ Start-Sleep -Seconds 2
+}while($true)
+$p='D:\capture\TB371FC-native-camera-abi\tb371fc-work\c2stable\camerastability.apk'
+if((Get-FileHash -LiteralPath $p).Hash -ne 'b6ed13d5f14ca09fe17bcf703e2689098e0de99d4e7c28368d1a2b5428bf7f6e'){throw 'APK integrity failed'}
+$src=[IO.File]::ReadAllText("$d\verify-v4-template.ps1").Replace('boot-integrated-v4.img','boot-integrated-v5.img').Replace('__BOOT_V4_SHA__','6665f465e027dc8acdaf75bfe196dac7797cde0c09a5a48a7d65bc408c1f9a1a').Replace("$d\verify-v4-","$d\verify-v5-")
+[IO.File]::WriteAllText("$d\verify-v5.ps1",$src,[Text.UTF8Encoding]::new($false))
+$installed=$false
+try{
+ $o=& $a -s $s install -g $p; $o
+ if($LASTEXITCODE -or ($o -join [char]10) -notmatch 'Success'){throw 'APK installation failed'}
+ $installed=$true
+ & "$d\verify-v5.ps1"
+}finally{
+ if($installed){& $a -s $s shell 'am force-stop com.tb371fc.camerastability; pm uninstall com.tb371fc.camerastability'}
+}
+Process ID: 36144
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.543s]
+Writing 'boot_a'                                   OKAY [  0.501s]
+Finished. Total time: 3.066s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+PS>TerminatingError(): "adb.exe: device 'TB371FC-LINUX618-DIAG' not found"
+BOOT_MEDIA_INTEGRATED_BOOT_OK
+qs-card.ko: OK
+qs-tfa.ko: OK
+s5k4h7.ko: OK
+v4l2-async.ko: OK
+v4l2-cci.ko: OK
+v4l2-fwnode.ko: OK
+videobuf2-common.ko: OK
+videobuf2-dma-sg.ko: OK
+videobuf2-memops.ko: OK
+videobuf2-v4l2.ko: OK
+videodev.ko: OK
+camera.so: OK
+camera-provider: OK
+start.sh: OK
+TB371FC_BOOT_MEDIA AUDIO_RESULT=0
+Failed to write while dumping service media.camera: Broken pipe
+TB371FC_BOOT_MEDIA CAMERA_RESULT=0
+/vendor/etc/tb371fc-boot-media/start.sh[137]: can't open /proc/3194/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[137]: can't open /proc/4435/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[137]: can't open /proc/4538/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[137]: can't open /proc/4548/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[137]: can't open /proc/4557/cmdline: No such file or directory
+/vendor/etc/tb371fc-boot-media/start.sh[137]: can't open /proc/4568/cmdline: No such file or directory
+TB371FC_BOOT_MEDIA DEADLINE_RELEASED_HARDWARE_WATCHDOG_ACTIVE
+stopped
+PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1: On
+BOOT_MEDIA_AUTOCONFIG_VERIFIED
+TB371FC_C2_STABILITY_TRIAL_BEGIN
+C2_BEFORE 1326
+879
+1111
+1
+Starting: Intent { cmp=com.tb371fc.camerastability/.Stable }
+Status: ok
+LaunchState: COLD
+Activity: com.tb371fc.camerastability/.Stable
+TotalTime: 551
+WaitTime: 554
+Complete
+ACTIVITY_CREATED
+OPEN_OK cycle=0
+PREVIEW_OK cycle=0 frames=45 640x480
+JPEG_OK cycle=0 1280x960 bytes=76448
+BACKGROUND_HANDOFF
+OPEN_OK cycle=1
+PREVIEW_OK cycle=1 frames=90 640x480
+JPEG_OK cycle=1 1280x960 bytes=76443
+OPEN_OK cycle=2
+PREVIEW_OK cycle=2 frames=45 640x480
+JPEG_OK cycle=2 1280x960 bytes=76169
+CAMERA2_STABILITY_OK cycles=3 frames>=180 jpeg=3 background-resume=1
+1326
+879
+1111
+1
+12-05 15:50:11.265  4933  4943 I tb371fc_camera: TB371FC_IMPORT_CLONED planes=1
+TB371FC_C2_STABILITY_VERIFIED
+INIT_BEFORE running
+879 1111 1326 4933
+Starting: Intent { act=android.media.action.STILL_IMAGE_CAMERA cmp=org.lineageos.aperture/.CameraActivity }
+Status: ok
+LaunchState: COLD
+Activity: org.lineageos.aperture/.CameraActivity
+TotalTime: 733
+WaitTime: 738
+Complete
+NATIVE_SAMPLE=0
+running
+running
+1111
+4933
+== Camera error traces (0): ==
+    Latest received frame:
+NATIVE_SAMPLE=1
+running
+running
+1111
+4933
+== Camera error traces (0): ==
+    Latest received frame:
+NATIVE_SAMPLE=2
+running
+running
+1111
+4933
+== Camera error traces (0): ==
+    Latest received frame:
+NATIVE_SAMPLE=3
+running
+running
+1111
+4933
+    Latest received frame:
+TB371FC_BUFFER_DIAG error=0 errno=0 native-version=12 fd-count=2 int-count=34 fourcc=0x34324258 width=1600 height=1200 planes=1 modifier=0
+TB371FC_CROS_IMPORT tried=24 accepted=24 rejected=0 released=18
+TB371FC_FRAME_COUNTS preview=230 jpeg=3 buffer_errors=0
+== Camera error traces (0): ==
+NATIVE_SAMPLE=4
+running
+running
+1111
+4933
+    Latest received frame:
+TB371FC_BUFFER_DIAG error=0 errno=0 native-version=12 fd-count=2 int-count=34 fourcc=0x34324258 width=1600 height=1200 planes=1 modifier=0
+TB371FC_CROS_IMPORT tried=24 accepted=24 rejected=0 released=18
+TB371FC_FRAME_COUNTS preview=268 jpeg=3 buffer_errors=0
+== Camera error traces (0): ==
+NATIVE_SAMPLE=5
+running
+running
+1111
+4933
+    Latest received frame:
+TB371FC_BUFFER_DIAG error=0 errno=0 native-version=12 fd-count=2 int-count=34 fourcc=0x34324258 width=1600 height=1200 planes=1 modifier=0
+TB371FC_CROS_IMPORT tried=24 accepted=24 rejected=0 released=18
+TB371FC_FRAME_COUNTS preview=307 jpeg=3 buffer_errors=0
+== Camera error traces (0): ==
+NATIVE_SAMPLE=6
+running
+running
+1111
+4933
+    Latest received frame:
+TB371FC_BUFFER_DIAG error=0 errno=0 native-version=12 fd-count=2 int-count=34 fourcc=0x34324258 width=1600 height=1200 planes=1 modifier=0
+TB371FC_CROS_IMPORT tried=24 accepted=24 rejected=0 released=18
+TB371FC_FRAME_COUNTS preview=346 jpeg=3 buffer_errors=0
+== Camera error traces (0): ==
+NATIVE_SAMPLE=7
+running
+running
+1111
+4933
+    Latest received frame:
+TB371FC_BUFFER_DIAG error=0 errno=0 native-version=12 fd-count=2 int-count=34 fourcc=0x34324258 width=1600 height=1200 planes=1 modifier=0
+TB371FC_CROS_IMPORT tried=24 accepted=24 rejected=0 released=18
+TB371FC_FRAME_COUNTS preview=384 jpeg=3 buffer_errors=0
+== Camera error traces (0): ==
+NATIVE_SAMPLE=8
+running
+running
+1111
+4933
+    Latest received frame:
+TB371FC_BUFFER_DIAG error=0 errno=0 native-version=12 fd-count=2 int-count=34 fourcc=0x34324258 width=1600 height=1200 planes=1 modifier=0
+TB371FC_CROS_IMPORT tried=24 accepted=24 rejected=0 released=18
+TB371FC_FRAME_COUNTS preview=422 jpeg=3 buffer_errors=0
+== Camera error traces (0): ==
+CAMERA_SERVER_BEFORE=1111 AFTER=1111
+12-05 15:50:24.444  6896  6896 I auditd  : type=1400 audit(0.0:592686): avc:  denied  { search } for  comm="grep" name="tb371fc-watchdog" dev="tracefs" ino=16569 scontext=u:r:shell:s0 tcontext=u:object_r:debugfs_tracing_instances:s0 tclass=dir permissive=1
+12-05 15:50:24.444  6896  6896 I auditd  : type=1400 audit(0.0:592687): avc:  denied  { open } for  comm="grep" path="/sys/kernel/tracing/instances/tb371fc-watchdog/trace" dev="tracefs" ino=16578 scontext=u:r:shell:s0 tcontext=u:object_r:debugfs_tracing_instances:s0 tclass=file permissive=1
+12-05 15:50:24.444  6896  6896 I auditd  : type=1400 audit(0.0:592689): avc:  denied  { getattr } for  comm="grep" path="/sys/kernel/tracing/instances/tb371fc-watchdog/trace" dev="tracefs" ino=16578 scontext=u:r:shell:s0 tcontext=u:object_r:debugfs_tracing_instances:s0 tclass=file permissive=1
+12-05 15:50:32.244  7219  7219 I auditd  : type=1400 audit(0.0:592965): avc:  denied  { open } for  comm="cat" path="/sys/devices/platform/soc@0/17c10000.watchdog/watchdog/watchdog0/state" dev="sysfs" ino=23952 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+
+TB371FC_APERTURE_SUSTAINED_VERIFIED
+494
+BOOT_MEDIA_DEPLOYMENT_VERIFIED
+**********************
+PowerShell transcript end
+End time: 20261206105035
+**********************

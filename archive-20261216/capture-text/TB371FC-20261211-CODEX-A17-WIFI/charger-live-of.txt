@@ -1,0 +1,17 @@
+#address-cells
+#size-cells
+compatible
+name
+reg
+typec@1500
+usb-vbus-regulator@1100
+tb371fc_smb1396_pps 20480 0 - Live 0x0000000000000000 (O)
+tb371fc_charge_report 16384 0 - Live 0x0000000000000000 (O)
+qcom_pmic_tcpm 24576 0 - Live 0x0000000000000000 (O)
+tcpm 86016 1 qcom_pmic_tcpm, Live 0x0000000000000000
+typec 102400 1 tcpm, Live 0x0000000000000000
+aux_hpd_bridge 20480 1 qcom_pmic_tcpm, Live 0x0000000000000000
+qcom_spmi_adc5 36864 0 - Live 0x0000000000000000
+qcom_vadc_common 20480 1 qcom_spmi_adc5, Live 0x0000000000000000
+overlay 135168 1 - Live 0x0000000000000000
+1

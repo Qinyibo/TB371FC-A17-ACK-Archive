@@ -1,0 +1,10 @@
+{
+  "rev": 3,
+  "time": "2026-12-16T12:08:30+08:00",
+  "id": "04",
+  "action": "note",
+  "status": "active",
+  "result": "离线比对同一启动 5c5d3b36 的 DockLive/Garble 与 qmp-combo.c：首错为 13250.672891 phy initialization timed-out（power_on PHYSTATUS 轮询）；13250.691/14114.680 already disabled/unprepared 是重复 clk_disable_unprepare 的清理告警；mux_set/switch_set 忽略 power_on 返回值、失败仍增 usb_init_count，现 qmp.patch 仅修 force init_count 误差，未覆盖该路径。",
+  "next": "在隔离副本做 mux_set/switch_set 检查 power_on 返回与 usb_init_count 守恒的最小候选补丁 + 离线故障注入测试；不刷机、不做带坞休眠",
+  "git": null
+}

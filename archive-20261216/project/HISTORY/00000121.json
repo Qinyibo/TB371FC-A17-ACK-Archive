@@ -1,0 +1,10 @@
+{
+  "rev": 121,
+  "time": "2026-12-16T16:57:58+08:00",
+  "id": "40",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 #40：源码 device.mk 使用Soong原生HAL模块与自有rc/VINTF；PNO01镜像 /bin/hw 18项、/etc/init 对应Soong/板级rc，无旧data/misc或hall脚本入口；既有runtime scan 300 services、19个原生AIDL HAL进程；保留goodix/QSEECom/sensors.qti/ssc/hexagonrpcd/tb371fc OOT固件等私有依赖不可盲删；lshal仅路径无完整列表，缺maps/linker namespace/VINTF注册/延迟热插拔/旧HIDL残留逐项核验，不能离线宣布完成",
+  "next": "等待设备在线授权做只读全量 lshal/init.svc/ps/maps/vintf 对比；仅在证明无消费者且可回退后另立最小清理候选；当前不改源码/镜像",
+  "git": null
+}

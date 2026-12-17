@@ -1,0 +1,164 @@
+﻿=== CMDLINE ===
+console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 sysctl.kernel.panic_on_rcu_stall=1 tb371fc_dsi_delay_ms=180000 irqchip.gicv3_pseudo_nmi=1 nmi_watchdog=1 audit=0 sysctl.kernel.hardlockup_panic=1 sysctl.kernel.softlockup_panic=1 reboot=w log_buf_len=4M
+=== SYSCTLS ===
+  /proc/sys/kernel/panic=1
+  /proc/sys/kernel/hardlockup_panic=1
+  /proc/sys/kernel/softlockup_panic=1
+  /proc/sys/kernel/watchdog_thresh=3
+  /proc/sys/kernel/nmi_watchdog=1
+  /proc/sys/kernel/soft_watchdog=1
+  /proc/sys/kernel/panic_on_rcu_stall=1
+  /sys/module/rcupdate/parameters/rcu_cpu_stall_timeout=5
+  /sys/kernel/reboot/mode=warm
+=== WATCHDOG0_SYSFS ===
+pidof_watchdogd=418
+  state=active 
+  timeout=30 
+  pretimeout=8 
+  pretimeout_governor=panic 
+  bootstatus=0 
+=== PSTORE_AT_PRE185 ===
+total 0
+dr-xr-x---  2 system log  0 1970-01-01 00:01 .
+drwxr-xr-x 12 root   root 0 1970-01-01 00:00 ..
+=== EARLY_SUBSYS_GREP (PSCI|WDT|RPMH|CLK|SMMU|RAMOOPS|NMI|PMU|ERROR) ===
+[    0.000000] OF: reserved mem: 0x000000009e400000..0x000000009e4fffff (1024 KiB) map non-reusable ramoops@9e400000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.1
+[    0.000000] psci: OSI mode supported.
+[    0.000000] psci: [Firmware Bug]: failed to set PC mode: -3
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 sysctl.kernel.panic_on_rcu_stall=1 tb371fc_dsi_delay_ms=180000 irqchip.gicv3_pseudo_nmi=1 nmi_watchdog=1 audit=0 sysctl.kernel.hardlockup_panic=1 sysctl.kernel.softlockup_panic=1 reboot=w log_buf_len=4M
+[    0.000000] GICv3: 928 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x0000000017a60000
+[    0.000000] GICv3: Pseudo-NMIs enabled using forced ICC_PMR_EL1 synchronisation
+[    0.009651] GICv3: CPU1: found redistributor 100 region 0:0x0000000017a80000
+[    0.010782] GICv3: CPU2: found redistributor 200 region 0:0x0000000017aa0000
+[    0.011938] GICv3: CPU3: found redistributor 300 region 0:0x0000000017ac0000
+[    0.013629] GICv3: CPU4: found redistributor 400 region 0:0x0000000017ae0000
+[    0.015222] GICv3: CPU5: found redistributor 500 region 0:0x0000000017b00000
+[    0.016845] GICv3: CPU6: found redistributor 600 region 0:0x0000000017b20000
+[    0.018344] GICv3: CPU7: found redistributor 700 region 0:0x0000000017b40000
+[    0.045173] pstore: Using crash dump compression: deflate
+[    0.045179] printk: legacy console [ramoops-1] enabled
+[    0.045688] pstore: Registered ramoops as persistent store backend
+[    0.045695] ramoops: using 0x100000@0x9e400000, ecc: 0
+[    0.049303] CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+[    0.243944] arm-smmu 3da0000.iommu: probing hardware configuration...
+[    0.243954] arm-smmu 3da0000.iommu: SMMUv2 with:
+[    0.243979] arm-smmu 3da0000.iommu: 	stage 1 translation
+[    0.243987] arm-smmu 3da0000.iommu: 	coherent table walk
+[    0.243999] arm-smmu 3da0000.iommu: 	stream matching with 6 register groups
+[    0.244017] arm-smmu 3da0000.iommu: 	5 context banks (0 stage-2 only)
+[    0.244035] arm-smmu 3da0000.iommu: 	Supported page sizes: 0x61311000
+[    0.244044] arm-smmu 3da0000.iommu: 	Stage-1: 48-bit VA -> 36-bit IPA
+[    0.244132] arm-smmu 3da0000.iommu: 	preserved 0 boot mappings
+[    0.251119] arm-smmu 15000000.iommu: probing hardware configuration...
+[    0.251131] arm-smmu 15000000.iommu: SMMUv2 with:
+[    0.251146] arm-smmu 15000000.iommu: 	stage 1 translation
+[    0.251154] arm-smmu 15000000.iommu: 	coherent table walk
+[    0.251163] arm-smmu 15000000.iommu: 	stream matching with 87 register groups
+[    0.251176] arm-smmu 15000000.iommu: 	74 context banks (0 stage-2 only)
+[    0.251485] arm-smmu 15000000.iommu: 	Supported page sizes: 0x61311000
+[    0.251493] arm-smmu 15000000.iommu: 	Stage-1: 36-bit VA -> 36-bit IPA
+[    0.251569] arm-smmu 15000000.iommu: 	preserved 0 boot mappings
+[    0.618076] ERROR: Failed to create instance directory
+[    0.673035] qcom_wdt 17c10000.watchdog: TB371FC_WDT_PROBE irq=132 mode=NMI pretimeout=8
+[    0.676463] failed to register cpuidle driver
+[    0.689159] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available, using NMIs
+[    0.693802] WARNING: CPU: 5 PID: 1 at fs/debugfs/file.c:1078 debugfs_create_str+0x58/0x60
+[    0.694306] WARNING: CPU: 5 PID: 1 at fs/debugfs/file.c:1078 debugfs_create_str+0x58/0x60
+[    0.694350] Tainted: [W]=WARN
+[    0.730497] qcom-cpufreq-hw 18591000.cpufreq: CPUFreq HW driver failed to register
+[    0.914210] Warning: unable to open an initial console.
+[    3.050306] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 sysctl.kernel.panic_on_rcu_stall=1 tb371fc_dsi_delay_ms=180000 irqchip.gicv3_pseudo_nmi=1 nmi_watchdog=1 audit=0 sysctl.kernel.hardlockup_panic=1 sysctl.kernel.softlockup_panic=1 reboot=w log_buf_len=4M
+[    3.050849] TB371FC_NATIVE_CPUFREQ before-transfer [    0.730497] qcom-cpufreq-hw 18591000.cpufreq: CPUFreq HW driver failed to register
+[   13.287401] qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to ae94000.dsi
+[   13.287435] qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to ae96000.dsi
+[   82.801202] init: Failed to read vbmeta partitions.
+[   84.143345] init: Unable to read config file '/init.tb371fc.rc': open() failed: No such file or directory
+[   84.147166] init: Unable to read config file '/vendor/etc/init/hw/init.tb371fc.rc': open() failed: No such file or directory
+[   84.164624] init: Unable to read config file '/vendor/etc/init/unknown/init.unknown.rc': open() failed: No such file or directory
+[   84.199994] init: Unable to read config file '/odm/etc/init': open() failed: No such file or directory
+[   84.282489] ueventd: Unable to read config file '/odm/etc/ueventd.rc': open() failed: No such file or directory
+[   85.241540] linkerconfig: Failed to open file /system/etc/vndkcorevariant.libraries.txt: No such file or directory
+[   85.687774] prng_seeder: Hanging forever because setup failed: hwrng.read_exact in new
+[   85.687853] No such device (os error 19)
+[   85.846690] init: Command 'setprop ro.boot.product.vendor.sku ${ro.vendor.qti.soc_name}' action=early-init (/vendor/etc/init/init.qti.qcv.rc:11) took 0ms and failed: property 'ro.vendor.qti.soc_name' doesn't exist while expanding '${ro.vendor.qti.soc_name}'
+[   85.846879] init: Command 'setprop ro.soc.model ${ro.vendor.qti.soc_model}' action=early-init (/vendor/etc/init/init.qti.qcv.rc:12) took 0ms and failed: property 'ro.vendor.qti.soc_model' doesn't exist while expanding '${ro.vendor.qti.soc_model}'
+[   85.854264] init: Command 'copy /proc/bootconfig /dev/urandom' action=init (/system/etc/init/hw/init.rc:108) took 0ms and failed: Could not read input file '/proc/bootconfig': open() failed: No such file or directory
+[   85.862422] init: Command 'write /dev/cpuctl/nnapi-hal/cpu.uclamp.min 1' action=init (/system/etc/init/hw/init.rc:210) took 0ms and failed: Unable to write to file '/dev/cpuctl/nnapi-hal/cpu.uclamp.min': open() failed: Permission denied
+[   85.862921] init: Command 'write /dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive 1' action=init (/system/etc/init/hw/init.rc:211) took 0ms and failed: Unable to write to file '/dev/cpuctl/nnapi-hal/cpu.uclamp.latency_sensitive': open() failed: Permission denied
+[   85.866132] init: Command 'write /dev/blkio/blkio.weight 1000' action=init (/system/etc/init/hw/init.rc:253) took 0ms and failed: Unable to write to file '/dev/blkio/blkio.weight': open() failed: Permission denied
+[   85.866583] init: Command 'write /dev/blkio/background/blkio.weight 200' action=init (/system/etc/init/hw/init.rc:254) took 0ms and failed: Unable to write to file '/dev/blkio/background/blkio.weight': open() failed: Permission denied
+[   85.867408] init: Command 'write /dev/blkio/blkio.group_idle 0' action=init (/system/etc/init/hw/init.rc:256) took 0ms and failed: Unable to write to file '/dev/blkio/blkio.group_idle': open() failed: Permission denied
+[   85.867871] init: Command 'write /dev/blkio/background/blkio.group_idle 0' action=init (/system/etc/init/hw/init.rc:257) took 0ms and failed: Unable to write to file '/dev/blkio/background/blkio.group_idle': open() failed: Permission denied
+[   85.868355] init: Command 'write /dev/blkio/background/blkio.prio.class restrict-to-be' action=init (/system/etc/init/hw/init.rc:258) took 0ms and failed: Unable to write to file '/dev/blkio/background/blkio.prio.class': open() failed: Permission denied
+[   86.145554] logd: SocketListener: Failed to start unbound listener
+[   86.243245] init: Command 'copy /system/etc/ftrace_synthetic_events.conf /sys/kernel/tracing/synthetic_events' action=late-init (/system/etc/init/atrace.rc:296) took 4ms and failed: Could not write to output file '/sys/kernel/tracing/synthetic_events': open() failed: Permission denied
+[   86.243630] init: Command 'copy /system/etc/ftrace_synthetic_events.conf /sys/kernel/debug/tracing/synthetic_events' action=late-init (/system/etc/init/atrace.rc:297) took 0ms and failed: Could not write to output file '/sys/kernel/debug/tracing/synthetic_events': open() failed: No such file or directory
+[   86.291645] cutils-trace: Error opening trace file: No such file or directory (2)
+[   86.292060] cutils-trace: Error opening trace file: No such file or directory (2)
+[   86.458058] init: Command 'chown system cache /cache' action=post-fs (/system/etc/init/hw/init.rc:604) took 0ms and failed: lchown() failed: Read-only file system
+[   86.458174] init: Command 'chmod 0770 /cache' action=post-fs (/system/etc/init/hw/init.rc:605) took 0ms and failed: fchmodat() failed: Read-only file system
+[   86.463983] selinux: SELinux:  setxattr failed: /cache:  Read-only file system
+[   86.464290] init: Command 'mkdir /cache/recovery 0770 system cache' action=post-fs (/system/etc/init/hw/init.rc:611) took 0ms and failed: mkdir() failed on /cache/recovery: Read-only file system
+[   86.464555] init: Command 'mkdir /cache/backup_stage 0700 system system' action=post-fs (/system/etc/init/hw/init.rc:614) took 0ms and failed: mkdir() failed on /cache/backup_stage: Read-only file system
+[   86.464838] init: Command 'mkdir /cache/backup 0700 system system' action=post-fs (/system/etc/init/hw/init.rc:615) took 0ms and failed: mkdir() failed on /cache/backup: Read-only file system
+[   86.465548] init: Command 'mkdir /cache/lost+found 0770 root root' action=post-fs (/system/etc/init/hw/init.rc:642) took 0ms and failed: mkdir() failed on /cache/lost+found: Read-only file system
+[   86.466539] selinux: SELinux:  setxattr failed: /metadata:  Read-only file system
+[   86.466778] init: Command 'mkdir /metadata/vold' action=post-fs (/system/etc/init/hw/init.rc:645) took 0ms and failed: mkdir() failed on /metadata/vold: Read-only file system
+[   86.467021] init: Command 'mkdir /metadata/password_slots 0771 root system' action=post-fs (/system/etc/init/hw/init.rc:647) took 0ms and failed: mkdir() failed on /metadata/password_slots: Read-only file system
+[   86.467280] init: Command 'mkdir /metadata/bootstat 0750 system log' action=post-fs (/system/etc/init/hw/init.rc:648) took 0ms and failed: mkdir() failed on /metadata/bootstat: Read-only file system
+[   86.467493] init: Command 'mkdir /metadata/ota 0750 root system' action=post-fs (/system/etc/init/hw/init.rc:649) took 0ms and failed: mkdir() failed on /metadata/ota: Read-only file system
+[   86.467901] init: Command 'mkdir /metadata/watchdog 0770 root system' action=post-fs (/system/etc/init/hw/init.rc:651) took 0ms and failed: mkdir() failed on /metadata/watchdog: Read-only file system
+[   86.468120] init: Command 'mkdir /metadata/tradeinmode 0770 root system' action=post-fs (/system/etc/init/hw/init.rc:652) took 0ms and failed: mkdir() failed on /metadata/tradeinmode: Read-only file system
+[   86.468359] init: Command 'mkdir /metadata/prefetch 0770 root system' action=post-fs (/system/etc/init/hw/init.rc:653) took 0ms and failed: mkdir() failed on /metadata/prefetch: Read-only file system
+[   86.468583] init: Command 'mkdir /metadata/apex 0700 root system' action=post-fs (/system/etc/init/hw/init.rc:655) took 0ms and failed: mkdir() failed on /metadata/apex: Read-only file system
+[   86.469095] init: Command 'mkdir /metadata/staged-install 0770 root system' action=post-fs (/system/etc/init/hw/init.rc:664) took 0ms and failed: mkdir() failed on /metadata/staged-install: Read-only file system
+[   86.469342] init: Command 'mkdir /metadata/aconfig 0775 root system' action=post-fs (/system/etc/init/aconfigd.rc:27) took 0ms and failed: mkdir() failed on /metadata/aconfig: Read-only file system
+[   86.688527] init: Command 'mkdir /metadata/gsi 0771 root system' action=post-fs (/system/etc/init/gsid.rc:9) took 0ms and failed: mkdir() failed on /metadata/gsi: Read-only file system
+[   86.955717] init: Command 'setprop ro.vndk.version ${persist.sys.vndk}' action=post-fs (/system/etc/init/vndk.rc:4) took 0ms and failed: property 'persist.sys.vndk' doesn't exist while expanding '${persist.sys.vndk}'
+[   91.993722] init: Command 'wait /mnt/vendor/spunvm' action=post-fs (/vendor/etc/init/init.spdaemon_wait_spunvm.rc:2) took 5004ms and failed: wait_for_file() failed
+[   92.313973] init: Command 'copy /data/system/entropy.dat /dev/urandom' action=post-fs-data (/system/etc/init/hw/init.rc:714) took 0ms and failed: Could not read input file '/data/system/entropy.dat': open() failed: No such file or directory
+[   92.351770] incfs: IncFs_Features: failed to open features dir, assuming v1/none.: No such file or directory
+[   92.793839] init: Could not load single persistent property file, trying legacy directory: Unable to read persistent property file: open() failed: No such file or directory
+[   92.828010] init: Command 'copy /data/misc/recovery/ro.build.fingerprint /data/misc/recovery/ro.build.fingerprint.1' action=post-fs-data (/system/etc/init/hw/init.rc:786) took 0ms and failed: Could not read input file '/data/misc/recovery/ro.build.fingerprint': open() failed: No such file or directory
+[   92.828832] init: Command 'copy /data/misc/recovery/proc/version /data/misc/recovery/proc/version.1' action=post-fs-data (/system/etc/init/hw/init.rc:793) took 0ms and failed: Could not read input file '/data/misc/recovery/proc/version': open() failed: No such file or directory
+[   92.838619] logd: FrameworkListener: read() failed (Connection reset by peer)
+[   93.226452] linkerconfig: Failed to open file /system/etc/vndkcorevariant.libraries.txt: No such file or directory
+[   94.656298] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_589/cgroup.kill: No such file or directory
+[   94.656337] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_589/cgroup.procs: No such file or directory
+[   94.688440] init: Command 'verity_update_state' action=post-fs-data (/system/etc/init/hw/init.rc:1114) took 0ms and failed: fs_mgr_load_verity_state() failed
+[   94.753324] init: Command 'rm /data/misc/perfetto-traces/.guardraildata' action=post-fs-data (/system/etc/init/perfetto.rc:104) took 0ms and failed: unlink() failed: No such file or directory
+[   94.785840] init: Command 'setprop vendor.sys.media.target.version ${vendor.media.target.version}' action=post-fs-data (/vendor/etc/init/init.qti.media.rc:44) took 0ms and failed: property 'vendor.media.target.version' doesn't exist while expanding '${vendor.media.target.version}'
+[   94.789032] init: Command 'mkdir /persist/qti_fp 0770 system system' action=post-fs-data (/vendor/etc/init/init_qfp_daemon.rc:15) took 1ms and failed: mkdir() failed on /persist/qti_fp: Read-only file system
+[   94.875969] TB371FC_AUTOCONFIG: START mode=apply cmdline=console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 sysctl.kernel.panic_on_rcu_stall=1 tb371fc_dsi_delay_ms=180000 irqchip.gicv3_pseudo_nmi=1 nmi_watchdog=1 audit=0 sysctl.kernel.hardlockup_panic=1 sysctl.kernel.softlockup_panic=1 reboot=w log_buf_len=4M
+[   96.109218] TB371FC_AUTOCONFIG: DONE mode=apply ok=7 fail=0 elapsed=1.2s failed=[]
+[   96.198609] WARNING: Unprivileged eBPF is enabled, data leaks possible via Spectre v2 BHB attacks!
+[   96.413391] NetBpfLoad: bpf_create_map[tether_error_map] btf:1 -> 7
+[   96.413470] NetBpfLoad: map /sys/fs/bpf/tethering/map_offload_tether_error_map id 5
+[   97.130091] TB371FC_DIAG WDT up=96.69 watchdog0=active/30/? trace=on pings_ok=[watchdog0@97.004301] fail=[]
+[   97.321716] update_verifier: Booting slot 0 failed
+[   97.533335] init: Command 'symlink /sys/fs/f2fs/${dev.mnt.dev.data} /dev/sys/fs/by-name/userdata' action=boot (/system/etc/init/hw/init.rc:1176) took 0ms and failed: property 'dev.mnt.dev.data' doesn't exist while expanding '/sys/fs/f2fs/${dev.mnt.dev.data}'
+[   97.533785] init: Command 'symlink /sys/class/block/${dev.mnt.dev.data} /dev/sys/block/by-name/userdata' action=boot (/system/etc/init/hw/init.rc:1181) took 0ms and failed: property 'dev.mnt.dev.data' doesn't exist while expanding '/sys/class/block/${dev.mnt.dev.data}'
+[   97.533817] init: Command 'symlink /sys/class/block/${dev.mnt.rootdisk.data} /dev/sys/block/by-name/rootdisk' action=boot (/system/etc/init/hw/init.rc:1182) took 0ms and failed: property 'dev.mnt.rootdisk.data' doesn't exist while expanding '/sys/class/block/${dev.mnt.rootdisk.data}'
+[   98.464372] TB371FC_DIAG AUTOCONFIG DONE status=missing ok=0 fail=0 failed=none
+[   98.647136] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_897/cgroup.kill: No such file or directory
+[   98.647182] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_897/cgroup.procs: No such file or directory
+[   99.150285] TB371FC_AUTOCONFIG: START mode=verify cmdline=console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 sysctl.kernel.panic_on_rcu_stall=1 tb371fc_dsi_delay_ms=180000 irqchip.gicv3_pseudo_nmi=1 nmi_watchdog=1 audit=0 sysctl.kernel.hardlockup_panic=1 sysctl.kernel.softlockup_panic=1 reboot=w log_buf_len=4M
+[   99.656907] TB371FC_AUTOCONFIG: DONE mode=verify ok=7 fail=0 elapsed=0.5s failed=[]
+[   99.841515] init: Command 'start vendor.audio-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:45) took 0ms and failed: service vendor.audio-hal-aidl not found
+[   99.841551] init: Command 'start vendor.audio-effect-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:46) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+[   99.841580] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:47) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[   99.841607] init: Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:48) took 0ms and failed: service audio_proxy_service not found
+[   99.847471] init: Command 'rm /data/misc/dmesgd/sent_reports.txt' action=bootreceiver.enable=1 && ro.product.cpu.abilist64=* (/system/etc/init/dmesgd.rc:9) took 0ms and failed: unlink() failed: No such file or directory
+[  100.197659] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1041/pid_889/cgroup.kill: No such file or directory
+[  100.197703] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1041/pid_889/cgroup.procs: No such file or directory
+[  100.200318] init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found

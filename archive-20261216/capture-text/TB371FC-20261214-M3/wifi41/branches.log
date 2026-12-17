@@ -1,0 +1,36 @@
+0277: iput-boolean v1, v9, Lcom/android/server/wifi/DeviceConfigFacade;.mAdjustPollRssiIntervalEnabled:Z // field@0538
+0279: const-string v1, "software_pno_enabled" // string@a118
+027b: invoke-static {v0, v1, v2}, Landroid/provider/DeviceConfig;.getBoolean:(Ljava/lang/String;Ljava/lang/String;Z)Z // method@0a1b
+027e: move-result v1
+027f: iput-boolean v1, v9, Lcom/android/server/wifi/DeviceConfigFacade;.mSoftwarePnoEnabled:Z // field@0572
+0281: const-string v1, "include_passpoint_ssids_in_pno_scans" // string@715a
+0283: invoke-static {v0, v1, v5}, Landroid/provider/DeviceConfig;.getBoolean:(Ljava/lang/String;Ljava/lang/String;Z)Z // method@0a1b
+0286: move-result v1
+0287: iput-boolean v1, v9, Lcom/android/server/wifi/DeviceConfigFacade;.mIncludePasspointSsidsInPnoScans:Z // field@055c
+[173898] com.android.server.wifi.WifiGlobals.isSwPnoEnabled:()Z
+0000: iget-object v1, v1, Lcom/android/server/wifi/WifiGlobals;.mWifiResourceCache:Landroid/net/wifi/util/WifiResourceCache; // field@0e1e
+0002: const v0, #float 1.72802e+38 // #7f02007a
+0005: invoke-virtual {v1, v0}, Landroid/net/wifi/util/WifiResourceCache;.getBoolean:(I)Z // method@08ce
+0008: move-result v1
+0009: return v1
+[1738bc] com.android.server.wifi.WifiGlobals.isUsingExternalScorer:()Z
+0087: move-result-object v0
+0088: invoke-virtual {v0}, Lcom/android/server/wifi/WifiGlobals;.isSwPnoEnabled:()Z // method@2892
+008b: move-result v0
+008c: if-eqz v0, 00ab // +001f
+008e: iget-object v0, v9, Lcom/android/server/wifi/scanner/WifiScanningServiceImpl$WifiPnoScanStateMachine$StartedState;.this$1:Lcom/android/server/wifi/scanner/W
+0090: iget-object v0, v0, Lcom/android/server/wifi/scanner/WifiScanningServiceImpl$WifiPnoScanStateMachine;.this$0:Lcom/android/server/wifi/scanner/WifiScanningSe
+0092: invoke-static {v0}, Lcom/android/server/wifi/scanner/WifiScanningServiceImpl;.-$$Nest$fgetmDeviceConfigFacade:(Lcom/android/server/wifi/scanner/WifiScanning
+0095: move-result-object v0
+0096: invoke-virtual {v0}, Lcom/android/server/wifi/DeviceConfigFacade;.isSoftwarePnoEnabled:()Z // method@1483
+0099: move-result v0
+009a: if-eqz v0, 00ab // +0011
+009c: iget-object v0, v9, Lcom/android/server/wifi/scanner/WifiScanningServiceImpl$WifiPnoScanStateMachine$StartedState;.this$1:Lcom/android/server/wifi/scanner/W
+009e: invoke-virtual {v0, v10}, Lcom/android/wifi/x/com/android/internal/util/StateMachine;.deferMessage:(Landroid/os/Message;)V // method@7e1e
+00a1: iget-object v9, v9, Lcom/android/server/wifi/scanner/WifiScanningServiceImpl$WifiPnoScanStateMachine$StartedState;.this$1:Lcom/android/server/wifi/scanner/W
+00a3: invoke-static {v9}, Lcom/android/server/wifi/scanner/WifiScanningServiceImpl$WifiPnoScanStateMachine;.-$$Nest$fgetmSwPnoScanState:(Lcom/android/server/wifi/
+00a6: move-result-object v10
+00a7: invoke-virtual {v9, v10}, Lcom/android/wifi/x/com/android/internal/util/StateMachine;.transitionTo:(Lcom/android/wifi/x/com/android/internal/util/IState;)V 
+00aa: goto 00b5 // +000b
+00ab: const-string v9, "PNO is not available" // string@4355
+00ad: invoke-static {v5, v9}, Landroid/util/Log;.w:(Ljava/lang/String;Ljava/lang/String;)I // method@0c7c

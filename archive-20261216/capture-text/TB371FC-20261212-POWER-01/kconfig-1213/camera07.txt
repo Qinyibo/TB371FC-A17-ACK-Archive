@@ -1,0 +1,20 @@
+I/GCH_CameraDeviceSession(27352): Initialize: measure buffer allocation time: 0 
+E/GCH_Utils(27352): GetZoomRatioRange: Getting ANDROID_CONTROL_ZOOM_RATIO_RANGE failed: No such file or directory(-2) count: 0
+W/GCH_CameraDeviceSession(27352): InitializeZoomRatioMapper: Failed to get the zoom ratio range: No such file or directory(-2)
+I/GCH_CameraDeviceSession(27352): Create: Created a device session for camera 0 with 0 physical cameras
+W/GCH_CameraDeviceSession(27352): SetSessionCallback: Registering thermal callback failed: Function not implemented(-38)
+I/GCH_HalUtils(27352): ======== App stream configuration ========
+I/GCH_HalUtils(27352): == stream num: 1, operation_mode:0
+I/GCH_HalUtils(27352): ==== [0]stream_id 7, type 0, format 35, res 816x612, usage 0, is_phy 0, phy_cam_id 0, group_id -1, concurrent_group 0, use case 0x0
+I/GCH_HalUtils(27352): ======== App stream configuration ========
+I/GCH_ZslSnapshotCaptureSession(27352): IsStreamConfigurationSupported: snapshot process block creator does not exist
+D/GCH_BasicCaptureSession(27352): IsStreamConfigurationSupported: BasicCaptureSession supports the stream config
+D/GCH_BasicCaptureSession(27352): IsStreamConfigurationSupported: BasicCaptureSession supports the stream config
+I/GCH_ResultDispatcher(27352): [Cam0_ResultDispatcher] ResultDispatcher: SetRealtimeThread OK
+I/GCH_ResultDispatcher(27352): InitializeGroupStreamIdsMap , Group Stream enable: 0
+E/GCH_HalCameraMetadata(27352): IsTypeValid: Unknown tag 0x84000006.
+E/GCH_CameraDeviceSession(27352): AppendOutputIntentToSettingsLocked: Failed to set vendor tag OutputIntent: Function not implemented(-38).
+E/GCH_CameraDeviceSession(27352): ImportBufferHandleLocked: Importing buffer failed: 2 (Unknown error -2)
+E/GCH_CameraDeviceSession(27352): ImportBufferHandles: Importing buffer 117475945480204 from stream 7 failed: Unknown error -2147483648(-2147483648)
+E/GCH_CameraDeviceSession(27352): ImportRequestBufferHandles: Importing output buffer handles failed: Unknown error -2147483648(-2147483648)
+E/GCH_CameraDeviceSession(27352): ProcessCaptureRequest: Importing request buffer handles failed: Unknown error -2147483648(-2147483648)

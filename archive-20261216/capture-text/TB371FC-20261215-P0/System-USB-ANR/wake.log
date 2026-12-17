@@ -1,0 +1,40 @@
+981.72 7666.48
+  mWakefulness=Awake
+  mIsPowered=true
+  mLastWakeTime=884424 (97329 ms ago)
+  mLastSleepTime=25787 (955966 ms ago)
+  mLastSleepReason=sleep_button
+  mIsPowered=true
+mLastWakeReason=1
+mLastSleepReason=6
+mWakefulness=1
+ | PowerManager.SuspendLockout    |    769 | Native | Active   |            2 |     113744ms |      97253ms |          --- |          --- |          --- |  
+ | PowerManagerService.Display    |    769 | Native | Active   |            2 |     113862ms |      97370ms |          --- |          --- |          --- |  
+ | a600000.usb                    |    --- | Kernel | Active   |            1 |      97681ms |      97681ms |            1 |            0 |            0 |  
+success: 0
+fail: 1
+failed_freeze: 1
+failed_prepare: 0
+failed_suspend: 0
+failed_suspend_late: 0
+failed_suspend_noirq: 0
+failed_resume: 0
+failed_resume_early: 0
+failed_resume_noirq: 0
+    last_failed_dev: 
+    last_failed_errno: -16
+    last_failed_step: freeze
+Suspend Info:
+suspend attempts: 1
+failed suspends: 1
+failed suspend overhead: 4 ms
+0
+1
+RUNNING_UNLOCKED
+configured
+running
+769
+660
+total 0
+drwx------  2 shell shell   40 2026-12-14 21:32 .
+drwxr-xr-x 23 root  root  4960 2026-12-14 21:32 ..

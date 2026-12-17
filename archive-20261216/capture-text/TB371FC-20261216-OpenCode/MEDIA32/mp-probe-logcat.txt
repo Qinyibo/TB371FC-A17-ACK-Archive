@@ -1,0 +1,116 @@
+﻿12-15 19:54:22.236   717   717 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:cd /data/local/tmp; CLASSPATH=/data/local/tmp/mp_probe.jar timeout 20 app_process /system/bin MediaPlayerProbe /data/local/tmp/mp_probe.mp4 surface'
+12-15 19:54:22.406  1662  1662 D AndroidRuntime: Calling main entry MediaPlayerProbe
+12-15 19:54:22.419   695  1066 D NuPlayerDriver: NuPlayerDriver(0xb400ee195b213950) created, clientPid(1662)
+12-15 19:54:22.414  1662  1662 I main    : type=1400 audit(0.0:761): avc:  denied  { read } for  path="/data/local/tmp/mp_probe.mp4" dev="dm-46" ino=195042 scontext=u:r:mediaserver:s0 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=1
+12-15 19:54:22.419   695  1066 D MediaPlayerService: OMX service is not available
+12-15 19:54:22.421   695  1066 W mediaserver64: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-15 19:54:22.421   695  1066 W mediaserver64: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-15 19:54:22.422   695  1673 D NuPlayer: onSetVideoSurface(0xb400ee1a5b20e360, no video decoder)
+12-15 19:54:22.418   695   695 I generic : type=1400 audit(0.0:762): avc:  denied  { read } for  path="/data/local/tmp/mp_probe.mp4" dev="dm-46" ino=195042 scontext=u:r:mediaextractor:s0 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=1
+12-15 19:54:22.422   692   692 I mediaextractor: type=1400 audit(0.0:763): avc:  denied  { read write } for  path=2F6D656D66643A4D6564696142756666657247726F7570202864656C6574656429 dev="tmpfs" ino=6219 scontext=u:r:mediaserver:s0 tcontext=u:object_r:mediaextractor_tmpfs:s0 tclass=file permissive=1
+12-15 19:54:22.422   695   695 I generic : type=1400 audit(0.0:764): avc:  denied  { map } for  path=2F6D656D66643A4D6564696142756666657247726F7570202864656C6574656429 dev="tmpfs" ino=6219 scontext=u:r:mediaserver:s0 tcontext=u:object_r:mediaextractor_tmpfs:s0 tclass=file permissive=1
+12-15 19:54:22.430   695  1676 W CCodecResources: Failed to query component store for system resources: 6
+12-15 19:54:22.430   695  1678 D CCodec  : allocate(c2.v4l2.avc.decoder)
+12-15 19:54:22.431   695  1678 I CCodec  : setting up 'default' as default (vendor) store
+12-15 19:54:22.433   695  1678 W mediaserver64: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-15 19:54:22.433   695  1678 I CCodec  : Created component [c2.v4l2.avc.decoder] for [c2.v4l2.avc.decoder]
+12-15 19:54:22.433   695  1678 D CCodecConfig: Query domain & kind failed => BAD_INDEX
+12-15 19:54:22.433   695  1678 D CCodecConfig: read media type: video/avc
+12-15 19:54:22.433   695  1678 D CCodecConfig: read media type: video/avc
+12-15 19:54:22.436   695  1678 D CCodecConfig: ignoring local param raw.size (0xd2001800) as it is already supported
+12-15 19:54:22.436   695  1678 D CCodecConfig: ignoring local param default.color (0x5200180b) as it is already supported
+12-15 19:54:22.437   695  1678 I CCodecConfig: query failed after returning 10 values (BAD_INDEX)
+12-15 19:54:22.437   695  1678 D CCodecConfig: c2 config diff is Dict {
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 algo.delay.value = 3
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 coded.pl.level = 20480
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 coded.pl.profile = 20480
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 coded.vui.color.matrix = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 coded.vui.color.primaries = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 coded.vui.color.range = 2
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 coded.vui.color.transfer = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 default.color.matrix = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 default.color.primaries = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 default.color.range = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 default.color.transfer = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 2097152
+12-15 19:54:22.437   695  1678 D CCodecConfig:   Buffer input.hdr-dynamic-info.data = {
+12-15 19:54:22.437   695  1678 D CCodecConfig:   }
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 input.hdr-dynamic-info.type = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   string input.media-type.value = "video/avc"
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 output.delay.value = 16
+12-15 19:54:22.437   695  1678 D CCodecConfig:   Buffer output.hdr-dynamic-info.data = {
+12-15 19:54:22.437   695  1678 D CCodecConfig:   }
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 output.hdr-dynamic-info.type = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   string output.media-type.value = "video/raw"
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 raw.color.matrix = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 raw.color.primaries = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 raw.color.range = 2
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 raw.color.transfer = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::i32 raw.rotation.flip = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::i32 raw.rotation.value = 0
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 raw.sar.height = 1
+12-15 19:54:22.437   695  1678 D CCodecConfig:   c2::u32 raw.sar.width = 1
+12-15 19:54:22.437   695  1678 D CCodecConfig:  
+12-15 19:54:22.441   695  1678 D CCodec  : [c2.v4l2.avc.decoder] buffers are bound to CCodec for this session
+12-15 19:54:22.441   695  1678 D CCodecConfig: no c2 equivalents for durationUs
+12-15 19:54:22.441   695  1678 D CCodecConfig: no c2 equivalents for frame-count
+12-15 19:54:22.441   695  1678 D CCodecConfig: no c2 equivalents for track-id
+12-15 19:54:22.441   695  1678 D CCodecConfig: no c2 equivalents for language
+12-15 19:54:22.441   695  1678 D CCodecConfig: no c2 equivalents for display-width
+12-15 19:54:22.441   695  1678 D CCodecConfig: no c2 equivalents for display-height
+12-15 19:54:22.441   695  1678 D CCodecConfig: no c2 equivalents for csd-1
+12-15 19:54:22.441   695  1678 D CCodecConfig: no c2 equivalents for native-window
+12-15 19:54:22.441   695  1678 D CCodecConfig: no c2 equivalents for native-window-generation
+12-15 19:54:22.441   695  1678 D CCodecConfig: no c2 equivalents for flags
+12-15 19:54:22.442   695  1678 D CCodecConfig: c2 config diff is   c2::u32 coded.pl.level = 20491
+12-15 19:54:22.442   695  1678 D CCodecConfig:   c2::u32 coded.pl.profile = 20481
+12-15 19:54:22.442   695  1678 D CCodecConfig:   c2::u32 raw.size.height = 1080
+12-15 19:54:22.442   695  1678 D CCodecConfig:   c2::u32 raw.size.width = 1920
+12-15 19:54:22.442   695  1678 D CCodec  : client requested max input size 81066, which is smaller than what component recommended (2097152); overriding with component recommendation.
+12-15 19:54:22.442   695  1678 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-15 19:54:22.442   695  1678 D CCodec  : encoding statistics level = 0
+12-15 19:54:22.442   695  1678 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t height = 1080
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t level = 2048
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t max-input-size = 2097152
+12-15 19:54:22.442   695  1678 D CCodec  :   string mime = "video/avc"
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t profile = 65536
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t width = 1920
+12-15 19:54:22.442   695  1678 D CCodec  :   Rect crop(0, 0, 1919, 1079)
+12-15 19:54:22.442   695  1678 D CCodec  :   int64_t android._C2MemoryUsage = 4194304
+12-15 19:54:22.442   695  1678 D CCodec  : }
+12-15 19:54:22.442   695  1678 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t android._video-scaling = 1
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t rotation-degrees = 0
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t color-standard = 1
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t color-range = 2
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t color-transfer = 3
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t sar-height = 1
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t sar-width = 1
+12-15 19:54:22.442   695  1678 D CCodec  :   Rect crop(0, 0, 1919, 1079)
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t width = 1920
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t height = 1080
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t horizontal-flip = 0
+12-15 19:54:22.442   695  1678 D CCodec  :   string mime = "video/raw"
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t android._dataspace = 260
+12-15 19:54:22.442   695  1678 D CCodec  :   int32_t color-format = 2130708361
+12-15 19:54:22.442   695  1678 D CCodec  : }
+12-15 19:54:22.443   695  1678 I CCodecConfig: query failed after returning 10 values (BAD_INDEX)
+12-15 19:54:22.443   695  1678 W CCodecResources: Failed to query component interface for required system resources: 6
+12-15 19:54:22.450   695  1678 D CCodecBufferChannel: [c2.v4l2.avc.decoder#214] Created input block pool with allocatorID 19 => poolID 18 - OK (0)
+12-15 19:54:22.452   695  1678 I CCodecBufferChannel: [c2.v4l2.avc.decoder#214] Created output block pool with allocatorID 18 => poolID 17 - OK
+12-15 19:54:22.452   695  1678 D CCodecBufferChannel: [c2.v4l2.avc.decoder#214] Configured output block pool ids 17 => OK
+12-15 19:54:22.450   695   695 I NPDecoder-CL: type=1400 audit(0.0:765): avc:  denied  { read write } for  path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=7236 scontext=u:r:mediacodec:s0 tcontext=u:object_r:mediaserver_tmpfs:s0 tclass=file permissive=1
+12-15 19:54:22.457   695  1677 W mediaserver64: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-15 19:54:22.514   695  1678 D CCodecConfig: c2 config diff is   c2::u32 raw.crop.height = 1080
+12-15 19:54:22.514   695  1678 D CCodecConfig:   c2::u32 raw.crop.left = 0
+12-15 19:54:22.514   695  1678 D CCodecConfig:   c2::u32 raw.crop.top = 0
+12-15 19:54:22.514   695  1678 D CCodecConfig:   c2::u32 raw.crop.width = 1920
+12-15 19:54:22.519  1662  1670 W MediaPlayerNative: info/warning (3, 0)
+12-15 19:54:24.251   695  1160 D NuPlayerDriver: stop(0xb400ee195b213950)
+12-15 19:54:24.251  1662  1662 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-15 19:54:24.252  1662  1662 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-15 19:54:24.252   695  1144 D NuPlayerDriver: reset(0xb400ee195b213950) at state 8
+12-15 19:54:24.255   695  1686 D CCodec  : hold CodecLooper(1) until release
+12-15 19:54:24.300   695  1673 D NuPlayerDriver: notifyResetComplete(0xb400ee195b213950)
+12-15 19:54:24.412   717   717 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:pidof mediaserver64; ls /data/tombstones | wc -l'

@@ -1,0 +1,17 @@
+03:00:45.094117 - [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@1834204,RTM_NEWNEIGH,if=2,IPv4,NUD_PROBE,[MAC]} to: NeighborEvent{@1844188,RTM_NEWNEIGH,if=2,IPv4,NUD_FAILED,[null]}
+   family=4 same_as_default_in_reprovisioned_routes=False same_as_current_default=True
+03:00:45.095426 - INVOKE onReachabilityFailure(FAILURE: LOST_PROVISIONING, NeighborEvent{@1844188,RTM_NEWNEIGH,if=2,IPv4,NUD_FAILED,[null]}, NUD event type: NUD_ORGANIC_FAILED_CRITICAL, loss reason: reachability_loss_organic)
+   family=4 same_as_default_in_reprovisioned_routes=False same_as_current_default=True
+03:00:54.294656 success default_gateway_families=[6]
+03:01:08.645751 - [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@1857756,RTM_NEWNEIGH,if=2,IPv6,NUD_PROBE,[MAC]} to: NeighborEvent{@1867740,RTM_NEWNEIGH,if=2,IPv6,NUD_FAILED,[null]}
+   family=6 same_as_default_in_reprovisioned_routes=True same_as_current_default=True
+03:01:10.953976 - [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@1867740,RTM_NEWNEIGH,if=2,IPv6,NUD_FAILED,[null]} to: NeighborEvent{@1870048,RTM_NEWNEIGH,if=2,IPv6,NUD_FAILED,[null]}
+   family=6 same_as_default_in_reprovisioned_routes=True same_as_current_default=True
+03:01:13.253908 - [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@1870048,RTM_NEWNEIGH,if=2,IPv6,NUD_FAILED,[null]} to: NeighborEvent{@1872348,RTM_NEWNEIGH,if=2,IPv6,NUD_FAILED,[null]}
+   family=6 same_as_default_in_reprovisioned_routes=True same_as_current_default=True
+03:01:51.653860 - [IpReachabilityMonitor] WARN ALERT neighbor went from: NeighborEvent{@1900764,RTM_NEWNEIGH,if=2,IPv6,NUD_PROBE,[MAC]} to: NeighborEvent{@1910748,RTM_NEWNEIGH,if=2,IPv6,NUD_FAILED,[null]}
+   family=6 same_as_default_in_reprovisioned_routes=True same_as_current_default=True
+03:01:51.655201 - INVOKE onReachabilityFailure(FAILURE: LOST_PROVISIONING, NeighborEvent{@1910748,RTM_NEWNEIGH,if=2,IPv6,NUD_FAILED,[null]}, NUD event type: NUD_ORGANIC_FAILED_CRITICAL, loss reason: reachability_loss_organic)
+   family=6 same_as_default_in_reprovisioned_routes=True same_as_current_default=True
+03:02:09.752052 - ERROR Provisioning failed (DC_PROVISIONING_TIMEOUT): wrong network configuration. DHCPv4 failed and no usable IPv6 obtained before provisioning timeout expired
+03:02:09.753131 failure default_gateway_families=[]

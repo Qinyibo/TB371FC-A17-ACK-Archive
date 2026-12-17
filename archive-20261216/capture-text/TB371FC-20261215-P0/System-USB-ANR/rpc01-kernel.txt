@@ -1,0 +1,355 @@
+[    0.986731] platform a600000.usb: Adding to iommu group 14
+[    2.238012] init: Loading module /lib/modules/ath11k_pci.ko with args ''
+[    2.239237] ath11k_pci 0000:01:00.0: BAR 0 [mem 0x60400000-0x604fffff 64bit]: assigned
+[    2.239343] ath11k_pci 0000:01:00.0: enabling device (0000 -> 0002)
+[    2.240688] ath11k_pci 0000:01:00.0: MSI vectors: 32
+[    2.240735] ath11k_pci 0000:01:00.0: qca6390 hw2.0
+[    2.784039] init: Loaded kernel module /lib/modules/ath11k_pci.ko
+[    2.811405] ath11k_pci 0000:01:00.0: chip_id 0x0 chip_family 0xb board_id 0xff soc_id 0xffffffff
+[    2.811433] ath11k_pci 0000:01:00.0: fw_version 0x10121492 fw_build_timestamp 2021-11-04 11:23 fw_build_id 
+[    3.297843] [NVT-ts-spi] nvt_ts_probe 1318: probe start (is_follower=1)
+[    3.298077] [NVT-ts-spi] nvt_ts_probe 1358: mode=0, max_speed_hz=9600000
+[    3.298098] [NVT-ts-spi] nvt_parse_dt 722: novatek,pen-support=1
+[    3.298113] [NVT-ts-spi] nvt_parse_dt 725: novatek,wgp-stylus=0
+[    3.298127] [NVT-ts-spi] nvt_parse_dt 730: novatek,stylus-resol-double=1
+[    3.298142] [NVT-ts-spi] nvt_parse_dt 739: novatek,super-resolution=10
+[    3.298156] [NVT-ts-spi] nvt_parse_dt 746: SWRST_N8_ADDR=0x1FB43E
+[    3.298171] [NVT-ts-spi] nvt_parse_dt 751: not support novatek,spi-rd-fast-addr
+[    3.298187] [NVT-ts-spi] nvt_parse_dt 774: spi-max-frequency: 9600000
+[    3.298340] [NVT-ts-spi] nvt_ts_probe 1439: Set default fw_ver=0, x_num=32, y_num=50, abs_x_max=1840, abs_y_max=2944, max_button_num=0!
+[    3.299522] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[    3.299593] [NVT-ts-spi] nvt_ts_probe 1578: registered DRM panel follower successfully
+[    3.324027] [NVT-ts-spi] nvt_ts_check_chip_ver_trim 1208: trim=20 00 02 32 65 03
+[    3.324359] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[    3.324376] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[    3.324390] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[    3.324401] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[    3.324411] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[    3.330542] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[    3.513222] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <188780 us>
+[    3.513526] [NVT-ts-spi] nvt_get_fw_info 684: fw_ver = 0x1A, fw_type = 0x01, x_num=60, y_num=40, abs_x=18400, abs_y=29440
+[    3.513908] [NVT-ts-spi] nvt_read_pid 620: PID=6068
+[    3.534482] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[    3.572140] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, ENABLE pen input device
+[    3.572161] [NVT-ts-spi] disable_pen_input_device 1280: --
+[    3.572192] [NVT-ts-spi] nvt_ts_resume 1831: end
+[    3.572207] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[    3.713210] init: Loading module /lib/modules/fastrpc.ko with args ''
+[    3.715400] init: Loaded kernel module /lib/modules/fastrpc.ko
+[    5.014564] init: Parsing file /system/etc/init/android.system.suspend-service.rc...
+[    5.420945] remoteproc remoteproc0: slpi is available
+[    5.422811] remoteproc remoteproc0: powering up slpi
+[    5.422823] remoteproc remoteproc0: Booting fw image qcom/sm8250/slpi.mdt, size 8380
+[    5.428527] remoteproc remoteproc1: adsp is available
+[    5.445083] remoteproc remoteproc1: powering up adsp
+[    5.445107] remoteproc remoteproc1: Booting fw image qcom/sm8250/adsp.mdt, size 8220
+[    5.632427] remoteproc remoteproc0: remote processor slpi is now up
+[    5.638750] qcom,fastrpc 5c00000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+[    5.638997] type=1400 audit(3881950.823:88): avc:  denied  { add_name } for  comm="kdevtmpfs" name="fastrpc-sdsp" scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+[    5.639015] type=1400 audit(3881950.823:89): avc:  denied  { create } for  comm="kdevtmpfs" name="fastrpc-sdsp" scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+[    5.639031] type=1400 audit(3881950.823:90): avc:  denied  { setattr } for  comm="kdevtmpfs" name="fastrpc-sdsp" dev="devtmpfs" ino=381 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+[    5.639300] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@1: Adding to iommu group 16
+[    5.640904] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@2: Adding to iommu group 17
+[    5.642510] platform 5c00000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 18
+[    5.672116] remoteproc remoteproc1: remote processor adsp is now up
+[    5.680983] qcom,fastrpc 17300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: no reserved DMA memory for FASTRPC
+[    5.684374] platform 17300000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 19
+[    5.687307] platform 17300000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 20
+[    5.689727] platform 17300000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 21
+[    5.702774] qcom,apr 17300000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:3
+[    5.702970] qcom,apr 17300000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:4
+[    5.712433] qcom,apr 17300000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:7
+[    5.712885] platform 17300000.remoteproc:glink-edge:apr:service@7:dais: Adding to iommu group 22
+[    5.714859] qcom,apr 17300000.remoteproc:glink-edge.apr_audio_svc.-1.-1: Adding APR/GPR dev: aprsvc:service:4:8
+[    5.792599] init: starting service 'system_suspend'...
+[    5.794320] init: ... started service 'system_suspend' has pid 358
+[    5.810902] servicemanager: Caller(pid=358,uid=1000,sid=u:r:system_suspend:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+[    8.394965] servicemanager: Caller(pid=580,uid=1041,sid=u:r:audioserver:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+[    8.887765] [NVT-ts-spi] nvt_panel_disabling 1885: panel_disabling: suspending touch before display disable
+[    8.887781] [NVT-ts-spi] nvt_ts_suspend 1714: suspend start
+[    8.887784] [NVT-ts-spi] nvt_ts_suspend 1717: if enable pen,will close it
+[    8.887785] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[    8.928324] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, DISABLE pen input device
+[    8.928340] [NVT-ts-spi] disable_pen_input_device 1280: --
+[    8.989397] [NVT-ts-spi] nvt_ts_suspend 1766: end
+[    9.502924] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[    9.502929] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[    9.502936] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[    9.502943] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[    9.502946] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[    9.502950] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[    9.508648] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[    9.690363] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <187400 us>
+[    9.690519] [NVT-ts-spi] nvt_get_fw_info 684: fw_ver = 0x1A, fw_type = 0x01, x_num=60, y_num=40, abs_x=18400, abs_y=29440
+[    9.690671] [NVT-ts-spi] nvt_read_pid 620: PID=6068
+[    9.710946] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[    9.747997] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, ENABLE pen input device
+[    9.748016] [NVT-ts-spi] disable_pen_input_device 1280: --
+[    9.748030] [NVT-ts-spi] nvt_ts_resume 1831: end
+[    9.748035] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[   10.158064] servicemanager: Caller(pid=772,uid=1000,sid=u:r:system_server:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+[   88.740666] [NVT-ts-spi] nvt_panel_disabling 1885: panel_disabling: suspending touch before display disable
+[   88.740687] [NVT-ts-spi] nvt_ts_suspend 1714: suspend start
+[   88.740690] [NVT-ts-spi] nvt_ts_suspend 1717: if enable pen,will close it
+[   88.740692] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[   88.780162] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, DISABLE pen input device
+[   88.780189] [NVT-ts-spi] disable_pen_input_device 1280: --
+[   88.836017] [NVT-ts-spi] nvt_ts_suspend 1766: end
+[  126.517995] PM: suspend entry (s2idle)
+[  126.548484] Freezing user space processes
+[  126.564156] Freezing user space processes completed (elapsed 0.015 seconds)
+[  126.564194] Freezing remaining freezable tasks
+[  126.566104] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  126.566134] printk: Suspending console(s) (use no_console_suspend to debug)
+[  126.572169] alarmtimer alarmtimer.0.auto: PM: dpm_run_callback(): platform_pm_suspend returns -16
+[  126.572205] alarmtimer alarmtimer.0.auto: PM: failed to suspend: error -16
+[  126.572846] PM: Some devices failed to suspend, or early wake event detected
+[  126.610331] dwc3 a600000.usb: request 0000000027f771ee was not queued to ep0out
+[  126.610362] udc a600000.usb: UDC had already stopped
+[  126.610536] Abort: Device alarmtimer.0.auto failed to suspend: error -16
+[  126.610582] PM: suspend exit
+[  134.517682] udc a600000.usb: UDC had already started
+[  161.974585] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[  161.974591] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[  161.974597] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[  161.974602] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[  161.974604] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[  161.974606] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[  161.980442] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  162.162344] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <187725 us>
+[  162.164593] [NVT-ts-spi] nvt_get_fw_info 684: fw_ver = 0x1A, fw_type = 0x01, x_num=60, y_num=40, abs_x=18400, abs_y=29440
+[  162.164833] [NVT-ts-spi] nvt_read_pid 620: PID=6068
+[  162.185425] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[  162.227941] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, ENABLE pen input device
+[  162.227955] [NVT-ts-spi] disable_pen_input_device 1280: --
+[  162.227966] [NVT-ts-spi] nvt_ts_resume 1831: end
+[  162.227968] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[  198.453877] [NVT-ts-spi] nvt_panel_disabling 1885: panel_disabling: suspending touch before display disable
+[  198.453899] [NVT-ts-spi] nvt_ts_suspend 1714: suspend start
+[  198.453902] [NVT-ts-spi] nvt_ts_suspend 1717: if enable pen,will close it
+[  198.453904] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[  198.496099] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, DISABLE pen input device
+[  198.496116] [NVT-ts-spi] disable_pen_input_device 1280: --
+[  198.555849] [NVT-ts-spi] nvt_ts_suspend 1766: end
+[  204.824249] PM: suspend entry (s2idle)
+[  204.906139] Freezing user space processes
+[  204.911162] Freezing user space processes completed (elapsed 0.005 seconds)
+[  204.911188] Freezing remaining freezable tasks
+[  204.913326] Freezing remaining freezable tasks completed (elapsed 0.002 seconds)
+[  204.913349] printk: Suspending console(s) (use no_console_suspend to debug)
+[  205.009676] [NVT-ts-spi] nvt_ts_suspend 1692: Touch is already suspend
+[  205.848595] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[  205.848613] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[  205.848630] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[  205.848639] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[  205.848646] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[  205.856838] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  205.866157] ath11k_pci 0000:01:00.0: chip_id 0x0 chip_family 0xb board_id 0xff soc_id 0xffffffff
+[  205.866173] ath11k_pci 0000:01:00.0: fw_version 0x10121492 fw_build_timestamp 2021-11-04 11:23 fw_build_id 
+[  206.145517] [NVT-ts-spi] nvt_check_fw_reset_state 582: error, retry=11, buf[1]=0x00, 0x00, 0x00, 0x00, 0x00
+[  206.145539] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[  206.151895] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  206.439523] [NVT-ts-spi] nvt_check_fw_reset_state 582: error, retry=11, buf[1]=0x00, 0x00, 0x00, 0x00, 0x00
+[  206.439539] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[  206.450288] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  206.737760] [NVT-ts-spi] nvt_check_fw_reset_state 582: error, retry=11, buf[1]=0x00, 0x00, 0x00, 0x00, 0x00
+[  206.737776] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[  206.737785] [NVT-ts-spi] nvt_download_firmware_hw_crc 730: error, retry=3
+[  206.738073] [NVT-ts-spi] nvt_read_bld_hw_crc 618: crc_done = 0, ilm_crc_flag = 0, dlm_crc_flag = 0
+[  206.738638] [NVT-ts-spi] nvt_read_bld_hw_crc 640: ilm: bin crc = 0xA6D29104, golden = 0x00000000, result = 0x00000000
+[  206.739176] [NVT-ts-spi] nvt_read_bld_hw_crc 662: dlm: bin crc = 0xF3DDBA01, golden = 0x00000000, result = 0x00000000
+[  206.739191] [NVT-ts-spi] nvt_update_firmware 844: Download Firmware failed. (-1)
+[  206.739214] NVT-ts-spi spi14.0: error -EPERM: touch firmware did not resume
+[  206.739226] NVT-ts-spi spi14.0: PM: dpm_run_callback(): nvt_pm_resume [nt36523_ts] returns -1
+[  206.739272] NVT-ts-spi spi14.0: PM: failed to resume: error -1
+[  206.871867] Resume caused by IRQ 229, pm8xxx_rtc_alarm
+[  206.873986] PM: suspend exit
+[  206.931853] dwc3 a600000.usb: request 000000009aabdcd9 was not queued to ep0out
+[  244.448681] type=1400 audit(1797325338.677:1190): avc:  denied  { search } for  comm="cat" name="suspend_stats" dev="sysfs" ino=7621 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs_suspend_stats:s0 tclass=dir permissive=1
+[  244.448815] type=1400 audit(1797325338.677:1191): avc:  denied  { read } for  comm="cat" name="success" dev="sysfs" ino=7622 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs_suspend_stats:s0 tclass=file permissive=1
+[  244.448887] type=1400 audit(1797325338.677:1192): avc:  denied  { open } for  comm="cat" path="/sys/power/suspend_stats/success" dev="sysfs" ino=7622 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs_suspend_stats:s0 tclass=file permissive=1
+[  244.448957] type=1400 audit(1797325338.677:1193): avc:  denied  { search } for  comm="cat" name="suspend_stats" dev="sysfs" ino=7621 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs_suspend_stats:s0 tclass=dir permissive=1
+[  268.373064] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[  268.373072] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[  268.373077] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[  268.373082] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[  268.373084] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[  268.373086] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[  268.383101] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  268.565027] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <191927 us>
+[  268.565271] [NVT-ts-spi] nvt_get_fw_info 684: fw_ver = 0x1A, fw_type = 0x01, x_num=60, y_num=40, abs_x=18400, abs_y=29440
+[  268.565542] [NVT-ts-spi] nvt_read_pid 620: PID=6068
+[  268.586124] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[  268.624044] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, ENABLE pen input device
+[  268.624057] [NVT-ts-spi] disable_pen_input_device 1280: --
+[  268.624066] [NVT-ts-spi] nvt_ts_resume 1831: end
+[  268.624069] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[  284.942863] [NVT-ts-spi] nvt_panel_disabling 1885: panel_disabling: suspending touch before display disable
+[  284.942895] [NVT-ts-spi] nvt_ts_suspend 1714: suspend start
+[  284.942905] [NVT-ts-spi] nvt_ts_suspend 1717: if enable pen,will close it
+[  284.942910] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[  284.984478] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, DISABLE pen input device
+[  284.984513] [NVT-ts-spi] disable_pen_input_device 1280: --
+[  285.043788] [NVT-ts-spi] nvt_ts_suspend 1766: end
+[  289.256494] PM: suspend entry (s2idle)
+[  289.269742] Freezing user space processes
+[  289.274608] Freezing user space processes completed (elapsed 0.004 seconds)
+[  289.274640] Freezing remaining freezable tasks
+[  289.276938] Freezing remaining freezable tasks completed (elapsed 0.002 seconds)
+[  289.276968] printk: Suspending console(s) (use no_console_suspend to debug)
+[  289.350690] [NVT-ts-spi] nvt_ts_suspend 1692: Touch is already suspend
+[  290.186159] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[  290.186180] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[  290.186199] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[  290.186210] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[  290.186220] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[  290.196623] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  290.202530] ath11k_pci 0000:01:00.0: chip_id 0x0 chip_family 0xb board_id 0xff soc_id 0xffffffff
+[  290.202550] ath11k_pci 0000:01:00.0: fw_version 0x10121492 fw_build_timestamp 2021-11-04 11:23 fw_build_id 
+[  290.481170] [NVT-ts-spi] nvt_check_fw_reset_state 582: error, retry=11, buf[1]=0x00, 0x00, 0x00, 0x00, 0x00
+[  290.481195] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[  290.493336] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  290.784375] [NVT-ts-spi] nvt_check_fw_reset_state 582: error, retry=11, buf[1]=0x00, 0x00, 0x00, 0x00, 0x00
+[  290.784395] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[  290.796403] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  291.086329] [NVT-ts-spi] nvt_check_fw_reset_state 582: error, retry=11, buf[1]=0x00, 0x00, 0x00, 0x00, 0x00
+[  291.086348] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[  291.086359] [NVT-ts-spi] nvt_download_firmware_hw_crc 730: error, retry=3
+[  291.087551] [NVT-ts-spi] nvt_read_bld_hw_crc 618: crc_done = 0, ilm_crc_flag = 0, dlm_crc_flag = 0
+[  291.089958] [NVT-ts-spi] nvt_read_bld_hw_crc 640: ilm: bin crc = 0xA6D29104, golden = 0x00000000, result = 0x00000000
+[  291.092359] [NVT-ts-spi] nvt_read_bld_hw_crc 662: dlm: bin crc = 0xF3DDBA01, golden = 0x00000000, result = 0x00000000
+[  291.092376] [NVT-ts-spi] nvt_update_firmware 844: Download Firmware failed. (-1)
+[  291.092404] NVT-ts-spi spi14.0: error -EPERM: touch firmware did not resume
+[  291.092418] NVT-ts-spi spi14.0: PM: dpm_run_callback(): nvt_pm_resume [nt36523_ts] returns -1
+[  291.092472] NVT-ts-spi spi14.0: PM: failed to resume: error -1
+[  291.222871] Resume caused by IRQ 229, pm8xxx_rtc_alarm
+[  291.225099] PM: suspend exit
+[  291.283028] dwc3 a600000.usb: request 0000000061422478 was not queued to ep0out
+[  302.862917] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[  302.862921] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[  302.862925] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[  302.862930] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[  302.862932] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[  302.862934] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[  302.874537] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  303.056358] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <193412 us>
+[  303.056781] [NVT-ts-spi] nvt_get_fw_info 684: fw_ver = 0x1A, fw_type = 0x01, x_num=60, y_num=40, abs_x=18400, abs_y=29440
+[  303.057117] [NVT-ts-spi] nvt_read_pid 620: PID=6068
+[  303.077809] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[  303.121111] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, ENABLE pen input device
+[  303.121131] [NVT-ts-spi] disable_pen_input_device 1280: --
+[  303.121145] [NVT-ts-spi] nvt_ts_resume 1831: end
+[  303.121156] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[  312.593978] [NVT-ts-spi] nvt_panel_disabling 1885: panel_disabling: suspending touch before display disable
+[  312.594015] [NVT-ts-spi] nvt_ts_suspend 1714: suspend start
+[  312.594027] [NVT-ts-spi] nvt_ts_suspend 1717: if enable pen,will close it
+[  312.594032] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[  312.632529] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, DISABLE pen input device
+[  312.632579] [NVT-ts-spi] disable_pen_input_device 1280: --
+[  312.691976] [NVT-ts-spi] nvt_ts_suspend 1766: end
+[  318.332805] PM: suspend entry (s2idle)
+[  318.350727] Freezing user space processes
+[  318.355374] Freezing user space processes completed (elapsed 0.004 seconds)
+[  318.355410] Freezing remaining freezable tasks
+[  318.357840] Freezing remaining freezable tasks completed (elapsed 0.002 seconds)
+[  318.357871] printk: Suspending console(s) (use no_console_suspend to debug)
+[  318.428893] [NVT-ts-spi] nvt_ts_suspend 1692: Touch is already suspend
+[  318.437376] PM: Some devices failed to suspend, or early wake event detected
+[  318.441172] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[  318.441190] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[  318.441210] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[  318.441221] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[  318.441230] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[  318.448299] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  318.734279] [NVT-ts-spi] nvt_check_fw_reset_state 582: error, retry=11, buf[1]=0x00, 0x00, 0x00, 0x00, 0x00
+[  318.734298] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[  318.746449] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  319.032891] [NVT-ts-spi] nvt_check_fw_reset_state 582: error, retry=11, buf[1]=0x00, 0x00, 0x00, 0x00, 0x00
+[  319.032910] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[  319.042290] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  319.327822] [NVT-ts-spi] nvt_check_fw_reset_state 582: error, retry=11, buf[1]=0x00, 0x00, 0x00, 0x00, 0x00
+[  319.327842] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[  319.327852] [NVT-ts-spi] nvt_download_firmware_hw_crc 730: error, retry=3
+[  319.329037] [NVT-ts-spi] nvt_read_bld_hw_crc 618: crc_done = 0, ilm_crc_flag = 0, dlm_crc_flag = 0
+[  319.331438] [NVT-ts-spi] nvt_read_bld_hw_crc 640: ilm: bin crc = 0xA6D29104, golden = 0x00000000, result = 0x00000000
+[  319.333837] [NVT-ts-spi] nvt_read_bld_hw_crc 662: dlm: bin crc = 0xF3DDBA01, golden = 0x00000000, result = 0x00000000
+[  319.333854] [NVT-ts-spi] nvt_update_firmware 844: Download Firmware failed. (-1)
+[  319.333881] NVT-ts-spi spi14.0: error -EPERM: touch firmware did not resume
+[  319.333896] NVT-ts-spi spi14.0: PM: dpm_run_callback(): nvt_pm_resume [nt36523_ts] returns -1
+[  319.333948] NVT-ts-spi spi14.0: PM: failed to resume: error -1
+[  319.489885] Abort: Pending Wakeup Sources: pm8150b-usb-observed 
+[  319.490829] PM: suspend exit
+[  319.543913] dwc3 a600000.usb: request 0000000039e41359 was not queued to ep0out
+[  319.543975] udc a600000.usb: UDC had already stopped
+[  326.333176] udc a600000.usb: UDC had already started
+[  343.285849] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[  343.285854] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[  343.285859] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[  343.285864] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[  343.285867] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[  343.285869] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[  343.292675] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  343.485244] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <199362 us>
+[  343.485503] [NVT-ts-spi] nvt_get_fw_info 684: fw_ver = 0x1A, fw_type = 0x01, x_num=60, y_num=40, abs_x=18400, abs_y=29440
+[  343.485787] [NVT-ts-spi] nvt_read_pid 620: PID=6068
+[  343.496579] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[  343.536164] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, ENABLE pen input device
+[  343.536176] [NVT-ts-spi] disable_pen_input_device 1280: --
+[  343.536185] [NVT-ts-spi] nvt_ts_resume 1831: end
+[  343.536188] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[  350.078990] [NVT-ts-spi] nvt_panel_disabling 1885: panel_disabling: suspending touch before display disable
+[  350.079022] [NVT-ts-spi] nvt_ts_suspend 1714: suspend start
+[  350.079030] [NVT-ts-spi] nvt_ts_suspend 1717: if enable pen,will close it
+[  350.079035] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[  350.120217] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, DISABLE pen input device
+[  350.120239] [NVT-ts-spi] disable_pen_input_device 1280: --
+[  350.180436] [NVT-ts-spi] nvt_ts_suspend 1766: end
+[  354.865149] PM: suspend entry (s2idle)
+[  354.881346] Freezing user space processes
+[  354.886483] Freezing user space processes completed (elapsed 0.005 seconds)
+[  354.886510] Freezing remaining freezable tasks
+[  354.888314] Freezing remaining freezable tasks completed (elapsed 0.001 seconds)
+[  354.888340] printk: Suspending console(s) (use no_console_suspend to debug)
+[  354.956854] [NVT-ts-spi] nvt_ts_suspend 1692: Touch is already suspend
+[  355.784403] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[  355.784421] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[  355.784438] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[  355.784448] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[  355.784456] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[  355.792658] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  355.802428] ath11k_pci 0000:01:00.0: chip_id 0x0 chip_family 0xb board_id 0xff soc_id 0xffffffff
+[  355.802443] ath11k_pci 0000:01:00.0: fw_version 0x10121492 fw_build_timestamp 2021-11-04 11:23 fw_build_id 
+[  356.079705] [NVT-ts-spi] nvt_check_fw_reset_state 582: error, retry=11, buf[1]=0x00, 0x00, 0x00, 0x00, 0x00
+[  356.079727] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[  356.090289] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  356.378362] [NVT-ts-spi] nvt_check_fw_reset_state 582: error, retry=11, buf[1]=0x00, 0x00, 0x00, 0x00, 0x00
+[  356.378378] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[  356.385049] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  356.669916] [NVT-ts-spi] nvt_check_fw_reset_state 582: error, retry=11, buf[1]=0x00, 0x00, 0x00, 0x00, 0x00
+[  356.669932] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[  356.669941] [NVT-ts-spi] nvt_download_firmware_hw_crc 730: error, retry=3
+[  356.671000] [NVT-ts-spi] nvt_read_bld_hw_crc 618: crc_done = 0, ilm_crc_flag = 0, dlm_crc_flag = 0
+[  356.673141] [NVT-ts-spi] nvt_read_bld_hw_crc 640: ilm: bin crc = 0xA6D29104, golden = 0x00000000, result = 0x00000000
+[  356.675277] [NVT-ts-spi] nvt_read_bld_hw_crc 662: dlm: bin crc = 0xF3DDBA01, golden = 0x00000000, result = 0x00000000
+[  356.675291] [NVT-ts-spi] nvt_update_firmware 844: Download Firmware failed. (-1)
+[  356.675318] NVT-ts-spi spi14.0: error -EPERM: touch firmware did not resume
+[  356.675331] NVT-ts-spi spi14.0: PM: dpm_run_callback(): nvt_pm_resume [nt36523_ts] returns -1
+[  356.675377] NVT-ts-spi spi14.0: PM: failed to resume: error -1
+[  356.817741] Resume caused by IRQ 229, pm8xxx_rtc_alarm
+[  356.818433] PM: suspend exit
+[  356.869871] dwc3 a600000.usb: request 00000000ffd94f62 was not queued to ep0out
+[  367.392277] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[  367.392285] [NVT-ts-spi] nvt_ts_resume 1794: resume start
+[  367.392291] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[  367.392296] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[  367.392298] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[  367.392300] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[  367.398070] [NVT-ts-spi] nvt_tx_auto_copy_mode 325: tx auto copy mode 2 enabled
+[  367.579529] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <187218 us>
+[  367.580795] [NVT-ts-spi] nvt_get_fw_info 684: fw_ver = 0x1A, fw_type = 0x01, x_num=60, y_num=40, abs_x=18400, abs_y=29440
+[  367.581084] [NVT-ts-spi] nvt_read_pid 620: PID=6068
+[  367.602358] [NVT-ts-spi] disable_pen_input_device 1251: ++
+[  367.639902] [NVT-ts-spi] disable_pen_input_device 1277: pen charge state is DISABLE, ENABLE pen input device
+[  367.639941] [NVT-ts-spi] disable_pen_input_device 1280: --
+[  367.639966] [NVT-ts-spi] nvt_ts_resume 1831: end
+[  367.639979] [NVT-ts-spi] nvt_panel_resume_work 1868: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440

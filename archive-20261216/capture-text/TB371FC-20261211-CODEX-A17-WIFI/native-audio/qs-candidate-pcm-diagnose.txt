@@ -1,0 +1,26 @@
+total 0
+crw-rw---- 1 system audio u:object_r:audio_device:s0  116,   4 2026-12-11 02:57 controlC0
+crw-rw---- 1 system audio u:object_r:audio_device:s0  116,   2 2026-12-11 02:57 pcmC0D0p
+crw-rw---- 1 system audio u:object_r:audio_device:s0  116,   3 2026-12-11 02:57 pcmC0D2c
+crw-rw---- 1 system audio u:object_r:audio_device:s0  116,  33 1969-12-31 13:00 timer
+  2: [ 0- 0]: digital audio playback
+  3: [ 0- 2]: digital audio capture
+  4: [ 0]   : control
+ 33:        : timer
+Info for card 0, device 0:
+
+PCM out:
+pcm_hw_open: cannot open device '/dev/snd/pcmC0D0p'Device does not exist.
+
+PCM in:
+pcm_hw_open: cannot open device '/dev/snd/pcmC0D0c'Device does not exist.
+Info for card 0, device 2:
+
+PCM out:
+pcm_hw_open: cannot open device '/dev/snd/pcmC0D2p'Device does not exist.
+
+PCM in:
+pcm_hw_open: cannot open device '/dev/snd/pcmC0D2c'Device does not exist.
+/system/bin/strace
+[  157.583858] type=1400 audit(1796997438.750:2633): avc:  denied  { write } for  comm="kdevtmpfs" name="snd" dev="devtmpfs" ino=278 scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+[  157.584026] type=1400 audit(1796997438.750:2634): avc:  denied  { add_name } for  comm="kdevtmpfs" name="pcmC0D0p" scontext=u:r:kernel:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1

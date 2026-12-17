@@ -1,0 +1,13 @@
+Trace loaded: 32.91 MB in 0.77s (43.0 MB/s)
+
+
+Trace health issues:
+
+  Import errors
+    systrace_parse_failure: 15910
+
+ --> query:1:136
+  |
+1 | cursive part(id,depth) as (select 122762,0 union all select s.id,f.depth+1 from part f join slice s on s.parent_id=f.id) select depth,substr(s.name,1,58),round(s.dur/1e6,3) ms from slice s join part f using(id) order by s.dur desc limit 12
+  |                                                                                                                                 ^
+error: ambiguous column name: depth

@@ -1,0 +1,40 @@
+--------- beginning of main
+    78.374  3280  3280 W android.hardware.media.c2-default-service: libminijail[3280]: failed to get path of fd 3: No such file or directory
+    78.374  3280  3280 W android.hardware.media.c2-default-service: libminijail[3280]: allowing syscall: connect
+    78.374  3280  3280 W android.hardware.media.c2-default-service: libminijail[3280]: allowing syscall: fcntl
+    78.374  3280  3280 W android.hardware.media.c2-default-service: libminijail[3280]: allowing syscall: sendto
+    78.375  3280  3280 W android.hardware.media.c2-default-service: libminijail[3280]: allowing syscall: socket
+    78.375  3280  3280 W android.hardware.media.c2-default-service: libminijail[3280]: allowing syscall: writev
+    78.375  3280  3280 W android.hardware.media.c2-default-service: libminijail[3280]: compile_file: <fd>(75): syscall munmap redefined here
+    78.375  3280  3280 W android.hardware.media.c2-default-service: libminijail[3280]: compile_file: <fd>(39): previous definition here
+    78.375  3280  3280 W android.hardware.media.c2-default-service: libminijail[3280]: logging seccomp filter failures
+    78.376  3280  3280 E Codec2-FilterWrapper: plugin not OK: -19
+   242.023  3280  3284 E V4L2Device: Unknown level: 15
+   242.024  3280  3284 E V4L2Device: Unhandled pixelformat MPG2
+   242.024  3280  3284 E V4L2Device: Unknown profile: 15
+   242.024  3280  3284 E V4L2Device: Unknown profile: 16
+   242.031  3280  3916 D V4L2Device: (OUTPUT_MPLANE)Requesting 16 buffers.
+   242.032  3280  3916 D V4L2Device: (OUTPUT_MPLANE)Queue 10: got 16 buffers.
+   242.027  3280  3280 I android.hardwar: type=1400 audit(0.0:2186): avc:  denied  { write } for  name="memfd:MessageQueue" dev="tmpfs" ino=4357 scontext=u:r:mediacodec:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+   242.027  3280  3280 I android.hardwar: type=1400 audit(0.0:2187): avc:  denied  { map } for  path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=4357 scontext=u:r:mediacodec:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+   242.027  3280  3280 I android.hardwar: type=1400 audit(0.0:2188): avc:  denied  { read } for  path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=4357 scontext=u:r:mediacodec:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+   242.039  3280  3280 I binder:3280_2: type=1400 audit(0.0:2191): avc:  denied  { map } for  path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=89 scontext=u:r:mediacodec:s0 tcontext=u:object_r:appdomain_tmpfs:s0 tclass=file permissive=1
+   242.047  3280  3284 W android.hardware.media.c2-default-service: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+   242.043  3280  3280 I DecodeComponent: type=1400 audit(0.0:2193): avc:  denied  { getattr } for  path="/dev/ion" dev="tmpfs" ino=1207 scontext=u:r:mediacodec:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+   242.049  3280  3916 D C2Store : debug.c2.use_dmabufheaps set, forcing DMABUF Heaps
+   242.049  3280  3916 D C2Store : Using DMABUF Heaps
+   242.054  3280  3916 I V4L2Decoder: Set state Idle => Decoding
+   242.070  3280  3916 I V4L2Decoder: Need 25 output buffers. coded size: 1920x1088, visible rect: (0,0) 1920x1080
+   242.070  3280  3916 D V4L2Device: (CAPTURE_MPLANE)Requesting 25 buffers.
+   242.070  3280  3916 D V4L2Device: (CAPTURE_MPLANE)Queue 9: got 25 buffers.
+   242.096  3280  3916 I DecodeComponent: Using C2BlockPool ID = 17 for allocating output buffers
+   242.097  3280  3920 E VideoFramePool: Obtained C2GraphicBlock is not bufferpool-backed.
+   242.097  3280  3920 E VideoFramePool: getVideoFrameTask(): Failed to generate VideoFrame or get the buffer id.
+   242.097  3280  3916 E VideoFramePool: Failed to get GraphicBlock, abandoning all pending requests.
+   242.097  3280  3916 E V4L2Decoder: Got nullptr VideoFrame.
+   242.097  3280  3916 I V4L2Decoder: Set state Decoding => Error
+   242.098  3280  3916 E DecodeComponent: reportError(error=14)
+   242.098  3280  3284 E DecodeComponent: Could not queue at state: ERROR
+   242.140  3280  3284 E android.hardware.media.c2-default-service: unlinkToDeath: removed reference to death recipient but unlink failed: DEAD_OBJECT
+   242.140  3280  3283 D AidlBufferPool: Destruction - bufferpool2 0xb400fbbd8b412cc8 cached: 0/0M, 0/0% in use; allocs: 1, 0% recycled; transfers: 0, 0% unfetched
+   242.159  3280  3280 E libbinder.IPCThreadState: attemptIncStrongHandle(3): Not supported

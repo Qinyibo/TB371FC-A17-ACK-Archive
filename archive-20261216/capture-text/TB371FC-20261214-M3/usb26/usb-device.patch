@@ -1,0 +1,43 @@
+diff --git source/device.mk trial/device.mk
+index cdcbae2..5afb571 100644
+--- source/device.mk
++++ trial/device.mk
+@@ -58,6 +58,7 @@ PRODUCT_PACKAGES += \
+ 
+ # Use platform feature declarations only for hardware present on this SKU.
+ PRODUCT_COPY_FILES += frameworks/native/data/etc/tablet_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_core_hardware.xml
++PRODUCT_COPY_FILES += device/lenovo/tb371fc/usb/android.hardware.usb.device.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.device.xml
+ tb371fc_features := \
+     bluetooth_le \
+     sensor.gyroscope sensor.light \
+diff --git source/rro/TB371FCFramework/res/values/config.xml trial/rro/TB371FCFramework/res/values/config.xml
+index 38c2aea..44dbc06 100644
+--- source/rro/TB371FCFramework/res/values/config.xml
++++ trial/rro/TB371FCFramework/res/values/config.xml
+@@ -1,4 +1,5 @@
+ <resources>
+     <bool name="config_showNavigationBar">true</bool>
+     <integer name="config_defaultPeakRefreshRate">144</integer>
++    <bool name="config_enableUdcSysfsUsbStateUpdate">true</bool>
+ </resources>
+diff --git source/sepolicy/vendor/genfs_contexts trial/sepolicy/vendor/genfs_contexts
+index 2142abf..0733bd7 100644
+--- source/sepolicy/vendor/genfs_contexts
++++ trial/sepolicy/vendor/genfs_contexts
+@@ -35,3 +35,6 @@ genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmi
+ genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/voltage_max u:object_r:sysfs_batteryinfo:s0
+ genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/voltage_min u:object_r:sysfs_batteryinfo:s0
+ genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/voltage_now u:object_r:sysfs_batteryinfo:s0
++
++# UsbDeviceManager monitors this UDC state file through epoll.
++genfscon sysfs /devices/platform/soc@0/a6f8800.usb/a600000.usb/udc/a600000.usb/state u:object_r:sysfs_udc:s0
+diff --git trial/usb/android.hardware.usb.device.xml trial/usb/android.hardware.usb.device.xml
+new file mode 100644
+index 0000000..dc154a2
+--- /dev/null
++++ trial/usb/android.hardware.usb.device.xml
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<permissions>
++    <feature name="android.hardware.usb.device" />
++</permissions>

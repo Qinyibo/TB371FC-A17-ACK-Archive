@@ -1,0 +1,33 @@
+BACKLIGHTS
+total 0
+lrwxrwxrwx 1 root root u:object_r:sysfs:s0  0 1970-01-01 00:00 panel0-backlight -> ../../devices/platform/soc@0/9c0000.geniqup/994000.i2c/i2c-5/5-0011/backlight/panel0-backlight
+class=/sys/class/backlight/panel0-backlight target=/sys/devices/platform/soc@0/9c0000.geniqup/994000.i2c/i2c-5/5-0011/backlight/panel0-backlight
+-r--r--r-- 1 root root   u:object_r:sysfs:s0  4096 1970-01-01 00:00 /sys/class/backlight/panel0-backlight/actual_brightness
+-rw-rw-r-- 1 root system u:object_r:sysfs:s0  4096 1970-01-01 00:00 /sys/class/backlight/panel0-backlight/brightness
+-r--r--r-- 1 root root   u:object_r:sysfs:s0  4096 1970-01-01 00:00 /sys/class/backlight/panel0-backlight/max_brightness
+brightness=128
+actual=128
+max=255
+I2C
+client=/sys/bus/i2c/devices/11-0011 driver=/sys/bus/i2c/drivers/dummy
+of_node=/sys/devices/platform/soc@0/ac0000.geniqup/a8c000.i2c/i2c-11/11-0011/of_node
+client=/sys/bus/i2c/devices/5-0011 driver=/sys/bus/i2c/drivers/tb371fc-ktz8866
+of_node=/sys/firmware/devicetree/base/soc@0/geniqup@9c0000/i2c@994000/backlight@11
+drwxr-xr-x 3 root root 0 1970-01-01 00:00 /sys/bus/i2c/devices/5-0011/backlight/panel0-backlight
+MATCHED_DRIVER
+total 0
+lrwxrwxrwx 1 root root    0 1970-01-01 00:00 5-0011 -> ../../../../devices/platform/soc@0/9c0000.geniqup/994000.i2c/i2c-5/5-0011
+--w------- 1 root root 4096 1970-01-01 00:00 bind
+lrwxrwxrwx 1 root root    0 1970-01-01 00:00 module -> ../../../../module/tb371fc_ktz8866
+--w------- 1 root root 4096 1970-01-01 00:00 uevent
+--w------- 1 root root 4096 1970-01-01 00:00 unbind
+[   30.001146] init: ... started service 'wfdhdcphalservice' has pid 1136
+[   30.471241] Modules linked in: panel_novatek_nt36523 tb371fc_ktz8866
+PDB PATH
+/dev/block/bootdevice/by-name/frp
+drwx------ 3 root root u:object_r:block_device:s0  60 1970-01-01 00:00 /dev/block/bootdevice
+drwx------ 2 root root u:object_r:block_device:s0  60 1970-01-01 00:00 /dev/block/bootdevice/by-name
+lrwxrwxrwx 1 root root u:object_r:block_device:s0  17 1970-01-01 00:00 /dev/block/bootdevice/by-name/frp -> /dev/block/loop53
+brw-rw---- 1 root system u:object_r:loop_device:s0  7,  53 1970-01-01 00:00 /dev/block/loop53
+/data/local/tmp/tb371fc-pdb.YU743x/pdb-test.raw
+ls: /sys/bus/i2c/devices/11-0011/backlight/*: Invalid argument

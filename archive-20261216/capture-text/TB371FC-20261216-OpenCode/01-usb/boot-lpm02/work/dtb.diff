@@ -1,0 +1,10 @@
+--- /mnt/d/capture/TB371FC-20261216-OpenCode/01-usb/boot-lpm02/work/base.dts	2026-12-16 15:57:03.818526100 +0800
++++ /mnt/d/capture/TB371FC-20261216-OpenCode/01-usb/boot-lpm02/work/cand-check.dts	2026-12-16 15:57:03.887856300 +0800
+@@ -4062,6 +4062,7 @@
+ 				snps,dis_enblslpm_quirk;
+ 				snps,dis-u1-entry-quirk;
+ 				snps,dis-u2-entry-quirk;
++				snps,usb2-gadget-lpm-disable;
+ 				phys = <0xb9 0xcb 0x00>;
+ 				phy-names = "usb2-phy\0usb3-phy";
+ 				dr_mode = "otg";

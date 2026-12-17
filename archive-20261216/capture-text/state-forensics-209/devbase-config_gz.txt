@@ -1,0 +1,8 @@
+$ ls -l /proc/config.gz 2>&1; echo "--- KEXEC ---"; zcat /proc/config.gz 2>/dev/null | grep -E "^CONFIG_(KEXEC|KEXEC_CORE|CRASH_DUMP|KEXEC_FILE|KALLSYMS|DEBUG_INFO_BTF)" ; echo "--- (empty means IKCONFIG absent or option off) ---"
+
+-r--r--r-- 1 root root 38068 2026-12-03 10:17 /proc/config.gz
+--- KEXEC ---
+CONFIG_KALLSYMS=y
+CONFIG_KALLSYMS_ALL=y
+CONFIG_KALLSYMS_BASE_RELATIVE=y
+--- (empty means IKCONFIG absent or option off) ---

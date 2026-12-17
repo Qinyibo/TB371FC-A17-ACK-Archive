@@ -1,0 +1,10 @@
+{
+  "rev": 127,
+  "time": "2026-12-16T17:00:19+08:00",
+  "id": "37",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 #37：当前记录QMP01 3a376b41/PNO01 a3e011a7/MEDIA32 c1861cbf且刷后回读一致；QMP01 phy live/USB/17EF键盘正常、MEDIA32 media64+35帧无tombstone；PNO01门禁121/121模块匹配、15 OOT、0 bad/mismatch、696 vendor项无未标记、VINTF COMPATIBLE、4KiB例外26；但PNO门禁与runtime-scan与当前MEDIA32+QMP01非同一启动，缺同boot_id全模块SHA/vermagic/导入表/init加载/镜像对照/lshal-maps；3个未提交文件未实装不能算入；#37仍不能离线闭环",
+  "next": "需设备在线授权做同一启动只读快照：身份/boot_id/uname/镜像哈希+/proc/modules+全模块hash/vermagic/导入/加载日志+lshal/init.svc/vintf；通过后才可标verified",
+  "git": null
+}

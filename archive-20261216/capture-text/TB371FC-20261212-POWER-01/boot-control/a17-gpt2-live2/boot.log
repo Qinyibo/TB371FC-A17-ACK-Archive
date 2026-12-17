@@ -1,0 +1,643 @@
+--------- beginning of system
+    12.404   984   984 I vold    : Vold 3.0 (the awakening) firing up
+    12.405   984   984 D vold    : Detected support for: ext4 f2fs vfat
+    12.408   984   984 I vold    : [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+    12.411   984   984 D vold    : VoldNativeService::start() completed OK
+    12.415   984   984 D vold    : VendorVoldNativeService::try_start() completed OK
+    93.109   984   984 D vold    : fscrypt_mount_metadata_encrypted: /data encrypt: 0 format: 0 with null block device: /dev/block/by-name/userdata with zoned 0 length: 0
+    93.109   984   984 D vold    : metadata_key_dir/key: /metadata/vold/tb371fc/metadata_encryption/key
+    93.109   984   984 D vold    : Key exists, using: /metadata/vold/tb371fc/metadata_encryption/key
+--------- beginning of main
+    93.125  1012  1012 I BootControlTB371FC: registered android.hardware.boot.IBootControl/default
+    93.165   984   984 D vold    : Mounting metadata-encrypted filesystem:/data
+    93.166   984   984 I vold    : Using AIDL version of IBootControl
+    93.229   984   984 I vold    : [libfs_mgr] __mount(source=/dev/block/mapper/userdata,target=/data,type=f2fs)=0: Success
+    93.230   984   984 D vold    : Mounted /data
+    93.290   984   984 I vold    : fscrypt_initialize_systemwide_keys
+    93.290   984   984 D vold    : Key exists, using: /data/unencrypted/key
+    93.295   984   984 D vold    : Installed fscrypt key with ref 99f152a9ab9257b1d1662b8eacecdc63 to /data
+    93.298   984   984 I vold    : Wrote system DE key reference to:/data/unencrypted/ref
+    93.298   984   984 D vold    : Generating raw storage key
+    93.298   984   984 D vold    : Installed fscrypt key with ref 535d6d5184f65aa6b6a8b4cdd9fb137e to /data
+    93.298   984   984 I vold    : Wrote per boot key reference to:/data/unencrypted/per_boot_ref
+    93.994   984   984 D vold    : fscrypt_init_user0
+    93.994   984   984 D vold    : Preparing: /data/misc/vold/user_keys
+    94.001   984   984 D vold    : Preparing: /data/misc/vold/user_keys/ce
+    94.001   984   984 D vold    : Preparing: /data/misc/vold/user_keys/de
+    94.007   984   984 D vold    : Installed fscrypt key with ref 94a05003729a1dcf95c29ac710c21f44 to /data
+    94.008   984   984 D vold    : Installed de key for user 0
+    94.008   984   984 D vold    : Preparing: /data/data
+    94.009   984   984 D vold    : Preparing: /data/user/0
+    94.013   984   984 D vold    : Preparing: /data/media/obb
+    94.013   984   984 D vold    : fscrypt_prepare_user_storage for volume null, user 0, flags 1
+    94.013   984   984 D vold    : Preparing: /data/system/users/0
+    94.013   984   984 D vold    : Preparing: /data/misc/profiles/cur/0
+    94.014   984   984 D vold    : Preparing: /data/system_de/0
+    94.015   984   984 I vold    : Verified that /data/system_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+    94.016   984   984 D vold    : Preparing: /data/vendor_de/0
+    94.017   984   984 I vold    : Verified that /data/vendor_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+    94.017   984   984 D vold    : Preparing: /data/misc_de/0
+    94.017   984   984 I vold    : Verified that /data/misc_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+    94.018   984   984 D vold    : Preparing: /data/user_de/0
+    94.018   984   984 I vold    : Verified that /data/user_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+    94.018   984   984 D vold    : /system/bin/vold_prepare_subdirs
+    94.018   984   984 D vold    :     prepare
+    94.018   984   984 D vold    :     
+    94.018   984   984 D vold    :     0
+    94.018   984   984 D vold    :     1
+    96.414  1486  1486 I update_engine: [INFO:main.cc(53)] Using temp dir /data/misc/update_engine/tmp
+    96.416  1486  1486 I update_engine: [INFO:main.cc(62)] A/B Update Engine starting
+    96.421  1486  1486 I update_engine: [INFO:BootControlClient.cpp(402)] Using AIDL version of IBootControl
+    96.422  1486  1486 I update_engine: [INFO:boot_control_android.cc(64)] Loaded boot control hal.
+    96.424  1486  1486 I update_engine: [INFO:daemon_state_android.cc(44)] Booted in dev mode.
+    96.425  1486  1486 I update_engine: [INFO:daemon_state_android.cc(45)] Booted non-official build.
+    96.428  1486  1486 I update_engine: [INFO:update_attempter_android.cc(1141)] No previous slot info, either OTA is never installed, or data is wiped.
+    96.431  1486  1486 I update_engine: [INFO:update_attempter_android.cc(230)] OTAResult::NOT_ATTEMPTED
+    96.434  1486  1486 I update_engine: [INFO:update_attempter_android.cc(1025)] Clearing update complete marker.
+    96.435  1486  1486 I update_engine: [INFO:update_attempter_android.cc(1590)] Scheduling CleanupPreviousUpdateAction.
+    96.436  1486  1486 I update_engine: [INFO:action_processor.cc(51)] ActionProcessor: starting CleanupPreviousUpdateAction
+    96.437  1486  1486 I update_engine: [INFO:cleanup_previous_update_action.cc(150)] Starting/resuming CleanupPreviousUpdateAction
+    97.266  1570  1570 I ActivityManager: Memory class: 384
+    97.274  1570  1643 D ActivityManager: BinderMonitor enabled
+    98.208  1570  1637 I ActivityManager: Connection with lmkd established
+    98.323  1804  1804 I bootctl : Using AIDL version of IBootControl
+    98.334  1806  1806 I bootctl : Using AIDL version of IBootControl
+    98.528  1570  1570 D ActivityManager: Freezer timeout set to 10000
+    98.528  1570  1570 D ActivityManager: Freezer exemption set to false
+    98.529  1570  1635 D ActivityManager: Freezer enabled
+    98.529  1570  1635 D ActivityManager: freezer override set to false
+1796893164.251  1570  1842 D StorageManagerService: Thinking about reset, mBootCompleted=false, mDaemonConnected=true
+1796893164.253  1570  1842 D StorageManagerService: Thinking about reset, mBootCompleted=false, mDaemonConnected=true
+1796893164.472  1570  1570 W ActivityManager: Skipping saving the start info due to ongoing loading from storage
+1796893164.904  1570  1570 E ActivityManager: Unable to find com.android.internal.display.cutout.emulation.noCutout/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find org.lineageos.overlay.customization.blacktheme/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.theme.icon.pebble/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.providers.media/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.telephony.lte/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.stevesoltys.seedvault/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.theme.icon.square/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.telephony.qns/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.managedprovisioning.auto_generated_rro_product__/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.theme.icon.vessel/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.victor.settings/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.internal.display.cutout.emulation.noCutoutGSI/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.rounded.systemui/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.theme.icon.taperedrect/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.mtkims_telephony/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.providers.telephony.auto_generated_characteristics_rro/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.server.deviceconfig.resources/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.highpriomisc/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find org.lineageos.lineageparts.auto_generated_rro_product__/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.systemui.auto_generated_rro_product__/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.rounded.android/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.tethering/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find org.lineageos.lineagesettings.auto_generated_rro_product__/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.victor.systemui/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.cafims_telephony/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.slsiims_telephony/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.systemui.plugin.globalactions.wallet/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find org.protonaosp.deviceconfig.auto_generated_rro_product__/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find org.lineageos.profiles/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find me.phh.treble.app/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.networkstack.overlay/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find org.lineageos.glimpse.frameworksbaseoverlay/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find org.lineageos.recorder/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.rounded.launcher/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find co.aospa.sense.auto_generated_rro_product__/u0
+1796893164.905  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.kai.settings/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find org.protonaosp.deviceconfig/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.internal.systemui.navbar.twobutton/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find org.calyxos.backup.contacts/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.sam.settings/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.wifi/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find co.aospa.sense/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find org.lineageos.setupwizard/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find org.lineageos.setupwizard.auto_generated_rro_product__/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.victor.launcher/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find org.lineageos.overlay.font.googlesansflex/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.google.android.iwlan/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.emergency.auto_generated_rro_product__/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.filled.settings/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.providers.settings.auto_generated_rro_product__/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.kai.systemui/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.permissioncontroller.overlay/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.systemui.falselocks/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find me.phh.qcrilam/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.launcher3.overlay/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.circular.settings/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.intentresolver.auto_generated_rro_product__/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find android.auto_generated_characteristics_rro/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.sam.systemui/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.customization.themes/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find org.lineageos.overlay.font.rubik/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.theme.icon.teardrop/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.hwims_telephony/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.phone.auto_generated_characteristics_rro/u0
+1796893164.906  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.filled.systemui/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.systemui.gsi.overlay/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find org.lineageos.jelly/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.sam.android/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.filled.android/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.launcher3.auto_generated_rro_product__/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.circular.systemui/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find org.lineageos.etar/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.kai.android/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find org.lineageos.settingsconfig/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.nightmode/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.kai.launcher/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.devicediagnostics.auto_generated_rro_product__/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.smspush/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find org.lineageos.overlay.font.lato/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find org.lineageos.audiofx/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find org.lineageos.aperture/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.inputmethod.latin.auto_generated_rro_product__/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.sam.launcher/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find org.lineageos.twelve/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.navbar/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.theme.icon.squircle/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.victor.android/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find org.lineageos.mediatek.incallservice/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.filled.launcher/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.google.android.apps.googlecamera.fishfood/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.calculator2/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find org.lineageos.lineageparts/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.misc.aod_systemui/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.circular.launcher/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find org.lineageos.lineagesettings/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find lineageos.platform/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.flossims_telephony/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.settings.auto_generated_rro_product__/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find android.gsi.overlay/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find org.lineageos.glimpse/u0
+1796893164.907  1570  1570 E ActivityManager: Unable to find com.android.companiondevicemanager.auto_generated_characteristics_rro/u0
+1796893164.908  1570  1570 E ActivityManager: Unable to find co.aospa.sense.settings.overlay/u0
+1796893164.908  1570  1570 E ActivityManager: Unable to find org.lineageos.backgrounds/u0
+1796893164.908  1570  1570 E ActivityManager: Unable to find com.android.storagemanager.auto_generated_rro_product__/u0
+1796893164.908  1570  1570 E ActivityManager: Unable to find com.android.imsserviceentitlement.auto_generated_rro_product__/u0
+1796893164.908  1570  1570 E ActivityManager: Unable to find com.android.phone.auto_generated_rro_product__/u0
+1796893164.908  1570  1570 E ActivityManager: Unable to find com.android.dialer.auto_generated_rro_product__/u0
+1796893164.908  1570  1570 E ActivityManager: Unable to find com.android.documentsui.overlay/u0
+1796893164.908  1570  1570 E ActivityManager: Unable to find com.android.theme.icon.roundedrect/u0
+1796893164.908  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.rounded.settings/u0
+1796893164.908  1570  1570 E ActivityManager: Unable to find org.lineageos.camelot/u0
+1796893164.908  1570  1570 E ActivityManager: Unable to find me.phh.treble.overlay.sprdims_telephony/u0
+1796893164.908  1570  1570 E ActivityManager: Unable to find org.lineageos.aperture.frameworksbaseoverlay/u0
+1796893164.908  1570  1570 E ActivityManager: Unable to find com.android.theme.icon_pack.circular.android/u0
+1796893164.912  1570  1570 I ActivityManager: System now ready
+1796893164.937  1570  1674 W ActivityManager: Skipping saving the start info due to ongoing loading from storage
+1796893164.970  1570  1636 I ActivityManager: Start proc 2275:com.android.systemui/u0a174 for bound-service {com.android.systemui/com.android.systemui.wallpapers.ImageWallpaper}
+1796893165.139  1570  1672 D ActivityManager: ThemeHomeDelay: Home launch is not delayable, skipping timeout creation
+1796893165.189  1570  1570 I ActivityManager: Current user:0
+1796893165.215  1570  1570 V StorageManagerService: Package com.android.cts.priv.ctsshim does not have legacy storage
+1796893165.215  1570  1570 V StorageManagerService: Package com.android.uwb.resources does not have legacy storage
+1796893165.215  1570  1570 V StorageManagerService: Package com.android.internal.display.cutout.emulation.corner does not have legacy storage
+1796893165.215  1570  1570 V StorageManagerService: Package com.android.adservices.api does not have legacy storage
+1796893165.215  1570  1570 V StorageManagerService: Package com.android.internal.display.cutout.emulation.double does not have legacy storage
+1796893165.215  1570  1570 V StorageManagerService: Package com.android.providers.telephony does not have legacy storage
+1796893165.215  1570  1570 V StorageManagerService: Package com.android.dynsystem has legacy storage
+1796893165.215  1570  1570 V StorageManagerService: Package com.android.healthconnect.controller does not have legacy storage
+1796893165.215  1570  1570 V StorageManagerService: Package com.android.providers.calendar does not have legacy storage
+1796893165.215  1570  1570 V StorageManagerService: Package com.android.health.connect.backuprestore does not have legacy storage
+1796893165.215  1570  1570 V StorageManagerService: Package com.android.virtualmachine.res does not have legacy storage
+1796893165.215  1570  1570 V StorageManagerService: Package com.android.wallpapercropper does not have legacy storage
+1796893165.215  1570  1570 V StorageManagerService: Package com.android.virtualdevicemanager does not have legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package com.qualcomm.qti.gpudrivers.kona.api30 does not have legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package com.luna.music does not have legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package com.android.documentsui does not have legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package com.android.externalstorage does not have legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package com.android.htmlviewer does not have legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package com.android.companiondevicemanager does not have legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package com.android.quicksearchbox does not have legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package com.android.mms.service does not have legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package com.qualcomm.qti.qms.service.connectionsecurity does not have legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package com.android.providers.downloads does not have legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package com.android.messaging has legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package com.android.federatedcompute.services does not have legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package vendor.qti.hardware.cacert.server does not have legacy storage
+1796893165.216  1570  1570 V StorageManagerService: Package com.heytap.market does not have legacy storage
+1796893165.217  1570  1570 V StorageManagerService: Package vendor.qti.iwlan does not have legacy storage
+1796893165.217  1570  1570 V StorageManagerService: Package com.android.contactspicker does not have legacy storage
+1796893165.217  1570  1570 V StorageManagerService: Package com.android.avatarpicker does not have legacy storage
+1796893165.217  1570  1570 V StorageManagerService: Package com.tb371fc.storageprobe does not have legacy storage
+1796893165.219  1570  1570 V StorageManagerService: Package com.android.eyedropper does not have legacy storage
+1796893165.219  1570  1570 V StorageManagerService: Package com.android.safetycenter.resources does not have legacy storage
+1796893165.219  1570  1570 V StorageManagerService: Package com.android.providers.downloads.ui does not have legacy storage
+1796893165.219  1570  1570 V StorageManagerService: Package com.android.pacprocessor does not have legacy storage
+1796893165.219  1570  1570 V StorageManagerService: Package com.android.simappdialog does not have legacy storage
+1796893165.219  1570  1570 V StorageManagerService: Package com.android.networkstack does not have legacy storage
+1796893165.219  1570  1570 V StorageManagerService: Package com.android.connectivity.resources does not have legacy storage
+1796893165.219  1570  1570 V StorageManagerService: Package com.android.internal.display.cutout.emulation.hole does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.internal.display.cutout.emulation.tall does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.modulemetadata does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.certinstaller does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.carrierconfig does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.internal.systemui.navbar.threebutton does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.wifi.dialog does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package android has legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.contacts does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.camera2 does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.server.telecomui does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.appsearch.aiseal.config does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.egg does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.mtp does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.nfc does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.ons does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.stk does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.launcher3 does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.backupconfirm does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.goodix.gftest does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.provision does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.statementservice does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package android.overlay.target does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.compos.payload does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package org.tb371fc.romqa does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.qti.pasrservice does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.settings.intelligence does not have legacy storage
+1796893165.220  1570  1570 V StorageManagerService: Package com.android.calendar does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.systemui.accessibility.accessibilitymenu does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.providers.settings has legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.sharedstoragebackup does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.printspooler does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.virtualization.terminal does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package org.ifaa.aidl.manager does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.dreams.basic does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.photopicker does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.webview does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.se does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.inputdevices has legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.qualcomm.qti.biometrics.fingerprint.service does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.rkpdapp does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.bips does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.privatespace does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.musicfx does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.cellbroadcastreceiver does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package android.ext.shared does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.server.telecom has legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.cellbroadcastservice does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.keychain has legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.wifi.resources.overlay.target does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.printservice.recommendation does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.dialer does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.gallery3d has legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package android.ext.services does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.wifi.resources does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.calllogbackup does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.cameraextensions does not have legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.localtransport has legacy storage
+1796893165.221  1570  1570 V StorageManagerService: Package com.android.packageinstaller does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.carrierdefaultapp does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.credentialmanager does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.theme.font.notoserifsource does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.DeviceAsWebcam has legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.proxyhandler does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.internal.display.cutout.emulation.waterfall does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.intentresolver does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.inputmethod.latin does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.internal.systemui.navbar.transparent does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.providers.contactkeys does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package org.chromium.webview_shell does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.managedprovisioning does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.networkstack.tethering does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.soundpicker does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.tencent.soter.soterserver does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.dreams.phototable does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.devicediagnostics does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.providers.partnerbookmarks does not have legacy storage
+1796893165.222  1570  1570 V StorageManagerService: Package com.android.role.notes.enabled does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.wallpaper.livepicker does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.cellbroadcastreceiver.module does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.apps.tag does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.imsserviceentitlement does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.appsearch.apk does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.signature does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.storagemanager does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.bookmarkprovider does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.settings has legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.qualcomm.qti.cne does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.server.telecom.resources does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.cts.ctsshim does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.wallpaper does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.microdroid.empty_payload does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.vpndialogs does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.music does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.phone does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.shell does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.sdksandbox does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.wallpaperbackup does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.providers.blockednumber does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.providers.userdictionary does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.providers.media.module does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.emergency does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.hotspot2.osulogin does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.internal.systemui.navbar.gestural does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package org.lineageos.jelly.dev does not have legacy storage
+1796893165.223  1570  1570 V StorageManagerService: Package com.android.location.fused has legacy storage
+1796893165.224  1570  1570 V StorageManagerService: Package com.bytedance.android.doubaoime does not have legacy storage
+1796893165.224  1570  1570 V StorageManagerService: Package com.android.deskclock does not have legacy storage
+1796893165.224  1570  1570 V StorageManagerService: Package com.android.systemui does not have legacy storage
+1796893165.224  1570  1570 V StorageManagerService: Package com.android.bluetoothmidiservice does not have legacy storage
+1796893165.224  1570  1570 V StorageManagerService: Package com.android.permissioncontroller does not have legacy storage
+1796893165.224  1570  1570 V StorageManagerService: Package com.android.traceur does not have legacy storage
+1796893165.224  1570  1570 V StorageManagerService: Package android.auto_generated_rro_product__ does not have legacy storage
+1796893165.224  1570  1570 V StorageManagerService: Package com.android.ondevicepersonalization.services does not have legacy storage
+1796893165.224  1570  1570 V StorageManagerService: Package com.android.bluetooth does not have legacy storage
+1796893165.224  1570  1636 W ActivityManager: Slow operation: 88ms so far, now at startProcess: returned from zygote!
+1796893165.224  1570  1570 V StorageManagerService: Package com.qualcomm.timeservice does not have legacy storage
+1796893165.224  1570  1570 V StorageManagerService: Package com.android.providers.contacts does not have legacy storage
+1796893165.224  1570  1570 V StorageManagerService: Package com.android.captiveportallogin does not have legacy storage
+1796893165.224  1570  1570 V StorageManagerService: Package com.android.devicelockcontroller does not have legacy storage
+1796893165.224  1570  1636 W ActivityManager: Slow operation: 88ms so far, now at startProcess: done updating battery stats
+1796893165.228  1570  1636 W ActivityManager: Slow operation: 92ms so far, now at startProcess: building log message
+1796893165.228  1570  1636 I ActivityManager: Start proc 2419:WebViewLoader-armeabi-v7a/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+1796893165.228  1570  1636 W ActivityManager: Slow operation: 92ms so far, now at startProcess: starting to update pids map
+1796893165.228  1570  1636 W ActivityManager: Slow operation: 92ms so far, now at startProcess: done updating pids map
+1796893165.228  1570  1636 W ActivityManager: Slow operation: 91ms so far, now at startProcess: asking zygote to start proc
+1796893165.232  1570  1636 W ActivityManager: Slow operation: 95ms so far, now at startProcess: returned from zygote!
+1796893165.232  1570  1636 W ActivityManager: Slow operation: 95ms so far, now at startProcess: done updating battery stats
+1796893165.232  1570  1636 W ActivityManager: Slow operation: 95ms so far, now at startProcess: building log message
+1796893165.232  1570  1636 I ActivityManager: Start proc 2425:WebViewLoader-arm64-v8a/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+1796893165.232  1570  1636 W ActivityManager: Slow operation: 95ms so far, now at startProcess: starting to update pids map
+1796893165.232  1570  1636 W ActivityManager: Slow operation: 95ms so far, now at startProcess: done updating pids map
+1796893165.232  1570  1636 W ActivityManager: Slow operation: 53ms so far, now at startProcess: asking zygote to start proc
+1796893165.236  1570  1636 W ActivityManager: Slow operation: 57ms so far, now at startProcess: returned from zygote!
+1796893165.236  1570  1636 W ActivityManager: Slow operation: 57ms so far, now at startProcess: done updating battery stats
+1796893165.236  1570  1636 W ActivityManager: Slow operation: 57ms so far, now at startProcess: building log message
+1796893165.236  1570  1636 I ActivityManager: Start proc 2427:com.android.networkstack.process/1073 for bound-service {com.android.networkstack/com.android.server.NetworkStackService}
+1796893165.236  1570  1636 W ActivityManager: Slow operation: 57ms so far, now at startProcess: starting to update pids map
+1796893165.237  1570  1636 W ActivityManager: Slow operation: 58ms so far, now at startProcess: done updating pids map
+1796893165.241  1570  1636 I ActivityManager: Start proc 2429:com.android.bluetooth/1002 for bound-service {com.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+1796893165.267  1570  1842 I StorageManagerService: Filesystem configuration feature is enabled
+1796893165.267  1570  1842 I StorageManagerService: DeviceConfig max_lock_elapsed_time: 500
+1796893165.268   984   984 I vold    : max_lock_elapsed_time is already set to 500
+1796893165.271  1570  1842 I StorageManagerService: configureFilesystem: done
+1796893165.339  1570  1782 W ActivityManager: No pending application record for pid 2427 (IApplicationThread android.app.IApplicationThread$Stub$Proxy@b6403b0); dropping process
+1796893165.358  1570  1636 W ActivityManager: Slow operation: 108ms so far, now at startProcess: returned from zygote!
+1796893165.359  1570  1636 W ActivityManager: Slow operation: 109ms so far, now at startProcess: done updating battery stats
+1796893165.359  1570  1636 W ActivityManager: Slow operation: 109ms so far, now at startProcess: building log message
+1796893165.359  1570  1636 I ActivityManager: Start proc 2530:.qtidataservices/u0a131 for added application .qtidataservices
+1796893165.360  1570  1636 W ActivityManager: Slow operation: 109ms so far, now at startProcess: starting to update pids map
+1796893165.360  1570  1636 W ActivityManager: Slow operation: 110ms so far, now at startProcess: done updating pids map
+1796893165.360  1570  1636 W ActivityManager: Slow operation: 108ms so far, now at startProcess: asking zygote to start proc
+1796893165.384  1570  1636 W ActivityManager: Slow operation: 132ms so far, now at startProcess: done updating battery stats
+1796893165.386  1570  1636 W ActivityManager: Slow operation: 134ms so far, now at startProcess: building log message
+1796893165.386  1570  1636 I ActivityManager: Start proc 2538:com.android.networkstack.process/1073 for added application com.android.networkstack.process
+1796893165.386  1570  1636 W ActivityManager: Slow operation: 134ms so far, now at startProcess: starting to update pids map
+1796893165.386  1570  1636 W ActivityManager: Slow operation: 134ms so far, now at startProcess: done updating pids map
+1796893165.386  1570  1636 W ActivityManager: Slow operation: 134ms so far, now at startProcess: asking zygote to start proc
+1796893165.414  1570  1636 W ActivityManager: Slow operation: 162ms so far, now at startProcess: returned from zygote!
+1796893165.414  1570  1636 W ActivityManager: Slow operation: 162ms so far, now at startProcess: done updating battery stats
+1796893165.415  1570  1636 W ActivityManager: Slow operation: 162ms so far, now at startProcess: building log message
+1796893165.415  1570  1636 I ActivityManager: Start proc 2552:com.android.se/1068 for added application com.android.se
+1796893165.415  1570  1636 W ActivityManager: Slow operation: 162ms so far, now at startProcess: starting to update pids map
+1796893165.415  1570  1636 W ActivityManager: Slow operation: 163ms so far, now at startProcess: done updating pids map
+1796893165.426  1570  1636 W ActivityManager: Slow operation: 173ms so far, now at startProcess: asking zygote to start proc
+1796893165.437  1570  1636 W ActivityManager: Slow operation: 184ms so far, now at startProcess: returned from zygote!
+1796893165.437  1570  1636 W ActivityManager: Slow operation: 184ms so far, now at startProcess: done updating battery stats
+1796893165.438  1570  1636 W ActivityManager: Slow operation: 184ms so far, now at startProcess: building log message
+1796893165.438  1570  1636 I ActivityManager: Start proc 2582:com.android.phone/1001 for added application com.android.phone
+1796893165.438  1570  1636 W ActivityManager: Slow operation: 185ms so far, now at startProcess: starting to update pids map
+1796893165.438  1570  1636 W ActivityManager: Slow operation: 185ms so far, now at startProcess: done updating pids map
+1796893165.438  1570  1636 W ActivityManager: Slow operation: 89ms so far, now at startProcess: asking zygote to start proc
+1796893165.476  1570  1780 W ActivityManager: Slow operation: 127ms so far, now at startProcess: done updating battery stats
+1796893165.476  1570  1636 W ActivityManager: Slow operation: 127ms so far, now at startProcess: returned from zygote!
+1796893165.476  1570  1780 W ActivityManager: Slow operation: 127ms so far, now at startProcess: building log message
+1796893165.476  1570  1780 I ActivityManager: Start proc 2590:com.android.settings/1000 for top-activity {com.android.settings/com.android.settings.FallbackHome}
+1796893165.476  1570  1780 W ActivityManager: Slow operation: 127ms so far, now at startProcess: starting to update pids map
+1796893165.476  1570  1780 W ActivityManager: Slow operation: 127ms so far, now at startProcess: done updating pids map
+1796893165.484  1570  1781 I ActivityManager: Process WebViewLoader-armeabi-v7a (pid 2419) has died: psvc PER 
+1796893165.574  1570  1782 I ActivityManager: Process WebViewLoader-arm64-v8a (pid 2425) has died: psvc PER 
+1796893165.726  1570  1636 I ActivityManager: Start proc 2756:com.android.permissioncontroller/u0a191 for broadcast {com.android.permissioncontroller/com.android.permissioncontroller.privacysources.SafetyCenterReceiver}
+1796893166.337  1570  2491 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+1796893166.337  1570  1635 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+1796893166.632  1570  1636 I ActivityManager: Start proc 3348:com.android.launcher3/u0a167 for bound-service {com.android.launcher3/com.android.quickstep.TouchInteractionService}
+1796893166.669  1570  2491 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+1796893166.670  1570  1635 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+1796893166.956  3600  3600 I bootctl : Using AIDL version of IBootControl
+1796893167.351  1570  2518 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+1796893167.351  1570  1635 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+1796893167.353  1570  2518 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+1796893167.353  1570  1635 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+1796893167.643  1570  1782 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+1796893167.643  1570  1635 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10174, TargetPkg: com.android.systemui
+1796893167.655  1570  1626 I ActivityManager: About to commit checkpoint
+1796893167.655   984   984 I vold    : Using AIDL version of IBootControl
+1796893167.714  1012  1012 I BootControlTB371FC: markBootSuccessful caller=984 slot=0 readback=1
+1796893167.721  1570  1842 D StorageManagerService: Thinking about reset, mBootCompleted=true, mDaemonConnected=true
+1796893167.721  1570  1842 I StorageManagerService: Resetting vold...
+1796893167.722  1570  1842 I StorageManagerService: Reset vold
+1796893167.722   984   984 I vold    : onUserAdded: 0
+1796893167.792   984   984 D vold    : fscrypt_unlock_ce_storage 0
+1796893167.792   984   984 D vold    : Trying user CE key /data/misc/vold/user_keys/ce/0/current
+1796893167.793   984   984 D vold    : Successfully retrieved key
+1796893167.793   984   984 D vold    : Installed fscrypt key with ref 9603851ee189fde7d978ee3ddd69067a to /data
+1796893167.793   984   984 D vold    : Installed CE key for user 0
+1796893167.794   984   984 D vold    : fscrypt_prepare_user_storage for volume null, user 0, flags 2
+1796893167.794   984   984 D vold    : Preparing: /data/system_ce/0
+1796893167.795   984   984 I vold    : Verified that /data/system_ce/0 has the encryption policy 9603851ee189fde7d978ee3ddd69067a v2 modes 1/4 flags 0x2
+1796893167.796   984   984 D vold    : Preparing: /data/vendor_ce/0
+1796893167.796   984   984 I vold    : Verified that /data/vendor_ce/0 has the encryption policy 9603851ee189fde7d978ee3ddd69067a v2 modes 1/4 flags 0x2
+1796893167.797   984   984 D vold    : Preparing: /data/media/0
+1796893167.797   984   984 I vold    : Verified that /data/media/0 has the encryption policy 9603851ee189fde7d978ee3ddd69067a v2 modes 1/4 flags 0x2
+1796893167.797   984   984 D vold    : Preparing: /data/misc_ce/0
+1796893167.797   984   984 I vold    : Verified that /data/misc_ce/0 has the encryption policy 9603851ee189fde7d978ee3ddd69067a v2 modes 1/4 flags 0x2
+1796893167.797   984   984 D vold    : Preparing: /data/user/0
+1796893167.798   984   984 I vold    : Verified that /data/user/0 has the encryption policy 9603851ee189fde7d978ee3ddd69067a v2 modes 1/4 flags 0x2
+1796893167.798   984   984 D vold    : Starting restorecon of /data/system_ce/0
+1796893167.799   984   984 D vold    : Finished restorecon of /data/system_ce/0
+1796893167.799   984   984 D vold    : Starting restorecon of /data/vendor_ce/0
+1796893167.800   984   984 D vold    : Finished restorecon of /data/vendor_ce/0
+1796893167.800   984   984 D vold    : Starting restorecon of /data/misc_ce/0
+1796893167.801   984   984 D vold    : Finished restorecon of /data/misc_ce/0
+1796893167.801   984   984 D vold    : /system/bin/vold_prepare_subdirs
+1796893167.801   984   984 D vold    :     prepare
+1796893167.801   984   984 D vold    :     
+1796893167.801   984   984 D vold    :     0
+1796893167.801   984   984 D vold    :     2
+1796893167.823  1570  1636 I ActivityManager: Start proc 4234:android.ext.services/u0a205 for on-hold
+1796893167.861  1570  1636 I ActivityManager: Start proc 4256:com.android.deskclock/u0a150 for broadcast {com.android.deskclock/com.android.deskclock.AlarmInitReceiver}
+1796893167.882  1570  2518 W ActivityManager: Receiver with filter android.content.IntentFilter@8946167 already registered for pid 2275, callerPackage is com.android.systemui
+1796893167.905  1486  1486 I update_engine: [INFO:cleanup_previous_update_action.cc(189)] Boot completed, waiting on markBootSuccessful()
+1796893167.911  1486  1486 I update_engine: [INFO:boot_config.cpp(46)] [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+1796893167.907  1486  1486 I update_engine: type=1400 audit(0.0:798): avc:  denied  { getattr } for  path="/dev/block/sda6" dev="tmpfs" ino=38 scontext=u:r:update_engine:s0 tcontext=u:object_r:block_device:s0 tclass=blk_file permissive=1
+1796893167.913  1486  1486 I update_engine: [INFO:snapshot.cpp(4136)] EnsureMetadataMounted does nothing in Android mode.
+1796893167.907  1486  1486 I update_engine: type=1400 audit(0.0:799): avc:  denied  { read } for  name="sda6" dev="tmpfs" ino=38 scontext=u:r:update_engine:s0 tcontext=u:object_r:block_device:s0 tclass=blk_file permissive=1
+1796893167.907  1486  1486 I update_engine: type=1400 audit(0.0:800): avc:  denied  { open } for  path="/dev/block/sda6" dev="tmpfs" ino=38 scontext=u:r:update_engine:s0 tcontext=u:object_r:block_device:s0 tclass=blk_file permissive=1
+1796893167.907  1486  1486 I update_engine: type=1400 audit(0.0:801): avc:  denied  { lock } for  path="/dev/block/sda6" dev="tmpfs" ino=38 scontext=u:r:update_engine:s0 tcontext=u:object_r:block_device:s0 tclass=blk_file permissive=1
+1796893167.914  1486  1486 I update_engine: [INFO:cleanup_previous_update_action.cc(283)] Waiting for any previous merge request to complete. This can take up to several minutes.
+1796893167.915  1486  1486 I update_engine: [INFO:snapshot.cpp(1472)] CheckMergeState for snapshots returned: None
+1796893167.917  1486  1486 I update_engine: [INFO:snapshot.cpp(1437)] ProcessUpdateState handling state: None
+1796893167.917  1486  1486 I update_engine: [INFO:cleanup_previous_update_action.cc(309)] Can't find any snapshot to merge.
+1796893167.918  1486  1486 I update_engine: [INFO:snapshot.cpp(226)] Cancelling update from state: 0
+1796893167.920  1486  1486 I update_engine: [INFO:snapshot.cpp(328)] Removing all update state.
+1796893167.923  1486  1486 I update_engine: [INFO:BootControlClient.cpp(402)] Using AIDL version of IBootControl
+1796893167.925  1012  1012 E BootControlTB371FC: setSnapshotMergeStatus failed: 0
+1796893167.925  1486  1486 E update_engine: [ERROR:BootControlClient.cpp(231)] SetSnapshotMergeStatus(MergeStatus::NONE) failed Status(-8, EX_SERVICE_SPECIFIC): '-2: setSnapshotMergeStatus'
+1796893167.925  1570  1635 D StorageManagerService: onUserUnlocking 0
+1796893167.925   984   984 I vold    : onUserStarted: 0
+1796893167.926  1486  1486 E update_engine: [ERROR:device_info.cpp(102)] Unable to set the snapshot merge status Status(-8, EX_SERVICE_SPECIFIC): '-2: setSnapshotMergeStatus'
+1796893167.927  1570  2492 V StorageManagerService: Found primary storage at VolumeInfo{emulated;0}:
+1796893167.927  1570  2492 V StorageManagerService:     type=EMULATED diskId=null partGuid= mountFlags=0 mountUserId=0 
+1796893167.927  1570  2492 V StorageManagerService:     state=UNMOUNTED 
+1796893167.927  1570  2492 V StorageManagerService:     fsType=null fsUuid=null fsLabel=null 
+1796893167.927  1570  2492 V StorageManagerService:     path=null internalPath=null 
+1796893167.927  1486  1486 I update_engine: [INFO:cleanup_previous_update_action.cc(132)] Stopping/suspending/completing CleanupPreviousUpdateAction
+1796893167.928  1486  1486 I update_engine: [INFO:snapshot.cpp(4658)] merge_stats file does not exist: /metadata/ota/merge_stats
+1796893167.929  1486  1486 I update_engine: [INFO:cleanup_previous_update_action.cc(481)] Not reporting merge stats because state is None
+1796893167.930  1570  1842 I StorageManagerService: Mounting volume VolumeInfo{emulated;0}:
+1796893167.930  1570  1842 I StorageManagerService:     type=EMULATED diskId=null partGuid= mountFlags=PRIMARY|VISIBLE_FOR_WRITE 
+1796893167.930  1570  1842 I StorageManagerService:     mountUserId=0 state=UNMOUNTED 
+1796893167.930  1570  1842 I StorageManagerService:     fsType=null fsUuid=null fsLabel=null 
+1796893167.930  1570  1842 I StorageManagerService:     path=null internalPath=null 
+1796893167.930   984   984 I vold    : Mounting emulated fuse volume
+1796893167.931  1486  1486 I update_engine: [INFO:cleanup_previous_update_action.cc(132)] Stopping/suspending/completing CleanupPreviousUpdateAction
+1796893167.931  1486  1486 I update_engine: [INFO:action_processor.cc(118)] ActionProcessor: finished last action CleanupPreviousUpdateAction with code ErrorCode::kSuccess
+1796893167.932  1486  1486 I update_engine: [INFO:update_attempter_android.cc(733)] Processing Done.
+1796893167.933   984   984 I vold    : Creating mount directory /mnt/user/0
+1796893167.934   984   984 I vold    : Bind mounting /data/media to /mnt/pass_through/0/emulated
+1796893167.941  1486  1486 I update_engine: [INFO:dynamic_partition_control_android.cc(326)] Destroying [] from device mapper
+1796893167.942  1486  1486 I update_engine: [INFO:dynamic_partition_control_android.cc(330)] UnmapAllPartitions done
+1796893167.943  1486  1486 I update_engine: [INFO:dynamic_partition_control_android.cc(335)] SnapshotManager released
+1796893167.944  1486  1486 I update_engine: [INFO:update_attempter_android.cc(1025)] Clearing update complete marker.
+1796893167.946  1486  1486 I update_engine: [INFO:update_attempter_android.cc(895)] Terminating cleanup previous update.
+1796893167.982  1570  1636 I ActivityManager: Start proc 4318:com.android.providers.media.module/u0a188 for bound-service {com.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl}
+1796893168.035  1570  1636 I ActivityManager: Start proc 4331:.pasr/u0a139 for added application .pasr
+1796893168.169  1570  1636 I ActivityManager: Start proc 4404:com.android.devicelockcontroller/u0a186 for bound-service {com.android.devicelockcontroller/com.android.devicelockcontroller.DeviceLockControllerService}
+1796893168.213  1570  1636 W ActivityManager: Slow operation: 80ms so far, now at startProcess: done updating pids map
+1796893168.213  1570  1636 W ActivityManager: Slow operation: 60ms so far, now at startProcess: asking zygote to start proc
+1796893168.241  1570  1636 W ActivityManager: Slow operation: 88ms so far, now at startProcess: returned from zygote!
+1796893168.242  1570  2504 W ActivityManager: Slow operation: 89ms so far, now at startProcess: done updating battery stats
+1796893168.242  1570  2504 W ActivityManager: Slow operation: 89ms so far, now at startProcess: building log message
+1796893168.242  1570  2504 I ActivityManager: Start proc 4457:com.android.keychain/1000 for bound-service {com.android.keychain/com.android.keychain.KeyChainService}
+1796893168.242  1570  2504 W ActivityManager: Slow operation: 89ms so far, now at startProcess: starting to update pids map
+1796893168.253  1570  2504 W ActivityManager: Slow operation: 100ms so far, now at startProcess: done updating pids map
+1796893168.275  1570  1636 W ActivityManager: Slow operation: 58ms so far, now at startProcess: returned from zygote!
+1796893168.275  1570  1636 W ActivityManager: Slow operation: 58ms so far, now at startProcess: done updating battery stats
+1796893168.275  1570  1636 W ActivityManager: Slow operation: 58ms so far, now at startProcess: building log message
+1796893168.275  1570  1636 I ActivityManager: Start proc 4503:com.android.quicksearchbox/u0a224 for broadcast {com.android.quicksearchbox/com.android.quicksearchbox.SearchWidgetProvider}
+1796893168.276  1570  1636 W ActivityManager: Slow operation: 59ms so far, now at startProcess: starting to update pids map
+1796893168.277  1570  1636 W ActivityManager: Slow operation: 60ms so far, now at startProcess: done updating pids map
+1796893168.396  1570  1636 I ActivityManager: Start proc 4578:android.process.acore/u0a95 for content provider {com.android.providers.contacts/com.android.providers.contacts.CallLogProvider}
+1796893168.442  1570  1636 W ActivityManager: Slow operation: 51ms so far, now at startProcess: done updating battery stats
+1796893168.450  1570  1636 W ActivityManager: Slow operation: 58ms so far, now at startProcess: building log message
+1796893168.450  1570  1636 I ActivityManager: Start proc 4601:android.process.media/u0a101 for content provider {com.android.providers.downloads/com.android.providers.downloads.DownloadProvider}
+1796893168.450  1570  1636 W ActivityManager: Slow operation: 59ms so far, now at startProcess: starting to update pids map
+1796893168.453  1570  1636 W ActivityManager: Slow operation: 62ms so far, now at startProcess: done updating pids map
+1796893168.556  1570  1636 I ActivityManager: Start proc 4648:com.qualcomm.qti.biometrics.fingerprint.service/u0a133 for broadcast {com.qualcomm.qti.biometrics.fingerprint.service/com.qualcomm.qti.biometrics.fingerprint.service.ShutdownReceiver}
+1796893168.568  1570  1636 W ActivityManager: Slow operation: 51ms so far, now at startProcess: done updating pids map
+1796893168.652   984   984 I vold    : fuse-bpf is disabled because /sys/fs/fuse/features/fuse_bpf cannot be read
+1796893168.652   984   984 I vold    : Setting ro.fuse.bpf.is_running to false
+1796893168.652   984   984 I vold    : Bind mounting //data/media/0/Android/data on /mnt/user/0/emulated/0/Android/data
+1796893168.654   984   984 I vold    : Bind mounted //data/media/0/Android/data on /mnt/user/0/emulated/0/Android/data
+1796893168.654   984   984 I vold    : Bind mounting //data/media/0/Android/obb on /mnt/user/0/emulated/0/Android/obb
+1796893168.657   984   984 I vold    : Bind mounted //data/media/0/Android/obb on /mnt/user/0/emulated/0/Android/obb
+1796893168.657   984   984 I vold    : Configuring read_ahead of /mnt/user/0/emulated fuse filesystem to 256kb
+1796893168.657   984   984 I vold    : Writing 256 to /sys/class/bdi/0:87/read_ahead_kb
+1796893168.657   984   984 I vold    : Configuring max_ratio of /mnt/user/0/emulated fuse filesystem to 40
+1796893168.657   984   984 I vold    : Writing 40 to /sys/class/bdi/0:87/max_ratio
+1796893168.657  1570  1842 I StorageManagerService: Mounted volume VolumeInfo{emulated;0}:
+1796893168.657  1570  1842 I StorageManagerService:     type=EMULATED diskId=null partGuid= mountFlags=PRIMARY|VISIBLE_FOR_WRITE 
+1796893168.657  1570  1842 I StorageManagerService:     mountUserId=0 state=CHECKING 
+1796893168.657  1570  1842 I StorageManagerService:     fsType=null fsUuid=null fsLabel=null 
+1796893168.657  1570  1842 I StorageManagerService:     path=/storage/emulated internalPath=/data/media 
+1796893168.754  1570  1636 W ActivityManager: Slow operation: 67ms so far, now at startProcess: returned from zygote!
+1796893168.755  1570  1636 W ActivityManager: Slow operation: 67ms so far, now at startProcess: done updating battery stats
+1796893168.755  1570  1636 W ActivityManager: Slow operation: 68ms so far, now at startProcess: building log message
+1796893168.755  1570  1636 I ActivityManager: Start proc 4758:com.qualcomm.timeservice/u0a135 for broadcast {com.qualcomm.timeservice/com.qualcomm.timeservice.TimeServiceBroadcastReceiver}
+1796893168.755  1570  1636 W ActivityManager: Slow operation: 68ms so far, now at startProcess: starting to update pids map
+1796893168.762  1570  1636 W ActivityManager: Slow operation: 75ms so far, now at startProcess: done updating pids map
+1796893168.868  1570  1636 I ActivityManager: Start proc 4817:com.android.traceur/u0a218 for broadcast {com.android.traceur/com.android.traceur.Receiver}
+1796893168.983  1570  1842 D StorageManagerService: Volume emulated;0 broadcasting mounted to UserHandle{0}
+1796893168.988  1570  1842 D StorageManagerService: Volume emulated;0 broadcasting mounted to UserHandle{0}
+1796893169.129  1570  1636 I ActivityManager: Start proc 4906:.adservices/u0a205 for broadcast {android.ext.services/com.android.adservices.service.common.AdExtBootCompletedReceiver}
+1796893169.335  1570  1636 I ActivityManager: Start proc 4979:com.android.calendar/u0a221 for broadcast {com.android.calendar/com.android.calendar.alerts.AlertReceiver}
+1796893169.480  1570  1636 I ActivityManager: Start proc 5031:com.android.camera2/u0a222 for broadcast {com.android.camera2/com.android.camera.SetActivitiesCameraReceiver}
+1796893169.616  1570  1636 I ActivityManager: Start proc 5089:com.android.cellbroadcastreceiver.module/u0a206 for broadcast {com.android.cellbroadcastreceiver.module/com.android.cellbroadcastreceiver.CellBroadcastReceiver}
+1796893169.886  1570  1636 I ActivityManager: Start proc 5198:com.android.contacts/u0a142 for broadcast {com.android.contacts/com.android.contacts.interactions.OnBootOrUpgradeReceiver}
+1796893170.005  1570  1636 I ActivityManager: Start proc 5276:com.android.devicediagnostics/u0a104 for broadcast {com.android.devicediagnostics/com.android.devicediagnostics.BootCompleteReceiver}
+1796893170.036  1570  1636 I ActivityManager: Start proc 5298:com.bytedance.android.doubaoime/u0a210 for bound-service {com.bytedance.android.doubaoime/com.bytedance.android.doubaoime.ImeService}
+1796893170.117  1570  1636 I ActivityManager: Start proc 5342:com.android.dynsystem/1000 for broadcast {com.android.dynsystem/com.android.dynsystem.BootCompletedReceiver}
+1796893170.175  1570  1636 I ActivityManager: Start proc 5403:com.android.federatedcompute.services/u0a182 for broadcast {com.android.federatedcompute.services/com.android.federatedcompute.services.FederatedComputeBroadcastReceiver}
+1796893170.235  1570  1636 I ActivityManager: Start proc 5476:com.android.healthconnect.controller/u0a193 for broadcast {com.android.healthconnect.controller/com.android.healthconnect.controller.safetycenter.SafetySourceBroadcastReceiver}
+1796893170.345  1570  1636 I ActivityManager: Start proc 5596:com.android.imsserviceentitlement/u0a141 for broadcast {com.android.imsserviceentitlement/com.android.imsserviceentitlement.fcm.FcmRegistrationReceiver}
+1796893170.351  1570  1610 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893170.414  1570  1636 I ActivityManager: Start proc 5702:com.android.inputmethod.latin/u0a158 for broadcast {com.android.inputmethod.latin/com.android.inputmethod.latin.SystemBroadcastReceiver}
+1796893170.478  1570  1636 I ActivityManager: Start proc 5768:com.android.managedprovisioning/u0a108 for broadcast {com.android.managedprovisioning/com.android.managedprovisioning.BootReminder}
+1796893170.514  1570  4574 I ActivityManager: Process com.android.inputmethod.latin (pid 5702) has died: fg  RCVR
+1796893170.523  1570  2509 W ActivityManager: Unable to start service Intent { act=com.bun.msa.action.start.service xflg=0x4 cmp=com.mdid.msa/.service.MsaKlService (has extras) } U=0: not found
+1796893170.524  1570  2509 W ActivityManager: Unable to start service Intent { act=com.bun.msa.action.bindto.service xflg=0x4 cmp=com.mdid.msa/.service.MsaIdService (has extras) } U=0: not found
+1796893170.538  1570  1636 I ActivityManager: Start proc 5834:com.android.messaging/u0a160 for broadcast {com.android.messaging/com.android.messaging.receiver.BootAndPackageReplacedReceiver}
+1796893170.578  1570  1610 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893170.583  1570  4574 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893170.584  1570  4574 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893170.584  1570  4574 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893170.707  1570  1780 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893170.708  1570  1636 I ActivityManager: Start proc 6031:com.android.ondevicepersonalization.services/u0a181 for broadcast {com.android.ondevicepersonalization.services/com.android.ondevicepersonalization.services.OnDevicePersonalizationBroadcastReceiver}
+1796893170.779  1570  1636 I ActivityManager: Start proc 6112:com.android.packageinstaller/u0a110 for broadcast {com.android.packageinstaller/com.android.packageinstaller.common.TemporaryFileManager}
+1796893170.851  1570  1635 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893170.852  1570  1635 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893170.853  1570  1635 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893170.854  1570  1635 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893170.855  1570  1635 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893170.855  1570  1635 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893170.866  1570  1636 I ActivityManager: Start proc 6204:com.android.providers.calendar/u0a97 for broadcast {com.android.providers.calendar/com.android.providers.calendar.CalendarReceiver}
+1796893170.932  1570  1636 I ActivityManager: Start proc 6273:com.android.rkpdapp/u0a203 for broadcast {com.android.rkpdapp/com.android.rkpdapp.BootReceiver}
+1796893171.015  1570  1636 I ActivityManager: Start proc 6323:com.android.localtransport/1000 for bound-service {com.android.localtransport/com.android.localtransport.LocalTransportService}
+1796893171.033  1570  1636 W ActivityManager: Slow operation: 61ms so far, now at startProcess: done updating pids map
+1796893171.188  1570  1636 W ActivityManager: Slow operation: 55ms so far, now at startProcess: returned from zygote!
+1796893171.188  1570  1636 W ActivityManager: Slow operation: 55ms so far, now at startProcess: done updating battery stats
+1796893171.188  1570  1636 W ActivityManager: Slow operation: 55ms so far, now at startProcess: building log message
+1796893171.188  1570  1636 I ActivityManager: Start proc 6410:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+1796893171.188  1570  1636 W ActivityManager: Slow operation: 55ms so far, now at startProcess: starting to update pids map
+1796893171.195  1570  1636 W ActivityManager: Slow operation: 62ms so far, now at startProcess: done updating pids map
+1796893171.212  1570  1636 I ActivityManager: Start proc 6419:com.bytedance.android.doubaoime:upgrade/u0a210 for bound-service {com.bytedance.android.doubaoime/com.bytedance.android.input.upgrade.AppUpgradeDownloadService}
+1796893171.287  1570  1636 W ActivityManager: Slow operation: 105ms so far, now at startProcess: done updating pids map
+1796893171.450  1570  1636 I ActivityManager: Start proc 6510:com.android.statementservice/u0a171 for broadcast {com.android.statementservice/com.android.statementservice.domain.BootCompletedReceiver}
+1796893171.682  1570  1636 I ActivityManager: Start proc 6557:com.goodix.gftest/u0a134 for broadcast {com.goodix.gftest/com.goodix.gftest.utils.MemoryManagerSettingsReceiver}
+1796893171.873  1570  1636 I ActivityManager: Start proc 6616:com.bytedance.android.doubaoime:sandboxed_process0/u0a210 for bound-service {com.bytedance.android.doubaoime/org.chromium.content.app.SandboxedProcessService0}
+1796893171.970  1570  1636 W ActivityManager: Slow operation: 120ms so far, now at startProcess: done updating pids map
+1796893171.971  1570  1636 W ActivityManager: Slow operation: 118ms so far, now at startProcess: asking zygote to start proc
+1796893171.978  1570  1636 W ActivityManager: Slow operation: 125ms so far, now at startProcess: returned from zygote!
+1796893171.978  1570  1636 W ActivityManager: Slow operation: 126ms so far, now at startProcess: done updating battery stats
+1796893171.978  1570  1636 W ActivityManager: Slow operation: 126ms so far, now at startProcess: building log message
+1796893171.978  1570  1636 I ActivityManager: Start proc 6754:com.qualcomm.qti.qms.service.connectionsecurity/u0a132 for broadcast {com.qualcomm.qti.qms.service.connectionsecurity/com.qualcomm.qti.qms.service.connectionsecurity.ConnSecBroadcastReceiver}
+1796893171.978  1570  1636 W ActivityManager: Slow operation: 126ms so far, now at startProcess: done updating pids map
+1796893172.065  1570  1636 I ActivityManager: Start proc 6820:com.heytap.market/u0a209 for broadcast {com.heytap.market/com.heytap.cdo.client.receiver.BootReceiver}
+1796893172.180  1570  2505 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893172.391  1570  2505 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.391  1570  2505 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.414  1570  2505 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.415  1570  2505 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.415  1570  2509 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.455  1570  1780 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.455  1570  1780 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.459  1570  2505 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.459  1570  2505 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.460  1570  2505 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.460  1570  2505 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.460  1570  2505 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.460  1570  2505 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.460  1570  2505 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10209, TargetPkg: com.heytap.market
+1796893172.461  1570  1636 I ActivityManager: Start proc 7136:com.android.photopicker/u0a187 for broadcast {com.android.photopicker/com.android.photopicker.PhotopickerDeviceConfigReceiver}
+1796893172.544  1570  1636 I ActivityManager: Start proc 7213:com.android.externalstorage/u0a102 for broadcast {com.android.externalstorage/com.android.externalstorage.MountReceiver}
+1796893172.680  1570  1635 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10210, TargetPkg: com.bytedance.android.doubaoime
+1796893174.363  1570  1636 I ActivityManager: Start proc 9691:com.bytedance.android.doubaoime:push/u0a210 for bound-service {com.bytedance.android.doubaoime/com.ss.android.message.NotifyService}
+1796893177.028  1570  1635 I ActivityManager: Test idle passed
+1796893178.299 14132 14132 I bootctl : Using AIDL version of IBootControl
+1796893178.307 14146 14146 I bootctl : Using AIDL version of IBootControl
+1796893178.323 14164 14164 I bootctl : Using AIDL version of IBootControl
+1796893178.552  1570  1816 D ActivityManager: freezing 4503 com.android.quicksearchbox
+1797093942.009  1570  1816 D ActivityManager: freezing 7213 com.android.externalstorage
+1797093942.010  1570  1816 D ActivityManager: freezing 7136 com.android.photopicker
+1797093955.133 32125 32125 I bootctl : Using AIDL version of IBootControl
+1797093955.235  1486  1486 I update_engine: [INFO:main.cc(79)] A/B Update Engine terminating with exit code 0
+1797093955.253  1486  1486 I update_engine: [INFO:dynamic_partition_control_android.cc(98)] Destroying [] from device mapper
+1797093957.386   984   984 D vold    : Aborting fuse connection entry /sys/fs/fuse/connections/87/abort
+1797093957.386   984   984 W vold    : Skip fsync /sys/fs/fuse/connections/87/abort on a file system does not support synchronization: Invalid argument
+1797093957.397   984   984 I vold    : fuse-bpf is disabled because of property ro.fuse.bpf.is_running
+1797093957.397   984   984 I vold    : Unmounting /mnt/user/0/emulated/0/Android/data
+1797093957.398   984   984 I vold    : Unmounted /mnt/user/0/emulated/0/Android/data
+1797093957.398   984   984 I vold    : Unmounting /mnt/user/0/emulated/0/Android/obb
+1797093957.399   984   984 I vold    : Unmounted /mnt/user/0/emulated/0/Android/obb
+1797093957.399   984   984 I vold    : Unmounting fuse paths
+1797093957.399   984   984 I vold    : Unmounting fuse path /mnt/user/0/emulated
+1797093957.400   984   984 I vold    : Unmounting fuse path /mnt/pass_through/0/emulated

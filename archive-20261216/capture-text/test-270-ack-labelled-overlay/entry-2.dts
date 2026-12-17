@@ -1,0 +1,11 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target = <&tb371fc_boot_chosen>;
+        __overlay__ {
+            tb371fc,dtbo-control = "entry-2";
+        };
+    };
+};

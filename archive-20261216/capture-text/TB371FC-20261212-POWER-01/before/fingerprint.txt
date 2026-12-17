@@ -1,0 +1,151 @@
+108.666  1565  1781 D BiometricScheduler: [Starting User] {[3991] com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient, proto=1, owner=android, cookie=0, requestId=-1, userId=0}
+   108.666  1565  1781 D FingerprintUpdateActiveUserClient: Setting active user: 0
+   108.666   972 11315 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+   108.666   972 11315 I hwservicemanager: Tried to start android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+   108.666   972   972 I hwservicemanager: Since android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default is not registered, trying to start it as a lazy HAL (if it's not configured to be a lazy HAL, it may be stuck starting or still starting).
+   108.666  1565  1781 W HidlToAidlSensorAdapter: NoSuchElementException
+   108.666  1565  1781 W HidlToAidlSensorAdapter: java.util.NoSuchElementException
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HwBinder.getService(Native Method)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HwBinder.getService(HwBinder.java:93)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at android.hardware.biometrics.fingerprint.V2_1.IBiometricsFingerprint.getService(IBiometricsFingerprint.java:74)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at android.hardware.biometrics.fingerprint.V2_1.IBiometricsFingerprint.getService(IBiometricsFingerprint.java:84)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.getIBiometricsFingerprint(HidlToAidlSensorAdapter.java:212)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter$$ExternalSyntheticLambda5.get(R8$$SyntheticClass:0)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSessionAdapter.setCallback(HidlToAidlSessionAdapter.java:227)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSessionAdapter.<init>(HidlToAidlSessionAdapter.java:58)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.aidl.AidlSession.<init>(AidlSession.java:48)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.getSession(HidlToAidlSensorAdapter.java:184)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.lambda$getFingerprintUpdateActiveUserClient$0(HidlToAidlSensorAdapter.java:275)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.$r8$lambda$-B2mvI7CDjE2R8nkDvtz7XV8pGE(HidlToAidlSensorAdapter.java:0)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter$$ExternalSyntheticLambda6.get(R8$$SyntheticClass:0)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.HalClientMonitor.getFreshDaemon(HalClientMonitor.java:71)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient.startHalOperation(FingerprintUpdateActiveUserClient.java:123)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient.start(FingerprintUpdateActiveUserClient.java:110)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler.checkCurrentUserAndStartNextOperation(BiometricScheduler.java:332)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback.lambda$onClientFinished$0(BiometricScheduler.java:177)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback.$r8$lambda$9uToF41kHgR_T4eWN0T0wXyfa5w(BiometricScheduler.java:0)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback$$ExternalSyntheticLambda0.run(R8$$SyntheticClass:0)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Handler.handleCallback(Handler.java:1080)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Looper.loopOnce(Looper.java:285)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Looper.loop(Looper.java:390)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HandlerThread.run(HandlerThread.java:143)
+   108.666  1565  1781 W HidlToAidlSensorAdapter: Fingerprint HAL not available
+   108.666   972 11316 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+   108.666   972 11316 I hwservicemanager: Tried to start android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+   108.667   972   972 I hwservicemanager: Since android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default is not registered, trying to start it as a lazy HAL (if it's not configured to be a lazy HAL, it may be stuck starting or still starting).
+   108.667  1565  1781 W HidlToAidlSensorAdapter: NoSuchElementException
+   108.667  1565  1781 W HidlToAidlSensorAdapter: java.util.NoSuchElementException
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HwBinder.getService(Native Method)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HwBinder.getService(HwBinder.java:93)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at android.hardware.biometrics.fingerprint.V2_1.IBiometricsFingerprint.getService(IBiometricsFingerprint.java:74)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at android.hardware.biometrics.fingerprint.V2_1.IBiometricsFingerprint.getService(IBiometricsFingerprint.java:84)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.getIBiometricsFingerprint(HidlToAidlSensorAdapter.java:212)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter$$ExternalSyntheticLambda5.get(R8$$SyntheticClass:0)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSessionAdapter.getIBiometricsFingerprint(HidlToAidlSessionAdapter.java:213)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient.startHalOperation(FingerprintUpdateActiveUserClient.java:124)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient.start(FingerprintUpdateActiveUserClient.java:110)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler.checkCurrentUserAndStartNextOperation(BiometricScheduler.java:332)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback.lambda$onClientFinished$0(BiometricScheduler.java:177)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback.$r8$lambda$9uToF41kHgR_T4eWN0T0wXyfa5w(BiometricScheduler.java:0)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback$$ExternalSyntheticLambda0.run(R8$$SyntheticClass:0)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Handler.handleCallback(Handler.java:1080)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Looper.loopOnce(Looper.java:285)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Looper.loop(Looper.java:390)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HandlerThread.run(HandlerThread.java:143)
+   108.667  1565  1781 W HidlToAidlSensorAdapter: Fingerprint HAL not available
+   108.667  1565  1781 E FingerprintUpdateActiveUserClient: Failed to setActiveGroup: HIDL daemon is null.
+   108.667  1565  1781 D BiometricScheduler: [Client finished] {[3991] com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient, proto=1, owner=android, cookie=0, requestId=-1, userId=0}, success: false
+   108.667  1565  1781 D BiometricScheduler: [Starting User] {[3992] com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient, proto=1, owner=android, cookie=0, requestId=-1, userId=0}
+   108.667  1565  1781 D FingerprintUpdateActiveUserClient: Setting active user: 0
+   108.667   972 11317 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+   108.667   972 11317 I hwservicemanager: Tried to start android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+   108.667   972   972 I hwservicemanager: Since android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default is not registered, trying to start it as a lazy HAL (if it's not configured to be a lazy HAL, it may be stuck starting or still starting).
+   108.668  1565  1781 W HidlToAidlSensorAdapter: NoSuchElementException
+   108.668  1565  1781 W HidlToAidlSensorAdapter: java.util.NoSuchElementException
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HwBinder.getService(Native Method)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HwBinder.getService(HwBinder.java:93)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.hardware.biometrics.fingerprint.V2_1.IBiometricsFingerprint.getService(IBiometricsFingerprint.java:74)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.hardware.biometrics.fingerprint.V2_1.IBiometricsFingerprint.getService(IBiometricsFingerprint.java:84)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.getIBiometricsFingerprint(HidlToAidlSensorAdapter.java:212)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter$$ExternalSyntheticLambda5.get(R8$$SyntheticClass:0)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSessionAdapter.setCallback(HidlToAidlSessionAdapter.java:227)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSessionAdapter.<init>(HidlToAidlSessionAdapter.java:58)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.aidl.AidlSession.<init>(AidlSession.java:48)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.getSession(HidlToAidlSensorAdapter.java:184)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.lambda$getFingerprintUpdateActiveUserClient$0(HidlToAidlSensorAdapter.java:275)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.$r8$lambda$-B2mvI7CDjE2R8nkDvtz7XV8pGE(HidlToAidlSensorAdapter.java:0)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter$$ExternalSyntheticLambda6.get(R8$$SyntheticClass:0)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.HalClientMonitor.getFreshDaemon(HalClientMonitor.java:71)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient.startHalOperation(FingerprintUpdateActiveUserClient.java:123)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient.start(FingerprintUpdateActiveUserClient.java:110)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler.checkCurrentUserAndStartNextOperation(BiometricScheduler.java:332)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback.lambda$onClientFinished$0(BiometricScheduler.java:177)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback.$r8$lambda$9uToF41kHgR_T4eWN0T0wXyfa5w(BiometricScheduler.java:0)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback$$ExternalSyntheticLambda0.run(R8$$SyntheticClass:0)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Handler.handleCallback(Handler.java:1080)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Looper.loopOnce(Looper.java:285)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Looper.loop(Looper.java:390)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HandlerThread.run(HandlerThread.java:143)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: Fingerprint HAL not available
+   108.668   972 11318 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+   108.668   972 11318 I hwservicemanager: Tried to start android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+   108.668   972   972 I hwservicemanager: Since android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default is not registered, trying to start it as a lazy HAL (if it's not configured to be a lazy HAL, it may be stuck starting or still starting).
+   108.668  1565  1781 W HidlToAidlSensorAdapter: NoSuchElementException
+   108.668  1565  1781 W HidlToAidlSensorAdapter: java.util.NoSuchElementException
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HwBinder.getService(Native Method)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HwBinder.getService(HwBinder.java:93)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.hardware.biometrics.fingerprint.V2_1.IBiometricsFingerprint.getService(IBiometricsFingerprint.java:74)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.hardware.biometrics.fingerprint.V2_1.IBiometricsFingerprint.getService(IBiometricsFingerprint.java:84)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.getIBiometricsFingerprint(HidlToAidlSensorAdapter.java:212)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter$$ExternalSyntheticLambda5.get(R8$$SyntheticClass:0)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSessionAdapter.getIBiometricsFingerprint(HidlToAidlSessionAdapter.java:213)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient.startHalOperation(FingerprintUpdateActiveUserClient.java:124)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient.start(FingerprintUpdateActiveUserClient.java:110)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler.checkCurrentUserAndStartNextOperation(BiometricScheduler.java:332)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback.lambda$onClientFinished$0(BiometricScheduler.java:177)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback.$r8$lambda$9uToF41kHgR_T4eWN0T0wXyfa5w(BiometricScheduler.java:0)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback$$ExternalSyntheticLambda0.run(R8$$SyntheticClass:0)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Handler.handleCallback(Handler.java:1080)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Looper.loopOnce(Looper.java:285)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Looper.loop(Looper.java:390)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HandlerThread.run(HandlerThread.java:143)
+   108.668  1565  1781 W HidlToAidlSensorAdapter: Fingerprint HAL not available
+   108.668  1565  1781 E FingerprintUpdateActiveUserClient: Failed to setActiveGroup: HIDL daemon is null.
+   108.668  1565  1781 D BiometricScheduler: [Client finished] {[3992] com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient, proto=1, owner=android, cookie=0, requestId=-1, userId=0}, success: false
+   108.668  1565  1781 D BiometricScheduler: [Starting User] {[3993] com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient, proto=1, owner=android, cookie=0, requestId=-1, userId=0}
+   108.668  1565  1781 D FingerprintUpdateActiveUserClient: Setting active user: 0
+   108.668   972 11319 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default": PROP_ERROR_HANDLE_CONTROL_MESSAGE (0x20)
+   108.669   972 11319 I hwservicemanager: Tried to start android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+   108.669   972   972 I hwservicemanager: Since android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default is not registered, trying to start it as a lazy HAL (if it's not configured to be a lazy HAL, it may be stuck starting or still starting).
+   108.669  1565  1781 W HidlToAidlSensorAdapter: NoSuchElementException
+   108.669  1565  1781 W HidlToAidlSensorAdapter: java.util.NoSuchElementException
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HwBinder.getService(Native Method)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.HwBinder.getService(HwBinder.java:93)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at android.hardware.biometrics.fingerprint.V2_1.IBiometricsFingerprint.getService(IBiometricsFingerprint.java:74)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at android.hardware.biometrics.fingerprint.V2_1.IBiometricsFingerprint.getService(IBiometricsFingerprint.java:84)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.getIBiometricsFingerprint(HidlToAidlSensorAdapter.java:212)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter$$ExternalSyntheticLambda5.get(R8$$SyntheticClass:0)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSessionAdapter.setCallback(HidlToAidlSessionAdapter.java:227)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSessionAdapter.<init>(HidlToAidlSessionAdapter.java:58)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.aidl.AidlSession.<init>(AidlSession.java:48)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.getSession(HidlToAidlSensorAdapter.java:184)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.lambda$getFingerprintUpdateActiveUserClient$0(HidlToAidlSensorAdapter.java:275)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter.$r8$lambda$-B2mvI7CDjE2R8nkDvtz7XV8pGE(HidlToAidlSensorAdapter.java:0)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.HidlToAidlSensorAdapter$$ExternalSyntheticLambda6.get(R8$$SyntheticClass:0)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.HalClientMonitor.getFreshDaemon(HalClientMonitor.java:71)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient.startHalOperation(FingerprintUpdateActiveUserClient.java:123)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.fingerprint.hidl.FingerprintUpdateActiveUserClient.start(FingerprintUpdateActiveUserClient.java:110)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler.checkCurrentUserAndStartNextOperation(BiometricScheduler.java:332)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback.lambda$onClientFinished$0(BiometricScheduler.java:177)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback.$r8$lambda$9uToF41kHgR_T4eWN0T0wXyfa5w(BiometricScheduler.java:0)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at com.android.server.biometrics.sensors.BiometricScheduler$UserSwitchClientCallback$$ExternalSyntheticLambda0.run(R8$$SyntheticClass:0)
+   108.669  1565  1781 W HidlToAidlSensorAdapter: 	at android.os.Handler.handleCallback(Handler.java:1080)
+108.82 781.71

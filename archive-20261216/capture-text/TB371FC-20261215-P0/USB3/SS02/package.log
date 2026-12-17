@@ -1,0 +1,63 @@
+patching file class.c
+Android (15682573, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad)
+InstalledDir: /mnt/aosp17/aosp17-qpr2-work/prebuilts/clang/host/linux-x86/clang-r596125/bin
+make: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+make[1]: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/out'
+  GEN     Makefile
+  DESCEND bpf/resolve_btfids
+  INSTALL libsubcmd_headers
+  CALL    /mnt/aosp17/tb371fc-p0-clock-1215/clock/src/scripts/checksyscalls.sh
+  CC [M]  drivers/usb/typec/class.o
+make[6]: 'drivers/usb/typec/typec.mod' is up to date.
+  LD [M]  drivers/usb/typec/typec.o
+  MODPOST Module.symvers
+  LD [M]  drivers/usb/typec/typec.ko
+make[1]: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/out'
+make: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+0e3cc33afb195bd026db27a56f1563e51e2cda2f09ef588a2f31bfacf17d2898  /mnt/aosp17/tb371fc-p0-clock-1215/usb3b/second/typec.ko
+verified 194 records, delta ['lib/modules/typec.ko']
+boot-ss02.img 31649792 cb4fc897fc7f8880175abd3b0320d2179b836d5797c90fd47342769282992af4
+edad336f411940bc36f1573cc6941d546f7f2856a275ee4fa03d8e6c47a06e51  before/kernel
+dee130bd2b39b288608dffee55444718b482a76ee1c69863b2f6d023b3047e9a  before/dtb
+edad336f411940bc36f1573cc6941d546f7f2856a275ee4fa03d8e6c47a06e51  after/kernel
+dee130bd2b39b288608dffee55444718b482a76ee1c69863b2f6d023b3047e9a  after/dtb
+out/Module.symvers: OK
+oot/Module.symvers: OK
+.config: OK
+mkfs.erofs: OK
+fsck.erofs: OK
+unpack_bootimg: OK
+mkbootimg: OK
+mkbootfs: OK
+not packaged: []
+unmatched live IDs: ['typec']
+outside modules.order: ['hi1339_raw', 'led_class_flash', 'leds_qcom_flash', 'nt36523_ts', 's5k4h7', 'sg', 'snd_soc_tfa98xx', 'tb371fc_charge_report', 'tb371fc_ctn730', 'tb371fc_firstcard_listen', 'tb371fc_goodix_fp', 'tb371fc_gt9772', 'tb371fc_qseecom_compat', 'tb371fc_smb1396_pps', 'tb371fc_torch']
+{
+  "additional_packaged_names": 15,
+  "board_bad_modules": 0,
+  "board_layout": "0xe2d15697",
+  "board_mismatches": 0,
+  "boot": 104,
+  "built_names": 1355,
+  "imports": 6832,
+  "live_only": 0,
+  "loaded_names": 119,
+  "matched_live_names": 118,
+  "not_packaged_by_name": 1251,
+  "packaged": 119,
+  "trial_bad_modules": 0,
+  "trial_layout": "0xe2d15697",
+  "trial_mismatches": 0,
+  "unique_names": 119,
+  "unversioned_imports": 0,
+  "vendor": 15
+}
+{('keep', 'match'): 223, ('m3', 'match'): 19, ('review', 'review'): 45, ('review', 'match'): 3} blocking mismatches: 0
+sched_switch FUNC_PROTO parameters 5
+cpu_frequency FUNC_PROTO parameters 3
+sched_process_free FUNC_PROTO parameters 2
+A17 BPF providers in /mnt/aosp17/tb371fc-p0-clock-1215/clock/out/vmlinux: dma_buf_export register_kprobe perf_kprobe_init fuse_prog_ops fuse_verifier_ops
+A17 BPF providers in /mnt/aosp17/tb371fc-p0-clock-1215/sd02/mounted/lib/modules/fuse.ko: bpf_prog_type_fuse_attr bpf_prog_type_fuse_show
+COMPATIBLE
+PASS
+cb4fc897fc7f8880175abd3b0320d2179b836d5797c90fd47342769282992af4  /mnt/d/capture/TB371FC-20261215-P0/boot-ss02.img

@@ -1,0 +1,13 @@
+Cpu0 available [300000, 403200, 518400, 614400, 691200, 787200, 883200, 979200, 1075200, 1171200, 1248000, 1344000, 1420800, 1516800, 1612800, 1708800, 1804800]
+/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq votes [1171200] current limit 300000
+-rw-r----- 1 system system u:object_r:sysfs_devices_system_cpu:s0  4096 2026-12-12 11:35 /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+Cpu4 available [710400, 825600, 940800, 1056000, 1171200, 1286400, 1382400, 1478400, 1574400, 1670400, 1766400, 1862400, 1958400, 2054400, 2150400, 2246400, 2342400, 2419200]
+/sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq votes [1766400, 1171200] current limit 710400
+-rw-r----- 1 system system u:object_r:sysfs_devices_system_cpu:s0  4096 2026-12-12 11:35 /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
+Cpu7 available [844800, 960000, 1075200, 1190400, 1305600, 1401600, 1516800, 1632000, 1747200, 1862400, 1977600, 2073600, 2169600, 2265600, 2361600, 2457600, 2553600, 2649600, 2745600, 2841600]
+/sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq votes [1862400] current limit 844800
+-rw-r----- 1 system system u:object_r:sysfs_devices_system_cpu:s0  4096 2026-12-12 11:35 /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
+Gpu available [305000000, 400000000, 441600000, 490000000, 525000000, 587000000, 670000000]
+/sys/devices/platform/soc@0/3d00000.gpu/devfreq/3d00000.gpu/min_freq votes [490000000, 400000000, 305000000] current limit 305000000
+-rw-r----- 1 system system u:object_r:sysfs:s0  4096 2026-12-12 11:35 /sys/class/devfreq/3d00000.gpu/min_freq
+PASS: topology, available rates and board genfscon paths only. e6685a1e-6bb1-4990-ba84-d12f71deb861

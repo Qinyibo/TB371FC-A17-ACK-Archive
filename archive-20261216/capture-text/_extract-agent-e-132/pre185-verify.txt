@@ -1,0 +1,160 @@
+﻿=== PRE185_132 VERIFY uptime=115.39 742.85 ===
+=== CMDLINE ===
+console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 sysctl.kernel.panic_on_rcu_stall=1 tb371fc_dsi_delay_ms=180000 irqchip.gicv3_pseudo_nmi=1 nmi_watchdog=1 audit=0 sysctl.kernel.hardlockup_panic=1 sysctl.kernel.softlockup_panic=1
+=== SYSCTLS ===
+  /proc/sys/kernel/panic=1
+  /proc/sys/kernel/hardlockup_panic=1
+  /proc/sys/kernel/softlockup_panic=1
+  /proc/sys/kernel/watchdog_thresh=3
+  /proc/sys/kernel/nmi_watchdog=1
+  /proc/sys/kernel/soft_watchdog=1
+  /proc/sys/kernel/panic_on_rcu_stall=1
+  /sys/module/rcupdate/parameters/rcu_cpu_stall_timeout=5
+=== WATCHDOG0_SYSFS ===
+pidof_watchdogd=432
+  state=active 
+  timeout=30 
+  pretimeout=8 
+  pretimeout_governor=panic 
+  bootstatus=0 
+=== PSTORE ===
+total 0
+dr-xr-x---  2 system log  0 1970-01-01 00:01 .
+drwxr-xr-x 12 root   root 0 1970-01-01 00:00 ..
+=== INTERRUPTS_T0 ===
+ 11:       9896       7127       6473      11956       9517      17706       8869       8785    GICv3  27 Level     arch_timer
+132:          0          0          0          0          0          0          0          0    GICv3  32 Edge      wdt_bark
+135:          7          5          5          8          3         17          4          5    GICv3  23 Level     arm-pmu
+IPI0:       585        507        427        466        355        399        323        367       Rescheduling interrupts
+IPI1:     30590      10021      11722      56753      16332      16379      13217      13760       Function call interrupts
+IPI2:         0          0          0          0          0          0          0          0       CPU stop interrupts
+IPI3:         0          0          0          0          0          0          0          0       CPU stop NMIs
+IPI4:         0          0          0          0          0          0          0          0       Timer broadcast interrupts
+IPI5:         0          0          0          0          0          0          3          0       IRQ work interrupts
+IPI6:         0          0          0          0          0          0          0          0       CPU backtrace interrupts
+IPI7:         0          0          0          0          0          0          0          0       KGDB roundup interrupts
+=== INTERRUPTS_T3 ===
+ 11:      10699       7982       7254      12902      10356      18627       9803       9686    GICv3  27 Level     arch_timer
+132:          0          0          0          0          0          0          0          0    GICv3  32 Edge      wdt_bark
+135:          8          6          6          9          4         17          5          6    GICv3  23 Level     arm-pmu
+IPI0:       642        553        486        505        389        435        346        426       Rescheduling interrupts
+IPI1:     32653      12207      13763      59246      19036      18746      16295      17012       Function call interrupts
+IPI2:         0          0          0          0          0          0          0          0       CPU stop interrupts
+IPI3:         0          0          0          0          0          0          0          0       CPU stop NMIs
+IPI4:         0          0          0          0          0          0          0          0       Timer broadcast interrupts
+IPI5:         0          0          0          0          0          0          3          0       IRQ work interrupts
+IPI6:         0          0          0          0          0          0          0          0       CPU backtrace interrupts
+IPI7:         0          0          0          0          0          0          0          0       KGDB roundup interrupts
+=== CLEAN_BOOT_DMESG_FILTERED (head 120) ===
+[  101.336009] TB371FC_DIAG WDT up=100.92 watchdog0=active/30/? trace=on pings_ok=[watchdog0@101.010471] fail=[]
+[  101.578049] update_verifier: Booting slot 0 failed
+[  101.775690] init: Command 'symlink /sys/fs/f2fs/${dev.mnt.dev.data} /dev/sys/fs/by-name/userdata' action=boot (/system/etc/init/hw/init.rc:1176) took 0ms and failed: property 'dev.mnt.dev.data' doesn't exist while expanding '/sys/fs/f2fs/${dev.mnt.dev.data}'
+[  101.776070] init: Command 'symlink /sys/class/block/${dev.mnt.dev.data} /dev/sys/block/by-name/userdata' action=boot (/system/etc/init/hw/init.rc:1181) took 0ms and failed: property 'dev.mnt.dev.data' doesn't exist while expanding '/sys/class/block/${dev.mnt.dev.data}'
+[  101.776172] init: Command 'symlink /sys/class/block/${dev.mnt.rootdisk.data} /dev/sys/block/by-name/rootdisk' action=boot (/system/etc/init/hw/init.rc:1182) took 0ms and failed: property 'dev.mnt.rootdisk.data' doesn't exist while expanding '/sys/class/block/${dev.mnt.rootdisk.data}'
+[  102.654215] TB371FC_DIAG AUTOCONFIG DONE status=missing ok=0 fail=0 failed=none
+[  103.052899] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_913/cgroup.kill: No such file or directory
+[  103.052970] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_913/cgroup.procs: No such file or directory
+[  103.388798] TB371FC_AUTOCONFIG: START mode=verify cmdline=console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=1 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 sysctl.kernel.panic_on_rcu_stall=1 tb371fc_dsi_delay_ms=180000 irqchip.gicv3_pseudo_nmi=1 nmi_watchdog=1 audit=0 sysctl.kernel.hardlockup_panic=1 sysctl.kernel.softlockup_panic=1
+[  103.944370] TB371FC_AUTOCONFIG: DONE mode=verify ok=7 fail=0 elapsed=0.6s failed=[]
+[  104.091547] init: Command 'start vendor.audio-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:45) took 0ms and failed: service vendor.audio-hal-aidl not found
+[  104.091603] init: Command 'start vendor.audio-effect-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:46) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+[  104.091647] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:47) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[  104.091686] init: Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:48) took 0ms and failed: service audio_proxy_service not found
+[  104.100355] init: Command 'rm /data/misc/dmesgd/sent_reports.txt' action=bootreceiver.enable=1 && ro.product.cpu.abilist64=* (/system/etc/init/dmesgd.rc:9) took 0ms and failed: unlink() failed: No such file or directory
+[  104.444032] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1041/pid_906/cgroup.kill: No such file or directory
+[  104.444079] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1041/pid_906/cgroup.procs: No such file or directory
+[  104.446997] init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+[  104.447036] init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+[  104.447059] init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[  104.447079] init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+[  104.447550] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1041/pid_810/cgroup.kill: No such file or directory
+[  104.447598] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1041/pid_810/cgroup.procs: No such file or directory
+[  104.974586] init: starting service 'exec 28 (/system/bin/flags_health_check BOOT_FAILURE)'...
+[  104.978460] init: ... started service 'exec 28 (/system/bin/flags_health_check BOOT_FAILURE)' has pid 1166
+[  104.978504] init: SVC_EXEC service 'exec 28 (/system/bin/flags_health_check BOOT_FAILURE)' pid 1166 (uid 1000 gid 1000+0 context default) started; waiting...
+[  105.233717] init: Service 'exec 28 (/system/bin/flags_health_check BOOT_FAILURE)' (pid 1166) exited with status 0 waiting took 0.257000 seconds
+[  105.233744] init: Sending signal 9 to service 'exec 28 (/system/bin/flags_health_check BOOT_FAILURE)' (pid 1166) process group...
+[  105.242050] WARNING: CPU: 4 PID: 386 at drivers/usb/gadget/function/u_serial.c:703 gs_close+0xf8/0x22c
+[  105.242120] Tainted: [W]=WARN
+[  105.262325] WARNING: CPU: 2 PID: 1195 at drivers/usb/gadget/function/u_serial.c:703 gs_close+0xf8/0x22c
+[  105.262383] Tainted: [W]=WARN
+[  105.286110] TB371FC_DIAG WDT up=104.78 watchdog0=active/30/? trace=on pings_ok=[watchdog0@101.010471] fail=[]
+[  107.311167] init: Command 'start vendor.audio-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:45) took 0ms and failed: service vendor.audio-hal-aidl not found
+[  107.311203] init: Command 'start vendor.audio-effect-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:46) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+[  107.311233] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:47) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[  107.311260] init: Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:48) took 0ms and failed: service audio_proxy_service not found
+[  109.055627] TB371FC_DIAG WDT up=108.60 watchdog0=active/30/? trace=on pings_ok=[watchdog0@101.010471] fail=[]
+[  109.801395] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_778/cgroup.kill: No such file or directory
+[  109.801525] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_778/cgroup.procs: No such file or directory
+[  109.812883] init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+[  109.813156] init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+[  109.833195] vdc: Command: volume abort_fuse Failed: Status(-8, EX_SERVICE_SPECIFIC): '-2: '
+[  109.834996] init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+[  109.844124] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_765/cgroup.kill: No such file or directory
+[  109.844184] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_765/cgroup.procs: No such file or directory
+[  109.850467] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_779/cgroup.kill: No such file or directory
+[  109.850550] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_779/cgroup.procs: No such file or directory
+[  109.852376] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1047/pid_1095/cgroup.kill: No such file or directory
+[  109.852420] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1047/pid_1095/cgroup.procs: No such file or directory
+[  109.854155] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1013/pid_1102/cgroup.kill: No such file or directory
+[  109.854233] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1013/pid_1102/cgroup.procs: No such file or directory
+[  109.855388] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1010/pid_1105/cgroup.kill: No such file or directory
+[  109.855432] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1010/pid_1105/cgroup.procs: No such file or directory
+[  109.856022] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1041/pid_1374/cgroup.kill: No such file or directory
+[  109.856152] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1041/pid_1374/cgroup.procs: No such file or directory
+[  109.862795] init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+[  109.862846] init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+[  109.862879] init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[  109.862909] init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+[  109.863950] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1041/pid_1309/cgroup.kill: No such file or directory
+[  109.864025] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1041/pid_1309/cgroup.procs: No such file or directory
+[  110.408285] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_1627/cgroup.kill: No such file or directory
+[  110.408370] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_1627/cgroup.procs: No such file or directory
+[  110.441515] init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+[  110.441923] init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+[  110.450682] init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+[  110.456872] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1047/pid_1628/cgroup.kill: No such file or directory
+[  110.456955] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1047/pid_1628/cgroup.procs: No such file or directory
+[  110.458098] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1013/pid_1630/cgroup.kill: No such file or directory
+[  110.458182] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1013/pid_1630/cgroup.procs: No such file or directory
+[  110.459441] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_1631/cgroup.kill: No such file or directory
+[  110.459522] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_1631/cgroup.procs: No such file or directory
+[  110.461294] vdc: Command: volume abort_fuse Failed: Status(-8, EX_SERVICE_SPECIFIC): '-2: '
+[  110.463416] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_1621/cgroup.kill: No such file or directory
+[  110.463503] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_1621/cgroup.procs: No such file or directory
+[  110.464529] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1010/pid_1636/cgroup.kill: No such file or directory
+[  110.464602] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1010/pid_1636/cgroup.procs: No such file or directory
+[  112.331288] init: Command 'start vendor.audio-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:45) took 0ms and failed: service vendor.audio-hal-aidl not found
+[  112.331327] init: Command 'start vendor.audio-effect-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:46) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+[  112.331358] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:47) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[  112.331386] init: Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:48) took 0ms and failed: service audio_proxy_service not found
+[  112.903190] TB371FC_DIAG WDT up=112.39 watchdog0=active/30/? trace=on pings_ok=[watchdog0@111.010564] fail=[]
+[  115.545957] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_2001/cgroup.kill: No such file or directory
+[  115.546034] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_2001/cgroup.procs: No such file or directory
+[  115.568879] init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+[  115.569184] init: Command 'write /sys/power/wake_lock zygote_kwl' action=onrestart (<Service 'zygote' onrestart>:3) took 0ms and failed: Unable to write to file '/sys/power/wake_lock': open() failed: Permission denied
+[  115.590206] init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+[  115.596801] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1041/pid_1777/cgroup.kill: No such file or directory
+[  115.596881] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1041/pid_1777/cgroup.procs: No such file or directory
+[  115.598774] vdc: Command: volume abort_fuse Failed: Status(-8, EX_SERVICE_SPECIFIC): '-2: '
+[  115.602272] init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 0ms and failed: service vendor.audio-hal-aidl not found
+[  115.602318] init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+[  115.602349] init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[  115.602380] init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
+[  115.603829] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1041/pid_1741/cgroup.kill: No such file or directory
+[  115.603982] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1041/pid_1741/cgroup.procs: No such file or directory
+[  115.605695] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1047/pid_2002/cgroup.kill: No such file or directory
+[  115.605769] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1047/pid_2002/cgroup.procs: No such file or directory
+[  115.606950] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1013/pid_2003/cgroup.kill: No such file or directory
+[  115.607031] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1013/pid_2003/cgroup.procs: No such file or directory
+[  115.607993] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_2005/cgroup.kill: No such file or directory
+[  115.608053] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_2005/cgroup.procs: No such file or directory
+[  115.615525] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_1999/cgroup.kill: No such file or directory
+[  115.615594] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_1999/cgroup.procs: No such file or directory
+[  115.616757] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1010/pid_2009/cgroup.kill: No such file or directory
+[  115.616820] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1010/pid_2009/cgroup.procs: No such file or directory
+[  116.695417] TB371FC_DIAG WDT up=116.24 watchdog0=active/30/? trace=on pings_ok=[watchdog0@111.010564] fail=[]
+[  117.336386] init: Command 'start vendor.audio-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:45) took 0ms and failed: service vendor.audio-hal-aidl not found
+[  117.336415] init: Command 'start vendor.audio-effect-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:46) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+[  117.336441] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:47) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[  117.336465] init: Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:48) took 0ms and failed: service audio_proxy_service not found

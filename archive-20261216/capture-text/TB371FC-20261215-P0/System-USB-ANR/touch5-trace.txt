@@ -1,0 +1,70 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 58/58   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+      link-cycle-4370    [006] d..3.   145.689040: wakeup_source_deactivate: a600000.usb state=0x8690000
+    binder:352_3-3315    [001] .....   145.689840: suspend_resume: suspend_enter[1] begin
+    binder:352_3-3315    [001] .....   145.689844: suspend_resume: sync_filesystems[0] begin
+    binder:352_3-3315    [001] .....   145.699205: suspend_resume: sync_filesystems[0] end
+    binder:352_3-3315    [001] .....   145.704457: suspend_resume: freeze_processes[0] begin
+    binder:352_3-3315    [001] .....   145.734041: suspend_resume: freeze_processes[0] end
+    binder:352_3-3315    [001] .....   145.734044: suspend_resume: suspend_enter[1] end
+          <idle>-0       [000] d.h4.   145.746025: wakeup_source_activate: [timerfd] state=0x8690001
+    binder:352_3-3315    [001] .....   145.746748: suspend_resume: dpm_prepare[2] begin
+    binder:352_3-3315    [001] .....   145.749851: suspend_resume: dpm_prepare[2] end
+    binder:352_3-3315    [001] .....   145.749855: suspend_resume: dpm_suspend[2] begin
+    binder:352_3-3315    [001] .....   145.751894: suspend_resume: dpm_suspend[2] end
+    binder:352_3-3315    [001] .....   145.751914: suspend_resume: dpm_resume[16] begin
+    binder:352_3-3315    [001] .....   145.754855: suspend_resume: dpm_resume[16] end
+    binder:352_3-3315    [001] .....   145.754858: suspend_resume: dpm_complete[16] begin
+    binder:352_3-3315    [001] .....   145.772586: suspend_resume: dpm_complete[16] end
+    binder:352_3-3315    [001] .....   145.772587: suspend_resume: console_resume_all[1] begin
+    binder:352_3-3315    [002] .....   145.772983: suspend_resume: console_resume_all[1] end
+    binder:352_3-3315    [002] .....   145.772988: suspend_resume: thaw_processes[0] begin
+    AlarmManager-877     [005] d..1.   145.775951: wakeup_source_activate: eventpoll state=0x8690002
+    AlarmManager-877     [005] d..1.   145.775954: wakeup_source_deactivate: [timerfd] state=0x86a0001
+    AlarmManager-877     [005] d..1.   145.775955: wakeup_source_activate: [timerfd] state=0x86a0002
+    AlarmManager-877     [005] d..2.   145.775956: wakeup_source_deactivate: eventpoll state=0x86b0001
+    binder:352_3-631     [000] d..1.   145.776420: wakeup_source_activate: userspace-abort state=0x86b0002
+    binder:352_3-3315    [002] .....   145.776834: suspend_resume: thaw_processes[0] end
+    binder:352_3-631     [000] d..1.   145.778349: wakeup_source_deactivate: userspace-abort state=0x86c0001
+    AlarmManager-877     [000] d..1.   145.781263: wakeup_source_activate: eventpoll state=0x86c0002
+    AlarmManager-877     [000] d..1.   145.781268: wakeup_source_deactivate: [timerfd] state=0x86d0001
+    AlarmManager-877     [000] d..2.   145.781272: wakeup_source_deactivate: eventpoll state=0x86e0000
+    irq/182-dwc3-4372    [000] D..3.   145.936303: wakeup_source_activate: a600000.usb state=0x86e0001
+          <idle>-0       [000] d.h4.   146.345032: wakeup_source_activate: [timerfd] state=0x86e0002
+    AlarmManager-877     [000] d..1.   146.345127: wakeup_source_activate: eventpoll state=0x86e0003
+    AlarmManager-877     [000] d..1.   146.345133: wakeup_source_deactivate: [timerfd] state=0x86f0002
+    AlarmManager-877     [000] d..1.   146.345140: wakeup_source_activate: [timerfd] state=0x86f0003
+    AlarmManager-877     [000] d..2.   146.345144: wakeup_source_deactivate: eventpoll state=0x8700002
+    binder:352_3-631     [000] d..1.   146.346424: wakeup_source_activate: userspace-abort state=0x8700003
+    binder:352_3-631     [000] d..1.   146.346444: wakeup_source_deactivate: userspace-abort state=0x8710002
+    AlarmManager-877     [000] d..1.   146.349377: wakeup_source_activate: eventpoll state=0x8710003
+    AlarmManager-877     [000] d..1.   146.349381: wakeup_source_deactivate: [timerfd] state=0x8720002
+    AlarmManager-877     [000] d..2.   146.349385: wakeup_source_deactivate: eventpoll state=0x8730001
+ atchdog.monitor-796     [002] d..3.   146.674580: wakeup_source_activate:  state=0x8730002
+     InputReader-885     [007] d..1.   146.675413: wakeup_source_activate: eventpoll state=0x8730003
+     InputReader-885     [007] d..1.   146.675417: wakeup_source_deactivate:  state=0x8740002
+     InputReader-885     [007] d..1.   146.675419: wakeup_source_activate:  state=0x8740003
+     InputReader-885     [007] d..2.   146.675421: wakeup_source_deactivate: eventpoll state=0x8750002
+     InputReader-885     [007] d..1.   146.675457: wakeup_source_activate: eventpoll state=0x8750003
+     InputReader-885     [007] d..1.   146.675457: wakeup_source_deactivate:  state=0x8760002
+     InputReader-885     [007] d..2.   146.675458: wakeup_source_deactivate: eventpoll state=0x8770001
+          <idle>-0       [000] d.h4.   147.755228: wakeup_source_activate: [timerfd] state=0x8770002
+    AlarmManager-877     [000] d..1.   147.755344: wakeup_source_activate: eventpoll state=0x8770003
+    AlarmManager-877     [000] d..1.   147.755351: wakeup_source_deactivate: [timerfd] state=0x8780002
+    AlarmManager-877     [000] d..1.   147.755358: wakeup_source_activate: [timerfd] state=0x8780003
+    AlarmManager-877     [000] d..2.   147.755361: wakeup_source_deactivate: eventpoll state=0x8790002
+    binder:352_3-631     [000] d..1.   147.756684: wakeup_source_activate: userspace-abort state=0x8790003
+    binder:352_3-631     [000] d..1.   147.756706: wakeup_source_deactivate: userspace-abort state=0x87a0002
+    AlarmManager-877     [000] d..1.   147.758519: wakeup_source_activate: eventpoll state=0x87a0003
+    AlarmManager-877     [000] d..1.   147.758521: wakeup_source_deactivate: [timerfd] state=0x87b0002
+    AlarmManager-877     [000] d..2.   147.758523: wakeup_source_deactivate: eventpoll state=0x87c0001

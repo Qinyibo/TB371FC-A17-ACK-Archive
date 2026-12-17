@@ -1,0 +1,38 @@
+﻿ABI32=
+ABI=arm64-v8a
+VNDK=
+BUILD=lenovo/tb371fc/tb371fc:DEV/CP4A.261205.010/eng:userdebug/test-keys
+SLOT=_a
+===LS
+ls: /system/bin/mediaserver64: Invalid argument
+ls: /vendor/lib/hw/mapper.minigbm.so: No such file or directory
+-rwxr-xr-x 1 root shell  19496 2026-12-09 03:52 /system/bin/mediaserver
+-rwxr-xr-x 1 root shell  52688 2008-12-31 13:00 /vendor/bin/hw/android.hardware.graphics.allocator-service.minigbm
+-rw-r--r-- 1 root root  170352 2008-12-31 13:00 /vendor/lib64/hw/mapper.minigbm.so
+===ELF
+ 7f 45 4c 46 01
+ 7f 45 4c 46 02
+===VINTF
+<!--
+    Input:
+        external/minigbm/cros_gralloc/mapper_stablec/mapper.minigbm.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="native">
+        <name>mapper</name>
+        <fqname>@5.0/minigbm</fqname>
+    </hal>
+</manifest>
+===SPHAL
+819:namespace.sphal.isolated = true
+820:namespace.sphal.visible = true
+821:namespace.sphal.search.paths = /odm/${LIB}
+822:namespace.sphal.search.paths += /vendor/${LIB}
+823:namespace.sphal.search.paths += /vendor/${LIB}/egl
+824:namespace.sphal.search.paths += /vendor/${LIB}/hw
+825:namespace.sphal.permitted.paths = /odm/${LIB}
+826:namespace.sphal.permitted.paths += /vendor/${LIB}
+827:namespace.sphal.permitted.paths += /vendor/odm/${LIB}
+828:namespace.sphal.permitted.paths += /system/vendor/${LIB}
+829:namespace.sphal.permitted.paths += /data
+866:namespace.sphal.links = default,rs,com_android_virt,com_android_tethering,com_android_neuralnetworks

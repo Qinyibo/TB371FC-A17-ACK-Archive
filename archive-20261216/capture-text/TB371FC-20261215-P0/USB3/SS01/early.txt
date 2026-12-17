@@ -1,0 +1,41 @@
+1
+_a
+16.85 98.76
+configured
+high-speed
+super-speed-plus
+0x0210
+super-speed-plus
+reverse
+[device]
+[sink]
+default
+lrwxrwxrwx 1 root root 0 2026-12-09 21:59 /sys/bus/i2c/devices/9-0028/driver -> ../../../../../../../bus/i2c/drivers/ps5169
+lrwxrwxrwx 1 root root 0 2026-12-09 21:59 /sys/bus/platform/devices/88e8000.phy/driver -> ../../../../bus/platform/drivers/qcom-qmp-combo-phy
+sdhci_msm 36864 0 - Live 0x0000000000000000
+ps5169 16384 2 - Live 0x0000000000000000
+phy_qcom_qmp_combo 114688 3 - Live 0x0000000000000000
+aux_bridge 16384 2 ps5169,phy_qcom_qmp_combo, Live 0x0000000000000000
+typec 102400 3 tcpm,ps5169,phy_qcom_qmp_combo, Live 0x0000000000000000
+[    0.137247] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) with /soc@0/spmi@c440000/pmic@2/typec@1500/connector
+[    0.137275] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.146507] /soc@0/spmi@c440000/pmic@2/typec@1500/connector: Fixed dependency cycle(s) with /soc@0/usb@a6f8800/usb@a600000
+[    0.788069] /soc@0/spmi@c440000/pmic@2/typec@1500/connector: Fixed dependency cycle(s) with /soc@0/usb@a6f8800/usb@a600000
+[    0.789039] /soc@0/spmi@c440000/pmic@2/typec@1500/connector: Fixed dependency cycle(s) with /soc@0/usb@a6f8800/usb@a600000
+[    0.970086] /soc@0/geniqup@ac0000/i2c@a84000/redriver@28: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.972206] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/geniqup@ac0000/i2c@a84000/redriver@28
+[    0.972275] /soc@0/geniqup@ac0000/i2c@a84000/redriver@28: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    0.986135] platform a600000.usb: Adding to iommu group 14
+[    0.986301] /soc@0/spmi@c440000/pmic@2/typec@1500/connector: Fixed dependency cycle(s) with /soc@0/usb@a6f8800/usb@a600000
+[    0.986358] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a6f8800/usb@a600000
+[    0.986439] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) with /soc@0/spmi@c440000/pmic@2/typec@1500/connector
+[    0.986461] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+[    3.394187] init: Loading module /lib/modules/phy-qcom-qmp-combo.ko with args ''
+[    3.398112] init: Loaded kernel module /lib/modules/phy-qcom-qmp-combo.ko
+[    3.398428] init: Loading module /lib/modules/ps5169.ko with args ''
+[    3.399660] ps5169 9-0028: supply vcc not found, using dummy regulator
+[    3.401205] ps5169 9-0028: Found PS5169 with chip revision 0x000a
+[    3.401226] ps5169 9-0028: Missing parade,dp-eq-db property
+[    3.401242] ps5169 9-0028: Missing parade,usb-rx-eq-db property
+[    3.401256] ps5169 9-0028: Missing parade,usb-tx-eq-db property
+[    3.402341] init: Loaded kernel module /lib/modules/ps5169.ko

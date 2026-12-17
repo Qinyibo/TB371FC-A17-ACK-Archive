@@ -1,0 +1,198 @@
+**********************
+PowerShell transcript start
+Start time: 20261206082455
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop';$PSNativeCommandUseErrorActionPreference=$false
+$a='E:\android-sdk\platform-tools\adb.exe';$s='TB371FC-LINUX618-DIAG'
+$d='/data/local/tmp/tb371fc-qs-solo-music';$m='/data/local/tmp/tb371fc-qs-android-media'
+function Ad([string]$x){$o=(& $a -s $s shell $x 2>&1|Out-String);if($LASTEXITCODE){throw $o};$o}
+$rows=@(
+ @('TB371FC-QS-four-seq-tfa.ko','tfa.ko','3ae528c8d7f8cabda22e422d4779c4c6a6945c2075194587f70201b57ea2c8b0'),
+ @('TB371FC-QS-four-seq-card.ko','card.ko','e4b59ba2eaf7543d1f1a1e7356f459485517a750a7b8ca918fa5413ac20b3186'),
+ @('TB371FC-QS-solo-01.wav','slot01.wav','032756d9fffff76090e86f46d779d43f4266f7862a15e7ade34fa7f155a84fa8'),
+ @('TB371FC-QS-solo-23.wav','slot23.wav','59eff0c71b24d4fbe681504af597f7f96be988b17ec9df2df85731408903d609'))
+if((Ad 'sha256sum /dev/block/by-name/boot_a') -notmatch '07adf92ecdb9034fd642c6ce5afa64cac2a171a29f91df5cb382c5d8ca6bc55a'){throw 'Unexpected boot'}
+if((Ad "sha256sum $m/tfa.ko") -notmatch '5be8690704b972cd6e3950458a2d662b5ce7d709572288e8154fc0fa15aaf8aa' -or (Ad "sha256sum $m/card.ko") -notmatch 'e0047de72e9771cf1dbd9247eb64baae4f3bb798c2d83cd6d12b6a3f8b2c41a7'){throw 'Restoration inputs mismatch'}
+Ad "mkdir -p $d && cp /system/bin/tinyplay $d/tb371fc-beep && chmod 0700 $d/tb371fc-beep"
+foreach($row in $rows){
+ $p="D:\capture\$($row[0])";$dst="$d/$($row[1])"
+ if((Get-FileHash -LiteralPath $p).Hash -ne $row[2]){throw 'Host integrity'}
+ & $a -s $s push $p $dst
+ if($LASTEXITCODE -or (Ad "sha256sum $dst") -notmatch $row[2]){throw 'Device integrity'}
+}
+Ad "grep -q '^closed$' /proc/asound/card0/pcm0p/sub0/status"
+$log='D:\capture\TB371FC-qs-solo-music-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log'
+Start-Transcript -LiteralPath $log|Out-Null
+$restoreCard=$false;$restoreCodec=$false
+try{
+ Ad 'rmmod tb371fc_firstcard_listen';$restoreCard=$true
+ Ad 'rmmod snd_soc_tfa98xx';$restoreCodec=$true
+ foreach($stage in @(@('34','PRIMARY_LEFT','01','0/1'),@('37','PRIMARY_RIGHT','01','0/1'),@('36','SECONDARY_LEFT','23','2/3'),@('35','SECONDARY_RIGHT','23','2/3'))){
+  $h=$stage[0];$pair=$stage[2];$codec=$false;$card=$false
+  try {
+   Ad "insmod $d/tfa.ko audition_addr=0x$h fw_name=tfa98xx_QS.cnt tb371fc_probe_only=0";$codec=$true
+   foreach($addr in @('34','35','36','37')){
+    if($addr -eq $h){Ad "test -L /sys/bus/i2c/devices/15-00$addr/driver"}
+    else{Ad "test ! -L /sys/bus/i2c/devices/15-00$addr/driver"}
+   }
+   Ad "insmod $d/card.ko permit_test_pcm=1 audition_addr=0x$h";$card=$true
+   "PLAY $($stage[1]) 0x$h 10_SECONDS"
+   $one=@'
+set -eu
+cd @DIR@
+grep -q '^closed$' /proc/asound/card0/pcm0p/sub0/status
+tinymix -D 0 'PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1' 1
+trap 'tinymix -D 0 "PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1" 0 >/dev/null 2>&1' EXIT
+timeout -k 1 14 ./tb371fc-beep slot@PAIR@.wav -D 0 -d 0 -p 960 -n 4
+grep -q '^closed$' /proc/asound/card0/pcm0p/sub0/status
+dmesg | grep -E '15-00@ADDR@:.*(TB371FC_TRACE:|TB371FC_SEQ:|TB371FC: supervised stream stopped)' | tail -13
+'@
+   $out=Ad ($one.Replace('@DIR@',$d).Replace('@PAIR@',$pair).Replace('@ADDR@',$h));$out
+   if($out -notmatch 'CALIBRATION_OK' -or $out -notmatch 'UNMUTE returned 0' -or $out -notmatch 'supervised stream stopped' -or $out -notmatch ('clock read=0 .*clks=1 plls=1 noclk=0 amps=1 slot-read=0 sink='+$stage[3])){throw "Audition gate failed at $h"}
+   "PASS $($stage[1])"
+  } finally {
+   try{if($card){Ad 'rmmod tb371fc_firstcard_listen'}}
+   finally{if($codec){Ad 'rmmod snd_soc_tfa98xx'}}
+  }
+  if($h -ne '35'){Start-Sleep -Seconds 4}
+ }
+ 'QS_FOUR_SOLO_MUSIC_PASS'
+} finally {
+ try{
+  if($restoreCodec){Ad "insmod $m/tfa.ko fw_name=tfa98xx_QS.cnt tb371fc_probe_only=0 qs_group=1"}
+  if($restoreCard){
+   Ad "insmod $m/card.ko qs_group=1 permit_test_pcm=1 android_media=1"
+   Ad "tinymix -D 0 'PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1' 1"
+   Ad "cat /sys/module/tb371fc_firstcard_listen/parameters/android_media; tinymix -D 0 'PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1'; cat /proc/asound/card0/pcm0p/sub0/status"
+   'QS_ANDROID_MEDIA_RESTORED'
+  }
+ } finally {Stop-Transcript|Out-Null;$log}
+}
+Process ID: 7108
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+
+
+
+
+
+
+PLAY PRIMARY_LEFT 0x34 10_SECONDS
+Playing sample: 4 ch, 48000 hz, 16 bit 4416000 bytes
+Draining... Wait 80000 us
+[   52.577781] tfa98xx 15-0034: TB371FC_TRACE: DSP start returned 0
+[   88.144885] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=1 direction=0
+[   88.150389] tfa98xx 15-0034: TB371FC: supervised stream stopped; mute requested
+[  159.687369] tfa98xx 15-0034: TB371FC_SEQ: QS_INDEX_OK idx=0
+[  159.880068] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=0 direction=0
+[  159.880097] tfa98xx 15-0034: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[  159.881904] tfa98xx 15-0034: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6593
+[  159.881914] tfa98xx 15-0034: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[  160.008260] tfa98xx 15-0034: TB371FC_TRACE: DSP start returned 0
+[  160.012136] tfa98xx 15-0034: TB371FC_TRACE: UNMUTE returned 0
+[  160.012146] tfa98xx 15-0034: TB371FC_SEQ: clock read=0 raw=0x385e clks=1 plls=1 noclk=0 amps=1 slot-read=0 sink=0/1
+[  171.367382] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=1 direction=0
+[  171.372758] tfa98xx 15-0034: TB371FC: supervised stream stopped; mute requested
+PASS PRIMARY_LEFT
+
+
+
+
+
+
+
+
+PLAY PRIMARY_RIGHT 0x37 10_SECONDS
+Playing sample: 4 ch, 48000 hz, 16 bit 4416000 bytes
+Draining... Wait 80000 us
+[   53.732139] tfa98xx 15-0037: TB371FC_TRACE: DSP start returned 0
+[   88.160768] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=1 direction=0
+[   88.165920] tfa98xx 15-0037: TB371FC: supervised stream stopped; mute requested
+[  176.002330] tfa98xx 15-0037: TB371FC_SEQ: QS_INDEX_OK idx=1
+[  176.161468] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=0 direction=0
+[  176.161494] tfa98xx 15-0037: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[  176.163304] tfa98xx 15-0037: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6955
+[  176.163313] tfa98xx 15-0037: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[  176.288125] tfa98xx 15-0037: TB371FC_TRACE: DSP start returned 0
+[  176.291950] tfa98xx 15-0037: TB371FC_TRACE: UNMUTE returned 0
+[  176.291959] tfa98xx 15-0037: TB371FC_SEQ: clock read=0 raw=0x385e clks=1 plls=1 noclk=0 amps=1 slot-read=0 sink=0/1
+[  187.647740] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=1 direction=0
+[  187.653088] tfa98xx 15-0037: TB371FC: supervised stream stopped; mute requested
+PASS PRIMARY_RIGHT
+
+
+
+
+
+
+
+
+PLAY SECONDARY_LEFT 0x36 10_SECONDS
+Playing sample: 4 ch, 48000 hz, 16 bit 4416000 bytes
+Draining... Wait 80000 us
+[   53.346573] tfa98xx 15-0036: TB371FC_TRACE: DSP start returned 0
+[   88.155602] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=1 direction=0
+[   88.160762] tfa98xx 15-0036: TB371FC: supervised stream stopped; mute requested
+[  192.325539] tfa98xx 15-0036: TB371FC_SEQ: QS_INDEX_OK idx=2
+[  192.487071] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=0 direction=0
+[  192.487097] tfa98xx 15-0036: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[  192.488902] tfa98xx 15-0036: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6815
+[  192.488914] tfa98xx 15-0036: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[  192.613801] tfa98xx 15-0036: TB371FC_TRACE: DSP start returned 0
+[  192.617644] tfa98xx 15-0036: TB371FC_TRACE: UNMUTE returned 0
+[  192.617652] tfa98xx 15-0036: TB371FC_SEQ: clock read=0 raw=0x385e clks=1 plls=1 noclk=0 amps=1 slot-read=0 sink=2/3
+[  203.973311] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=1 direction=0
+[  203.978668] tfa98xx 15-0036: TB371FC: supervised stream stopped; mute requested
+PASS SECONDARY_LEFT
+
+
+
+
+
+
+
+
+PLAY SECONDARY_RIGHT 0x35 10_SECONDS
+Playing sample: 4 ch, 48000 hz, 16 bit 4416000 bytes
+Draining... Wait 80000 us
+[   52.961378] tfa98xx 15-0035: TB371FC_TRACE: DSP start returned 0
+[   88.150402] tfa98xx 15-0035: TB371FC_TRACE: mute_stream=1 direction=0
+[   88.155595] tfa98xx 15-0035: TB371FC: supervised stream stopped; mute requested
+[  208.598898] tfa98xx 15-0035: TB371FC_SEQ: QS_INDEX_OK idx=3
+[  208.770059] tfa98xx 15-0035: TB371FC_TRACE: mute_stream=0 direction=0
+[  208.770089] tfa98xx 15-0035: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[  208.771887] tfa98xx 15-0035: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=7028
+[  208.771899] tfa98xx 15-0035: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[  208.896752] tfa98xx 15-0035: TB371FC_TRACE: DSP start returned 0
+[  208.900580] tfa98xx 15-0035: TB371FC_TRACE: UNMUTE returned 0
+[  208.900590] tfa98xx 15-0035: TB371FC_SEQ: clock read=0 raw=0x385e clks=1 plls=1 noclk=0 amps=1 slot-read=0 sink=2/3
+[  220.257318] tfa98xx 15-0035: TB371FC_TRACE: mute_stream=1 direction=0
+[  220.262763] tfa98xx 15-0035: TB371FC: supervised stream stopped; mute requested
+PASS SECONDARY_RIGHT
+
+
+QS_FOUR_SOLO_MUSIC_PASS
+
+
+
+Y
+PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1: On
+closed
+QS_ANDROID_MEDIA_RESTORED
+**********************
+PowerShell transcript end
+End time: 20261206082557
+**********************

@@ -1,0 +1,15 @@
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+init.svc.cpustatsd=running
+service cpustatsd /system/bin/cpustatsd
+cpustats-read: 1 file pushed, 0 skipped. 30.0 MB/s (9240 bytes in 0.000s)
+Observing cpustatsd pid=715 for 60s
+cpu0 consumer=4402840->5107480 producer=4404392->5107672
+cpu1 consumer=2353760->2716160 producer=2354352->2716272
+cpu2 consumer=2001360->2258040 producer=2001752->2258072
+cpu3 consumer=2306240->2605680 producer=2307152->2605712
+cpu4 consumer=3488448->4180240 producer=3489488->4180704
+cpu5 consumer=4418968->4691240 producer=4419328->4691344
+cpu6 consumer=3200768->3356720 producer=3200928->3356784
+cpu7 consumer=2267280->2396256 producer=2267784->2396256
+AOSP cpustatsd stable pid=715 boot=e6685a1e-6bb1-4990-ba84-d12f71deb861

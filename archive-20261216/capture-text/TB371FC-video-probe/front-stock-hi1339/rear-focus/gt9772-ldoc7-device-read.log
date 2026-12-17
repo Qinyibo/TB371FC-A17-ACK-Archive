@@ -1,0 +1,15 @@
+D:\capture\TB371FC-video-probe\front-stock-hi1339\rear-focus\stock-ldoc7\tb371fc_gt9772_stock_ldoc7.ko: 1 file pushed, 0 skipped. 216.9 MB/s (445432 bytes in 0.002s)
+[  230.114508] tb371fc_rear_vaf: Setting 2800000-2800000uV
+[  230.114942] tb371fc-rear-gt9772 20-000c: GT9772 probing original rear bus
+[  230.115105] tb371fc-rear-gt9772 20-000c: GT9772 VAF enable entering
+[  230.140404] tb371fc-rear-gt9772 20-000c: GT9772 VAF enable returned voltage=2800000
+[  230.156055] tb371fc-rear-gt9772 20-000c: GT9772 STAGE1 POWER_ONLY completed rc=0
+[  584.775854] type=1400 audit(1796536024.733:260160): avc:  denied  { module_load } for  comm="insmod" path="/dev/tb371fc-gt9772-ldoc7.ko" dev="tmpfs" ino=1824 scontext=u:r:su:s0 tcontext=u:object_r:device:s0 tclass=system permissive=1
+[  584.782232] tb371fc_rear_vaf: Setting 2800000-2800000uV
+[  584.782708] tb371fc-rear-gt9772 20-000c: GT9772 probing original rear bus
+[  584.782817] tb371fc-rear-gt9772 20-000c: GT9772 VAF enable entering
+[  584.804385] tb371fc-rear-gt9772 20-000c: GT9772 VAF enable returned voltage=2800000
+[  584.828062] tb371fc-rear-gt9772 20-000c: GT9772 CCI read entering
+[  584.936098] tb371fc-rear-gt9772 20-000c: GT9772 CCI read returned -110
+[  584.936125] tb371fc-rear-gt9772 20-000c: error -ETIMEDOUT: GT9772 readback failed
+[  584.936288] tb371fc-rear-gt9772 20-000c: probe with driver tb371fc-rear-gt9772 failed with error -110

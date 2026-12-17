@@ -1,0 +1,67 @@
+﻿=== DT goodix_fp ===
+/proc/device-tree/goodix_fp:
+total 0
+drwxr-xr-x  2 root root  0 1969-12-31 13:00 .
+drwxr-xr-x 31 root root  0 1969-12-31 13:00 ..
+-r--r--r--  1 root root 19 2026-01-08 20:55 compatible
+-r--r--r--  1 root root 12 2026-01-08 20:55 fp-gpio-irq
+-r--r--r--  1 root root 12 2026-01-08 20:55 fp-gpio-reset
+-r--r--r--  1 root root  4 2026-01-08 20:55 goodix_vdd-supply
+-r--r--r--  1 root root  4 2026-01-08 20:55 interrupt-parent
+-r--r--r--  1 root root  8 2026-01-08 20:55 interrupts
+-r--r--r--  1 root root 10 2026-01-08 20:55 name
+-r--r--r--  1 root root  4 2026-01-08 20:55 phandle
+-r--r--r--  1 root root  5 2026-01-08 20:55 status
+
+/proc/device-tree/soc@0/rsc@18200000/regulators-1/ldo11:
+total 0
+drwxr-xr-x  2 root root  0 2026-01-08 20:55 .
+drwxr-xr-x 12 root root  0 2026-01-08 20:55 ..
+-r--r--r--  1 root root  6 2026-01-08 20:55 name
+-r--r--r--  1 root root  4 2026-01-08 20:55 phandle
+-r--r--r--  1 root root  4 2026-01-08 20:55 regulator-initial-mode
+-r--r--r--  1 root root  4 2026-01-08 20:55 regulator-max-microvolt
+-r--r--r--  1 root root  4 2026-01-08 20:55 regulator-min-microvolt
+-r--r--r--  1 root root 14 2026-01-08 20:55 regulator-name
+=== LOGCAT goodix/fps/qsee ===
+01-08 20:55:49.159  1290  1335 I DisplayDeviceRepository: Display device same: DisplayDeviceInfo{"内置屏幕": uniqueId="local:0", 1840 x 2944, modeId 2, renderFrameRate 144.00002, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [60.0, 144.00002], defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, width=1840, height=2944, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, width=1840, height=2944, fps=144.00002, vsync=144.00002, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, allmSupported false, gameContentTypeSupported false, density 340, 272.91095 x 272.91095 dpi, appVsyncOff 1000000, presDeadline 10944444, touch INTERNAL, rotation 0, type INTERNAL, address {port=0}, deviceProductInfo null, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 3, displayShape DisplayShape{ spec=-1975526061 displayWidth=1840 displayHeight=2944 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+01-08 20:55:50.537  1290  1867 D DisplayManagerService: possibleInfos={DisplayInfo{"内置屏幕", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1840 x 2944, largest app 2944 x 2944, smallest app 1840 x 1840, appVsyncOff 1000000, presDeadline 10944444, mode 2, renderFrameRate 144.00002, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [60.0, 144.00002], defaultMode 1, userPreferredModeId -1, supportedModes [{id=1, width=1840, height=2944, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, width=1840, height=2944, fps=144.00002, vsync=144.00002, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes [{id=1, width=1840, height=2944, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, width=1840, height=2944, fps=144.00002, vsync=144.00002, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:0", app 1840 x 2944, density 340 (272.91095 x 272.91095) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0}, deviceProductInfo null, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, installOrientation ROTATION_270, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default, canHostTasks true}}
+01-08 20:55:50.845  1290  2176 D DisplayManagerService: possibleInfos={DisplayInfo{"内置屏幕", displayId 0, displayGroupId 0, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, real 1840 x 2944, largest app 2944 x 2944, smallest app 1840 x 1840, appVsyncOff 1000000, presDeadline 10944444, mode 2, renderFrameRate 144.00002, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [60.0, 144.00002], defaultMode 1, userPreferredModeId -1, supportedModes [{id=1, width=1840, height=2944, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, width=1840, height=2944, fps=144.00002, vsync=144.00002, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], appsSupportedModes [{id=1, width=1840, height=2944, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, width=1840, height=2944, fps=144.00002, vsync=144.00002, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState ON, type INTERNAL, uniqueId "local:0", app 1840 x 2944, density 340 (272.91095 x 272.91095) dpi, layerStack 0, colorMode 0, supportedColorModes [0], address {port=0}, deviceProductInfo null, removeMode 0, refreshRateOverride 0.0, brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, installOrientation ROTATION_270, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default, canHostTasks true}}
+01-08 20:55:51.167  1836  1836 V SystemUIBootTiming: StartServices com.android.systemui.biometrics.ui.binder.SideFpsOverlayViewBinder took to complete: 1ms
+01-08 20:55:51.341  1836  1836 V SystemUIBootTiming: StartServices com.android.systemui.keyguard.ui.binder.SideFpsProgressBarViewBinder took to complete: 4ms
+01-08 20:55:51.893  1290  1335 I DisplayDeviceRepository: Display device same: DisplayDeviceInfo{"内置屏幕": uniqueId="local:0", 1840 x 2944, modeId 2, renderFrameRate 144.00002, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [60.0, 144.00002], defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, width=1840, height=2944, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, width=1840, height=2944, fps=144.00002, vsync=144.00002, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, allmSupported false, gameContentTypeSupported false, density 340, 272.91095 x 272.91095 dpi, appVsyncOff 1000000, presDeadline 10944444, touch INTERNAL, rotation 0, type INTERNAL, address {port=0}, deviceProductInfo null, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 3, displayShape DisplayShape{ spec=-1975526061 displayWidth=1840 displayHeight=2944 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+01-08 20:55:51.924  1290  1335 I DisplayDeviceRepository: Display device same: DisplayDeviceInfo{"内置屏幕": uniqueId="local:0", 1840 x 2944, modeId 2, renderFrameRate 144.00002, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [60.0, 144.00002], defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, width=1840, height=2944, fps=60.0, vsync=60.0, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, width=1840, height=2944, fps=144.00002, vsync=144.00002, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, allmSupported false, gameContentTypeSupported false, density 340, 272.91095 x 272.91095 dpi, appVsyncOff 1000000, presDeadline 10944444, touch INTERNAL, rotation 0, type INTERNAL, address {port=0}, deviceProductInfo null, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 3, displayShape DisplayShape{ spec=-1975526061 displayWidth=1840 displayHeight=2944 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+01-08 20:55:56.572     0     0 I tb371fc_goodix_fp: version V1.2.11
+01-08 20:55:56.573     0     0 I tb371fc_goodix_fp: status = 0x0
+01-08 20:55:57.770     0     0 I         : goodix_fp goodix_fp: goodix_fp: cleanup
+01-08 20:55:57.987     0     0 I tb371fc_goodix_fp: version V1.2.11
+01-08 20:55:57.987     0     0 I tb371fc_goodix_fp: status = 0x0
+01-08 20:55:59.112     0     0 I tb371fc_goodix_fp: Found
+01-08 20:55:59.112     0     0 I tb371fc_goodix_fp: Succeed to open device. irq = 0
+01-08 20:55:59.115     0     0 I         : goodix_fp goodix_fp: goodix_fp: goodix_vdd enabled (uV=3104000)
+01-08 20:55:59.116     0     0 I         : goodix_fp goodix_fp: goodix_fp: parsed dts reset_gpio=607 irq_gpio=545 dry_run=0
+01-08 20:55:59.169     0     0 W tb371fc_goodix_fp: IRQ has been enabled.
+01-08 20:55:59.281     0     0 I tb371fc_goodix_fp: disble_irq. irq = 207
+01-08 20:55:59.281     0     0 W tb371fc_goodix_fp: IRQ has been disabled.
+01-08 20:55:59.437     0     0 I         : goodix_fp goodix_fp: goodix_fp: cleanup
+01-08 20:56:01.212  3929  3929 D QSEECOMAPI: QSEECom_get_handle sb_length = 0x1040
+01-08 20:56:01.212  3929  3929 E QSEECOMAPI: Error::Failed to open /dev/qseecom device
+01-08 20:56:01.212  3929  3929 D QSEECOMAPI: QSEECom_get_handle sb_length = 0x1040
+01-08 20:56:01.212  3929  3929 E QSEECOMAPI: Error::Failed to open /dev/qseecom device
+01-08 20:56:01.857  1290  1343 I ActivityManager: Start proc 4062:com.goodix.gftest/u0a134 for broadcast {com.goodix.gftest/com.goodix.gftest.utils.MemoryManagerSettingsReceiver}
+01-08 20:56:01.903  4062  4062 I m.goodix.gftest: Using CollectorTypeCMC GC.
+01-08 20:56:01.909  4062  4062 E m.goodix.gftest: Not starting debugger since process cannot load the jdwp agent.
+01-08 20:56:01.947  4062  4062 W m.goodix.gftest: Method Landroid/support/v4/media/MediaController2ImplLegacy;.close is abstract, but the declaring class is neither abstract nor an interface in dex file /vendor/app/GFTest/GFTest.apk
+01-08 20:56:01.947  4062  4062 W m.goodix.gftest: Method Landroid/support/v4/media/MediaController2ImplLegacy;.onConnectedNotLocked is abstract, but the declaring class is neither abstract nor an interface in dex file /vendor/app/GFTest/GFTest.apk
+01-08 20:56:01.948  4062  4062 D nativeloader: Configuring vendor-clns-9 for unbundled vendor apk /vendor/app/GFTest/GFTest.apk. target_sdk_version=31, uses_libraries=, library_path=/vendor/app/GFTest/lib/arm64:/vendor/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.goodix.gftest:/vendor/lib64
+01-08 20:56:01.956  4062  4062 I m.goodix.gftest: AssetManager2(0xb400f35279210258) locale list changing from [] to [zh-CN]
+01-08 20:56:01.960  4062  4062 V GraphicsEnvironment: com.goodix.gftest is not listed in per-application setting
+01-08 20:56:01.960  4062  4062 V GraphicsEnvironment: com.goodix.gftest is not listed in ANGLE allowlist or settings, returning default
+01-08 20:56:01.963  4062  4062 I GoodixFingerprintApplication: onCreate
+01-08 20:56:01.975  4062  4062 D GoodixFingerprintManager: getFingerprintManager()
+01-08 20:56:01.976  4062  4062 D GoodixFingerprintManager: GoodixFingerprintManager()
+01-08 20:56:01.976  4062  4062 D GoodixFingerprintManager: registerTestCmdCallback
+01-08 20:56:01.976  4062  4062 D GoodixFingerprintManager: registerTestCmdCallback
+01-08 20:56:01.977  4062  4062 D GoodixFingerprintManager: testCmd strCmdId = CMD_TEST_MEMMGR_GET_CONFIG cmdId = 50
+01-08 20:56:01.977  4062  4062 E GoodixFingerprintManager: testCmd no com.goodix.FingerprintService
+

@@ -1,0 +1,27 @@
+--------- beginning of system
+     5.584   353   353 I vold    : Vold 3.0 (the awakening) firing up
+     5.591   353   353 I vold    : [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+--------- beginning of main
+     5.687   225   225 I init    : type=1400 audit(0.0:445): avc:  denied  { getattr } for  path="/dev/fastrpc-sdsp" dev="tmpfs" ino=1205 scontext=u:r:vendor_init:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+     5.743   225   225 I init    : type=1400 audit(0.0:465): avc:  denied  { create } for  name="ipa" scontext=u:r:vendor_init:s0 tcontext=u:object_r:vendor_ipa_dev:s0 tclass=file permissive=1
+     5.743   225   225 I init    : type=1400 audit(0.0:466): avc:  denied  { write open } for  path="/dev/ipa" dev="tmpfs" ino=2106 scontext=u:r:vendor_init:s0 tcontext=u:object_r:vendor_ipa_dev:s0 tclass=file permissive=1
+     5.791   225   225 I init    : type=1400 audit(0.0:468): avc:  denied  { firmware_load } for  path="/vendor/firmware/tfa98xx_QS.cnt" dev="dm-4" ino=4349994 scontext=u:r:vendor_init:s0 tcontext=u:object_r:vendor_firmware_file:s0 tclass=system permissive=1
+     5.843   225   225 I init    : type=1400 audit(0.0:473): avc:  denied  { setattr } for  name="sda5" dev="tmpfs" ino=1247 scontext=u:r:vendor_init:s0 tcontext=u:object_r:block_device:s0 tclass=blk_file permissive=1
+     5.933   383   383 I BootControlTB371FC: registered android.hardware.boot.IBootControl/default
+     5.966   353   353 I vold    : Using AIDL version of IBootControl
+     6.028   353   353 I vold    : [libfs_mgr] __mount(source=/dev/block/mapper/userdata,target=/data,type=f2fs)=0: Success
+     6.116   353   353 I vold    : fscrypt_initialize_systemwide_keys
+     6.124   353   353 I vold    : Wrote system DE key reference to:/data/unencrypted/ref
+     6.125   353   353 I vold    : Wrote per boot key reference to:/data/unencrypted/per_boot_ref
+     6.720   353   353 I vold    : Verified that /data/system_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     6.720   353   353 I vold    : Verified that /data/vendor_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     6.721   353   353 I vold    : Verified that /data/misc_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     6.722   353   353 I vold    : Verified that /data/user_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     8.083   225   225 I init    : type=1400 audit(0.0:1368): avc:  denied  { write } for  name="ipa" dev="tmpfs" ino=2106 scontext=u:r:vendor_init:s0 tcontext=u:object_r:vendor_ipa_dev:s0 tclass=file permissive=1
+     8.083   225   225 I init    : type=1400 audit(0.0:1369): avc:  denied  { open } for  path="/dev/ipa" dev="tmpfs" ino=2106 scontext=u:r:vendor_init:s0 tcontext=u:object_r:vendor_ipa_dev:s0 tclass=file permissive=1
+     8.143     1     1 I init    : type=1400 audit(0.0:1376): avc:  denied  { write } for  name="discard_max_bytes" dev="sysfs" ino=39919 scontext=u:r:init:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+     8.143     1     1 I init    : type=1400 audit(0.0:1377): avc:  denied  { open } for  path="/sys/devices/platform/soc@0/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/discard_max_bytes" dev="sysfs" ino=39919 scontext=u:r:init:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+     8.563     1     1 I init    : type=1400 audit(0.0:1421): avc:  denied  { mounton } for  path="/dev/usb-ffs/adb" dev="functionfs" ino=14788 scontext=u:r:init:s0 tcontext=u:object_r:functionfs:s0 tclass=dir permissive=1
+     8.799   852   852 I init    : type=1400 audit(0.0:1441): avc:  denied  { transition } for  path="/vendor/bin/qcc-trd" dev="dm-4" ino=3109879 scontext=u:r:init:s0 tcontext=u:r:vendor_qcc_trd:s0 tclass=process permissive=1
+     8.799   852   852 I init    : type=1400 audit(0.0:1442): avc:  denied  { entrypoint } for  path="/vendor/bin/qcc-trd" dev="dm-4" ino=3109879 scontext=u:r:vendor_qcc_trd:s0 tcontext=u:object_r:vendor_qcc_trd_exec:s0 tclass=file permissive=1
+     8.799   852   852 I init    : type=1400 audit(0.0:1443): avc:  denied  { noatsecure } for  scontext=u:r:init:s0 tcontext=u:r:vendor_qcc_trd:s0 tclass=process permissive=1

@@ -1,0 +1,154 @@
+--- a/tb371fc_camera_provider_rear_color.cpp
++++ b/tb371fc_camera_provider_rear_color.cpp
+@@ -1523,6 +1523,8 @@
+     bool af_failed = false;
+     unsigned af_last_frame = 0;
+     int af_drop_ticks = 0;
++    double af_idle_score = 0.0;
++    bool af_allow_wide = false;
+     double af_worst_score = 1e20;
+     int32_t af_fine_dacs[3] = {};
+     std::array<int32_t,4> af_roi {};
+@@ -2140,15 +2142,16 @@
+                     if(move(dac))dev->af_settle=different?1:0;
+                     else if(dev->af_active_trigger)dev->af_locked=true;
+                 };
++                constexpr double kAfTextureFloor = 3.0;
+                 if(cont && !dev->af_scanning && !dev->af_locked && got_hw_frame &&
+                    dev->af_last_frame && frame>dev->af_last_frame+(video?65:40) && frame%8==0){
+-                    if(dev->af_confident){
+-                        const double cur=score();
+-                        dev->af_drop_ticks=cur>0 && cur<dev->af_best_score*(video?.48:.62)
+-                            ?dev->af_drop_ticks+1:0;
+-                    } else if(score()>12.0) {
+-                        ++dev->af_drop_ticks;
+-                    }
++                    const double cur=score();
++                    // A failed scan is not a reason to repeat the same sweep on an unchanged scene.
++                    const bool changed=cur>=kAfTextureFloor && (dev->af_confident
++                        ? cur < dev->af_idle_score*(video?.48:.62)
++                        : (dev->af_idle_score<kAfTextureFloor ||
++                           cur>dev->af_idle_score*1.55 || cur<dev->af_idle_score*.60));
++                    dev->af_drop_ticks=changed?dev->af_drop_ticks+1:0;
+                 }
+                 const bool start=trigger || (cont && !dev->af_locked && !dev->af_scanning &&
+                     ((!dev->af_last_frame && frame >= 7) || dev->af_drop_ticks >= (video?4:3)));
+@@ -2161,13 +2164,18 @@
+                     dev->af_roi={};
+                     if(trigger && find_camera_metadata_ro_entry(res_meta,ACAMERA_CONTROL_AF_REGIONS,&region)==0 &&
+                        region.count>=5 && region.data.i32[4]>0)std::copy_n(region.data.i32,4,dev->af_roi.begin());
+-                    if(dev->af_scanning) move(dev->af_anchor);
++                    // On an explicit tap, start at the actual lens position. Do not jump back
++                    // to the old sweep anchor or score a frame from a previous lens position.
++                    const bool settling=dev->af_scanning && dev->af_settle>0;
++                    dev->af_allow_wide=(trigger || (!video &&
++                        (!dev->af_last_frame || dev->af_drop_ticks>=3)));
+                     dev->af_prior=dev->af_confident && dev->af_roi==dev->af_prev_roi;
+-                    dev->af_start_score=score();
+-                    if (dev->af_start_score<=0.0) {
++                    dev->af_start_score=settling?0.0:score();
++                    if (!settling && dev->af_start_score<(trigger?0.5:kAfTextureFloor)) {
+                         // No valid texture signal: keep the current lens position and report no lock.
+                         dev->af_last_frame=frame;
+                         dev->af_drop_ticks=0;
++                        dev->af_idle_score=dev->af_start_score;
+                         dev->af_scanning=dev->af_confident=false;
+                         dev->af_locked=dev->af_active_trigger=trigger;
+                         dev->af_failed=true;
+@@ -2176,7 +2184,8 @@
+                     } else {
+                     dev->af_anchor=dev->focus_cur;
+                     dev->af_best_dac=dev->focus_cur;
+-                    dev->af_best_score=dev->af_worst_score=dev->af_start_score;
++                    dev->af_best_score=settling?-1.0:dev->af_start_score;
++                    dev->af_worst_score=settling?1e20:dev->af_start_score;
+                     dev->af_since=monotonic_ns();
+                     dev->af_last_frame=frame;
+                     dev->af_moves=0;
+@@ -2187,17 +2196,30 @@
+                     queue(dev->af_anchor);
+                     queue(dev->af_anchor-dev->af_step);
+                     queue(dev->af_anchor+dev->af_step);
+-                    // The current frame already scores the anchor when it was not interrupted by an older sweep.
+-                    dev->af_index=0;
++                    // Reuse the already-scored anchor frame when it is safe.
++                    dev->af_index=settling?0:1;
+                     dev->af_scanning=true;
+                     dev->af_locked=dev->af_failed=dev->af_confident=false;
+                     dev->af_active_trigger=trigger;
+                     dev->af_drop_ticks=0;
+-                    ALOGI("TB371FC_GT9772 AF start dac=%d trigger=%d video=%d",dev->af_anchor,trigger,video);
+-                    next();
++                    ALOGI("TB371FC_GT9772 AF_R1 start dac=%d trigger=%d video=%d wide=%d",
++                          dev->af_anchor,trigger,video,dev->af_allow_wide);
++                    if(settling) dev->af_settle=1;
++                    else next();
+                     }
+                 } else if(dev->af_scanning && got_hw_frame){
+-                    if(dev->af_settle>0){
++                    const uint64_t elapsed=(monotonic_ns()-dev->af_since)/1000000ULL;
++                    const uint64_t budget=dev->af_active_trigger?920:(video?340:610);
++                    if(dev->af_phase!=4 && elapsed>=budget){
++                        dev->af_scope=dev->af_phase;
++                        dev->af_provisional=dev->af_best_score>=12.0 &&
++                            (dev->af_best_score>=dev->af_worst_score*1.12 ||
++                             (dev->af_prior && dev->af_best_dac==dev->af_anchor));
++                        const int want=dev->af_provisional?dev->af_best_dac:dev->af_anchor;
++                        const bool different=want!=dev->focus_cur;
++                        if(move(want)){ dev->af_phase=4; dev->af_settle=different?1:0; }
++                        else if(dev->af_active_trigger) dev->af_locked=true;
++                    } else if(dev->af_settle>0){
+                         --dev->af_settle;
+                     } else if(dev->af_phase==4){
+                         const double confirm=score();
+@@ -2209,7 +2231,8 @@
+                         dev->af_scanning=false;
+                         dev->af_last_frame=frame;
+                         dev->af_prev_roi=dev->af_roi;
+-                        ALOGI("TB371FC_GT9772 AF best=%d peak=%.3f low=%.3f confident=%d confirm=%.3f ms=%llu moves=%d scope=%d",
++                        dev->af_idle_score=confirm;
++                        ALOGI("TB371FC_GT9772 AF_R1 best=%d peak=%.3f low=%.3f confident=%d confirm=%.3f ms=%llu moves=%d scope=%d",
+                               dev->focus_cur,dev->af_best_score,dev->af_worst_score,confident,confirm,
+                               (unsigned long long)((monotonic_ns()-dev->af_since)/1000000ULL),dev->af_moves,dev->af_scope);
+                     } else {
+@@ -2228,26 +2251,35 @@
+                             const bool strong=dev->af_best_score>=12.0;
+                             const bool slope=dev->af_best_dac!=dev->af_anchor &&
+                                 dev->af_best_score>dev->af_start_score*1.12;
+-                            const bool can_wide=!video || dev->af_active_trigger;
++                            const bool can_wide=dev->af_allow_wide;
+                             if(dev->af_phase==0 && slope && strong){
+                                 const int dir=dev->af_best_dac>dev->af_anchor?1:-1;
+                                 dev->af_phase=1;
+                                 queue(dev->af_anchor+dir*dev->af_step*2);
+-                                if(!video || trigger || dev->af_active_trigger) queue(dev->af_anchor+dir*dev->af_step*4);
++                                if(dev->af_active_trigger) queue(dev->af_anchor+dir*dev->af_step*4);
+                             }
+                             if(dev->af_phase==0 && can_wide && (!strong || !dev->af_prior) &&
+                                !(strong && dev->af_best_score>dev->af_worst_score*1.20)){
+                                 dev->af_phase=2;
+-                                for(int dac:kAfWide)queue(dac);
++                                if(dev->af_active_trigger) {
++                                    for(int dac:kAfWide)queue(dac);
++                                } else {
++                                    // Sparse fallback, nearest to farthest from the present anchor.
++                                    std::array<int,4> passive {140,380,620,820};
++                                    std::sort(passive.begin(),passive.end(),[&](int a,int b){
++                                        return std::abs(a-dev->af_anchor)<std::abs(b-dev->af_anchor);
++                                    });
++                                    for(int dac:passive)queue(dac);
++                                }
+                             }
+-                            if(dev->af_phase==1 && old==dev->af_plan.size() && can_wide &&
++                            if(dev->af_phase==1 && old==dev->af_plan.size() && dev->af_active_trigger &&
+                                dev->af_best_dac==dev->focus_cur && 
+                                dev->af_best_score>dev->af_start_score*1.18){
+                                 const int dir=dev->af_best_dac>dev->af_anchor?1:-1;
+                                 queue(dev->af_anchor+dir*dev->af_step*7);
+                                 dev->af_phase=3;
+                             }
+-                            if(dev->af_phase==2 && old==dev->af_plan.size()){
++                            if(dev->af_phase==2 && old==dev->af_plan.size() && dev->af_active_trigger){
+                                 dev->af_phase=5;
+                                 queue(dev->af_best_dac-42);
+                                 queue(dev->af_best_dac+42);

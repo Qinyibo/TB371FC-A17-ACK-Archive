@@ -1,0 +1,33 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 21/21   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+      link-cycle-2429    [005] d..3.   126.509516: wakeup_source_deactivate: a600000.usb state=0x3780000
+    binder:358_4-2161    [001] .....   126.510214: suspend_resume: suspend_enter[1] begin
+    binder:358_4-2161    [001] .....   126.510217: suspend_resume: sync_filesystems[0] begin
+    binder:358_4-2161    [001] .....   126.522820: suspend_resume: sync_filesystems[0] end
+    binder:358_4-2161    [001] .....   126.540048: suspend_resume: freeze_processes[0] begin
+    binder:358_4-2161    [001] .....   126.558316: suspend_resume: freeze_processes[0] end
+    binder:358_4-2161    [001] .....   126.558318: suspend_resume: suspend_enter[1] end
+    binder:358_4-2161    [001] .....   126.558475: suspend_resume: dpm_prepare[2] begin
+    binder:358_4-2161    [001] .....   126.561613: suspend_resume: dpm_prepare[2] end
+    binder:358_4-2161    [001] .....   126.561617: suspend_resume: dpm_suspend[2] begin
+    binder:358_4-2161    [001] d..2.   126.564347: wakeup_source_activate: alarmtimer.0.auto state=0x3780001
+    binder:358_4-2161    [001] .....   126.565030: suspend_resume: dpm_suspend[2] end
+    binder:358_4-2161    [001] .....   126.565044: suspend_resume: dpm_resume[16] begin
+    binder:358_4-2161    [001] .....   126.568042: suspend_resume: dpm_resume[16] end
+    binder:358_4-2161    [001] .....   126.568045: suspend_resume: dpm_complete[16] begin
+    binder:358_4-2161    [001] .....   126.588266: suspend_resume: dpm_complete[16] end
+    binder:358_4-2161    [001] .....   126.588269: suspend_resume: console_resume_all[1] begin
+    binder:358_4-2161    [002] .....   126.600281: suspend_resume: console_resume_all[1] end
+    binder:358_4-2161    [002] .....   126.600286: suspend_resume: thaw_processes[0] begin
+    binder:358_4-2161    [002] .....   126.602653: suspend_resume: thaw_processes[0] end
+    irq/182-dwc3-2432    [000] D..3.   126.761759: wakeup_source_activate: a600000.usb state=0x3780002

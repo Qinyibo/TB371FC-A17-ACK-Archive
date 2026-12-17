@@ -1,0 +1,1394 @@
+--------- beginning of main
+12-05 16:00:10.695 17838 17866 I TB371FC_VIDPROBE: CAMERA=0 CODEC_SIZES=[1920x1440, 1920x1080, 1600x1200, 1440x1080, 1280x960, 1280x720, 960x720, 640x480, 320x240]
+12-05 16:00:10.697 17838 17866 E MediaProfiles: The given camcorder profile camera 0 quality 4 is not found
+12-05 16:00:10.697 17838 17866 I TB371FC_VIDPROBE: PROFILE 4 missing
+12-05 16:00:10.698 17838 17866 E MediaProfiles: The given camcorder profile camera 0 quality 5 is not found
+12-05 16:00:10.698 17838 17866 I TB371FC_VIDPROBE: PROFILE 5 missing
+12-05 16:00:10.699 17838 17866 E MediaProfiles: The given camcorder profile camera 0 quality 6 is not found
+12-05 16:00:10.699 17838 17866 I TB371FC_VIDPROBE: PROFILE 6 missing
+12-05 16:00:10.828 17838 17866 I TB371FC_VIDPROBE: ENCODER c2.android.avc.encoder surface=true software=true
+12-05 16:00:10.829 17838 17866 I TB371FC_VIDPROBE: ENCODER OMX.google.h264.encoder surface=true software=true
+12-05 16:00:10.829 17838 17866 I TB371FC_VIDPROBE: ENCODER c2.qti.avc.encoder surface=true software=false
+12-05 16:00:10.837 17838 17878 D CCodec  : allocate(c2.android.avc.encoder)
+12-05 16:00:10.840 17838 17878 I Codec2Client: Available Codec2 services: "default" "software"
+12-05 16:00:10.842 17838 17878 I CCodec  : setting up 'default' as default (vendor) store
+12-05 16:00:10.850 17838 17878 I CCodec  : Created component [c2.android.avc.encoder] for [c2.android.avc.encoder]
+12-05 16:00:10.860 17838 17866 I TB371FC_VIDPROBE: TRY default chosen=c2.android.avc.encoder
+12-05 16:00:10.868 17838 17878 D CCodec  : [c2.android.avc.encoder] buffers are bound to CCodec for this session
+12-05 16:00:10.870 17838 17878 D CCodec  : encoding statistics level = 0
+12-05 16:00:10.870 17838 17878 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-05 16:00:10.870 17838 17878 D CCodec  :   Rect crop(0, 0, 639, 479)
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t color-standard = 0
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t color-range = 0
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t color-transfer = 0
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t frame-rate = 15
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t height = 480
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t intra-refresh-period = 0
+12-05 16:00:10.870 17838 17878 D CCodec  :   string mime = "video/raw"
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t video-qp-average = 0
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t width = 640
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t android._dataspace = 0
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t using-sw-read-often = 1
+12-05 16:00:10.870 17838 17878 D CCodec  :   int64_t android._C2MemoryUsage = 1
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t color-format = 2130708361
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t android._color-format = 2130708361
+12-05 16:00:10.870 17838 17878 D CCodec  : }
+12-05 16:00:10.870 17838 17878 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t bitrate = 1200000
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t bitrate-mode = 1
+12-05 16:00:10.870 17838 17878 D CCodec  :   Rect crop(0, 0, 639, 479)
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t color-standard = 0
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t color-range = 0
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t color-transfer = 0
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t frame-rate = 15
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t height = 480
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t intra-refresh-period = 0
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t level = 4096
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t max-bitrate = 1200000
+12-05 16:00:10.870 17838 17878 D CCodec  :   string mime = "video/avc"
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t profile = 65536
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t video-qp-average = 0
+12-05 16:00:10.870 17838 17878 D CCodec  :   int32_t width = 640
+12-05 16:00:10.870 17838 17878 D CCodec  : }
+12-05 16:00:10.871 17838 17866 I TB371FC_VIDPROBE: CODEC_CONFIGURED default
+12-05 16:00:10.877 17838 17878 D CCodec  : input format changed to AMessage(what = 0x00000000) = {
+12-05 16:00:10.877 17838 17878 D CCodec  :   Rect crop(0, 0, 639, 479)
+12-05 16:00:10.877 17838 17878 D CCodec  :   int32_t color-standard = 4
+12-05 16:00:10.877 17838 17878 D CCodec  :   int32_t color-range = 2
+12-05 16:00:10.877 17838 17878 D CCodec  :   int32_t color-transfer = 3
+12-05 16:00:10.877 17838 17878 D CCodec  :   int32_t frame-rate = 15
+12-05 16:00:10.877 17838 17878 D CCodec  :   int32_t height = 480
+12-05 16:00:10.877 17838 17878 D CCodec  :   int32_t intra-refresh-period = 0
+12-05 16:00:10.877 17838 17878 D CCodec  :   string mime = "video/raw"
+12-05 16:00:10.877 17838 17878 D CCodec  :   int32_t video-qp-average = 0
+12-05 16:00:10.877 17838 17878 D CCodec  :   int32_t width = 640
+12-05 16:00:10.877 17838 17878 D CCodec  :   int32_t android._dataspace = 259
+12-05 16:00:10.877 17838 17878 D CCodec  :   int32_t using-sw-read-often = 1
+12-05 16:00:10.877 17838 17878 D CCodec  :   int64_t android._C2MemoryUsage = 1
+12-05 16:00:10.877 17838 17878 D CCodec  :   int32_t color-format = 2130708361
+12-05 16:00:10.877 17838 17878 D CCodec  :   int32_t android._color-format = 2130708361
+12-05 16:00:10.877 17838 17878 D CCodec  : }
+12-05 16:00:10.878  1143  1143 D GraphicBufferSource: setting dataspace: 0x103, acquired=0
+12-05 16:00:10.878 17838 17878 D CCodec  : ISConfig not changed
+12-05 16:00:10.879 17838 17866 I TB371FC_VIDPROBE: INPUT_SURFACE default
+12-05 16:00:10.883 17838 17878 W Codec2Client: query -- param skipped: index = 1342179345.
+12-05 16:00:10.883 17838 17878 W Codec2Client: query -- param skipped: index = 2415921170.
+12-05 16:00:10.912 16852 16852 I tb371fc_camera: Opened camera 0 (s5k4h7)
+12-05 16:00:10.934  1111  2088 D Camera3-Device: Set real time priority for request queue thread (tid 17890)
+12-05 16:00:10.939  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.939  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.939  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.940  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.940  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.940  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.940  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.940  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.940  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.941  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.941  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.941  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.941  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.941  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.941  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.942  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.942  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.942  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.942  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.942  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.942  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.943  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.943  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.943  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.943  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.943  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.943  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.943  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.943  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.944  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.944  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.944  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.944  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.944  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.944  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.944  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.944 17838 17865 I TB371FC_VIDPROBE: FIRST_CAPTURE_FAILURE reason=0
+12-05 16:00:10.945  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.945  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.945  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.946  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.946  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.946  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.946  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.947  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.947  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.947  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.947  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.947  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.947  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.947  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.948  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.948  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.948  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.948  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.948  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.948  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.949  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.949  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.949  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.949  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.950  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.950  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.950  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.950  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.950  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.950  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.951  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.951  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.951  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.951  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.951  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.951  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.952  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.952  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.952  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.952  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.952  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.952  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.953  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.953  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.953  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.953  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.954  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.954  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.955  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.955  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.955  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.955  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.955  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.956  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.956  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.956  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.956  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.956  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.957  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.957  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.957  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.957  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.957  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.957  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.957  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.958  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.959  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.959  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.959  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.960  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.960  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.960  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.960  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.961  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.961  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.961  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.961  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.961  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.962  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.962  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.962  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.962  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.962  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.962  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.963  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.963  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.963  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.963  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.963  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.963  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.964  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.964  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.964  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.965  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.965  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.965  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.966  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.966  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.966  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.967  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.967  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.967  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.967  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.967  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.967  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.968  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.968  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.968  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.968  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.968  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.968  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.969  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.969  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.969  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.969  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.969  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.969  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.970  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.970  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.970  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.970  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.970  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.971  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.971  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.971  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.971  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.972  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.972  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.972  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.972  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.972  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.972  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.973  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.973  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.973  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.973  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.973  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.973  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.974  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.974  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.974  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.975  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.975  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.975  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.975  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.975  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.975  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.975  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.975  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.976  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.976  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.976  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.976  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.976  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.976  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.976  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.977  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.977  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.977  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.977  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.977  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.977  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.978  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.978  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.978  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.978  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.978  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.978  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.979  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.979  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.979  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.979  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.979  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.979  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.980  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.980  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.980  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.980  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.980  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.980  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.980  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.981  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.981  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.981  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.981  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.981  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.981  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.981  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.981  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.982  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.982  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.982  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.982  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.982  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.982  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.983  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.983  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.983  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.983  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.983  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.984  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.984  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.984  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.984  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.984  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.984  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.985  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.985  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.985  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.985  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.985  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.985  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.985  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.986  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.986  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.986  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.986  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.986  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.987  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.987  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.987  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.987  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.987  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.987  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.987  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.988  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.988  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.988  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.988  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.988  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.989  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.989  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.989  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.989  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.989  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.989  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.990  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.990  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.990  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.990  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.991  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.991  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.991  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.991  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.991  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.991  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.991  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.992  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.992  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.992  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.992  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.992  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.993  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.993  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.993  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.993  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.993  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.993  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.994  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.994  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.994  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.994  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.994  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.994  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.994  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.994  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.995  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.995  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.995  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.995  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.997  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.997  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.997  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.998  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.998  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.998  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.998  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.998  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.998  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.999  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.999  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.999  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:10.999  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:10.999  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:10.999  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.001  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.001  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.001  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.001  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.001  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.002  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.002  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.002  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.002  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.003  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.003  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.003  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.004  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.004  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.004  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.004  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.004  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.004  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.005  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.005  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.005  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.005  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.005  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.005  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.006  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.006  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.006  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.006  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.006  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.006  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.007  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.007  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.007  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.007  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.007  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.007  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.008  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.008  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.008  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.008  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.008  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.008  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.009  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.009  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.009  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.009  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.009  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.009  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.010  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.010  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.010  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.010  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.010  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.010  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.010  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.010  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.011  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.011  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.011  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.011  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.011  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.011  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.011  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.012  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.012  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.012  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.012  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.012  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.012  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.013  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.013  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.013  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.013  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.013  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.013  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.014  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.014  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.014  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.014  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.014  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.014  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.015  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.015  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.015  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.015  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.015  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.015  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.016  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.016  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.016  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.016  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.016  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.016  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.017  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.017  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.017  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.017  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.017  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.017  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.018  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.018  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.018  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.018  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.018  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.018  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.018  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.018  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.019  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.019  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.019  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.019  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.019  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.020  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.020  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.020  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.020  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.020  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.020  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.020  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.021  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.021  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.021  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.021  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.022  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.022  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.022  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.022  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.022  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.022  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.022  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.022  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.023  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.023  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.023  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.023  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.023  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.023  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.024  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.024  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.024  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.024  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.024  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.024  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.024  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.025  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.025  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.025  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.025  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.025  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.025  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.026  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.026  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.026  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.026  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.026  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.026  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.027  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.027  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.027  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.027  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.027  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.027  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.027  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.027  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.027  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.028  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.028  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.028  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.028  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.028  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.028  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.029  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.029  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.029  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.029  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.029  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.029  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.030  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.030  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.030  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.030  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.030  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.030  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.030  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.030  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.031  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.031  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.031  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.031  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.031  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.031  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.031  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.032  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.032  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.032  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.032  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.032  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.032  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.032  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.033  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.033  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.033  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.033  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.033  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.034  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.034  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.034  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.034  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.034  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.034  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.035  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.035  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.035  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.035  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.035  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.035  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.036  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.036  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.036  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.036  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.036  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.036  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.036  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.037  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.037  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.037  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.037  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.037  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.037  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.037  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.038  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.038  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.038  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.038  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.038  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.038  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.038  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.039  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.039  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.039  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.039  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.039  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.039  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.040 17838 17866 I TB371FC_VIDPROBE: ENCODE_FAIL default n=0 bytes=0 camera=0 errors=187
+12-05 16:00:11.040  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.040  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.040  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.040  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.040  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.040  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.041  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.041  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.041  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.041  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.041  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:47700000009,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.041  1111 17890 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.047  1111  3537 I Camera3-Device: disconnectImpl: E
+12-05 16:00:11.051 16852 16852 I tb371fc_camera: Closed camera 0
+12-05 16:00:11.051  1143 17886 W GraphicBufferSource: released unpopulated slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+12-05 16:00:11.052  1111  3537 I Camera3-Device: disconnectImpl: X
+12-05 16:00:11.558 17838 17910 D CCodec  : allocate(c2.android.avc.encoder)
+12-05 16:00:11.560 17838 17910 I CCodec  : setting up 'default' as default (vendor) store
+12-05 16:00:11.565 17838 17910 I CCodec  : Created component [c2.android.avc.encoder] for [c2.android.avc.encoder]
+12-05 16:00:11.573 17838 17866 I TB371FC_VIDPROBE: TRY c2.android.avc.encoder chosen=c2.android.avc.encoder
+12-05 16:00:11.574 17838 17910 D CCodec  : [c2.android.avc.encoder] buffers are bound to CCodec for this session
+12-05 16:00:11.576 17838 17910 D CCodec  : encoding statistics level = 0
+12-05 16:00:11.576 17838 17910 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-05 16:00:11.576 17838 17910 D CCodec  :   Rect crop(0, 0, 639, 479)
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t color-standard = 0
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t color-range = 0
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t color-transfer = 0
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t frame-rate = 15
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t height = 480
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t intra-refresh-period = 0
+12-05 16:00:11.576 17838 17910 D CCodec  :   string mime = "video/raw"
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t video-qp-average = 0
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t width = 640
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t android._dataspace = 0
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t using-sw-read-often = 1
+12-05 16:00:11.576 17838 17910 D CCodec  :   int64_t android._C2MemoryUsage = 1
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t color-format = 2130708361
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t android._color-format = 2130708361
+12-05 16:00:11.576 17838 17910 D CCodec  : }
+12-05 16:00:11.576 17838 17910 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t bitrate = 1200000
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t bitrate-mode = 1
+12-05 16:00:11.576 17838 17910 D CCodec  :   Rect crop(0, 0, 639, 479)
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t color-standard = 0
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t color-range = 0
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t color-transfer = 0
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t frame-rate = 15
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t height = 480
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t intra-refresh-period = 0
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t level = 4096
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t max-bitrate = 1200000
+12-05 16:00:11.576 17838 17910 D CCodec  :   string mime = "video/avc"
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t profile = 65536
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t video-qp-average = 0
+12-05 16:00:11.576 17838 17910 D CCodec  :   int32_t width = 640
+12-05 16:00:11.576 17838 17910 D CCodec  : }
+12-05 16:00:11.576 17838 17866 I TB371FC_VIDPROBE: CODEC_CONFIGURED c2.android.avc.encoder
+12-05 16:00:11.579 17838 17910 D CCodec  : input format changed to AMessage(what = 0x00000000) = {
+12-05 16:00:11.579 17838 17910 D CCodec  :   Rect crop(0, 0, 639, 479)
+12-05 16:00:11.579 17838 17910 D CCodec  :   int32_t color-standard = 4
+12-05 16:00:11.579 17838 17910 D CCodec  :   int32_t color-range = 2
+12-05 16:00:11.579 17838 17910 D CCodec  :   int32_t color-transfer = 3
+12-05 16:00:11.579 17838 17910 D CCodec  :   int32_t frame-rate = 15
+12-05 16:00:11.579 17838 17910 D CCodec  :   int32_t height = 480
+12-05 16:00:11.579 17838 17910 D CCodec  :   int32_t intra-refresh-period = 0
+12-05 16:00:11.579 17838 17910 D CCodec  :   string mime = "video/raw"
+12-05 16:00:11.579 17838 17910 D CCodec  :   int32_t video-qp-average = 0
+12-05 16:00:11.579 17838 17910 D CCodec  :   int32_t width = 640
+12-05 16:00:11.579 17838 17910 D CCodec  :   int32_t android._dataspace = 259
+12-05 16:00:11.579 17838 17910 D CCodec  :   int32_t using-sw-read-often = 1
+12-05 16:00:11.579 17838 17910 D CCodec  :   int64_t android._C2MemoryUsage = 1
+12-05 16:00:11.579 17838 17910 D CCodec  :   int32_t color-format = 2130708361
+12-05 16:00:11.579 17838 17910 D CCodec  :   int32_t android._color-format = 2130708361
+12-05 16:00:11.579 17838 17910 D CCodec  : }
+12-05 16:00:11.580  1143 17886 D GraphicBufferSource: setting dataspace: 0x103, acquired=0
+12-05 16:00:11.580 17838 17910 D CCodec  : ISConfig not changed
+12-05 16:00:11.580 17838 17866 I TB371FC_VIDPROBE: INPUT_SURFACE c2.android.avc.encoder
+12-05 16:00:11.581 17838 17910 W Codec2Client: query -- param skipped: index = 1342179345.
+12-05 16:00:11.581 17838 17910 W Codec2Client: query -- param skipped: index = 2415921170.
+12-05 16:00:11.588 16852 16852 I tb371fc_camera: Opened camera 0 (s5k4h7)
+12-05 16:00:11.599  1111  3537 D Camera3-Device: Set real time priority for request queue thread (tid 17916)
+12-05 16:00:11.603  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.603  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.603  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.603  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.603  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.603  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.604 17838 17865 I TB371FC_VIDPROBE: FIRST_CAPTURE_FAILURE reason=0
+12-05 16:00:11.604  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.604  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.604  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.605  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.605  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.605  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.605  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.605  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.605  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.606  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.606  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.606  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.606  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.606  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.606  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.607  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.607  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.607  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.607  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.607  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.607  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.608  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.608  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.608  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.608  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.608  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.608  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.608  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.609  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.609  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.609  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.609  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.609  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.609  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.609  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.610  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.610  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.610  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.610  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.610  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.610  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.610  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.611  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.611  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.611  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.611  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.611  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.611  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.612  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.612  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.612  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.612  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.612  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.612  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.613  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.613  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.613  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.613  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.613  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.614  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.614  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.614  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.614  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.614  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.615  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.615  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.615  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.615  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.615  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.615  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.616  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.616  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.616  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.616  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.616  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.617  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.617  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.617  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.617  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.617  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.617  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.618  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.618  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.618  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.618  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.618  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.618  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.618  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.619  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.619  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.619  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.619  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.619  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.619  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.619  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.619  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.620  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.620  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.620  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.620  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.620  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.620  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.621  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.621  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.621  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.621  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.621  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.621  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.621  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.621  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.622  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.622  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.622  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.622  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.622  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.622  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.622  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.623  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.623  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.623  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.623  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.623  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.623  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.623  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.623  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.623  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.624  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.624  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.624  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.624  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.624  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.624  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.625  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.625  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.625  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.625  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.625  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.625  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.626  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.626  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.626  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.627  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.627  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.627  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.627  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.627  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.628  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.628  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.628  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.628  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.628  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.628  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.628  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.629  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.629  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.629  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.629  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.629  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.630  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.630  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.630  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.630  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.630  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.630  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.630  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.631  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.631  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.631  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.631  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.631  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.631  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.632  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.632  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.632  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.632  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.632  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.632  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.633  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.633  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.633  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.633  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.633  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.633  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.633  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.633  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.633  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.634  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.634  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.634  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.634  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.634  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.634  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.635  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.635  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.635  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.635  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.635  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.635  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.635  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.635  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.635  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.636  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.636  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.636  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.636  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.636  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.636  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.637  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.637  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.637  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.637  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.637  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.637  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.638  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.638  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.638  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.638  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.638  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.638  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.639  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.639  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.639  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.639  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.639  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.639  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.640  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.640  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.640  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.640  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.640  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.640  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.641  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.641  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.641  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.642  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.642  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.642  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.642  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.642  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.642  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.643  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.643  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.643  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.643  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.643  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.643  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.644  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.644  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.644  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.644  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.644  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.644  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.645  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.645  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.645  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.645  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.645  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.645  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.646  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.646  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.646  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.646  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.646  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.646  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.647  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.647  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.647  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.647  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.647  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.647  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.648  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.648  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.648  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.648  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.648  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.648  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.648  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.649  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.649  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.649  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.649  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.649  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.649  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.649  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.650  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.650  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.650  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.650  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.650  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.650  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.650  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.651  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.651  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.651  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.651  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.651  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.651  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.652  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.652  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.652  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.652  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.652  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.652  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.652  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.652  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.652  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.653  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.653  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.653  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.653  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.653  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.653  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.654  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.654  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.654  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.654  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.654  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.654  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.654  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.654  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.655  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.655  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.655  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.655  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.655  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.655  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.655  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.656  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.656  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.656  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.656  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.656  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.656  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.657  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.657  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.657  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.657  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.657  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.657  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.658  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.658  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.658  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.658  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.658  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.658  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.658  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.658  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.659  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.659  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.659  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.659  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.659  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.659  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.659  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.660  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.660  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.660  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.660  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.660  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.660  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.660  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.660  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.660  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.661  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.661  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.661  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.661  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.662  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.662  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.662  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.662  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.662  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.663  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.663  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.663  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.663  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.663  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.663  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.663  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.663  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.663  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.664  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.664  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.664  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.664  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.664  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.664  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.665  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.665  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.665  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.665  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.665  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.665  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.666  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.666  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.666  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.666  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.666  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.666  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.666  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.666  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.667  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.667  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.667  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.667  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.667  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.667  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.667  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.668  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.668  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.668  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.668  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.668  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.668  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.669  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.669  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.669  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.669  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.669  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.669  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.670  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.670  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.670  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.670  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.670  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.670  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.670  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.670  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.671  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.671  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.671  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.671  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.671  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.671  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.671  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.672  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.672  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.672  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.672  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.672  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.672  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.673  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.673  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.673  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.673  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.673  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.673  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.674  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.674  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.674  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.674  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.674  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.674  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.675  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.675  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.675  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.675  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.675  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.675  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.676  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.676  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.676  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.676  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.676  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.676  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.676  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.676  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.676  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.677  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.677  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.677  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.678  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.678  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.678  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.678  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.678  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.678  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.678  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.678  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.679  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.679  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.679  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.679  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.679  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.679  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.679  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.680  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.680  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.680  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.680  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.680  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.680  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.681  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.681  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.681  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.681  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.681  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.681  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.681  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.681  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.681  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.682  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.682  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.682  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.682  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.682  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.682  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.683  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.683  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.683  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.683  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.683  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.683  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.683  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.684  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.684  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.684  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.684  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.684  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.684  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.684  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.684  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.685  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.685  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.685  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.685  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.685  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.685  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.686  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.686  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.686  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.686  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.686  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.686  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.686  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.686  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.686  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.687  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.687  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.687  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.687  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.687  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.687  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.688  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.688  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.688  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.688  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.688  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.688  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.688  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.688  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.688  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.689  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.689  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.689  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.689  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.689  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.689  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.689  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.689  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.690  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.690  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.690  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.690  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.690  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.690  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.690  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.691  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.691  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.691  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.691  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.691  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.691  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.691  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.691  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.692  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.692  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.692  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.692  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.692  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.692  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.692  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.693  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.693  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.693  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.693  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.693  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.693  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.694  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.694  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.694  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.695  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.695  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.695  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.696  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.696  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.696  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.697  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.697  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.697  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.697  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.697  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.697  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.697  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.698  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.698  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.698  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.698  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.698  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.699  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.699  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.699  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.699  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.699  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.699  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.699  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.700  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.700  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.700  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.700  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.700  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.700  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.700  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.700  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.701  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.701  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.701  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.701  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.701  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.701  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.701  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.701  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.702  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.702  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.702  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.702  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.702  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.702  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.702  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.703  1143 17885 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.703  1143 17885 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.703  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.703  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.703  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.703  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.703 17838 17866 I TB371FC_VIDPROBE: ENCODE_FAIL c2.android.avc.encoder n=0 bytes=0 camera=0 errors=215
+12-05 16:00:11.703  1143 17886 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.704  1143 17886 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.704  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.704  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.704  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.704  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.704  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.704  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.704  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.705  1143  1208 E GraphicBufferAllocator: Failed to allocate (640 x 480) layerCount 1 format 34 usage 30033: 5
+12-05 16:00:11.705  1143  1208 E BufferQueueProducer: [GraphicBufferSource](id:4770000000a,api:4,p:1111,c:1143) dequeueBuffer: createGraphicBuffer failed
+12-05 16:00:11.705  1111 17916 E Camera3-OutputStream: getBufferLockedCommon: Stream 0: Can't dequeue next output buffer: Out of memory (-12)
+12-05 16:00:11.712  1111  3537 I Camera3-Device: disconnectImpl: E
+12-05 16:00:11.713 16852 17888 I tb371fc_camera: Closed camera 0
+12-05 16:00:11.714  1143  1208 W GraphicBufferSource: released unpopulated slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+12-05 16:00:11.715  1111  3537 I Camera3-Device: disconnectImpl: X
+12-05 16:00:12.219 17838 17866 I TB371FC_VIDPROBE: PROBE_END

@@ -1,0 +1,53 @@
+[INFO] "6.18.65" is not a mainline kernel.
+[INFO] Successfully parsed "6.18.65"
+[INFO] Sysprop apex.all.ready is missing, default to ''
+[31mCannot resolve path /apex/apex-info-list.xml[0m
+[INFO] getFrameworkHalManifest: Reading VINTF information.
+[33m[WARN] Cannot fetch /system/etc/vintf/manifest.xml: Cannot resolve path /system/etc/vintf/manifest.xml[0m
+[31mgetFrameworkHalManifest: status from fetching VINTF information: -2147483648[0m
+[31mgetFrameworkHalManifest: -2147483648 VINTF parse error: Cannot resolve path /system/manifest.xml[0m
+[INFO] Sysprop apex.all.ready is missing, default to ''
+[31mCannot resolve path /apex/apex-info-list.xml[0m
+[INFO] getDeviceHalManifest: Reading VINTF information.
+[INFO] Sysprop ro.boot.product.vendor.sku=
+[31mgetDeviceHalManifest: status from fetching VINTF information: -2147483648[0m
+[31mgetDeviceHalManifest: -2147483648 VINTF parse error: Cannot resolve path /vendor/etc/vintf/manifest.xml[0m
+[INFO] Sysprop apex.all.ready is missing, default to ''
+[31mCannot resolve path /apex/apex-info-list.xml[0m
+[INFO] getDeviceHalManifest: Reading VINTF information.
+[INFO] Sysprop ro.boot.product.vendor.sku=
+[31mgetDeviceHalManifest: status from fetching VINTF information: -2147483648[0m
+[31mgetDeviceHalManifest: -2147483648 VINTF parse error: Cannot resolve path /vendor/etc/vintf/manifest.xml[0m
+[INFO] fetched kernel level from RuntimeInfo ''
+[INFO] Sysprop apex.all.ready is missing, default to ''
+[31mCannot resolve path /apex/apex-info-list.xml[0m
+[INFO] getDeviceHalManifest: Reading VINTF information.
+[INFO] Sysprop ro.boot.product.vendor.sku=
+[31mgetDeviceHalManifest: status from fetching VINTF information: -2147483648[0m
+[31mgetDeviceHalManifest: -2147483648 VINTF parse error: Cannot resolve path /vendor/etc/vintf/manifest.xml[0m
+[33m[WARN] getKernelLevel: Both device manifest and kernel release do not specify kernel FCM version.[0m
+[INFO] getFrameworkCompatibilityMatrix: Reading VINTF information.
+[31mgetFrameworkCompatibilityMatrix: status from fetching VINTF information: -2147483648[0m
+[31mgetFrameworkCompatibilityMatrix: -2147483648 VINTF parse error: Cannot resolve path /system/etc/vintf/[0m
+[INFO] getFrameworkCompatibilityMatrix: Reading VINTF information.
+[31mgetFrameworkCompatibilityMatrix: status from fetching VINTF information: -2147483648[0m
+[31mgetFrameworkCompatibilityMatrix: -2147483648 VINTF parse error: Cannot resolve path /system/compatibility_matrix.xml[0m
+[INFO] getDeviceCompatibilityMatrix: Reading VINTF information.
+[31mgetDeviceCompatibilityMatrix: status from fetching VINTF information: -2147483648[0m
+[31mgetDeviceCompatibilityMatrix: -2147483648 VINTF parse error: Cannot resolve path /vendor/compatibility_matrix.xml[0m
+[INFO] fetched kernel version 6.18.65
+[INFO] read kernel configs from /mnt/d/capture/TB371FC-20261212-POWER-01/kconfig-1213/recheck/running.config
+[INFO] Sysprop apex.all.ready is missing, default to ''
+[31mCannot resolve path /apex/apex-info-list.xml[0m
+[INFO] getDeviceHalManifest: Reading VINTF information.
+[INFO] Sysprop ro.boot.product.vendor.sku=
+[31mgetDeviceHalManifest: status from fetching VINTF information: -2147483648[0m
+[31mgetDeviceHalManifest: -2147483648 VINTF parse error: Cannot resolve path /vendor/etc/vintf/manifest.xml[0m
+[INFO] Skip checking unused HALs.
+[31mERROR: No such device: No framework manifest file from device or from update package
+No device manifest file from device or from update package
+No framework matrix file from device or from update package
+No device matrix file from device or from update package
+Cannot resolve path /system/etc/vintf/
+Cannot get all framework matrix fragments: Cannot resolve path /system/etc/vintf/: Unknown error -2147483648
+No device HAL manifest: No such device[0m

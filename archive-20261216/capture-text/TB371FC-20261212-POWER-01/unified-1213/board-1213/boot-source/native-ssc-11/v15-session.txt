@@ -1,0 +1,86 @@
+$ cat /proc/sys/kernel/random/boot_id /proc/uptime;getprop sys.boot_completed;getprop init.svc.bootanim;pidof system_server;getprop ro.zygote;getprop ro.product.cpu.abilist;getprop sys.use_memfd;getprop |grep dalvik.vm.heap;getprop |awk "/restarting/ {print}"
+286336e9-e18f-46ec-98a0-db9a6d43a798
+268.38 1477.58
+1
+stopped
+2436
+zygote64
+arm64-v8a
+true
+[dalvik.vm.heapgrowthlimit]: [384m]
+[dalvik.vm.heapmaxfree]: [16m]
+[dalvik.vm.heapminfree]: [2m]
+[dalvik.vm.heapsize]: [768m]
+[dalvik.vm.heapstartsize]: [8m]
+[dalvik.vm.heaptargetutilization]: [0.75]
+$ dumpsys activity users |grep -E "User #0|RUNNING_UNLOCKED"|head -2;dumpsys window |grep -E "mCurrentFocus=|mFocusedApp=" |head -2;bootctl is-slot-marked-successful 0
+User #0: state=RUNNING_UNLOCKED
+  mCurrentFocus=Window{e1bb23b u0 com.luna.music/com.luna.biz.main.main.MainActivity}
+  mFocusedApp=ActivityRecord{21651759 u0 com.luna.music/com.luna.biz.main.main.MainActivity t10}
+1
+$ cmd wifi status |grep -oE "Wifi is enabled|Wifi is disabled|Wifi is connected|Wifi is not connected|Supplicant state: [A-Z_]+";ping -c 3 -W 2 223.5.5.5|tail -3
+Wifi is enabled
+Wifi is connected
+Supplicant state: COMPLETED
+--- 223.5.5.5 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 12.096/15.252/21.501/4.419 ms
+$ dumpsys -t 3 bluetooth_manager |grep -E "^  State:";ps -A -o PID,NAME,TIME,STAT|grep bluetooth;ls -lZ /dev/rfkill;cat /sys/class/rfkill/rfkill*/{name,state}
+State:         BLE_TURNING_ON
+  572 android.hardware.bluetooth-service.default 00:03:33 R
+ 2765 com.android.bluetooth       00:00:00 S
+crw------- 1 root root u:object_r:device:s0  10, 242 1970-02-12 16:03 /dev/rfkill
+hci0
+phy0
+1
+1
+$ getprop init.svc.vendor.audio-hal-aidl;getprop init.svc.vendor.audio-effect-hal-aidl;getprop init.svc.audioserver; cat /proc/asound/pcm; for r in /sys/class/remoteproc/remoteproc*; do cat "$r/name" "$r/state";done;dmesg |grep -E "QS_INDEX_OK|adsp.b[0-9]+.*-2|sound.*-517"|tail -10
+running
+running
+running
+00-00: MultiMedia1 (*) :  : playback 1
+00-02: MultiMedia2 (*) :  : capture 1
+slpi
+running
+adsp
+running
+[    5.488850] tfa98xx 15-0034: TB371FC_SEQ: QS_INDEX_OK idx=0
+[    5.489755] tfa98xx 15-0035: TB371FC_SEQ: QS_INDEX_OK idx=3
+[    5.490640] tfa98xx 15-0036: TB371FC_SEQ: QS_INDEX_OK idx=2
+[    5.491547] tfa98xx 15-0037: TB371FC_SEQ: QS_INDEX_OK idx=1
+$ dumpsys sensorservice|grep "h/w sensors";ls -l /sys/bus/platform/drivers/ramoops;cat /sys/module/pstore/parameters/backend;ls -l /sys/fs/pstore;getprop ro.vendor.build.security_patch;getprop ro.boot.slot_suffix;getprop ro.boot.verifiedbootstate;getenforce
+Total 41 h/w sensors, 41 running 0 disabled clients:
+total 0
+lrwxrwxrwx 1 root root    0 2026-12-13 02:47 9e400000.ramoops -> ../../../../devices/platform/9e400000.ramoops
+--w------- 1 root root 4096 2026-12-13 02:47 bind
+--w------- 1 root root 4096 2026-12-13 02:47 uevent
+--w------- 1 root root 4096 2026-12-13 02:47 unbind
+ramoops
+total 0
+2024-02-05
+_a
+orange
+Permissive
+$ logcat -b events -d |grep -E "boot_progress_(system_run|enable_screen|ams_ready)"|tail -10;logcat -b crash -d|grep -E "Failed to create ashmem|java.lang.OutOfMemoryError" |cut -c1-205|tail -9
+12-09 21:59:25.214   910   910 I boot_progress_ams_ready: 21169
+12-09 21:59:30.668  1336  1336 I boot_progress_system_run: 26623
+12-09 21:59:33.418  1336  1336 I boot_progress_ams_ready: 29372
+12-09 21:59:39.252  1716  1716 I boot_progress_system_run: 35207
+12-09 21:59:41.556  1716  1716 I boot_progress_ams_ready: 37510
+12-09 21:59:47.789  2097  2097 I boot_progress_system_run: 43743
+12-09 21:59:50.173  2097  2097 I boot_progress_ams_ready: 46128
+12-09 21:59:53.493  2436  2436 I boot_progress_system_run: 49448
+12-09 21:59:55.062  2436  2436 I boot_progress_ams_ready: 51017
+12-09 21:59:55.916  2436  2459 I boot_progress_enable_screen: 51871
+02-12 16:03:49.576   760   760 E AndroidRuntime: java.lang.RuntimeException: Failed to create ashmem: No such file or directory
+02-12 16:03:49.577   760   760 E AndroidRuntime: java.lang.RuntimeException: Failed to create ashmem: No such file or directory
+02-12 16:03:53.089   830   830 E AndroidRuntime: java.lang.RuntimeException: Failed to create ashmem: No such file or directory
+02-12 16:03:53.090   830   830 E AndroidRuntime: java.lang.RuntimeException: Failed to create ashmem: No such file or directory
+12-09 21:59:28.285   910  1024 E AndroidRuntime: java.lang.OutOfMemoryError: Failed to allocate a 131088 byte allocation with 139904 free bytes and 136KB until OOM, target footprint 16777216, growth limit 
+12-09 21:59:37.539  1336  1357 E AndroidRuntime: java.lang.OutOfMemoryError: Failed to allocate a 136 byte allocation with 143904 free bytes and 140KB until OOM, target footprint 16777216, growth limit 167
+12-09 21:59:46.032  1716  1984 E AndroidRuntime: java.lang.OutOfMemoryError: Failed to allocate a 16 byte allocation with 164592 free bytes and 160KB until OOM, target footprint 16777216, growth limit 1677
+12-09 21:59:51.829  2097  2329 E AndroidRuntime: java.lang.OutOfMemoryError: Failed to allocate a 16 byte allocation with 12208 free bytes and 11KB until OOM, target footprint 16777216, growth limit 167772
+$ cat /sys/class/power_supply/mm8013/{capacity,voltage_now,temp}
+60
+3832000
+225

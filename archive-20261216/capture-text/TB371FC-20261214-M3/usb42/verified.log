@@ -1,0 +1,20 @@
+vermagic 6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64
+depends typec,aux-bridge
+alias of:N*T*Cparade,ps5169
+of:N*T*Cparade,ps5169C*
+old 23952 c73406eebc410f772a186a83f17058e9c388b7fbc04c497a3ffb38f119444363
+new 23680 edac8b4d1ea982f424c3fc85df9224dc2ec5058a30c8ef1195342f3fd0fca68c
+imports 39 -> 37 matched, provider order valid
+REJECT missing regulator bad CRC devm_regulator_get_enable_optional
+REJECT stale crc bad CRC devm_regulator_get_enable_optional
+REJECT typec late order typec.ko
+REJECT missing bridge order aux-bridge.ko
+legacy QMP source edb74097f373edb02b3a6ebeffd6b00046bbbdfcf1865c96a98c4a954596b451
+ss board b74b74ec2d0ecc8a0aeb7fcf540cf5bebc1f89916f98b16ee5d5b970b1fb1663
+dp board 943d059809fa1f1d77aafad211fce2e5de1ef4c943121ddf0afbc8281fbb45d0
+txa 0x1214 QSERDES_V4_TX_TX_DRV_LVL 0x30 not in SM8250 USB TX table
+txa 0x1308 QSERDES_V4_TX_PRE_EMPH 0x00 not in SM8250 USB TX table
+txa 0x120c QSERDES_V4_TX_TX_EMP_POST1_LVL 0x00 not in SM8250 USB TX table
+txb 0x1614 QSERDES_V4_TX_TX_DRV_LVL 0x30 not in SM8250 USB TX table
+txb 0x1708 QSERDES_V4_TX_PRE_EMPH 0x00 not in SM8250 USB TX table
+txb 0x160c QSERDES_V4_TX_TX_EMP_POST1_LVL 0x00 not in SM8250 USB TX table

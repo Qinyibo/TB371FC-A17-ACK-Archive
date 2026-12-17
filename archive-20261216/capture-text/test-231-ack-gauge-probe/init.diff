@@ -1,0 +1,94 @@
+--- before.init	2026-12-04 17:58:39.428238756 +0800
++++ init	2026-12-04 17:58:39.562527984 +0800
+@@ -158,74 +158,22 @@
+     remaining=$((remaining - 1))
+ done
+ /bin/tb371fc-android-guard prepare > /dev/kmsg 2>&1 || stop 'test storage is not read-only'
+-
+-metadata_loop=/sys/class/block/loop7
+-[ -r "$metadata_loop/dev" ] || stop 'scratch metadata loop unavailable'
+-[ ! -e "$metadata_loop/loop/backing_file" ] || stop 'scratch metadata loop busy'
+-IFS=: read -r metadata_major metadata_minor < "$metadata_loop/dev" || stop 'scratch metadata dev number unavailable'
+-"$bb" mknod /dev/tb371fc-meta-loop b "$metadata_major" "$metadata_minor" || stop 'scratch metadata mknod failed'
+-"$bb" losetup /dev/tb371fc-meta-loop /tb371fc-test-metadata.img || stop 'scratch metadata attach failed'
+-read -r metadata_backing < "$metadata_loop/loop/backing_file" || stop 'scratch metadata backing unavailable'
+-read -r metadata_ro < "$metadata_loop/ro" || stop 'scratch metadata mode unavailable'
+-[ "$metadata_backing" = /tb371fc-test-metadata.img ] && [ "$metadata_ro" = 0 ] || stop 'scratch metadata mismatch'
+-log "TB371FC_NATIVE_SCRATCH_METADATA dev=loop7 backing=$metadata_backing ro=$metadata_ro"
+-
+-scratch_data=/tb371fc-test-data.img
+-data_loop=/sys/class/block/loop6
+-[ -r "$data_loop/dev" ] || stop 'scratch data loop unavailable'
+-[ ! -e "$data_loop/loop/backing_file" ] || stop 'scratch data loop busy'
+-[ ! -e "$scratch_data" ] || stop 'scratch data backing already exists'
+-if ! /bin/tb371fc-scratch-data; then
+-    log 'scratch data allocation failed'
+-    /bin/tb371fc-reboot
+-    stop 'scratch data return failed'
+-fi
+-IFS=: read -r data_major data_minor < "$data_loop/dev" || stop 'scratch data dev number unavailable'
+-"$bb" mknod /dev/tb371fc-data-loop b "$data_major" "$data_minor" || stop 'scratch data mknod failed'
+-"$bb" losetup /dev/tb371fc-data-loop "$scratch_data" || stop 'scratch data attach failed'
+-read -r data_backing < "$data_loop/loop/backing_file" || stop 'scratch data backing unavailable'
+-read -r data_ro < "$data_loop/ro" || stop 'scratch data mode unavailable'
+-read -r data_sectors < "$data_loop/size" || stop 'scratch data capacity unavailable'
+-[ "$data_backing" = "$scratch_data" ] && [ "$data_ro" = 0 ] && [ "$data_sectors" = 2097152 ] || stop 'scratch data identity mismatch'
+-log "TB371FC_NATIVE_SCRATCH_DATA dev=loop6 backing=$data_backing ro=$data_ro sectors=$data_sectors"
+-
+-scratch_misc=/tb371fc-test-misc.img
+-misc_loop=/sys/class/block/loop3
+-[ -r "$misc_loop/dev" ] || stop 'scratch misc loop unavailable'
+-[ ! -e "$misc_loop/loop/backing_file" ] || stop 'scratch misc loop busy'
+-IFS=: read -r misc_major misc_minor < "$misc_loop/dev" || stop 'scratch misc dev number unavailable'
+-[ "$misc_major" = 7 ] || stop 'scratch misc device is not in loop major'
+-"$bb" mknod -m 0600 /dev/tb371fc-misc-loop b "$misc_major" "$misc_minor" || stop 'scratch misc mknod failed'
+-"$bb" losetup /dev/tb371fc-misc-loop "$scratch_misc" || stop 'scratch misc attach failed'
+-read -r misc_backing < "$misc_loop/loop/backing_file" || stop 'scratch misc backing unavailable'
+-read -r misc_ro < "$misc_loop/ro" || stop 'scratch misc mode unavailable'
+-read -r misc_sectors < "$misc_loop/size" || stop 'scratch misc capacity unavailable'
+-[ "$misc_backing" = "$scratch_misc" ] && [ "$misc_ro" = 0 ] && [ "$misc_sectors" = 128 ] || stop 'scratch misc identity mismatch'
+-log "TB371FC_NATIVE_SCRATCH_MISC dev=loop3 backing=$misc_backing ro=$misc_ro sectors=$misc_sectors"
+-
+-
+-log "native first-stage device=$("$bb" readlink -f /sys/class/block/sda)"
+-if "$bb" timeout -s KILL 4 "$bb" insmod /bin/tb371fc-ktz8866.ko &&
+-    "$bb" timeout -s KILL 4 "$bb" insmod /bin/panel-novatek-nt36523.ko; then
+-    log 'TB371FC_NATIVE_PANEL_MODULES_LOADED'
+-    display_found=no
+-    for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+-        for connector in /sys/class/drm/card*-DSI-*/status; do
+-            [ -f "$connector" ] || continue
+-            read -r status < "$connector" || continue
+-            [ "$status" = connected ] || continue
+-            mode_file=$(dirname "$connector")/modes
+-            read -r mode < "$mode_file" || continue
+-            log "TB371FC_NATIVE_PANEL_READY connector=$connector mode=$mode"
+-            display_found=yes
+-            break
+-        done
+-        [ "$display_found" = yes ] && break
+-        "$bb" sleep 1
+-    done
+-    [ "$display_found" = yes ] || log 'TB371FC_NATIVE_PANEL_STATUS unavailable before Android init'
++if "$bb" timeout -s KILL 4 "$bb" insmod /bin/mm8013.ko; then
++    log 'TB371FC_NATIVE_FUEL_GAUGE_MODULE_LOADED'
+ else
+-    log 'TB371FC_NATIVE_PANEL_MODULES_FAILED'
++    log 'TB371FC_NATIVE_FUEL_GAUGE_MODULE_FAILED'
+ fi
+-log 'TB371FC_NATIVE_FIRSTSTAGE_HANDOFF Android init with UFS read-only'
+-exec /bin/tb371fc-android-guard handoff
++gauge=/sys/class/power_supply/mm8013
++for attempt in 1 2 3 4 5; do
++    if [ -r "$gauge/present" ]; then
++        for prop in present capacity voltage_now temp status current_now; do
++            [ -r "$gauge/$prop" ] || continue
++            read -r value < "$gauge/$prop" || continue
++            log "TB371FC_NATIVE_FUEL_GAUGE $prop=$value"
++        done
++        log "TB371FC_NATIVE_FUEL_GAUGE driver=$("$bb" readlink -f /sys/bus/i2c/devices/3-0055/driver)"
++    fi
++    "$bb" sleep 1
++done
++abort_transfer 'TB371FC_NATIVE_FUEL_GAUGE_PROBE_DONE'
++stop 'fuel gauge return unexpectedly returned'

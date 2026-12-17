@@ -1,0 +1,33 @@
+SHARED ID_REG=0x0716 ID=0x1339 I2C_7BIT=0x20 LANES=[12816]
+power_raw [[8, 0, 1, 3, 1, 1, 1, 1, 1, 2, 1, 1, 0, 24000000, 1, 8, 1, 10], [8, 0, 1, 0, 0, 1, 2, 0, 1, 1, 0, 1, 3, 0, 1], [3, 1, 1], [3, 0, 1]]
+stream_configuration_raw [[0, 43, 0, 0, 4208, 3120, 10, 1], [0, 43, 0, 376, 4208, 2368, 10, 1]]
+ofilm table 0x16 registers 90 format {(0, 2, 2, 1): 90} head [('0x2e38', [64], [0]), ('0x2e3a', [61], [0])]
+ofilm table 0x12e registers 90 format {(0, 2, 2, 1): 90} head [('0x2e38', [64], [0]), ('0x2e3a', [61], [0])]
+ofilm table 0x248 registers 1 format {(0, 2, 2, 1): 1} head [('0xb00', [256], [5000])]
+ofilm table 0x24c registers 1 format {(0, 2, 2, 1): 1} head [('0xb00', [0], [0])]
+ofilm table 0x250 registers 1 format {(0, 2, 2, 1): 1} head [('0x208', [0], [0])]
+ofilm table 0x254 registers 1 format {(0, 2, 2, 1): 1} head [('0x208', [0], [0])]
+ofilm table 0x25b registers 1984 format {(0, 2, 2, 1): 1984} head [('0x790', [256], [0]), ('0x2000', [0], [0])]
+ofilm table 0x199d registers 2 format {(0, 2, 2, 1): 2} head [('0xb04', [253], [0]), ('0xc0a', [256], [0])]
+ofilm table 0x19a4 registers 2 format {(0, 2, 2, 1): 2} head [('0xb04', [252], [0]), ('0xc0a', [0], [0])]
+ofilm table 0x19cd registers 1 format {(3, 1, 2, 1): 1} head [('0x0', [3712], [100])]
+txd table 0x16 registers 90 format {(0, 2, 2, 1): 90} head [('0x2e38', [64], [0]), ('0x2e3a', [61], [0])]
+txd table 0x12e registers 90 format {(0, 2, 2, 1): 90} head [('0x2e38', [64], [0]), ('0x2e3a', [61], [0])]
+txd table 0x248 registers 1 format {(0, 2, 2, 1): 1} head [('0xb00', [256], [5000])]
+txd table 0x24c registers 1 format {(0, 2, 2, 1): 1} head [('0xb00', [0], [0])]
+txd table 0x250 registers 1 format {(0, 2, 2, 1): 1} head [('0x208', [0], [0])]
+txd table 0x254 registers 1 format {(0, 2, 2, 1): 1} head [('0x208', [0], [0])]
+txd table 0x25b registers 1984 format {(0, 2, 2, 1): 1984} head [('0x790', [256], [0]), ('0x2000', [0], [0])]
+txd table 0x199d registers 2 format {(0, 2, 2, 1): 2} head [('0xb04', [253], [0]), ('0xc0a', [256], [0])]
+txd table 0x19a4 registers 2 format {(0, 2, 2, 1): 2} head [('0xb04', [252], [0]), ('0xc0a', [0], [0])]
+txd table 0x19cd registers 1 format {(3, 1, 2, 1): 1} head [('0x0', [3712], [100])]
+TABLE_CROSS_CHECK 0x16 0x16 90 IDENTICAL
+TABLE_CROSS_CHECK 0x12e 0x12e 90 IDENTICAL
+TABLE_CROSS_CHECK 0x248 0x248 1 IDENTICAL
+TABLE_CROSS_CHECK 0x24c 0x24c 1 IDENTICAL
+TABLE_CROSS_CHECK 0x250 0x250 1 IDENTICAL
+TABLE_CROSS_CHECK 0x254 0x254 1 IDENTICAL
+TABLE_CROSS_CHECK 0x25b 0x25b 1984 IDENTICAL
+TABLE_CROSS_CHECK 0x199d 0x199d 2 IDENTICAL
+TABLE_CROSS_CHECK 0x19a4 0x19a4 2 IDENTICAL
+TABLE_CROSS_CHECK 0x19cd 0x19cd 1 IDENTICAL

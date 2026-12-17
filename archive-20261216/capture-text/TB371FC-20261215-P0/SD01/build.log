@@ -1,0 +1,16 @@
+vendor-soc01.img: OK
+out/drivers/mmc/host/sdhci-msm.ko: OK
+out/Module.symvers: OK
+oot/Module.symvers: OK
+.config: OK
+mkfs.erofs: OK
+fsck.erofs: OK
+unpack_bootimg: OK
+mkbootimg: OK
+mkbootfs: OK
+vendor/sdhci-msm.ko: OK
+depmod: WARNING: could not open modules.order at /mnt/aosp17/tb371fc-p0-clock-1215/sd01/dep/lib/modules/0.0: No such file or directory
+depmod: WARNING: could not open modules.builtin at /mnt/aosp17/tb371fc-p0-clock-1215/sd01/dep/lib/modules/0.0: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /mnt/aosp17/tb371fc-p0-clock-1215/sd01/dep/lib/modules/0.0: No such file or directory
+109277184
+f4febf495ca7d3b08729492cdb158b0ef8ac4547a0b71a1a6bd33bb5cb4d26fa  vendor-sd01.img

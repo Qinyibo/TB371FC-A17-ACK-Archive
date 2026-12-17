@@ -1,0 +1,7 @@
+12-11 02:44:20.792  1262  1336 D AHAL_StreamAlsaNonBlock: start
+12-11 02:44:20.792  1262  1336 D alsa_device_proxy: proxy_prepare_from_default_config(c:0, d:0)
+12-11 02:44:20.792  1262  1336 D alsa_device_proxy: proxy_open(card:0 device:0 PCM_OUT)
+12-11 02:44:20.792  1262  1336 E alsa_device_proxy:   proxy_open() pcm_is_ready() failed: cannot set hw params: Invalid argument
+12-11 02:44:20.792  1262  1336 E AHAL_AlsaUtils: openProxyForAttachedDevice: failed to open device, address=<0,0> error=-12
+12-11 02:44:20.792  1262  1336 D alsa_device_proxy: proxy_close() [pcm:0x0]
+12-11 02:44:20.792  1262  1336 E AHAL_Stream: cycle: start failed: -19

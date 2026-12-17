@@ -1,0 +1,134 @@
+--- a/aosp17/device/lenovo/tb371fc/usb/UsbPort.cpp
++++ b/aosp17/device/lenovo/tb371fc/usb/UsbPort.cpp
+@@ -1,5 +1,5 @@
+ // SPDX-License-Identifier: Apache-2.0
+-// TB371FC, A17. This kernel exposes one fixed Type-C sink / UFP.
++// TB371FC, A17. This kernel exposes a Type-C sink with independent USB data roles.
+ #include <aidl/android/hardware/usb/BnUsb.h>
+ #include <aidl/android/hardware/usb/IUsbCallback.h>
+ #include <android/binder_manager.h>
+@@ -24,47 +24,81 @@
+ constexpr char kTag[] = "UsbPortTB371FC";
+ 
+ bool readLine(const string& path, string& value) {
+-    if (std::getline(std::ifstream(path), value) && !value.empty()) return true;
+-    __android_log_print(ANDROID_LOG_ERROR, kTag, "Cannot read %s", path.c_str());
++    std::ifstream input(path);
++    if (!input) {
++        __android_log_print(ANDROID_LOG_ERROR, kTag, "Cannot open %s: %m", path.c_str());
++        return false;
++    }
++    if (std::getline(input, value) && !value.empty()) return true;
++    __android_log_print(ANDROID_LOG_ERROR, kTag, "No readable value at %s", path.c_str());
+     return false;
+ }
+ 
+-bool snapshot(PortStatus& port) {
++struct Roles {
++    PortDataRole data;
++    bool dual;
++};
++
++bool decodeRoles(std::string_view data, std::string_view power, std::string_view type, Roles& roles) {
++    if (power != "[sink]" || type != "[sink]") return false;
++    if (data == "[device]") roles = {PortDataRole::DEVICE, false};
++    else if (data == "host [device]") roles = {PortDataRole::DEVICE, true};
++    else if (data == "[host] device") roles = {PortDataRole::HOST, true};
++    else return false;
++    return true;
++}
++
++bool readRoles(Roles& roles) {
+     const string root = kPath;
+     string data, power, type;
+     if (!readLine(root + "/data_role", data) || !readLine(root + "/power_role", power) ||
+         !readLine(root + "/port_type", type)) return false;
+-    if (data != "[device]" || power != "[sink]" || type != "[sink]") {
++    if (!decodeRoles(data, power, type, roles)) {
+         __android_log_print(ANDROID_LOG_ERROR, kTag, "Unexpected kernel roles %s %s %s",
+                             data.c_str(), power.c_str(), type.c_str());
+         return false;
+     }
++    return true;
++}
++
++bool snapshot(PortStatus& port) {
++    const string root = kPath;
++    Roles roles;
++    if (!readRoles(roles)) return false;
+     port.portName = kPort;
+-    port.supportedModes = {PortMode::UFP};
++    port.supportedModes = {roles.dual ? PortMode::DRP : PortMode::UFP};
+     port.usbDataStatus = {UsbDataStatus::UNKNOWN};
+-    // Read attributes observed on the port before deciding whether the
+-    // partner is still present. A removal has its own typec uevent.
+-    string orientation, udc;
+-    if (!readLine(root + "/orientation", orientation) ||
+-        !readLine("/sys/class/udc/a600000.usb/state", udc)) return false;
+     struct stat st;
+-    if (stat((root + "-partner").c_str(), &st)) {
+-        if (errno != ENOENT) return false;
++    const string partner = root + "-partner";
++    if (stat(partner.c_str(), &st)) {
++        if (errno != ENOENT) {
++            __android_log_print(ANDROID_LOG_ERROR, kTag, "stat %s: %m", partner.c_str());
++            return false;
++        }
+         port.plugOrientation = PlugOrientation::UNPLUGGED;
+         port.powerBrickStatus = PowerBrickStatus::NOT_CONNECTED;
+         return true;
+     }
++    string orientation;
++    if (!readLine(root + "/orientation", orientation)) return false;
+     if (orientation == "normal") port.plugOrientation = PlugOrientation::PLUGGED_NORMAL;
+     else if (orientation == "reverse") port.plugOrientation = PlugOrientation::PLUGGED_FLIPPED;
+     else if (orientation == "unknown") port.plugOrientation = PlugOrientation::PLUGGED_UNKNOWN;
+-    else return false;
++    else {
++        __android_log_print(ANDROID_LOG_ERROR, kTag, "Unexpected orientation %s", orientation.c_str());
++        return false;
++    }
+     port.currentPowerRole = PortPowerRole::SINK;
+-    port.currentMode = PortMode::UFP;
+-    port.currentDataRole = PortDataRole::DEVICE;
+-    if (udc == "configured" || udc == "addressed" || udc == "suspended") {
+-        port.usbDataStatus = {UsbDataStatus::ENABLED};
+-    }
++    port.currentMode = roles.data == PortDataRole::HOST ? PortMode::DFP : PortMode::UFP;
++    port.currentDataRole = roles.data;
+     port.powerBrickStatus = PowerBrickStatus::UNKNOWN;
++    // A detached gadget can retain its last state. Never use it to describe a host.
++    if (roles.data == PortDataRole::DEVICE) {
++        string udc;
++        if (!readLine("/sys/class/udc/a600000.usb/state", udc)) return false;
++        if (udc == "configured" || udc == "addressed" || udc == "suspended")
++            port.usbDataStatus = {UsbDataStatus::ENABLED};
++    }
+     return true;
+ }
+ 
+@@ -127,18 +161,22 @@
+         if (!cb) return ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
+         StaticPortInformation info{};
+         auto status = Status::INVALID_ARGUMENT;
+-        if (name == kPort) {
++        Roles roles;
++        if (name == kPort && !readRoles(roles)) {
++            status = Status::ERROR;
++        } else if (name == kPort) {
+             info.portName = name;
+             info.sysfsPath = kPath;
+             info.connectorType = ConnectorType::C;
+             info.powerRolesSupported = {PortPowerRole::SINK};
+             info.dataRolesSupported = {PortDataRole::DEVICE};
++            if (roles.dual) info.dataRolesSupported.push_back(PortDataRole::HOST);
+             status = Status::SUCCESS;
+         }
+         return cb->notifyQueryStaticPortInformation(name, info, status, id);
+     }
+ 
+-    // The kernel has no writable role or data-enable controls on this board.
++    // TCPM negotiates partner requests. This HAL does not initiate role swaps.
+     ScopedAStatus switchRole(const string& name, const PortRole& role, int64_t id) override {
+         auto cb = callback();
+         if (!cb) return ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);

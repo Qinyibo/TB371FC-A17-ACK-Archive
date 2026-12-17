@@ -1,0 +1,500 @@
+--------- beginning of events
+   509.956  1275  1275 I auditd  : type=1400 audit(0.0:1851): avc:  denied  { read write } for  comm="android.hardwar" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=3273 scontext=u:r:audioserver:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+--------- beginning of main
+  1949.848  1275  1275 I binder:1275_2: type=1400 audit(0.0:3556): avc:  denied  { map } for  path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=7599 scontext=u:r:hal_audio_default:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+  1949.849  1275  1275 D AHAL_Stream: updateMetadataCommon
+  1949.850  1275  1347 D AHAL_Stream: cycle: received command Command{start: Void{}} in writer
+  1949.850  1275  1347 D audio_route: Apply path: speaker
+  1949.850  1275  1347 D AHAL_StreamAlsaNonBlock: start
+  1949.850  1275  1347 D alsa_device_proxy: proxy_prepare_from_default_config(c:0, d:0)
+  1949.850  1275  1347 D alsa_device_proxy: proxy_open(card:0 device:0 PCM_OUT)
+  1949.852  1275  1275 D AHAL_Module: resetAudioPortConfig: default: in_portConfigId 12 configs size: 3
+  1949.852  1275  1275 D AHAL_Module: resetAudioPortConfig: default: erased port config 12
+  1949.852  1275  1275 D AHAL_Module: setAudioPortConfigImpl: default: requested AudioPortConfig{id: 0, portId: 2, sampleRate: Int{value: 48000}, channelMask: AudioChannelLayout{layoutMask: 1}, format: AudioFormatDescription{type: PCM, pcm: INT_16_BIT, encoding: }, gain: (null), flags: (null), ext: AudioPortExt{unspecified: false}}
+  1949.852  1275  1275 W AHAL_Module: setAudioPortConfigImpl: default: requested format AudioFormatDescription{type: PCM, pcm: INT_16_BIT, encoding: } is not found in the profiles of port 2
+  1949.852  1275  1275 W AHAL_Module: setAudioPortConfigImpl: default: requested channel mask AudioChannelLayout{layoutMask: 1} is not supported for the format AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: } by the port 2
+  1949.852  1275  1275 W AHAL_Module: setAudioPortConfigImpl: default: requested sample rate 48000 is not supported for the format AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: } by the port 2
+  1949.852  1275  1275 D AHAL_Module: setAudioPortConfigImpl: default: not applied; existing config ? 0; requested is valid? 0, fully specified? 0
+  1949.852  1275  1275 D AHAL_Module: setAudioPortConfigImpl: default: requested AudioPortConfig{id: 0, portId: 2, sampleRate: Int{value: 0}, channelMask: AudioChannelLayout{none: 0}, format: AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{device: AudioPortDeviceExt{device: AudioDevice{type: AudioDeviceDescription{type: IN_MICROPHONE, connection: }, address: AudioDeviceAddress{id: bottom}}, flags: 1, encodedFormats: [], encapsulationModes: 0, encapsulationMetadataTypes: 0, speakerLayout: (null)}}}
+  1949.852  1275  1275 D AHAL_Module: setAudioPortConfigImpl: default: created new port config AudioPortConfig{id: 13, portId: 2, sampleRate: Int{value: 0}, channelMask: AudioChannelLayout{none: 0}, format: AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{device: AudioPortDeviceExt{device: AudioDevice{type: AudioDeviceDescription{type: IN_MICROPHONE, connection: }, address: AudioDeviceAddress{id: bottom}}, flags: 1, encodedFormats: [], encapsulationModes: 0, encapsulationMetadataTypes: 0, speakerLayout: (null)}}}
+  1949.852  1275  1275 D AHAL_Module: setAudioPortConfigImpl: default: requested AudioPortConfig{id: 0, portId: 4, sampleRate: Int{value: 48000}, channelMask: AudioChannelLayout{layoutMask: 1}, format: AudioFormatDescription{type: PCM, pcm: INT_16_BIT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{mix: AudioPortMixExt{handle: 46, usecase: AudioPortMixExtUseCase{source: CAMCORDER}, maxOpenStreamCount: 0, maxActiveStreamCount: 0, recommendedMuteDurationMs: 0}}}
+  1949.852  1275  1275 D AHAL_Module: setAudioPortConfigImpl: default: created new port config AudioPortConfig{id: 14, portId: 4, sampleRate: Int{value: 48000}, channelMask: AudioChannelLayout{layoutMask: 1}, format: AudioFormatDescription{type: PCM, pcm: INT_16_BIT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{mix: AudioPortMixExt{handle: 46, usecase: AudioPortMixExtUseCase{source: CAMCORDER}, maxOpenStreamCount: 0, maxActiveStreamCount: 1, recommendedMuteDurationMs: 0}}}
+  1949.852  1275  1318 D AHAL_Module: setAudioPatch: default: requested patch AudioPatch{id: 0, sourcePortConfigIds: [13], sinkPortConfigIds: [14], minimumStreamBufferSizeFrames: 0, latenciesMs: []}
+  1949.852  1275  1318 D AHAL_Module: setAudioPatch: default: created patch AudioPatch{id: 5, sourcePortConfigIds: [13], sinkPortConfigIds: [14], minimumStreamBufferSizeFrames: 4096, latenciesMs: [85]}
+  1949.852  1275  1318 D AHAL_Module: openInputStream: default: port config id 14, buffer size 4096 frames
+  1949.852  1275  1318 D AHAL_Module: createStreamContext: default: frame size 2 bytes
+  1949.853  1275  1318 D AHAL_Module: getSoundDose: default: returning instance of ISoundDose: 0xb400fb7fe7403430
+  1949.853  1275  1318 D AHAL_Stream: StreamIn
+  1949.853  1275  1870 D AHAL_Stream: [in|ioHandle:46] init
+  1949.854  1275  1318 D AHAL_StreamPrimary: setConnectedDevices: [AudioDevice{type: AudioDeviceDescription{type: IN_MICROPHONE, connection: }, address: AudioDeviceAddress{id: bottom}}]
+  1949.854  1275  1318 D AHAL_Stream: getStreamCommonCommon: returning 0xb400fb7ea7475a10
+  1949.857  1275  1275 D AHAL_Stream: updateMetadataCommon
+  1949.857  1275  1275 D AHAL_Stream: updateMetadataCommon
+  1949.859  1275  1275 D AHAL_Module: setAudioPortConfigImpl: default: requested AudioPortConfig{id: 13, portId: 2, sampleRate: Int{value: 48000}, channelMask: AudioChannelLayout{layoutMask: 1}, format: AudioFormatDescription{type: PCM, pcm: INT_16_BIT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{device: AudioPortDeviceExt{device: AudioDevice{type: AudioDeviceDescription{type: IN_MICROPHONE, connection: }, address: AudioDeviceAddress{id: bottom}}, flags: 1, encodedFormats: [], encapsulationModes: 0, encapsulationMetadataTypes: 0, speakerLayout: (null)}}}
+  1949.859  1275  1275 W AHAL_Module: setAudioPortConfigImpl: default: requested format AudioFormatDescription{type: PCM, pcm: INT_16_BIT, encoding: } is not found in the profiles of port 2
+  1949.859  1275  1275 W AHAL_Module: setAudioPortConfigImpl: default: requested channel mask AudioChannelLayout{layoutMask: 1} is not supported for the format AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: } by the port 2
+  1949.859  1275  1275 W AHAL_Module: setAudioPortConfigImpl: default: requested sample rate 48000 is not supported for the format AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: } by the port 2
+  1949.859  1275  1275 D AHAL_Module: setAudioPortConfigImpl: default: not applied; existing config ? 1; requested is valid? 0, fully specified? 1
+  1949.859  1275  1275 D AHAL_Module: setAudioPortConfigImpl: default: requested AudioPortConfig{id: 13, portId: 2, sampleRate: Int{value: 0}, channelMask: AudioChannelLayout{none: 0}, format: AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{device: AudioPortDeviceExt{device: AudioDevice{type: AudioDeviceDescription{type: IN_MICROPHONE, connection: }, address: AudioDeviceAddress{id: bottom}}, flags: 1, encodedFormats: [], encapsulationModes: 0, encapsulationMetadataTypes: 0, speakerLayout: (null)}}}
+  1949.859  1275  1275 D AHAL_Module: setAudioPortConfigImpl: default: updated port config AudioPortConfig{id: 13, portId: 2, sampleRate: Int{value: 0}, channelMask: AudioChannelLayout{none: 0}, format: AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: }, gain: (null), flags: AudioIoFlags{input: 0}, ext: AudioPortExt{device: AudioPortDeviceExt{device: AudioDevice{type: AudioDeviceDescription{type: IN_MICROPHONE, connection: }, address: AudioDeviceAddress{id: bottom}}, flags: 1, encodedFormats: [], encapsulationModes: 0, encapsulationMetadataTypes: 0, speakerLayout: (null)}}}
+  1949.859  1275  1275 D AHAL_Module: setAudioPatch: default: requested patch AudioPatch{id: 5, sourcePortConfigIds: [13], sinkPortConfigIds: [14], minimumStreamBufferSizeFrames: 0, latenciesMs: []}
+  1949.859  1275  1275 D AHAL_Module: setAudioPatch: default: updated patch AudioPatch{id: 5, sourcePortConfigIds: [13], sinkPortConfigIds: [14], minimumStreamBufferSizeFrames: 4096, latenciesMs: [85]}
+  1949.859  1275  1318 D AHAL_Stream: updateMetadataCommon
+  1949.860  1275  1870 D AHAL_Stream: cycle: received command Command{start: Void{}} in reader
+  1949.860  1275  1870 E TB371FCPrimaryRoute: Unexpected board PCM C0D0 (capture)
+  1949.860  1275  1870 E AHAL_StreamPrimary: Function: start Line: 100 Failed 
+  1949.860  1275  1870 E AHAL_Stream: cycle: start failed: -19
+  1949.860  1275  1870 D AHAL_Stream: cycle: writing reply Reply{status: -22, fmqByteCount: 0, observable: Position{frames: -1, timeNs: -1}, hardware: Position{frames: -1, timeNs: -1}, latencyMs: 0, xrunFrames: 0, state: ERROR, flushFromPosition: 0}
+  1949.860  1275  1275 D AHAL_Stream: setMicrophoneDirection: direction UNSPECIFIED
+  1949.860  1275  1275 D AHAL_Stream: setMicrophoneFieldDimension: zoom 0
+  1949.865  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.865  1275  1347 D AHAL_Stream: cycle: writing reply Reply{status: 0, fmqByteCount: 0, observable: Position{frames: 2265088, timeNs: 1949865810088}, hardware: Position{frames: -1, timeNs: -1}, latencyMs: 0, xrunFrames: 0, state: IDLE, flushFromPosition: 0}
+  1949.870  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.875  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.881  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.886  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.891  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.896  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.901  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.907  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.912  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.917  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.922  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.928  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.933  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.938  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.943  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.949  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.951  1275  1347 W alsa_device_proxy: available frames(4320) > buffer size(4096), clamped
+  1949.954  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.959  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.964  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.970  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.975  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.980  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.985  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.990  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1949.996  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.001  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.006  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.011  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.017  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.020  1275  1347 W alsa_device_proxy: available frames(4320) > buffer size(4096), clamped
+  1950.022  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.027  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.033  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.039  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.044  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.049  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.055  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.060  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.065  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.068  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.071  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.076  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.081  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.087  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.092  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.097  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.103  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.108  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.113  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.119  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.124  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.129  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.135  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.140  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.144  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.146  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.151  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.156  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.162  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.165  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.167  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.172  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.178  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.183  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.188  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.194  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.199  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.204  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.210  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.215  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.220  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.226  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.231  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.234  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.236  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.241  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.247  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.252  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.255  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.257  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.263  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.268  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.274  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.279  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.284  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.290  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.295  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.300  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.305  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.311  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.316  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.321  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.324  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.327  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.332  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.337  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.343  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.345  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.348  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.353  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.358  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.364  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.369  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.374  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.380  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.385  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.390  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.396  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.401  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.406  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.411  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.414  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.417  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.422  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.427  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.433  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.435  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.438  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.443  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.449  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.454  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.460  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.465  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.470  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.474  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.476  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.481  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.486  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.491  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.495  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.497  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.502  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.507  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.513  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.518  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.523  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.529  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.534  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.539  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.545  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.550  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.555  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.560  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.564  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.566  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.571  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.576  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.582  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.585  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.587  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.592  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.598  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.603  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.609  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.614  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.620  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.625  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.630  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.635  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.641  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.646  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.651  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.654  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.657  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.662  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.667  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.672  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.675  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.678  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.683  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.688  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.693  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.699  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.704  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.710  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.715  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.720  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.725  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.731  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.736  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.742  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.744  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.747  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.752  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.757  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.763  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.765  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.768  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.773  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.779  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.784  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.789  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.795  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.800  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.805  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.811  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.816  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.821  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.826  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.832  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.834  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.837  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.842  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.847  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.853  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.855  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.858  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.863  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.869  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.874  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.879  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.884  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.890  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.895  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.900  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.905  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.911  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.916  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.921  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.924  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.927  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.932  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.937  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.942  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.945  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.948  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.953  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.958  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.964  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.969  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.974  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.979  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.984  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1950.985  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.990  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1950.995  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.000  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.005  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.006  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.011  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.016  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.022  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.027  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.032  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.038  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.043  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.048  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.053  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.059  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.064  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.069  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.074  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.075  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.080  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.085  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.090  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.095  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.096  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.101  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.106  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.111  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.117  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.122  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.127  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.133  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.138  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.143  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.148  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.154  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.159  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.164  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.164  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.170  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.175  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.180  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.185  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.186  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.191  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.196  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.202  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.207  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.212  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.217  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.223  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.228  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.233  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.238  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.244  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.249  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.254  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.254  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.260  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.265  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.270  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.275  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.276  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.281  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.286  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.291  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.297  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.302  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.307  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.313  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.318  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.323  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.329  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.334  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.339  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.344  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.345  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.350  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.355  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.361  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.366  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.366  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.372  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.377  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.382  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.388  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.393  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.398  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.403  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.409  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.414  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.419  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.425  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.430  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.434  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.435  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.441  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.446  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.451  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.455  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.457  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.462  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.467  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.472  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.478  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.483  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.488  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.494  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.499  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.504  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.509  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.515  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.520  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.524  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.525  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.531  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.536  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.541  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.545  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.546  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.552  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.557  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.563  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.568  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.573  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.578  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.584  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.584  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.589  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.595  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.600  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.605  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.606  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.610  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.616  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.621  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.626  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.632  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.637  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.642  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.648  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.653  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.658  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.664  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.669  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.674  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.674  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.679  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.685  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.690  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.695  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.695  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.701  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.706  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.712  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.717  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.723  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.728  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.733  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.739  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.744  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.749  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.755  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.760  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.764  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.765  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.770  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.776  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.781  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.785  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.786  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.791  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.797  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.802  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.807  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.813  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.818  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.823  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.829  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.834  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.839  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.844  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.850  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.854  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.854  1275  1275 D AHAL_Stream: updateMetadataCommon
+  1951.855  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.860  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.866  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.871  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.876  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.881  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.887  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.892  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.897  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.903  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.908  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.914  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.919  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.924  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.930  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.935  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.940  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.944  1275  1347 W AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1
+  1951.946  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.951  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.956  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.962  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.967  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.972  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.978  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.983  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.988  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.993  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1951.999  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR
+  1952.004  1275  1870 W AHAL_Stream: command 'burst' can not be handled in the state ERROR

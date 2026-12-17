@@ -1,0 +1,15 @@
+{
+    "tag":  "test-128-maxcpus4",
+    "cmdline":  "console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K sysctl.kernel.panic_on_rcu_stall=1 tb371fc_dsi_delay_ms=180000 irqchip.gicv3_pseudo_nmi=1 nmi_watchdog=1 maxcpus=4",
+    "sys":  {
+                "wdt_pretimeout":  "8",
+                "wdt_gov":  "panic",
+                "soft_watchdog":  "1",
+                "bootstatus":  "0",
+                "watchdog_thresh":  "3",
+                "wdt_timeout":  "30",
+                "nmi_watchdog":  "1",
+                "panic_on_rcu_stall":  "1"
+            },
+    "files":  "android-logcat.txt(91106191), console-cdc.txt(4520097), console-chunks.jsonl(158663), events.jsonl(27834), handshake-writes.txt(17), kernel-kmsg.txt(29269885), pre185-verify.txt(3356), SHA256SUMS(843), snapshots.jsonl(59134), timebase.json(7988), usb-timeline.jsonl(619038), adb-watch.log(11932), run-manifest.json(644), usb-descriptors.jsonl(4769), usb-monitor.jsonl(175862)"
+}

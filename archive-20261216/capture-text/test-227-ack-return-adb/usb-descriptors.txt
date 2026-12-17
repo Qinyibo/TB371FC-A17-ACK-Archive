@@ -1,0 +1,12 @@
+== device 1d6b:0106 bcdUSB=0x0201 bcdDevice=0x0618 class=0xef/0x02/0x01 MaxPacket0=64 speed=3
+   strings unavailable: The device has no langid (permission issue, no string descriptors supported or device error)
+   -- configuration 1: attrs=0x80 maxpower=2 mA
+      interface 0.0: class=0x02 subclass=0x02 protocol=0x01
+        endpoint 0x82 type=3 dir=128 maxpkt=10 interval=9
+      interface 1.0: class=0x0a subclass=0x00 protocol=0x00
+        endpoint 0x81 type=2 dir=128 maxpkt=512 interval=0
+        endpoint 0x01 type=2 dir=0 maxpkt=512 interval=0
+      interface 2.0: class=0xff subclass=0x42 protocol=0x01
+        endpoint 0x02 type=2 dir=0 maxpkt=512 interval=0
+        endpoint 0x83 type=2 dir=128 maxpkt=512 interval=0
+

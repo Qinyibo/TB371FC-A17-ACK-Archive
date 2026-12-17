@@ -1,0 +1,28 @@
+  $features=Ad 'pm list features | grep "feature:android.hardware.camera"; true'
+  $features
+  if($features -match '(?m)^feature:android\.hardware\.camera\.front\s*$' -or $features -notmatch '(?m)^feature:android\.hardware\.camera\s*$'){throw 'Camera capability mismatch still present'}
+  function PreviewCount {
+    $s=Ad 'timeout 5 dumpsys media.camera | grep -E "TB371FC_FRAME_COUNTS|Client package name|Number of camera devices"; true' 7000
+    $ms=[regex]::Matches($s,'TB371FC_FRAME_COUNTS preview=(\d+)')
+    if($ms.Count){return [int]$ms[$ms.Count-1].Groups[1].Value}
+    return -1
+  }
+  for($round=1;$round -le 2;$round++){
+    Ad 'am start -S -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n org.lineageos.aperture/.CameraLauncher' 9000
+    $pidCam=Ad 'pidof org.lineageos.aperture'
+    if($pidCam -notmatch '^\d+$'){throw 'Camera app not running'}
+    $end=[DateTime]::UtcNow.AddSeconds(9)
+    do{
+     $first=PreviewCount
+     if($first -ge 1){break}
+     Start-Sleep -Milliseconds 350
+    }while([DateTime]::UtcNow -lt $end)
+    Start-Sleep -Seconds 2
+    $second=PreviewCount
+    $focus=Ad 'dumpsys window | grep mCurrentFocus | head -1; true'
+    $errs=Ad ("logcat -d -b events -t 2200 | grep -F '[$pidCam,0,org.lineageos.aperture,' | grep am_crash; true")
+    "NATIVE_CAMERA_COLD_$round FIRST=$first SECOND=$second PID=$pidCam"
+    if($first -lt 1 -or ($second-$first) -lt 15 -or $focus -notmatch 'org.lineageos.aperture' -or $errs -or (Ad 'pidof org.lineageos.aperture') -ne $pidCam){throw "Native camera cold launch did not pass: $focus $errs"}
+    Ad 'input keyevent 4'
+  }
+  'NATIVE_CAMERA_ICON_COLD_START_TWICE_VERIFIED'

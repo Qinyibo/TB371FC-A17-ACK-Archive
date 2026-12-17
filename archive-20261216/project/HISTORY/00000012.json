@@ -1,0 +1,10 @@
+{
+  "rev": 12,
+  "time": "2026-12-16T12:11:30+08:00",
+  "id": "HALL",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对：当前 A17 产品 init 无 vendor.tb371fc_hall_lid，只有 /data/misc 残留旧二进制；手动启动可建 TB371FC Hall Lid Switch (SW_LID) 且 InputReader 启用，但带坞+HDMI 时合盖触发 suspend abort→DP link train -110→DSI 重上电花屏，重启清除。功能缺口成立，旧服务不可直接固化。",
+  "next": "先等 #04/DP 回滚隔离修复与日志通道；再离线评估将 Hall 集成到正式 sensors HAL/vendor，无坞先验开合盖/抖动/键盘分离，不复制旧二进制、不删用户文件、不带坞合盖",
+  "git": null
+}

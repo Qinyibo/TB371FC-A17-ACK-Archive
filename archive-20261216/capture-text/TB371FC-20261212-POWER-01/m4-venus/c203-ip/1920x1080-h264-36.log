@@ -1,0 +1,13 @@
+video/avc c2.v4l2.avc.decoder hardware=true software=false
+video/avc c2.android.avc.decoder hardware=false software=true
+video/avc OMX.google.h264.decoder hardware=false software=true
+Creating c2.v4l2.avc.decoder resolution=1920x1080
+java.lang.IllegalStateException: Pending dequeue output buffer request cancelled
+
+	at android.media.MediaCodec.native_dequeueOutputBuffer(Native Method)
+	at android.media.MediaCodec.dequeueOutputBuffer(MediaCodec.java:4211)
+	at VenusMediaCodecProbe.decode(VenusMediaCodecProbe.java:222)
+	at VenusMediaCodecProbe.run(VenusMediaCodecProbe.java:59)
+	at VenusMediaCodecProbe.main(VenusMediaCodecProbe.java:31)
+	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)

@@ -1,0 +1,42 @@
+11771.49 92032.87
+reverse
+usb_power_delivery
+[device]
+[sink]
+no
+pd0
+pd1
+1:fixed_supply
+voltage=5000mV
+maximum_current=1000mA
+dual_role_data=1
+dual_role_power=1
+usb_communication_capable=1
+2:fixed_supply
+voltage=9000mV
+maximum_current=1440mA
+3:fixed_supply
+voltage=12000mV
+maximum_current=1580mA
+4:fixed_supply
+voltage=15000mV
+maximum_current=2660mA
+5:fixed_supply
+voltage=20000mV
+maximum_current=2750mA
+power
+C [PD] PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS
+12000000
+1580000
+97
+4393000
+-823000
+170
+11789264
+[11714.803813] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=1580mA target=1580mA cfg=1550mA aicl=1550mA
+[11715.475486] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=1580mA target=1580mA cfg=1550mA aicl=1550mA
+[11716.147115] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=1580mA target=1580mA cfg=1550mA aicl=1550mA
+[11716.817541] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=1580mA target=1580mA cfg=1550mA aicl=1550mA
+[11716.984526] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=500mA
+[11716.984708] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=100mA
+11772.26 92037.01

@@ -1,0 +1,46 @@
+Service media.audio_flinger: found
+Service media.audio_policy: found
+144	media.audio_flinger: [android.media.IAudioFlingerService]
+145	media.audio_policy: [android.media.IAudioPolicyService]
+ Primary Output I/O handle: 13
+ Available output devices (2):
+  1. Port ID: 2; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+  1. Handle: 10; "primary"
+      1. "primary output"; 0x0006 (AUDIO_OUTPUT_FLAG_PRIMARY|AUDIO_OUTPUT_FLAG_FAST)
+        2. Port ID: 2; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+        2. Port ID: 2; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+        2. Port ID: 2; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+        2. Port ID: 2; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+        2. Port ID: 2; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+      1. "primary input"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+    2. Port ID: 2; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+         Sources: "primary output", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "mmap_no_irq_out"
+         Sources: "primary output", "deep_buffer", "direct_pcm", "voip_rx", "mmap_no_irq_out"
+         Sources: "primary output", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "mmap_no_irq_out"
+         Sources: "primary output", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "mmap_no_irq_out"
+         Sources: "primary output", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "mmap_no_irq_out"
+         Sources: "primary output", "deep_buffer", "direct_pcm", "compressed_offload", "compress_passthrough", "voip_rx"
+         Sources: "primary output", "deep_buffer", "direct_pcm", "compressed_offload"
+         Sources: "primary output"
+         Sources: "primary output", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx"
+          Sources: "primary output", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx"
+          Sources: "primary output", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx"
+          Sources: "primary output", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "mmap_no_irq_out", "hifi_playback"
+          Sources: "primary output", "deep_buffer", "direct_pcm", "compressed_offload", "voip_rx", "mmap_no_irq_out", "hifi_playback"
+      16. Mix; Sink: "primary input"
+  1. Port ID: 1; I/O handle: 13; IOProfile name:primary output; Latency: 50; 0x0006 (AUDIO_OUTPUT_FLAG_PRIMARY|AUDIO_OUTPUT_FLAG_FAST)
+     Devices: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     Devices: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     Devices: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     [sink 1] Device Port ID: 2; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     [sink 1] Device Port ID: 2; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     [sink 1] Device Port ID: 2; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}
+      Selected Device: {AUDIO_DEVICE_OUT_SPEAKER, @:}

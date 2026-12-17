@@ -1,0 +1,231 @@
+﻿=== BASIC & CMDLINE ===
+101.82 654.31
+Linux localhost 6.18.65-tb371fc-android16-firststage #2 SMP PREEMPT Sun Dec  6 18:35:17 CST 2026 aarch64 Toybox
+rdinit=/init log_buf_len=4M clk_ignore_unused panic=10 console=ttyGS0 lsm=landlock,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive loglevel=8 androidboot.boot_devices=soc@0/1d84000.ufshc androidboot.verifiedbootstate=orange androidboot.tb371fc_usb_adb=1 firmware_class.path=/vendor/firmware androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=TB371FC-UNIT-A androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc androidboot.pcbaverinfo=SOVP androidboot.hwboardid=SOVP_Prc androidboot.secureboot=1
+sys.boot_completed=1
+init.svc.tb371fc_boot_media=stopped
+=== CPUFREQ & CPUIDLE ===
+policy0 driver=qcom-cpufreq-hw gov=schedutil cur=1804800 min=300000 max=1804800
+policy4 driver=qcom-cpufreq-hw gov=schedutil cur=1670400 min=710400 max=2419200
+policy7 driver=qcom-cpufreq-hw gov=schedutil cur=844800 min=844800 max=2841600
+cpuidle_driver=psci_idle
+state0: name=WFI usage=67162
+state1: name=cpu-sleep-0-0 usage=4797
+=== DISPLAY, TOUCH, CAMERA, WIFI ===
+/sys/class/drm/card0-DSI-1 status=connected modes=2944x1840 2944x1840 
+  peak-refresh-rate         : 144.00 Hz
+use_known_refresh_rate_for_fps_consistency: false
+input: pm8941_pwrkey
+input: pm8941_resin
+input: gpio-keys
+input: NVTCapacitiveTouchScreen
+input: NVTCapacitivePen
+input: hid-over-i2c 17EF:6175 Touchpad
+input: hid-over-i2c 17EF:6175 Keyboard
+input: hid-over-i2c 17EF:6175 Consumer Control
+input: TB371FC Hall Lid Switch
+Number of camera devices: 1
+  Resource cost: 50
+camcc.ko: OK
+cci.ko: OK
+fuse.ko: OK
+mc.ko: OK
+qcom-camss.ko: OK
+qs-card.ko: OK
+qs-tfa.ko: OK
+s5k4h7.ko: OK
+v4l2-async.ko: OK
+v4l2-cci.ko: OK
+v4l2-fwnode.ko: OK
+videobuf2-common.ko: OK
+videobuf2-dma-sg.ko: OK
+videobuf2-memops.ko: OK
+videobuf2-v4l2.ko: OK
+videodev.ko: OK
+camera-provider: OK
+camera.so: OK
+start.sh: OK
+insmod: failed to load /vendor/etc/tb371fc-boot-media/qs-card.ko: Unknown error 517
+TB371FC_BOOT_MEDIA AUDIO_RESULT=1
+Failed to write while dumping service media.camera: Broken pipe
+TB371FC_BOOT_MEDIA CAMERA_RESULT=0
+wlan0            UP             <MAC> <BROADCAST,MULTICAST,UP,LOWER_UP> 
+=== REMOTEPROCS ===
+remoteproc0: name=slpi state=offline
+remoteproc1: name=adsp state=offline
+=== VENUS & CODEC2 ===
+crw-rw-rw- 1 system camera 81,   0 1969-12-31 13:00 /dev/video0
+crw-rw---- 1 root   camera 81,   1 2026-01-08 20:55 /dev/video1
+crw-rw---- 1 system camera 81,  10 2026-01-08 20:55 /dev/video10
+crw-rw---- 1 system camera 81,  11 2026-01-08 20:55 /dev/video11
+crw-rw---- 1 system camera 81,  12 2026-01-08 20:55 /dev/video12
+crw-rw---- 1 system camera 81,  13 2026-01-08 20:55 /dev/video13
+crw-rw---- 1 system camera 81,  14 2026-01-08 20:55 /dev/video14
+crw-rw---- 1 system camera 81,   2 2026-01-08 20:55 /dev/video2
+crw-rw---- 1 system camera 81,   3 2026-01-08 20:55 /dev/video3
+crw-rw---- 1 system camera 81,   4 2026-01-08 20:55 /dev/video4
+crw-rw---- 1 system camera 81,   5 2026-01-08 20:55 /dev/video5
+crw-rw---- 1 system camera 81,   6 2026-01-08 20:55 /dev/video6
+crw-rw---- 1 system camera 81,   7 2026-01-08 20:55 /dev/video7
+crw-rw---- 1 system camera 81,   8 2026-01-08 20:55 /dev/video8
+crw-rw---- 1 system camera 81,   9 2026-01-08 20:55 /dev/video9
+Service android.hardware.media.c2.IComponentStore/v4l2: found
+   96 root         [irq/130-c263000.thermal-sensor]
+   97 root         [irq/131-c263000.thermal-sensor]
+   98 root         [irq/132-c265000.thermal-sensor]
+   99 root         [irq/133-c265000.thermal-sensor]
+  994 root         tb371fc-c2-v4l2-service
+ 1170 mediacodec   media.hwcodec /vendor.qti.media.c2@1.0-service
+ 1476 mediacodec   media.swcodec oid.media.swcodec/bin/mediaswcodec
+  Decoder "c2.v4l2.avc.decoder" supports
+    hal name: "c2.v4l2.avc.decoder"
+  Decoder "c2.v4l2.hevc.decoder" supports
+    hal name: "c2.v4l2.hevc.decoder"
+=== 4x TFA9894 QS AUDIO ===
+--- no soundcards ---
+15-0034 driver=../../../../../../../bus/i2c/drivers/tfa98xx
+15-0035 driver=../../../../../../../bus/i2c/drivers/tfa98xx
+15-0036 driver=../../../../../../../bus/i2c/drivers/tfa98xx
+15-0037 driver=../../../../../../../bus/i2c/drivers/tfa98xx
+4c88a253750f8455170a348ab9ba07a801ed0516d2b1d4523f597f566c08e74d  /vendor/lib/hw/audio.primary.kona.so
+a3f641609cbb617ea2c3169e5a9edc6c04f89a342e99fd96dacc44f216cdfa81  /vendor/firmware/tfa98xx_QS.cnt
+=== SENSORS & HALL LID ===
+  768 system       pd-mapper
+ 1162 system       vendor.qti.hardware.sensorscalibrate@1.0-service
+ 1199 system       sensors.qti
+ 3071 root         tb371fc-hall-lid
+ 6350 system       android.hardware.sensors@2.0-service.multihal
+crw-rw-rw- 1 uhid uhid 10, 223 1969-12-31 13:00 /dev/uinput
+add device 1: /dev/input/event8
+  name:     "TB371FC Hall Lid Switch"
+    SW  (0005): SW_LID               
+add device 2: /dev/input/event4
+  name:     "NVTCapacitivePen"
+add device 3: /dev/input/event2
+  name:     "gpio-keys"
+add device 4: /dev/input/event5
+  name:     "hid-over-i2c 17EF:6175 Touchpad"
+add device 5: /dev/input/event0
+  name:     "pm8941_pwrkey"
+add device 6: /dev/input/event7
+  name:     "hid-over-i2c 17EF:6175 Consumer Control"
+add device 7: /dev/input/event3
+  name:     "NVTCapacitiveTouchScreen"
+add device 8: /dev/input/event1
+  name:     "pm8941_resin"
+add device 9: /dev/input/event6
+  name:     "hid-over-i2c 17EF:6175 Keyboard"
+=== BLUETOOTH (BTLINUX + HCI0) ===
+/sys/class/bluetooth:
+total 0
+drwxr-xr-x  2 root root 0 1969-12-31 13:00 .
+drwxr-xr-x 82 root root 0 1969-12-31 13:00 ..
+lrwxrwxrwx  1 root root 0 2026-01-08 20:57 hci0 -> ../../devices/platform/soc@0/9c0000.geniqup/998000.serial/998000.serial:0/998000.serial:0.0/serial0/serial0-0/bluetooth/hci0
+
+/sys/class/rfkill:
+total 0
+drwxr-xr-x  2 root root 0 1969-12-31 13:00 .
+drwxr-xr-x 82 root root 0 1969-12-31 13:00 ..
+lrwxrwxrwx  1 root root 0 2026-01-08 20:57 rfkill0 -> ../../devices/platform/soc@0/9c0000.geniqup/998000.serial/998000.serial:0/998000.serial:0.0/serial0/serial0-0/bluetooth/hci0/rfkill0
+lrwxrwxrwx  1 root root 0 2026-01-08 20:57 rfkill1 -> ../../devices/platform/soc@0/1c00000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0/ieee80211/phy0/rfkill1
+ 1110 audioserver  android.hardware.bluetooth.audio-service-system
+ 1115 bluetooth    android.hardware.bluetooth-service.btlinux
+ 2288 bluetooth    com.android.bluetooth
+Service android.hardware.bluetooth.IBluetoothHci/default: found
+Bluetooth Status
+  enabled: true
+  state: ON
+  address: XX:XX:XX:XX:37:02
+  name: TrebleDroid
+  time since enabled: 00:01:12.855
+
+Enable log:
+  01-08 20:55:48.891 	Package [android] requested to [Enable]. 	Reason is SYSTEM_BOOT
+
+Bluetooth crashed 0 times
+
+Number of Ble app registered: 0
+
+BluetoothManagerService:
+  mEnable:true
+  mQuietEnable:false
+  mEnableExternal:true
+  mQuietEnableExternal:false
+
+🚩Flag dump:
+	[■]: a2dp_cleanup_on_remove_device
+	[ ]: a2dp_ignore_started_when_responder
+	[ ]: a2dp_lhdc_api
+	[■]: a2dp_sm_ignore_connect_events_in_connecting_state
+	[ ]: a2dp_variable_aac_capability
+	[ ]: a2dp_version14
+	[ ]: abs_volume_sdp_conflict
+	[ ]: adapter_suspend_mgmt
+	[ ]: adm_remove_handling_wired
+	[■]: advertise_thread
+	[■]: aics_api
+	[■]: allow_free_last_scn
+	[■]: allow_gatt_connect_from_the_apps_without_making_leaudio_device_active
+	[■]: allow_switching_hid_and_hogp
+	[■]: android_os_identifier
+	[■]: associate_browse_l2cap_request_with_active_control_channel
+	[■]: auto_connect_on_multiple_hfp_when_no_a2dp_device
+	[ ]: auto_transport_pairing
+	[■]: av_stream_reconfigure_fix
+	[■]: avdt_handle_signaling_on_peer_failure
+	[■]: avdt_handle_suspend_cfm_bad_state
+	[ ]: avdt_wait_for_initial_delay_report_as_initiator
+	[ ]: avdtp_prevent_double_suspend
+	[ ]: avoid_l2c_processing_while_stack_shutdown
+=== AUTOCONFIG & CLEAN INIT CHECK ===
+0
+[   81.519165] TB371FC_DIAG FRAME up=80.45 boot_completed=1 phase=1 zygote=running bootanim=stopped
+[   82.275690] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294912864 commit=2664 fdone=1825 fdt=0 gmu=15
+[   83.709658] TB371FC_DIAG BEACON up=83.61 boot=d4673efe tag=android link=ok tf=off trace=on
+[   83.973481] TB371FC_DIAG WDT up=83.61 watchdog0=active/30/? trace=on pings_ok=[watchdog0@81.351646] fail=[]
+[   84.286003] TB371FC_DIAG PROC up=83.61 zy=1092 ss=1527 sf=1188 ba=
+[   84.291554] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294913368 commit=2664 fdone=1825 fdt=0 gmu=15
+[   84.527323] TB371FC_DIAG USB up=83.61 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+[   84.708379] TB371FC_DIAG FRAME up=83.61 boot_completed=1 phase=1 zygote=running bootanim=stopped
+[   84.996446] TB371FC_DIAG GFX up=83.61 allocator=found composer=found sf=found drm=card0,renderD128,
+[   86.307580] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=0 jif=4294913872 commit=2664 fdone=1825 fdt=0 gmu=15
+[   87.179465] TB371FC_DIAG BEACON up=87.09 boot=d4673efe tag=android link=ok tf=off trace=on
+[   87.331796] type=1400 audit(1767945406.199:74248): avc:  denied  { search } for  comm="grep" name="tb371fc-watchdog" dev="tracefs" ino=18156 scontext=u:r:shell:s0 tcontext=u:object_r:debugfs_tracing_instances:s0 tclass=dir permissive=1
+[   87.331896] type=1400 audit(1767945406.199:74249): avc:  denied  { open } for  comm="grep" path="/sys/kernel/tracing/instances/tb371fc-watchdog/trace" dev="tracefs" ino=18165 scontext=u:r:shell:s0 tcontext=u:object_r:debugfs_tracing_instances:s0 tclass=file permissive=1
+[   87.332029] type=1400 audit(1767945406.199:74250): avc:  denied  { getattr } for  comm="grep" path="/sys/kernel/tracing/instances/tb371fc-watchdog/trace" dev="tracefs" ino=18165 scontext=u:r:shell:s0 tcontext=u:object_r:debugfs_tracing_instances:s0 tclass=file permissive=1
+[   87.415411] TB371FC_DIAG WDT up=87.09 watchdog0=active/30/? trace=on pings_ok=[watchdog0@81.351646] fail=[]
+[   87.657319] TB371FC_DIAG PROC up=87.09 zy=1092 ss=1527 sf=1188 ba=
+[   87.891391] TB371FC_DIAG USB up=87.09 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+[   88.119730] TB371FC_DIAG FRAME up=87.09 boot_completed=1 phase=1 zygote=running bootanim=stopped
+[   88.323554] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294914376 commit=2664 fdone=1825 fdt=0 gmu=15
+[   90.295675] TB371FC_DIAG BEACON up=90.21 boot=d4673efe tag=android link=ok tf=off trace=on
+[   90.339550] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294914880 commit=2664 fdone=1825 fdt=0 gmu=15
+[   90.508592] TB371FC_DIAG WDT up=90.21 watchdog0=active/30/? trace=on pings_ok=[watchdog0@81.351646] fail=[]
+[   90.732085] TB371FC_DIAG PROC up=90.21 zy=1092 ss=1527 sf=1188 ba=
+[   90.965930] TB371FC_DIAG USB up=90.21 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+[   91.209592] TB371FC_DIAG FRAME up=90.21 boot_completed=1 phase=1 zygote=running bootanim=stopped
+[   92.359551] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294915384 commit=2664 fdone=1825 fdt=0 gmu=15
+[   92.375732] type=1400 audit(1767945411.243:74356): avc:  denied  { search } for  comm="adsprpcd" name="/" dev="dm-2" ino=81 scontext=u:r:vendor_adsprpcd:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+[   92.375872] type=1400 audit(1767945411.247:74357): avc:  denied  { search } for  comm="adsprpcd" name="/" dev="dm-2" ino=81 scontext=u:r:vendor_adsprpcd:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+[   92.397102] type=1400 audit(1767945411.267:74358): avc:  denied  { search } for  comm="adsprpcd" name="/" dev="overlay" ino=2 scontext=u:r:vendor_adsprpcd:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+[   93.352686] TB371FC_DIAG BEACON up=93.25 boot=d4673efe tag=android link=ok tf=off trace=on
+[   93.581373] TB371FC_DIAG WDT up=93.25 watchdog0=active/30/? trace=on pings_ok=[watchdog0@91.351781] fail=[]
+[   93.854442] TB371FC_DIAG PROC up=93.25 zy=1092 ss=1527 sf=1188 ba=
+[   94.044241] TB371FC_DIAG USB up=93.25 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+[   94.229150] TB371FC_DIAG FRAME up=93.25 boot_completed=1 phase=1 zygote=running bootanim=stopped
+[   94.371568] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=1 jif=4294915888 commit=2664 fdone=1825 fdt=0 gmu=15
+[   94.489152] init: Service 'vendor.tb371fc_sensors_coldboot' (pid 3073) exited with status 0 oneshot service took 58.734001 seconds in background
+[   94.489230] init: Sending signal 9 to service 'vendor.tb371fc_sensors_coldboot' (pid 3073) process group...
+[   96.364123] TB371FC_DIAG BEACON up=96.29 boot=d4673efe tag=android link=ok tf=off trace=on
+[   96.387553] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294916392 commit=2664 fdone=1825 fdt=0 gmu=15
+[   97.577284] TB371FC_DIAG WDT up=96.29 watchdog0=active/30/? trace=on pings_ok=[watchdog0@91.351781] fail=[]
+[   97.692288] type=1400 audit(1767945416.563:74476): avc:  denied  { search } for  comm="adsprpcd" name="/" dev="dm-2" ino=81 scontext=u:r:vendor_adsprpcd:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+[   97.692409] type=1400 audit(1767945416.563:74477): avc:  denied  { search } for  comm="adsprpcd" name="/" dev="dm-2" ino=81 scontext=u:r:vendor_adsprpcd:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+[   98.403561] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294916896 commit=2666 fdone=1842 fdt=0 gmu=16
+[   98.847508] TB371FC_DIAG PROC up=96.29 zy=1092 ss=1527 sf=1188 ba=
+[  100.025728] TB371FC_DIAG USB up=96.29 udc=configured gadget=a600000.usb ffs=yes adbd=running usb_state=adb ffs_ready=1
+[  100.419559] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294917400 commit=2668 fdone=1852 fdt=0 gmu=17
+[  101.247283] TB371FC_DIAG FRAME up=96.29 boot_completed=1 phase=1 zygote=running bootanim=stopped
+[  102.439552] [drm:tb371fc_hb_cb:28] TB371FC_HB cpu=5 jif=4294917905 commit=2674 fdone=1881 fdt=0 gmu=19
+[  102.888820] type=1400 audit(1767945421.759:74531): avc:  denied  { search } for  comm="binder:2288_2" name="/" dev="dm-2" ino=81 scontext=u:r:bluetooth:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+[  102.890695] type=1400 audit(1767945421.759:74532): avc:  denied  { search } for  comm="bt_stack_manage" name="/" dev="dm-2" ino=81 scontext=u:r:bluetooth:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1

@@ -1,0 +1,38 @@
+private mounted null
+emulated;0 mounted null
+Disks:
+
+Volumes:
+  VolumeInfo{emulated;0}:
+    type=EMULATED diskId=null partGuid= mountFlags=PRIMARY|VISIBLE_FOR_WRITE mountUserId=0 state=MOUNTED 
+    fsType=null fsUuid=null fsLabel=null 
+    path=/storage/emulated internalPath=/data/media 
+
+Records:
+
+Primary storage UUID: null
+
+Internal storage (null) total size: 128000000000 (122070 MiB)
+
+CE unlocked users: [0]
+System unlocked users: []
+
+mObbMounts:
+
+mObbPathToStateMap:
+    State: RUNNING_UNLOCKED
+  Started users state: [0=RUNNING_UNLOCKED]
+--------- beginning of system
+12-11 17:12:22.483  1550  3883 W StorageManagerService: Reporting emulated;0 unmounted due to system locked
+12-11 17:13:17.546  1550 23098 I StorageManagerService: Mounting volume VolumeInfo{emulated;0}:
+12-11 17:13:17.546  1550 23098 I StorageManagerService:     type=EMULATED diskId=null partGuid= mountFlags=PRIMARY|VISIBLE_FOR_WRITE 
+12-11 17:13:17.546  1550 23098 I StorageManagerService:     mountUserId=0 state=UNMOUNTED 
+12-11 17:13:17.546  1550 23098 I StorageManagerService:     fsType=null fsUuid=null fsLabel=null 
+12-11 17:13:17.546  1550 23098 I StorageManagerService:     path=null internalPath=null 
+12-11 17:13:17.919  1550 23098 I StorageManagerService: Mounted volume VolumeInfo{emulated;0}:
+12-11 17:13:17.919  1550 23098 I StorageManagerService:     type=EMULATED diskId=null partGuid= mountFlags=PRIMARY|VISIBLE_FOR_WRITE 
+12-11 17:13:17.919  1550 23098 I StorageManagerService:     mountUserId=0 state=CHECKING 
+12-11 17:13:17.919  1550 23098 I StorageManagerService:     fsType=null fsUuid=null fsLabel=null 
+12-11 17:13:17.919  1550 23098 I StorageManagerService:     path=/storage/emulated internalPath=/data/media 
+12-11 17:13:35.368  1550 23098 W StorageManagerService: Reporting emulated;0 unmounted due to system locked
+12-11 17:13:35.369  1550 23098 W StorageManagerService: Reporting emulated;0 unmounted due to system locked

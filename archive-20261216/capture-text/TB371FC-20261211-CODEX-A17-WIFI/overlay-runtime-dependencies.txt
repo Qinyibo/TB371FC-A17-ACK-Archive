@@ -1,0 +1,106 @@
+/dev/block/bootdevice/by-name/frp
+true
+verify
+default
+lrwxrwxrwx 1 root root u:object_r:block_device:s0  15 1969-12-31 13:00 /dev/block/by-name/frp -> /dev/block/sda5
+lrwxrwxrwx 1 root root u:object_r:block_device:s0  15 1969-12-31 13:00 /dev/block/by-name/persist -> /dev/block/sda2
+# TB371FC runtime fixes (A17). ASCII only to avoid encoding issues.
+# 1) kernel has no /dev/ashmem -> force memfd in libcutils
+on early-init
+    setprop sys.use_memfd true
+
+on post-fs-data
+    setprop sys.use_memfd true
+    # Bluetooth: AIDL btlinux service (standard Linux HCI socket, no QTI deps).
+    start vendor.tb371fc-bluetooth
+
+# A16 ueventd points bootdevice at soc/1d84000.ufshc (missing @0).
+on post-fs
+    rm /dev/block/bootdevice
+    symlink /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+    chown system system /dev/block/sda5
+    chmod 0660 /dev/block/sda5
+    mount vfat /dev/block/by-name/modem_a /vendor/firmware_mnt
+
+# Real panel backlight node (lights HAL runs as system).
+on boot
+    chown system system /sys/class/backlight/panel0-backlight/brightness
+    chmod 0664 /sys/class/backlight/panel0-backlight/brightness
+brw------- 1 root root 7,   0 1969-12-31 13:00 /dev/block/loop0
+brw------- 1 root root 7,   1 1969-12-31 13:00 /dev/block/loop1
+brw------- 1 root root 7,  10 1969-12-31 13:00 /dev/block/loop10
+brw------- 1 root root 7,  11 1969-12-31 13:00 /dev/block/loop11
+brw------- 1 root root 7,  12 1969-12-31 13:00 /dev/block/loop12
+brw------- 1 root root 7,  13 1969-12-31 13:00 /dev/block/loop13
+brw------- 1 root root 7,  14 1969-12-31 13:00 /dev/block/loop14
+brw------- 1 root root 7,  15 1969-12-31 13:00 /dev/block/loop15
+brw------- 1 root root 7,  16 1969-12-31 13:00 /dev/block/loop16
+brw------- 1 root root 7,  17 1969-12-31 13:00 /dev/block/loop17
+brw------- 1 root root 7,  18 1969-12-31 13:00 /dev/block/loop18
+brw------- 1 root root 7,  19 1969-12-31 13:00 /dev/block/loop19
+brw------- 1 root root 7,   2 1969-12-31 13:00 /dev/block/loop2
+brw------- 1 root root 7,  20 1969-12-31 13:00 /dev/block/loop20
+brw------- 1 root root 7,  21 1969-12-31 13:00 /dev/block/loop21
+brw------- 1 root root 7,  22 1969-12-31 13:00 /dev/block/loop22
+200:PDB_BLOCK=/dev/block/bootdevice
+201:PDB_TARGET=$PDB_BLOCK/by-name/frp
+207:pdb_only_entry()
+209:    _pdb_dir=$1
+210:    _pdb_want=$2
+211:    _pdb_seen=0
+212:    for _pdb_entry in "$_pdb_dir"/* "$_pdb_dir"/.[!.]* "$_pdb_dir"/..?*; do
+213:        if [ ! -e "$_pdb_entry" ] && [ ! -L "$_pdb_entry" ]; then
+216:        [ "${_pdb_entry##*/}" = "$_pdb_want" ] || return 1
+217:        _pdb_seen=$((_pdb_seen + 1))
+219:    [ "$_pdb_seen" -eq 1 ]
+222:pdb_has_test_data()
+230:pdb_path_perms()
+232:    _pdb_loop=$1
+233:    _pdb_number=${_pdb_loop#/dev/block/loop}
+234:    case "$_pdb_number" in ''|*[!0-9]*) return 1 ;; esac
+235:    [ -b "$_pdb_loop" ] && [ ! -L "$_pdb_loop" ] &&
+236:        [ "$(stat -c '%a:%u:%g' "$_pdb_loop")" = 660:0:1000 ] || return 1
+237:    [ -L "$PDB_TARGET" ] && [ "$(readlink -f "$PDB_TARGET")" = "$_pdb_loop" ] || return 1
+238:    case "$(cat "/sys/class/block/loop$_pdb_number/loop/backing_file" 2>/dev/null)" in
+239:        /data/local/tmp/tb371fc-pdb.*/pdb-test.raw) ;;
+242:    for _pdb_parent in "$PDB_BLOCK" "$PDB_BLOCK/by-name"; do
+243:        [ -d "$_pdb_parent" ] && [ ! -L "$_pdb_parent" ] || return 1
+244:        case "$(stat -c '%a:%u:%g' "$_pdb_parent")" in
+249:    pdb_only_entry "$PDB_BLOCK" by-name && pdb_only_entry "$PDB_BLOCK/by-name" frp || return 1
+250:    chown 0:1000 "$PDB_BLOCK/by-name" "$PDB_BLOCK" &&
+251:        chmod 0710 "$PDB_BLOCK/by-name" "$PDB_BLOCK" || return 1
+252:    [ "$(stat -c '%a:%u:%g' "$PDB_BLOCK")" = 710:0:1000 ] &&
+253:        [ "$(stat -c '%a:%u:%g' "$PDB_BLOCK/by-name")" = 710:0:1000 ]
+256:apply_pdb()
+258:    pdb_has_test_data || { step_fail pdb "test userdata mount not found"; return; }
+259:    if [ "$(getprop ro.frp.pst)" != "$PDB_TARGET" ]; then
+260:        step_fail pdb "ro.frp.pst=$(getprop ro.frp.pst)"
+263:    if [ -e "$PDB_BLOCK" ] && [ ! -L "$PDB_TARGET" ]; then
+264:        step_fail pdb "$PDB_BLOCK exists and is not our symlink"
+269:    if [ -L "$PDB_TARGET" ]; then
+270:        existing=$(readlink -f "$PDB_TARGET" 2>/dev/null || true)
+276:                    /data/local/tmp/tb371fc-pdb.*/pdb-test.raw)
+277:                        pdb_path_perms "$existing" || { step_fail pdb "path perms failed"; return; }
+278:                        step_ok pdb "already attached -> $existing ($backing)"
+284:        log "PDB replacing non-fixture symlink $(readlink "$PDB_TARGET") -> ${existing:-unresolved} backing=${backing:-none}"
+286:    dir=$(mktemp -d /data/local/tmp/tb371fc-pdb.XXXXXX) || { step_fail pdb "mktemp failed"; return; }
+287:    scratch=$dir/pdb-test.raw
+289:        dd if=/dev/zero of="$scratch" bs=1024 count=512 2>/dev/null || { step_fail pdb "scratch create failed"; return; }
+291:    loop=$(losetup -f -s "$scratch") || { step_fail pdb "losetup failed"; return; }
+294:        *) step_fail pdb "unexpected loop device $loop"; return ;;
+298:        step_fail pdb "loop backing mismatch"
+302:        step_fail pdb "loop size $(cat "$loop_sysfs/size") != 1024"
+305:    chown 0:1000 "$loop" && chmod 0660 "$loop" || { step_fail pdb "loop perm failed"; return; }
+306:    mkdir -p "$PDB_BLOCK/by-name" || { step_fail pdb "mkdir failed"; return; }
+307:    ln -sfn "$loop" "$PDB_TARGET" || { step_fail pdb "symlink failed"; return; }
+308:    pdb_path_perms "$loop" || { step_fail pdb "path perms failed"; return; }
+309:    step_ok pdb "$PDB_TARGET -> $loop ($(stat -c '%a:%u:%g' "$loop"))"
+312:verify_pdb()
+314:    if [ -L "$PDB_TARGET" ] && [ -e "$PDB_TARGET" ]; then
+315:        existing=$(readlink -f "$PDB_TARGET" 2>/dev/null || true)
+320:                    /data/local/tmp/tb371fc-pdb.*/pdb-test.raw)
+321:                        step_ok pdb "verified -> $existing ($backing)"
+327:        step_fail pdb "not our RAM loop -> ${existing:-unresolved} backing=${backing:-none}"
+329:        step_fail pdb "not attached"
+384:    apply_pdb
+392:    verify_pdb

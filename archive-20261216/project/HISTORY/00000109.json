@@ -1,0 +1,10 @@
+{
+  "rev": 109,
+  "time": "2026-12-16T16:49:59+08:00",
+  "id": "10",
+  "action": "note",
+  "status": "active",
+  "result": "Gemini v2 复审已剪贴板留档：判 #10 v2 可保留(锁序/三态/停泵闭合)，但要求确认 INIT_FAILED 不无限重试；已加 was_disabled 锁存(enable=true 时 INIT_FAILED 跳过硬件访问；一轮 disabled 后重新 enable 才重试)，夹具新增锁存/重新武装断言仍 PASS 25 cases，重新 Werror 隔离编译成功：补丁 d80d4b04... 源 85f54f97... ko ce97c5e9...(423904B)；#36 v2 判可保留，无需再拆；#09 产物静态门禁通过但问题仍需现场分流补证；#03 判可保留为首选零行为风险诊断；均未上机未刷写",
+  "next": "送 Gemini 确认 #10 INIT_FAILED 锁存小修；保持 enable=0；继续离线核对 #08/#39 等题号；现场/专项项等待授权",
+  "git": null
+}

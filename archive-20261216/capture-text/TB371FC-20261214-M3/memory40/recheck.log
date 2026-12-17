@@ -1,0 +1,8 @@
+init -> cgroup_app:dir search allow
+init -> cgroup_app:file open allow
+init -> cgroup_app:file write allow
+init -> proc:file open allow
+init -> proc:file write deny
+mmd_setup -> sysfs_zram:file write allow
+mmd_setup -> sysfs_zram:file open allow
+mmd_setup -> mmd_setup:capability sys_admin allow

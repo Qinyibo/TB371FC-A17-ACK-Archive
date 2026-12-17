@@ -1,0 +1,18 @@
+Checked 11 settings, 2 cgroup writes, 8 access decisions
+Expected zram disk size on captured boot only (bytes): 3910582272
+a3ed2c159df2ae056eb548fd2fe2426cfea305bd95ec2b55884f776fb451bc4a build.prop
+3887e73a4d3e859b5c80135c3c99d8212714c254cc26e574b5ff7409f79ef3a6 init.tb371fc.memory.rc
+mmd.zram.enabled=true
+mmd.zram.size=50%
+mmd.zram.comp_algorithm=lzo-rle
+mmd.zram.writeback.enabled=false
+mmd.zram.recompression.enabled=false
+ro.config.per_app_memcg=true
+ro.lmk.use_psi=true
+ro.lmk.psi_partial_stall_ms=70
+ro.lmk.psi_complete_stall_ms=700
+ro.lmk.thrashing_limit=100
+ro.lmk.swap_free_low_percentage=15
+on init
+write /sys/fs/cgroup/apps/memory.high 5905580032
+write /sys/fs/cgroup/apps/memory.swap.high 3221225472

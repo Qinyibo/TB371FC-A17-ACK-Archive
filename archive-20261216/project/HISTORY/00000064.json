@@ -1,0 +1,10 @@
+{
+  "rev": 64,
+  "time": "2026-12-16T15:50:21+08:00",
+  "id": "10",
+  "action": "note",
+  "status": "active",
+  "result": "在既有 PPS-Feedback01 电流符号契约补丁(48ddfb...)基础上，完成禁用时跳过 SMB1396 寄存器写入的增量隔离补丁(b90663...)：probe 仅 enable 时 smb_hw_init，poll 惰性初始化，remove/shutdown 仅 hw_initialized 时停泵确认；overlay Werror 编译 ko 成功，夹具测试 PASS 21 cases；原干净树未变",
+  "next": "等待专项复核/电芯规格/仪表与安全条件后再考虑合并与受控实机；当前保持 enable=0、不启泵提压",
+  "git": null
+}

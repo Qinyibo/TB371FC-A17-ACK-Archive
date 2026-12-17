@@ -1,0 +1,22 @@
+12-15 01:50:56.470 14207 14210 E V4L2Device: (OUTPUT_MPLANE)Failed to set format (format_fourcc=0x32314d4e)
+12-15 01:50:56.470 14207 14210 E V4L2Device: (OUTPUT_MPLANE)Failed to set format (format_fourcc=0x32314d4e)
+12-15 01:50:56.470 14207 14210 D V4L2Device: (OUTPUT_MPLANE)Requesting 2 buffers.
+12-15 01:50:56.470 14207 14210 D V4L2Device: (OUTPUT_MPLANE)Queue 10: got 4 buffers.
+12-15 01:50:56.470 14207 14210 D V4L2Device: (CAPTURE_MPLANE)Requesting 2 buffers.
+12-15 01:50:56.470 14207 14210 D V4L2Device: (CAPTURE_MPLANE)Queue 9: got 4 buffers.
+12-15 01:51:20.756 14320 14320 D AndroidRuntime: Calling main entry VenusMediaCodecProbe
+12-15 01:51:20.791 14320 14320 W CCodecResources: Failed to query component store for system resources: 6
+12-15 01:51:20.793 14320 14330 D CCodec  : allocate(c2.v4l2.hevc.decoder)
+12-15 01:51:20.797 14320 14330 I CCodec  : Created component [c2.v4l2.hevc.decoder] for [c2.v4l2.hevc.decoder]
+12-15 01:51:20.797 14320 14330 D CCodecConfig: Query domain & kind failed => BAD_INDEX
+12-15 01:51:20.802 14320 14330 I CCodecConfig: query failed after returning 11 values (BAD_INDEX)
+12-15 01:51:20.805 14320 14330 D CCodec  : [c2.v4l2.hevc.decoder] buffers are bound to CCodec for this session
+12-15 01:51:20.807 14320 14330 I CCodecConfig: query failed after returning 11 values (BAD_INDEX)
+12-15 01:51:20.807 14320 14330 W CCodecResources: Failed to query component interface for required system resources: 6
+12-15 01:51:20.816   559 14334 D V4L2Device: (OUTPUT_MPLANE)Requesting 16 buffers.
+12-15 01:51:20.819   559 14334 D V4L2Device: (OUTPUT_MPLANE)Queue 10: got 16 buffers.
+12-15 01:51:20.820   559 14334 E V4L2Device: (OUTPUT_MPLANE)VIDIOC_STREAMON failed
+12-15 01:51:20.820   559 14334 E V4L2Decoder: Failed to streamon input queue.
+12-15 01:51:20.820   559 14334 E V4L2Decoder: Failed to setup input format.
+12-15 01:51:20.821   559 14334 E V4L2DecodeComponent: Failed to create V4L2Decoder for HEVC
+12-15 01:51:20.821 14320 14329 E MediaCodec: Codec reported err 0x80000000/UNKNOWN_ERROR, actionCode 0, while in state 5/STARTING

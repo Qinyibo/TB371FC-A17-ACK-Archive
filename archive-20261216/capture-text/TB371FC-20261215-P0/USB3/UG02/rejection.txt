@@ -1,0 +1,23 @@
+int main(){
+ auto cb=std::make_shared<Recorder>();Gadget g;
+ auto set=[&](int64_t mask){g.setCurrentUsbFunctions(mask,cb,0,1);};
+ auto get=[&](){g.getCurrentUsbFunctions(cb,2);};
+ g.endpointsChanged(); get(); assert(cb->snapshot==Status::FUNCTIONS_NOT_APPLIED);
+ g.reset(cb,3);assert(cb->resetResult==Status::ERROR);
+ files["/test/UDC"]="foreign.controller";
+ files["/test/functions/ffs.adb/ready"]="1";
+ set(F::ADB);g.reset(cb,4);get();
+ assert(cb->setResult==Status::ERROR && cb->resetResult==Status::ERROR && files.at("/test/UDC")=="foreign.controller" && links.empty());
+ files["/test/UDC"]="";
+ set(F::ADB);get();assert(cb->snapshot==Status::FUNCTIONS_APPLIED);
+ failLink=linkPath(1);set(F::MTP);g.endpointsChanged();get();
+ assert(cb->setResult==Status::ERROR && cb->snapshot==Status::ERROR && files.at("/test/UDC").empty() && links.empty());
+ failLink=linkPath(2);files["/test/functions/ffs.mtp/ready"]="1";
+ set(F::MTP|F::ADB);assert(links.empty() && files.at("/test/UDC").empty());g.reset(cb,5);
+ assert(cb->resetResult==Status::ERROR);
+ failLink.clear(); set(F::MTP|F::ADB);get();
+ assert(cb->snapshot==Status::FUNCTIONS_APPLIED && links.at(linkPath(1))=="/test/functions/ffs.mtp" && links.at(linkPath(2))=="/test/functions/ffs.adb");
+ files.erase("/test/functions/ffs.mtp/ready");g.endpointsChanged();get();assert(cb->snapshot==Status::ERROR);
+ files["/test/functions/ffs.mtp/ready"]="1";g.endpointsChanged();get();assert(cb->snapshot==Status::FUNCTIONS_APPLIED);
+ std::cout<<"PASS initial events, foreign UDC, first and second symlink failure, rollback, valid composite, readiness read error and recovery\n";
+}

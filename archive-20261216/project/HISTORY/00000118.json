@@ -1,0 +1,10 @@
+{
+  "rev": 118,
+  "time": "2026-12-16T16:55:52+08:00",
+  "id": "08",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 #08：08a boottime修复+WiFi01 10/10 保留，仍缺修后 AP TSF<uptime 同反例条件；08b AnTuTu首次失联早于RDDM，缺同轮AP/网关/端侧时间线，不能仅凭无线ADB断言；08c WR01正常路径90/90、45/45及单次原生PCI重探恢复记录保留，但异常RDDM恢复/锁生命周期仍未实证，recovery.patch仅隔离core.o、NLO ABI 47 CRC失败不采用；08d PNO01 RRO config_wifiSwPnoEnabled=true + 实验设置software_pno_enabled四轮(含重启)SW_PNO_START->CONNECTED约1.4s且部分HTTPS 200，但未验全新安装默认/真实拔线深睡3轮自动找回/功耗/固件结果衔接；旧WiFi02/NLO不得回刷",
+  "next": "等待用户允许的现场/自然异常窗口：08a同反例条件回归，08b/08c自然RDDM同轮只读日志，08d全新默认与真实深睡拔线3轮自动找回；不自动复现/不重绑/不改配置",
+  "git": null
+}

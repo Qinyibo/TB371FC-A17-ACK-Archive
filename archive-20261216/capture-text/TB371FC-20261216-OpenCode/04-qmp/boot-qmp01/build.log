@@ -1,0 +1,11 @@
+base.boot size=31657984 sha256=12738a6650a52f4bfed2372624ce18945de3102bd649a99b3de47a13682147bd
+base.kernel sha256=edad336f411940bc36f1573cc6941d546f7f2856a275ee4fa03d8e6c47a06e51
+base.ramdisk sha256=881061103386a4e420ad3c000dd92f82988211576be008eaaff6e1dc7441cca1
+base.dtb sha256=9e189187afc7e73bc4d55098813db7f092b15ee759b2f1eaf9dc165c5055abe3
+empty.boot identical=True
+old.lib/modules/phy-qcom-qmp-combo.ko size=174688 sha256=dcc72e6e1dc5bbbac6d64b0b6636dabb4d60d6df0b8d5ab22c35f40b555e662f
+new.lib/modules/phy-qcom-qmp-combo.ko size=174064 sha256=80e8a2179ade1181ed024223e8f769fe5dfc4c264d515bd066b8cbdeac22a2f5
+cpio.entries=196 changed_payload=['lib/modules/phy-qcom-qmp-combo.ko'] metadata_same=True
+candidate.ramdisk size=10259071 sha256=1614487ca0978b54019c02d242b62e4a537ab4e585df342b0cd5a080d3054ea4
+candidate.boot size=31657984 sha256=3a376b41672bd28a7bafb423257abe2fcdf22b0468c5a18b66cac09297e388e6
+verify: args_same=True kernel_same=True dtb_same=True ramdisk_only_qmp_changed=True

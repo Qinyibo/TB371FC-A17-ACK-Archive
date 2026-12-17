@@ -1,0 +1,10 @@
+{
+  "rev": 82,
+  "time": "2026-12-16T16:07:04+08:00",
+  "id": "43",
+  "action": "note",
+  "status": "active",
+  "result": "离线评估 #43：当前 .config PSTORE=y/RAM=y/CONSOLE=y/COMPRESS=y，PSTORE_PMSG未开、PSTORE_BLK未开；DT ramoops@9e400000 1MiB console0x80000 record0x10000无pmsg/ftrace；RP01 max_reason=4受控重启后仍空已回退，不能只归因max_reason；无批准专用块设备，不得借用分区/改DT/重复RP01；现无免改合法持久后端，短期只能在安全授权下主机侧实时转发+设备只读现场，若未来pstore/blk需专项评审",
+  "next": "等待用户安全条件与专项授权；下次异常窗口只做主机实时日志/只读bootreason+pstore检查，不改持久后端/不重复RP01",
+  "git": null
+}

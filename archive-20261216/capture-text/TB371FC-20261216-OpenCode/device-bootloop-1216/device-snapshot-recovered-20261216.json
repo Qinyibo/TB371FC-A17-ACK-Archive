@@ -1,0 +1,23 @@
+{
+  "target": "TB371FC-UNIT-A",
+  "product": "spinel",
+  "slot": "a",
+  "mode": "android_booted_recovered_from_f2fs_cp_error",
+  "observed": "2026-12-16 18:03 +08:00 从TWRP正常重启后首次ADB上线uptime 9.3s即抢抓0s起早期dmesg；sys.boot_completed=1、zygote64/system_server/mediaserver64运行、Launcher当前焦点、屏幕Awake ON；/data dm-46 f2fs挂载rw且debugfs CP: Good（f2fs_recover_fsync_data: recovery fsync data, check_only:0；checkpoint version=1b93da1e）；256KiB fsync读写探针成功；ioerr_cnt在uptime45-192s保持0x3未递增；无修复/清数据/刷写",
+  "usb": "direct_same_boot",
+  "wireless": "unknown",
+  "dock": "unknown",
+  "evidence": "D:/capture/TB371FC-20261216-OpenCode/device-bootloop-1216/reboot-android-20261216/RESULT.md",
+  "boot_a": {
+    "tag": "QMP01",
+    "path": "D:/capture/TB371FC-20261216-OpenCode/04-qmp/boot-qmp01/boot-qmp01.img",
+    "size": 31657984,
+    "sha256": "3a376b41672bd28a7bafb423257abe2fcdf22b0468c5a18b66cac09297e388e6"
+  },
+  "vendor_a": {
+    "tag": "PNO01",
+    "path": "D:/capture/TB371FC-20261215-P0/Night-1216-0237/Recheck/PNO/vendor-pno01.img",
+    "size": 110534656,
+    "sha256": "a3e011a718688dafda9c812d358dd755025c1e47d4e49ed14d1d16550572874c"
+  }
+}

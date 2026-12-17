@@ -1,0 +1,10 @@
+{
+  "rev": 88,
+  "time": "2026-12-16T16:24:59+08:00",
+  "id": "09",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 #09：当前 PNO01 缺 /vendor/etc/res/images/default/charger 与 animation.txt；AOSP charger 代码缺 animation.txt 时回退 BASE_ANIMATION+3 PNG 默认资源，3 PNG 为必需；vendor.charger/sepolicy/ChargerUtils/状态机已核，have_battery_state_ 未就绪不进入拔线关机定时，ProcessKey 长按不依赖首回调；内核开启 fbcon+DRM fbdev 且启动日志确认 fb0: msmdrmfb，提供闪烁光标机制但不足以定阶段；基于 PNO01 离线生成隔离 CHG02 候选 af8ed7c3... (110538752 B)，挂载逐项核验 696->703 仅增 4 目录+3 PNG、标签/owner/mode/内容全对，基线 control 与 PNO01 内容属性零差异（重打 checksum 字节不同），未刷未提交",
+  "next": "等待机主值守先做纯电池正常关机并采最后日志/重启第一现场/PMIC/显示状态，再做外供对照；若用 CHG02 必须先复核当前基底/哈希/回退并走 Gemini 复核，禁止直接刷 CHG01 覆盖 PNO01；禁止关 fbcon/背光冒充关机",
+  "git": null
+}

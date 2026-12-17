@@ -1,0 +1,21 @@
+--------- beginning of events
+    93.159  1013  1013 I auditd  : type=1400 audit(0.0:116): avc:  denied  { search } for  comm="android.hardwar" name="gsi" dev="sda11" ino=49 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:gsi_metadata_file:s0 tclass=dir permissive=1
+--------- beginning of main
+    93.159  1013  1013 I android.hardwar: type=1400 audit(0.0:116): avc:  denied  { search } for  name="gsi" dev="sda11" ino=49 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:gsi_metadata_file:s0 tclass=dir permissive=1
+    93.159  1013  1013 I auditd  : type=1400 audit(0.0:117): avc:  denied  { search } for  comm="android.hardwar" name="dsu" dev="sda11" ino=50 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:gsi_metadata_file:s0 tclass=dir permissive=1
+    93.159  1013  1013 I android.hardwar: type=1400 audit(0.0:117): avc:  denied  { search } for  name="dsu" dev="sda11" ino=50 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:gsi_metadata_file:s0 tclass=dir permissive=1
+    93.159  1013  1013 I auditd  : type=1400 audit(0.0:118): avc:  denied  { getattr } for  comm="android.hardwar" path="/dev/block/sda3" dev="tmpfs" ino=30 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:block_device:s0 tclass=blk_file permissive=1
+    93.159  1013  1013 I android.hardwar: type=1400 audit(0.0:118): avc:  denied  { getattr } for  path="/dev/block/sda3" dev="tmpfs" ino=30 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:block_device:s0 tclass=blk_file permissive=1
+    93.159  1013  1013 I auditd  : type=1400 audit(0.0:119): avc:  denied  { read } for  comm="android.hardwar" name="sda3" dev="tmpfs" ino=30 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:block_device:s0 tclass=blk_file permissive=1
+    93.159  1013  1013 I android.hardwar: type=1400 audit(0.0:119): avc:  denied  { read } for  name="sda3" dev="tmpfs" ino=30 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:block_device:s0 tclass=blk_file permissive=1
+    93.159  1013  1013 I auditd  : type=1400 audit(0.0:120): avc:  denied  { open } for  comm="android.hardwar" path="/dev/block/sda3" dev="tmpfs" ino=30 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:block_device:s0 tclass=blk_file permissive=1
+    93.159  1013  1013 I android.hardwar: type=1400 audit(0.0:120): avc:  denied  { open } for  path="/dev/block/sda3" dev="tmpfs" ino=30 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:block_device:s0 tclass=blk_file permissive=1
+    93.166  1013  1013 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: android.hardware.boot.IBootControl/default
+    93.166  1013  1013 I BootControlTB371FC: registered android.hardware.boot.IBootControl/default
+    93.307  1013  1013 I auditd  : type=1400 audit(0.0:126): avc:  denied  { getattr } for  comm="android.hardwar" path="/dev/block/sde11" dev="tmpfs" ino=13 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:block_device:s0 tclass=blk_file permissive=1
+    93.307  1013  1013 I android.hardwar: type=1400 audit(0.0:126): avc:  denied  { getattr } for  path="/dev/block/sde11" dev="tmpfs" ino=13 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:block_device:s0 tclass=blk_file permissive=1
+1796893167.565  1013  1013 E gpt-utils: gpt_set_header: Failed to write back GPT header
+1796893167.565  1013  1013 E gpt-utils: gpt_disk_commit: Failed to update primary GPT header
+1796893167.566  1013  1013 E bootcontrolhal: update_slot_attribute: Failed to write back entry for xbl_a
+1796893167.566  1013  1013 E bootcontrolhal: mark_boot_successful: Failed to mark boot successful
+1796893167.566  1013  1013 E BootControlTB371FC: markBootSuccessful failed: -1

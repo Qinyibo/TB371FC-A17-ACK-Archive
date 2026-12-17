@@ -1,0 +1,44 @@
+**********************
+PowerShell transcript start
+Start time: 20261206123352
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop'; [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false);$a='E:\android-sdk\platform-tools\adb.exe';$s='TB371FC-LINUX618-DIAG';$d='D:\capture\TB371FC-video-probe\front-stock-hi1339';$log=Join-Path $d ('hi1339-native-front-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log');Start-Transcript -LiteralPath $log|Out-Null
+function A($q){& $a -s $s shell $q};function Snap{A 'timeout 5 dumpsys media.camera | grep -E "Camera ID: [01], Cost:|TB371FC_CROS_IMPORT|TB371FC_FRAME_COUNTS" | head -10'}
+try{
+ if((A 'dumpsys window | grep mCurrentFocus | head -1') -notmatch 'org.lineageos.aperture'){throw 'Aperture not foreground'}
+ $x=A 'uiautomator dump /dev/tb371fc-camera-ui.xml >/dev/null && cat /dev/tb371fc-camera-ui.xml';[xml]$z=$x -join '';A 'rm -f /dev/tb371fc-camera-ui.xml'
+ $n=$z.SelectSingleNode('//node[@resource-id="org.lineageos.aperture:id/flipCameraButton"]')
+ if(!$n -or $n.bounds -notmatch '\[(\d+),(\d+)\]\[(\d+),(\d+)\]'){throw 'Switch button not visible'}
+ $px=[int](([int]$Matches[1]+[int]$Matches[3])/2);$py=[int](([int]$Matches[2]+[int]$Matches[4])/2)
+ A "input tap $px $py";Start-Sleep 4;$r=Snap;$r;Start-Sleep 2;$t=Snap;$t
+ $f1=[regex]::Match(($r -join ' '),'preview=(\d+).*?buffer_errors=(\d+)');$f2=[regex]::Match(($t -join ' '),'preview=(\d+).*?buffer_errors=(\d+)')
+ if(($t -join ' ') -notmatch 'Camera ID: 1,.*org.lineageos.aperture' -or !$f1.Success -or !$f2.Success -or [int]$f2.Groups[1].Value -le [int]$f1.Groups[1].Value -or [int]$f2.Groups[2].Value -ne 0){throw 'Front native live preview not verified'}
+ 'FRONT_APERTURE_PREVIEW_PASS'
+}finally{Stop-Transcript|Out-Null;"LOG=$log"}
+Process ID: 4200
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+(Camera ID: 1, Cost: 100, PID: 29393, Score: 0, State: 2User Id: 0, Client Package Name: org.lineageos.aperture, Conflicting Client Devices: {})
+TB371FC_CROS_IMPORT tried=12 accepted=12 rejected=0 released=6
+TB371FC_FRAME_COUNTS preview=430 jpeg=0 buffer_errors=0
+(Camera ID: 1, Cost: 100, PID: 29393, Score: 0, State: 2User Id: 0, Client Package Name: org.lineageos.aperture, Conflicting Client Devices: {})
+TB371FC_CROS_IMPORT tried=12 accepted=12 rejected=0 released=6
+TB371FC_FRAME_COUNTS preview=457 jpeg=0 buffer_errors=0
+FRONT_APERTURE_PREVIEW_PASS
+**********************
+PowerShell transcript end
+End time: 20261206123402
+**********************

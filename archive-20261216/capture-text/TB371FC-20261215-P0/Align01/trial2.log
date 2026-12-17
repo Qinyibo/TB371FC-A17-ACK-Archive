@@ -1,0 +1,33 @@
+Android (15682573, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad)
+InstalledDir: /mnt/aosp17/aosp17-qpr2-work/prebuilts/clang/host/linux-x86/clang-r596125/bin
+.config: OK
+out/Module.symvers: OK
+oot/Module.symvers: OK
+patching file drivers/misc/fastrpc.c
+patching file drivers/i2c/busses/i2c-qcom-cci.c
+patching file touch/nt36xxx.h
+patching file touch/nt36xxx.c
+make: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+make[1]: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/oot'
+  CC [M]  touch/nt36xxx.o
+  CC [M]  touch/nt36xxx_fw_update.o
+  LD [M]  touch/nt36523_ts.o
+  MODPOST Module.symvers
+  LD [M]  touch/nt36523_ts.ko
+make[1]: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/oot'
+make: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+make: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+make[1]: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/out'
+  GEN     Makefile
+  DESCEND bpf/resolve_btfids
+  INSTALL libsubcmd_headers
+  CALL    /mnt/aosp17/tb371fc-p0-clock-1215/clock/src/scripts/checksyscalls.sh
+  CC [M]  drivers/i2c/busses/i2c-qcom-cci.o
+  MODPOST Module.symvers
+  LD [M]  drivers/i2c/busses/i2c-qcom-cci.ko
+make[1]: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/out'
+make: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+ff22717dbe6f172776851270e432aedfbd5ebf5f9f7999ecac5d24491816e71f  /mnt/aosp17/tb371fc-p0-clock-1215/align01/trial2/hi1339_raw.ko
+787f74ff761eb2c0e370ab79025b79ae87f924e6ec3f77f4cb549f3746d27532  /mnt/aosp17/tb371fc-p0-clock-1215/align01/trial2/i2c-qcom-cci.ko
+6f08964e7fe0e28144b03e5cb9ad4b67b45dbab9c524ca0edd6c38914fb83a19  /mnt/aosp17/tb371fc-p0-clock-1215/align01/trial2/nt36523_ts.ko
+2aa6313b515c0621b28a881c4636da3f876efcd85817a2d596c032fb373c93e0  /mnt/aosp17/tb371fc-p0-clock-1215/align01/trial2/tb371fc_goodix_fp.ko

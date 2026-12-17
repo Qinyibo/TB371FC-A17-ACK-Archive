@@ -1,0 +1,16 @@
+--- a/aosp17/device/lenovo/tb371fc/device.mk
++++ b/aosp17/device/lenovo/tb371fc/device.mk
+@@ -25,6 +25,7 @@
+ 
+ # ro.hardware and ro.boot.fstab_suffix both select tb371fc.
+ PRODUCT_COPY_FILES += \
++    device/lenovo/tb371fc/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
+     device/lenovo/tb371fc/rootdir/fstab.tb371fc:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.tb371fc \
+     device/lenovo/tb371fc/usb/gadget/android.hardware.usb.device.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.device.xml \
+     device/lenovo/tb371fc/rootdir/init.tb371fc.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.tb371fc.rc \
+--- /dev/null
++++ b/aosp17/device/lenovo/tb371fc/wifi/wpa_supplicant_overlay.conf
+@@ -0,0 +1,3 @@
++# Keep an associated station through suspend, not through interface teardown.
++wowlan_triggers=disconnect
++wowlan_disconnect_on_deinit=1

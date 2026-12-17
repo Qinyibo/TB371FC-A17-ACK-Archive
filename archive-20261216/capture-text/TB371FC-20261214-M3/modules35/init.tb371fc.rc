@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+# ro.hardware and ro.boot.fstab_suffix are both tb371fc.
+on init
+    symlink /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+
+on fs
+    mount_all /vendor/etc/fstab.tb371fc --early
+    mkdir /mnt/vendor 0755 root root
+    mkdir /mnt/vendor/persist 0771 root system
+    mount ext4 /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist /mnt/vendor/persist ro noatime nosuid nodev wait
+
+on late-fs
+    mount_all /vendor/etc/fstab.tb371fc --late
+
+on boot
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules tb371fc_smb1396_pps enable=0
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules tb371fc_ctn730
+
+on early-init
+    # Vendor owns the PAS and Venus firmware after switch_root.
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules fuse qcom_pd_mapper qcom_q6v5_pas venus-core venus-dec
+
+on init
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules sdhci-msm camcc-sm8250 i2c-qcom-cci s5k4h7 videobuf2-dma-sg qcom-camss

@@ -1,0 +1,146 @@
+diff --git earlier/device/lenovo/tb371fc/audio/init.tb371fc.audio.rc revised/device/lenovo/tb371fc/audio/init.tb371fc.audio.rc
+index e8708b9..d681a88 100644
+--- earlier/device/lenovo/tb371fc/audio/init.tb371fc.audio.rc
++++ revised/device/lenovo/tb371fc/audio/init.tb371fc.audio.rc
+@@ -1,5 +1,5 @@
+ # APEX init owns vendor.audio-hal-aidl. Load only the two board modules here.
+ # The dependency stack and QS firmware must be available before post-fs.
+ on post-fs
+-    insmod /vendor/lib/modules/snd-soc-tfa98xx.ko fw_name=tfa98xx_QS.cnt tb371fc_probe_only=0 qs_group=1
+-    insmod /vendor/lib/modules/tb371fc_firstcard_listen.ko qs_group=1 permit_test_pcm=1 android_media=1
++    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules snd-soc-tfa98xx fw_name=tfa98xx_QS.cnt tb371fc_probe_only=0 qs_group=1
++    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules tb371fc_firstcard_listen qs_group=1 permit_test_pcm=1 android_media=1
+diff --git earlier/device/lenovo/tb371fc/rootdir/init.tb371fc.rc revised/device/lenovo/tb371fc/rootdir/init.tb371fc.rc
+index bcf639b..808d7a6 100644
+--- earlier/device/lenovo/tb371fc/rootdir/init.tb371fc.rc
++++ revised/device/lenovo/tb371fc/rootdir/init.tb371fc.rc
+@@ -13,22 +13,12 @@ on late-fs
+     mount_all /vendor/etc/fstab.tb371fc --late
+ 
+ on boot
+-    insmod /vendor/lib/modules/tb371fc_smb1396_pps.ko enable=0
+-    insmod /vendor/lib/modules/tb371fc_ctn730.ko
++    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules tb371fc_smb1396_pps enable=0
++    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules tb371fc_ctn730
+ 
+ on early-init
+-    insmod /vendor/lib/modules/fuse.ko
+-    insmod /vendor/lib/modules/qcom_pd_mapper.ko
+-    # Both ADSP and SLPI need the split firmware on the mounted Vendor.
+-    insmod /vendor/lib/modules/qcom_q6v5_pas.ko
+-    # Keep the MDT and all ten split segments available across suspend.
+-    insmod /vendor/lib/modules/venus-core.ko
+-    insmod /vendor/lib/modules/venus-dec.ko
++    # Vendor owns the PAS and Venus firmware after switch_root.
++    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules fuse qcom_pd_mapper qcom_q6v5_pas venus-core venus-dec
+ 
+ on init
+-    insmod /vendor/lib/modules/sdhci-msm.ko
+-    insmod /vendor/lib/modules/camcc-sm8250.ko
+-    insmod /vendor/lib/modules/i2c-qcom-cci.ko
+-    insmod /vendor/lib/modules/s5k4h7.ko
+-    insmod /vendor/lib/modules/videobuf2-dma-sg.ko
+-    insmod /vendor/lib/modules/qcom-camss.ko
++    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules sdhci-msm camcc-sm8250 i2c-qcom-cci s5k4h7 videobuf2-dma-sg qcom-camss
+diff --git earlier/device/lenovo/tb371fc/sepolicy/file_contexts_test revised/device/lenovo/tb371fc/sepolicy/file_contexts_test
+index 2f71e29..3688021 100644
+--- earlier/device/lenovo/tb371fc/sepolicy/file_contexts_test
++++ revised/device/lenovo/tb371fc/sepolicy/file_contexts_test
+@@ -53,3 +53,7 @@
+ /vendor/firmware_mnt vendor_firmware_file
+ /vendor/dsp vendor_firmware_file
+ /vendor/bin/hw/android.hardware.usb.gadget-service.tb371fc hal_usb_gadget_default_exec
++/vendor/lib/modules/fuse.ko vendor_kernel_modules
++/vendor/lib/modules/sdhci-msm.ko vendor_kernel_modules
++/vendor/lib/modules/snd-soc-tfa98xx.ko vendor_kernel_modules
++/vendor/lib/modules/modules.dep vendor_file
+diff --git earlier/device/lenovo/tb371fc/sepolicy/vendor/file_contexts revised/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
+index 8ef363d..47fd53b 100644
+--- earlier/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
++++ revised/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
+@@ -34,3 +34,4 @@
+ /dev/fastrpc-sdsp u:object_r:vendor_tb_sdsp_device:s0
+ /dev/sns_reg_rw(/.*)? u:object_r:vendor_tb_sns_registry:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.usb\.gadget-service\.tb371fc u:object_r:hal_usb_gadget_default_exec:s0
++/vendor/lib/modules/[^/]+\.ko u:object_r:vendor_kernel_modules:s0
+diff --git earlier/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te revised/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te
+index d16dc8d..6f2cc79 100644
+--- earlier/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te
++++ revised/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te
+@@ -23,8 +23,9 @@ allow kernel vendor_tb_ath11k_firmware:system firmware_load;
+ allow kernel vendor_tb_venus_firmware:file { getattr open read };
+ allow kernel vendor_tb_venus_firmware:system firmware_load;
+ allow init vendor_firmware_file:dir mounton;
+-# The QS amplifier requests this container in vendor_init context.
+-allow vendor_init vendor_tb_tfa_firmware:system firmware_load;
++# TFA can probe synchronously during insertion or later from a kernel worker.
++allow kernel vendor_tb_tfa_firmware:file { getattr open read };
++allow { kernel vendor_modprobe } vendor_tb_tfa_firmware:system firmware_load;
+ 
+ # Files on the two read-only VFAT mounts are consumed by the firmware loader.
+ r_dir_file(kernel, { vendor_tb_modem_fw vendor_tb_bt_fw })
+diff --git earlier/kernel/unified/check-vendor.py revised/kernel/unified/check-vendor.py
+index 078df8c..240202d 100644
+--- earlier/kernel/unified/check-vendor.py
++++ revised/kernel/unified/check-vendor.py
+@@ -32,17 +32,29 @@ def check_loads(candidate, gate):
+     for file in Path(__file__).with_name("boot.load").read_text().splitlines():
+         accept(file, "boot", boot)
+     vendor = set()
++    prefix = "exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules".split()
+     for rc in (candidate / "etc/init").rglob("*.rc"):
+         action = None
+         for line in rc.read_text().splitlines():
+             fields = line.split()
+-            if fields[:1] in (["on"], ["service"], ["import"]):
++            if not fields or fields[0].startswith("#"):
++                continue
++            if fields[0] in ("on", "service", "import"):
+                 action = fields
+                 seen = boot.copy()
+-            if fields[:1] == ["insmod"] and fields[1].startswith("/vendor/lib/modules/"):
+-                file = Path(fields[1]).name
+-                if not action or action[0] != "on" or fields[1] != "/vendor/lib/modules/" + file:
+-                    raise ValueError(("invalid module action or path", rc, line))
++            if fields[0] == "insmod":
++                raise ValueError(("direct vendor module insertion", rc, line))
++            if "/vendor/bin/modprobe" not in fields:
++                continue
++            if fields[:len(prefix)] != prefix or not action or action[0] != "on":
++                raise ValueError(("invalid module action or loader domain", rc, line))
++            args = fields[len(prefix):]
++            names = [arg for arg in args if "=" not in arg]
++            params = [arg for arg in args if "=" in arg]
++            if not names or (params and len(names) != 1) or args != names + params:
++                raise ValueError(("invalid module parameters", rc, line))
++            for name in names:
++                file = name + ".ko"
+                 if file in {"fuse.ko", "venus-core.ko", "venus-dec.ko"} and action != ["on", "early-init"]:
+                     raise ValueError(("expected early-init", rc, file, action))
+                 accept(file, "vendor", seen)
+@@ -55,6 +67,16 @@ def check_loads(candidate, gate):
+ 
+ def verify(root, release):
+     board = Path(__file__).resolve().parents[2] / "device/lenovo/tb371fc"
++    # Verify exact arguments and trigger order against the board source.
++    for source, target in (("rootdir/init.tb371fc.rc", "etc/init/hw/init.tb371fc.rc"),
++                           ("audio/init.tb371fc.audio.rc", "etc/init/init.tb371fc.audio.rc")):
++        if (board / source).read_bytes() != (root / target).read_bytes():
++            raise ValueError(("module loader script differs from source", target))
++    loader = root / "bin/modprobe"
++    if not loader.is_file() or loader.is_symlink() or not loader.stat().st_mode & 0o111:
++        raise ValueError(("missing vendor module loader", loader))
++    if os.getxattr(loader, "security.selinux").rstrip(b"\0") != b"u:object_r:vendor_toolbox_exec:s0":
++        raise ValueError(("unexpected loader label", loader))
+     pins = board / "migration/first-stage/firmware.sha256"
+     wifi = Path("firmware/ath11k/QCA6390/hw2.0")
+     venus = Path("firmware/qcom/tb371fc")
+@@ -100,6 +122,8 @@ def verify(root, release):
+         entries += 1
+         if path.suffix != ".ko":
+             continue
++        if label != b"u:object_r:vendor_kernel_modules:s0":
++            raise ValueError(("wrong module label", path, label))
+         if path.parent != root / "lib/modules" or path.is_symlink() or path.name not in pins:
+             raise ValueError(("unexpected module", path))
+         if pins[path.name] != digest(path) or pins[path.name] != digest(modules / path.name):

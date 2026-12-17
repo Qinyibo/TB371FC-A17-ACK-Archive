@@ -1,0 +1,13 @@
+Binary APK
+Package name=com.lenovo.tb371fc.framework.overlay id=7f
+  type bool id=01 entryCount=1
+    resource 0x7f010000 bool/config_showNavigationBar
+      () true
+  type integer id=02 entryCount=2
+    resource 0x7f020000 integer/config_defaultPeakRefreshRate
+      () 144
+    resource 0x7f020001 integer/config_defaultRefreshRate
+      () 144
+  type xml id=03 entryCount=1
+    resource 0x7f030000 xml/power_profile
+      () (file) res/xml/power_profile.xml type=XML

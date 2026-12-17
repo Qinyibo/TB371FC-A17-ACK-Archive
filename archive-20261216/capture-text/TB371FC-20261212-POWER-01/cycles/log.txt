@@ -1,0 +1,651 @@
+1573.504 19607 19607 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1573.506 19610 19610 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1573.522 19614 19614 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1573.854 19628 19628 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1573.876 19630 19630 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1575.287 19654 19654 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1578.309 19690 19690 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1578.314 19691 19691 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1578.404 19694 19694 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1578.424     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1578.432     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 19696
+  1578.430 19696 19696 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1578.437     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 19696) exited with status 1
+  1578.437     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 19696) process group...
+  1578.438     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1578.468 19698 19698 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1578.470 19700 19700 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1578.484 19701 19701 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1578.493 19703 19703 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1578.515 19706 19706 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1578.531 19710 19710 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1578.862 19724 19724 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1578.891 19726 19726 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1580.298 19747 19747 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1583.311 19782 19782 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1583.319 19783 19783 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1583.417 19786 19786 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1583.439     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1583.449     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 19788
+  1583.446 19788 19788 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1583.466     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 19788) exited with status 1
+  1583.466     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 19788) process group...
+  1583.467     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1583.474 19792 19792 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1583.476 19790 19790 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1583.479 19793 19793 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1583.497 19794 19794 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1583.523 19797 19797 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1583.535 19800 19800 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1583.860 19818 19818 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1583.901 19821 19821 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1585.322 19835 19835 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1588.317 19874 19874 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1588.323 19875 19875 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1588.409 19878 19878 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1588.448     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1588.457     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 19880
+  1588.458 19880 19880 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1588.472     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 19880) exited with status 1
+  1588.472     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 19880) process group...
+  1588.472     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1588.474 19882 19882 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1588.487 19884 19884 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1588.501 19886 19886 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1588.506 19885 19885 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1588.537 19891 19891 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1588.559 19896 19896 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1588.869 19914 19914 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1588.916 19915 19915 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1590.323 19949 19949 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1593.323 19984 19984 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1593.332 19985 19985 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1593.425 19988 19988 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1593.454     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1593.465     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 19990
+  1593.461 19990 19990 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1593.485     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 19990) exited with status 1
+  1593.485     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 19990) process group...
+  1593.485     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1593.496 19992 19992 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1593.497 19995 19995 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1593.499 19994 19994 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1593.504 19996 19996 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1593.546 20000 20000 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1593.550 20003 20003 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1593.871 20018 20018 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1593.930 20021 20021 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1595.342 20031 20031 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1598.351 20068 20068 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1598.352 20066 20066 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1598.439 20071 20071 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1598.463     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1598.471     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 20074
+  1598.479 20074 20074 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1598.489     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 20074) exited with status 1
+  1598.489     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 20074) process group...
+  1598.490     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1598.486 20076 20076 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1598.503 20078 20078 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1598.511 20079 20079 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1598.517 20080 20080 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1598.557 20084 20084 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1598.564 20086 20086 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1598.880 20101 20101 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1598.930 20104 20104 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1600.318 20115 20115 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1603.348 20159 20159 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1603.358 20161 20161 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1603.447 20164 20164 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1603.469     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1603.478     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 20166
+  1603.475 20166 20166 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1603.497     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 20166) exited with status 1
+  1603.497     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 20166) process group...
+  1603.498     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1603.493 20168 20168 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1603.511 20170 20170 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1603.528 20172 20172 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1603.530 20171 20171 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1603.563 20175 20175 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1603.588 20179 20179 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1603.886 20193 20193 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1603.956 20195 20195 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1605.339 20205 20205 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1608.358 20240 20240 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1608.377 20242 20242 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1608.454 20245 20245 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1608.475     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1608.482     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 20247
+  1608.478 20247 20247 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1608.491     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 20247) exited with status 1
+  1608.491     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 20247) process group...
+  1608.491     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1608.498 20249 20249 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1608.519 20250 20250 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1608.526 20251 20251 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1608.535 20252 20252 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1608.566 20255 20255 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1608.593 20259 20259 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1608.891 20271 20271 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1608.940 20274 20274 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1610.346 20288 20288 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1613.368 20325 20325 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1613.370 20324 20324 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1613.489     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1613.485 20328 20328 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1613.496     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 20329
+  1613.492 20329 20329 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1613.517     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 20329) exited with status 1
+  1613.517     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 20329) process group...
+  1613.518     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1613.512 20331 20331 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1613.531 20333 20333 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1613.541 20334 20334 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1613.545 20335 20335 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1613.576 20338 20338 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1613.598 20343 20343 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1613.897 20353 20353 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1613.950 20356 20356 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1615.374 20369 20369 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1618.373 20405 20405 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1618.374 20406 20406 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1618.493     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1618.494 20409 20409 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1618.500     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 20410
+  1618.496 20410 20410 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1618.519 20412 20412 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1618.524     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 20410) exited with status 1
+  1618.524     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 20410) process group...
+  1618.525     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1618.539 20414 20414 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1618.545 20415 20415 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1618.553 20416 20416 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1618.578 20420 20420 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1618.615 20424 20424 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1618.915 20439 20439 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1618.966 20442 20442 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1620.364 20451 20451 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1623.383 20487 20487 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1623.389 20488 20488 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1623.477 20491 20491 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1623.500     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1623.508     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 20493
+  1623.504 20493 20493 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1623.517     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 20493) exited with status 1
+  1623.517     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 20493) process group...
+  1623.517     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1623.542 20498 20498 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1623.542 20496 20496 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1623.553 20500 20500 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1623.558 20499 20499 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1623.592 20504 20504 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1623.614 20508 20508 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1623.930 20520 20520 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1623.974 20522 20522 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1625.382 20532 20532 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1628.383 20568 20568 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1628.397 20569 20569 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1628.513     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1628.509 20572 20572 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1628.522     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 20573
+  1628.518 20573 20573 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1628.546     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 20573) exited with status 1
+  1628.546     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 20573) process group...
+  1628.547     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1628.541 20575 20575 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1628.562 20577 20577 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1628.568 20578 20578 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1628.576 20579 20579 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1628.616 20582 20582 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1628.638 20586 20586 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1628.935 20601 20601 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1628.976 20604 20604 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1630.411 20615 20615 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1633.394 20651 20651 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1633.417 20652 20652 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1633.517     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1633.518 20655 20655 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1633.524     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 20656
+  1633.520 20656 20656 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1633.528     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 20656) exited with status 1
+  1633.528     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 20656) process group...
+  1633.529     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1633.556 20659 20659 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1633.569 20661 20661 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1633.574 20662 20662 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1633.597 20663 20663 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1633.607 20666 20666 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1633.641 20671 20671 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1633.939 20684 20684 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1633.982 20687 20687 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1635.393 20698 20698 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1638.412 20734 20734 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1638.418 20735 20735 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1638.508 20738 20738 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1638.532     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1638.541     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 20740
+  1638.549 20740 20740 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1638.563     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 20740) exited with status 1
+  1638.563     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 20740) process group...
+  1638.563     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1638.560 20742 20742 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1638.582 20745 20745 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1638.586 20744 20744 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1638.589 20746 20746 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1638.605 20748 20748 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1638.646 20753 20753 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1638.944 20765 20765 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1638.997 20767 20767 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1640.406 20789 20789 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1643.416 20825 20825 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1643.441 20826 20826 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1643.504 20829 20829 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1643.538     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1643.551     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 20831
+  1643.548 20831 20831 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1643.573     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 20831) exited with status 1
+  1643.573     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 20831) process group...
+  1643.573     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1643.570 20833 20833 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1643.585 20835 20835 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1643.597 20837 20837 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1643.598 20836 20836 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1643.617 20840 20840 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1643.656 20845 20845 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1643.949 20858 20858 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1643.995 20861 20861 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1645.421 20872 20872 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1648.427 20908 20908 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1648.435 20909 20909 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1648.521 20912 20912 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1648.547     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1648.558     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 20914
+  1648.554 20914 20914 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1648.579     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 20914) exited with status 1
+  1648.579     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 20914) process group...
+  1648.579     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1648.576 20916 20916 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1648.599 20919 20919 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1648.605 20918 20918 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1648.614 20920 20920 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1648.646 20923 20923 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1648.673 20927 20927 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1648.956 20940 20940 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1649.021 20942 20942 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1650.427 20971 20971 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1653.441 21007 21007 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1653.444 21006 21006 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1653.520 21010 21010 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1653.553     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1653.565     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21012
+  1653.562 21012 21012 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1653.585     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21012) exited with status 1
+  1653.585     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21012) process group...
+  1653.586     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1653.583 21014 21014 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1653.598 21016 21016 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1653.603 21017 21017 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1653.611 21018 21018 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1653.643 21021 21021 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1653.669 21025 21025 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1653.957 21037 21037 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1653.999 21039 21039 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1655.452 21051 21051 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1658.453 21088 21088 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1658.453 21087 21087 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1658.523 21091 21091 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1658.562     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1658.572     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21093
+  1658.569 21093 21093 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1658.593     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21093) exited with status 1
+  1658.593     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21093) process group...
+  1658.593     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1658.589 21095 21095 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1658.605 21097 21097 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1658.610 21098 21098 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1658.624 21099 21099 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1658.646 21102 21102 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1658.679 21106 21106 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1658.976 21117 21117 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1659.004 21119 21119 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1660.445 21135 21135 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1663.447 21170 21170 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1663.458 21171 21171 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1663.541 21174 21174 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1663.568     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1663.579     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21176
+  1663.576 21176 21176 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1663.596     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21176) exited with status 1
+  1663.596     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21176) process group...
+  1663.597     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1663.594 21178 21178 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1663.612 21180 21180 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1663.617 21181 21181 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1663.623 21182 21182 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1663.652 21185 21185 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1663.679 21190 21190 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1663.967 21202 21202 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1664.021 21204 21204 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1665.441 21216 21216 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1668.477 21251 21251 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1668.478 21252 21252 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1668.537 21255 21255 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1668.575     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1668.586     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21257
+  1668.582 21257 21257 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1668.604     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21257) exited with status 1
+  1668.604     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21257) process group...
+  1668.604     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1668.601 21259 21259 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1668.616 21261 21261 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1668.622 21262 21262 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1668.630 21263 21263 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1668.652 21266 21266 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1668.682 21271 21271 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1668.980 21282 21282 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1669.025 21285 21285 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1670.467 21299 21299 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1673.467 21334 21334 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1673.485 21335 21335 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1673.547 21338 21338 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1673.582     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1673.595     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21340
+  1673.592 21340 21340 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1673.613     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21340) exited with status 1
+  1673.613     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21340) process group...
+  1673.613     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1673.609 21342 21342 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1673.624 21344 21344 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1673.630 21345 21345 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1673.637 21346 21346 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1673.655 21348 21348 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1673.693 21353 21353 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1673.992 21363 21363 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1674.037 21366 21366 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1675.461 21380 21380 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1678.471 21415 21415 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1678.501 21417 21417 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1678.554 21419 21419 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1678.592     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1678.599 21421 21421 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1678.603     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21421
+  1678.623     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21421) exited with status 1
+  1678.623     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21421) process group...
+  1678.624     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1678.620 21423 21423 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1678.636 21425 21425 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1678.641 21426 21426 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1678.644 21427 21427 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1678.661 21428 21428 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1678.704 21434 21434 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1678.999 21448 21448 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1679.042 21451 21451 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1680.486 21461 21461 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1683.487 21496 21496 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1683.529 21497 21497 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1683.562 21498 21498 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1683.599     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1683.608     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21499
+  1683.616 21499 21499 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1683.629     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21499) exited with status 1
+  1683.629     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21499) process group...
+  1683.626 21501 21501 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1683.647 21502 21502 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1683.657 21503 21503 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1683.668 21504 21504 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1683.685 21506 21506 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1683.719 21510 21510 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1684.029 21514 21514 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1684.056 21515 21515 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1685.487 21522 21522 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1688.508 21556 21556 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1688.515 21557 21557 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1688.605     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1688.603 21558 21558 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1688.613     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21559
+  1688.615 21559 21559 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1688.622     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21559) exited with status 1
+  1688.622     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21559) process group...
+  1688.632 21561 21561 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1688.654 21562 21562 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1688.665 21563 21563 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1688.674 21564 21564 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1688.689 21566 21566 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1688.734 21571 21571 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1689.040 21574 21574 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1689.053 21575 21575 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1690.493 21582 21582 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1693.518 21616 21616 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1693.519 21617 21617 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1693.589 21618 21618 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1693.610     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1693.622     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21619
+  1693.618 21619 21619 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1693.639     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21619) exited with status 1
+  1693.639     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21619) process group...
+  1693.636 21621 21621 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1693.674 21622 21622 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1693.684 21623 21623 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1693.697 21624 21624 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1693.721 21627 21627 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1693.756 21631 21631 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1694.033 21635 21635 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1694.059 21636 21636 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1695.501 21643 21643 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1698.511 21677 21677 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1698.542 21678 21678 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1698.589 21679 21679 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1698.617     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1698.630     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21680
+  1698.627 21680 21680 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1698.648     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21680) exited with status 1
+  1698.649     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21680) process group...
+  1698.646 21682 21682 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1698.669 21683 21683 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1698.691 21684 21684 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1698.703 21685 21685 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1698.731 21688 21688 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1698.761 21691 21691 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1699.034 21696 21696 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1699.099 21697 21697 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1700.501 21704 21704 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1703.528 21738 21738 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1703.532 21739 21739 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1703.585 21742 21742 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1703.626     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1703.636     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21744
+  1703.633 21744 21744 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1703.652     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21744) exited with status 1
+  1703.652     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21744) process group...
+  1703.653     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1703.648 21746 21746 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1703.673 21748 21748 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1703.703 21750 21750 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1703.706 21751 21751 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1703.732 21754 21754 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1703.769 21758 21758 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1704.038 21770 21770 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1704.071 21772 21772 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1705.513 21786 21786 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1708.527 21821 21821 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1708.541 21822 21822 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1708.586 21825 21825 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1708.632     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1708.654     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21827
+  1708.650 21827 21827 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1708.672 21829 21829 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1708.683     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21827) exited with status 1
+  1708.683     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21827) process group...
+  1708.684     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1708.680 21830 21830 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1708.698 21832 21832 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1708.711 21833 21833 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1708.747 21838 21838 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1708.772 21841 21841 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1709.044 21853 21853 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1709.082 21856 21856 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1710.538 21869 21869 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1713.540 21904 21904 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1713.545 21905 21905 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1713.597 21908 21908 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1713.639     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1713.651     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21910
+  1713.647 21910 21910 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1713.655     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21910) exited with status 1
+  1713.655     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21910) process group...
+  1713.656     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1713.684 21913 21913 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1713.691 21914 21914 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1713.706 21916 21916 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1713.718 21917 21917 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1713.755 21922 21922 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1713.779 21925 21925 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1714.051 21938 21938 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1714.091 21940 21940 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1715.550 21950 21950 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1718.565 21985 21985 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1718.570 21986 21986 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1718.605 21988 21988 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1718.673     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1718.679     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 21991
+  1718.676 21991 21991 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1718.690 21993 21993 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1718.699     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 21991) exited with status 1
+  1718.699     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 21991) process group...
+  1718.699     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1718.707 21994 21994 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1718.710 21995 21995 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1718.731 21996 21996 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1718.758 22001 22001 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1718.783 22004 22004 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1719.055 22014 22014 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1719.102 22017 22017 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1720.553 22033 22033 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1723.564 22068 22068 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1723.578 22069 22069 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1723.623 22072 22072 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1723.677     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1723.688     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 22074
+  1723.685 22074 22074 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1723.703 22076 22076 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1723.711 22077 22077 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1723.718 22078 22078 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1723.728     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 22074) exited with status 1
+  1723.728     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 22074) process group...
+  1723.729     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1723.727 22079 22079 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1723.778 22084 22084 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1723.796 22087 22087 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1724.078 22097 22097 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1724.105 22098 22098 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1725.562 22114 22114 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1728.575 22149 22149 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1728.581 22150 22150 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1728.624 22152 22152 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1728.705     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1728.712     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 22155
+  1728.710 22155 22155 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1728.723 22157 22157 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1728.730 22158 22158 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1728.735 22159 22159 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1728.744     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 22155) exited with status 1
+  1728.744     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 22155) process group...
+  1728.745     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1728.741 22160 22160 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1728.788 22164 22164 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1728.800 22167 22167 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1729.083 22181 22181 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1729.122 22183 22183 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1730.561 22195 22195 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1733.563 22247 22247 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1733.599 22249 22249 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1733.651 22251 22251 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1733.708     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1733.712     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 22253
+  1733.722 22253 22253 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1733.725 22255 22255 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1733.743 22257 22257 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1733.750     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 22253) exited with status 1
+  1733.750     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 22253) process group...
+  1733.750     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1733.747 22256 22256 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1733.749 22258 22258 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1733.783 22262 22262 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1733.811 22265 22265 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1734.089 22278 22278 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1734.131 22281 22281 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1735.569 22295 22295 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1738.584 22300 22300 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1738.608 22301 22301 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1738.652 22304 22304 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1738.712     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1738.741     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 22306
+  1738.738 22306 22306 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1738.757 22308 22308 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1738.764 22309 22309 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1738.770 22310 22310 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1738.778 22311 22311 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1738.791     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 22306) exited with status 1
+  1738.791     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 22306) process group...
+  1738.792     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1738.803 22315 22315 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1738.824 22318 22318 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1739.094 22330 22330 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1739.160 22332 22332 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1740.589 22349 22349 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1741.950  1383  1383 I adbd    : adbd service requested 'shell,v2,raw:set -e;cd /sys/class/power_supply/mm8013;cat capacity voltage_now current_now;test "$(cat voltage_now)" -ge 3550000;getprop|grep -E 'init.svc.*(restarting|usb-hal|thermal)' | head -22;cat /vendor/etc/init/android.hardware.usb@1.2-service.rc'
+  1743.604 22362 22362 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1743.610 22363 22363 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1743.660 22366 22366 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1743.720     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1743.757     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 22368
+  1743.755 22368 22368 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1743.777 22370 22370 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1743.786 22371 22371 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1743.793 22372 22372 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1743.805 22373 22373 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1743.833     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 22368) exited with status 1
+  1743.833     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 22368) process group...
+  1743.834     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1743.834 22376 22376 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1743.863 22379 22379 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1744.103 22389 22389 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1744.164 22393 22393 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1745.602 22410 22410 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1748.599 22415 22415 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1748.620 22416 22416 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1748.675 22419 22419 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1748.727     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1748.735     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 22421
+  1748.732 22421 22421 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1748.740     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 22421) exited with status 1
+  1748.740     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 22421) process group...
+  1748.741     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1748.789 22424 22424 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1748.796 22425 22425 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1748.801 22426 22426 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1748.808 22427 22427 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1748.842 22430 22430 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1748.862 22433 22433 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1749.115 22446 22446 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1749.191 22450 22450 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1750.597 22461 22461 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+  1753.608 22466 22466 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+  1753.624 22467 22467 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+  1753.677 22470 22470 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+  1753.732     0     0 I init    : starting service 'vendor.usb-hal-1-2'...
+  1753.739 22472 22472 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.usb@1.2-service-qti": library "android.hardware.usb@1.0.so" not found: needed by main executable
+  1753.743     0     0 I init    : ... started service 'vendor.usb-hal-1-2' has pid 22472
+  1753.747     0     0 I init    : Service 'vendor.usb-hal-1-2' (pid 22472) exited with status 1
+  1753.747     0     0 I init    : Sending SIGKILL to service 'vendor.usb-hal-1-2' (pid 22472) process group...
+  1753.748     0     0 E init    : process with updatable components 'vendor.usb-hal-1-2' exited 4 times in 4 minutes
+  1753.799 22475 22475 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1753.808 22476 22476 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1753.814 22477 22477 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+  1753.821 22478 22478 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1753.844 22481 22481 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+  1753.873 22484 22484 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+  1754.107 22497 22497 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1754.196 22502 22502 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+  1754.996  1383  1383 I adbd    : adbd service requested 'shell,v2,raw:logcat -d -t 19000 -b all -v monotonic |grep -iE 'usb@1|usb-hal-1-2|android.hardware.usb|CANNOT LINK EXECUTABLE|failed to link|service not found|thermal-engine|oxygen|usb: |UsbHal' |tail -900'

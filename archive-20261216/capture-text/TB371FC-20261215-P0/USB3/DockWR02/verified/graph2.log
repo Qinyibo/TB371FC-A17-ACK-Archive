@@ -1,0 +1,20 @@
+01a282183fcdded3861817e9932415f78e95dc6ab4d40533381fdef6795c7d5c  role.dtb
+  also defined at aux.dts:7205.37-7221.3
+a03918146f8071e25dd78e6e1a27721bdffd6a2b97b7b1ff5e24982804264c8c  aux.dtb
+  also defined at dp.dts:7205.37-7221.3
+9e189187afc7e73bc4d55098813db7f092b15ee759b2f1eaf9dc165c5055abe3  dp.dtb
+dock-tcpm-normal.txt 6 complete cycles; median ms 671.434
+dock-tcpm-normal-2.txt 13 complete cycles; median ms 670.635
+reverse partner advertises ff01 VDO 0xc05, inactive, mutual assignments mask 0xc
+normal partner advertises ff01 VDO 0xc05, inactive, mutual assignments mask 0xc
+role.dtb PASS sink only, no change to advertised input voltages/currents
+REJECT unapproved power swap
+role.dtb PASS sink only, no change to advertised input voltages/currents
+aux preserves PD, power and data roles, SS03 PS5169, HS, SS and combo PHY, SBU reciprocal
+dp preserves PD, power and data roles, SS03 PS5169, HS, SS and combo PHY, SBU reciprocal
+negative: nonreciprocal link: /soc@0/spmi@c440000/pmic@2/typec@1500/connector/ports/port@2/endpoint /soc@0/geniqup@8c0000/i2c@894000/typec-mux@42/port/endpoint
+verified original remains valid
+
+
+
+GRAPH_PASS

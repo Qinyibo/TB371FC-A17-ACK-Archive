@@ -1,0 +1,53 @@
+start_ms,duration_ms,tid,thread,label
+-0.383,24.534,15810,surfaceflinger,composite 896762
+-0.328,24.229,15810,surfaceflinger,present
+0.287,23.061,15810,surfaceflinger,finishFrame
+0.429,22.807,15823,RenderEngine,REThreaded::drawLayers
+0.434,22.798,15823,RenderEngine,drawLayersInternal for Primary display (0)
+1.143,22.01,15823,RenderEngine,flushGL
+1.153,21.959,15823,RenderEngine,st_context_flush
+1.155,21.956,15823,RenderEngine,st_flush
+1.157,21.832,15823,RenderEngine,tc_flush
+-13.142,21.677,16415,TASKBAR_UI_THRE,Choreographer#doFrame 896734
+-12.966,21.473,16415,TASKBAR_UI_THRE,draw-VRI[Taskbar]
+-12.868,21.369,16415,TASKBAR_UI_THRE,postAndWait
+-5.058,13.483,16438,RenderThread,DrawFrames 896727
+11.476,11.73,16363,droid.launcher3,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+11.489,11.714,16363,droid.launcher3,Choreographer#doFrame 896807
+8.663,11.457,16415,TASKBAR_UI_THRE,Choreographer#doFrame 896756
+8.722,11.396,16415,TASKBAR_UI_THRE,Choreographer#doFrame - resynced to 896758 in 10.8ms
+8.887,11.191,16415,TASKBAR_UI_THRE,draw-VRI[Taskbar]
+8.991,11.081,16415,TASKBAR_UI_THRE,postAndWait
+-0.004,10.689,16363,droid.launcher3,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+0.011,10.671,16363,droid.launcher3,Choreographer#doFrame 896785
+12.987,10.183,16363,droid.launcher3,draw-VRI[QuickstepLauncher]
+13.047,10.117,16363,droid.launcher3,postAndWait
+10.527,9.462,16438,RenderThread,DrawFrames 896785
+1.507,9.155,16363,droid.launcher3,draw-VRI[QuickstepLauncher]
+1.669,8.989,16363,droid.launcher3,postAndWait
+19.997,3.09,16438,RenderThread,DrawFrames 896758
+20.104,2.982,16438,RenderThread,Drawing  0.00  0.00 1840.00 360.00
+20.294,2.461,16438,RenderThread,flush commands
+8.428,2.06,16438,RenderThread,DrawFrames 896734
+8.534,1.953,16438,RenderThread,Drawing  0.00  0.00 1840.00 360.00
+7.43,0.99,16438,RenderThread,Drawing  0.00  0.00 1840.00 2944.00
+19.131,0.852,16438,RenderThread,Drawing  0.00  0.00 1840.00 2944.00
+7.681,0.685,16438,RenderThread,queueBuffer
+9.777,0.665,16438,RenderThread,queueBuffer
+7.731,0.602,16438,RenderThread,queueBuffer
+9.151,0.6,16438,RenderThread,flush commands
+9.813,0.593,16438,RenderThread,queueBuffer
+7.751,0.578,16438,RenderThread,"onFrameAvailable - VRI[QuickstepLauncher]#90(f:0,a:2)"
+7.764,0.563,16438,RenderThread,"acquireNextBufferLocked - VRI[QuickstepLauncher]#90(f:0,a:2)frame=4"
+19.394,0.549,16438,RenderThread,queueBuffer
+9.868,0.535,16438,RenderThread,"onFrameAvailable - VRI[Taskbar]#0(f:0,a:1)"
+9.882,0.519,16438,RenderThread,"acquireNextBufferLocked - VRI[Taskbar]#0(f:0,a:1)frame=19496"
+-0.087,0.503,15926,android.anim,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+-0.077,0.49,15926,android.anim,Choreographer#doFrame 896764
+19.445,0.469,16438,RenderThread,queueBuffer
+-0.173,0.458,15810,surfaceflinger,prepareFrame
+19.465,0.446,16438,RenderThread,"onFrameAvailable - VRI[QuickstepLauncher]#90(f:0,a:3)"
+-0.167,0.438,15810,surfaceflinger,NextFrameInterval 144_Hz
+19.479,0.429,16438,RenderThread,"acquireNextBufferLocked - VRI[QuickstepLauncher]#90(f:0,a:3)frame=5"
+0.736,0.405,15823,RenderEngine,flush context
+-0.113,0.344,15810,surfaceflinger,binder transaction

@@ -1,0 +1,84 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 72/72   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+          <idle>-0       [002] d.h4.   371.735018: wakeup_source_activate: [timerfd] state=0x94d0002
+    AlarmManager-870     [002] d..1.   371.735066: wakeup_source_activate: eventpoll state=0x94d0003
+    AlarmManager-870     [002] d..1.   371.735071: wakeup_source_deactivate: [timerfd] state=0x94e0002
+    AlarmManager-870     [002] d..1.   371.735076: wakeup_source_activate: [timerfd] state=0x94e0003
+    AlarmManager-870     [002] d..2.   371.735078: wakeup_source_deactivate: eventpoll state=0x94f0002
+ android.system.-358     [002] d..1.   371.735852: wakeup_source_activate: userspace-abort state=0x94f0003
+ android.system.-358     [002] d..1.   371.735866: wakeup_source_deactivate: userspace-abort state=0x9500002
+    AlarmManager-870     [001] d..1.   371.737239: wakeup_source_activate: eventpoll state=0x9500003
+    AlarmManager-870     [001] d..1.   371.737243: wakeup_source_deactivate: [timerfd] state=0x9510002
+    AlarmManager-870     [001] d..2.   371.737246: wakeup_source_deactivate: eventpoll state=0x9520001
+      link-cycle-4946    [006] d..3.   371.751518: wakeup_source_deactivate: a600000.usb state=0x9530000
+    binder:358_4-2161    [002] .....   371.751977: suspend_resume: suspend_enter[1] begin
+    binder:358_4-2161    [002] .....   371.751981: suspend_resume: sync_filesystems[0] begin
+    binder:358_4-2161    [002] .....   371.763176: suspend_resume: sync_filesystems[0] end
+    binder:358_4-2161    [002] .....   371.767677: suspend_resume: freeze_processes[0] begin
+    binder:358_4-2161    [003] .....   371.775127: suspend_resume: freeze_processes[0] end
+    binder:358_4-2161    [003] .....   371.775129: suspend_resume: suspend_enter[1] end
+    binder:358_4-2161    [003] .....   371.778590: suspend_resume: dpm_prepare[2] begin
+    binder:358_4-2161    [003] .....   371.781212: suspend_resume: dpm_prepare[2] end
+    binder:358_4-2161    [003] .....   371.781215: suspend_resume: dpm_suspend[2] begin
+    binder:358_4-2161    [003] .....   371.853486: suspend_resume: dpm_suspend[2] end
+    binder:358_4-2161    [003] .....   371.853489: suspend_resume: dpm_suspend_late[2] begin
+    binder:358_4-2161    [003] .....   372.051276: suspend_resume: dpm_suspend_late[2] end
+    binder:358_4-2161    [003] .....   372.051907: suspend_resume: dpm_suspend_noirq[2] begin
+    binder:358_4-2161    [003] .....   372.083856: suspend_resume: dpm_suspend_noirq[2] end
+    binder:358_4-2161    [003] .....   372.083861: suspend_resume: machine_suspend[1] begin
+          <idle>-0       [005] d..2.   372.084167: suspend_resume: timekeeping_freeze[5] begin
+          <idle>-0       [000] dN.2.   380.480862: suspend_resume: timekeeping_freeze[0] end
+     kworker/0:1-4933    [000] d..3.   380.481062: wakeup_source_activate: [timerfd] state=0x9530001
+    binder:358_4-2161    [003] .....   380.481151: suspend_resume: machine_suspend[1] end
+    binder:358_4-2161    [003] .....   380.481219: suspend_resume: dpm_resume_noirq[16] begin
+          <idle>-0       [001] dNh4.   380.481282: wakeup_source_activate: [timerfd] state=0x9530002
+    binder:358_4-2161    [003] .....   380.511199: suspend_resume: dpm_resume_noirq[16] end
+    binder:358_4-2161    [003] .....   380.511992: suspend_resume: dpm_resume_early[16] begin
+     ksoftirqd/3-33      [003] d.s2.   380.514001: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6000 state=0x9530003
+     kworker/3:1-104     [003] d..2.   380.514209: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6000 state=0x9540002
+    binder:358_4-2161    [003] .....   381.063029: suspend_resume: dpm_resume_early[16] end
+    binder:358_4-2161    [003] .....   381.063034: suspend_resume: dpm_resume[16] begin
+    binder:358_4-2161    [002] .....   382.066121: suspend_resume: dpm_resume[16] end
+    binder:358_4-2161    [002] .....   382.066128: suspend_resume: dpm_complete[16] begin
+    binder:358_4-2161    [002] .....   382.083386: suspend_resume: dpm_complete[16] end
+    binder:358_4-2161    [002] .....   382.083389: suspend_resume: console_resume_all[1] begin
+    binder:358_4-2161    [001] .....   382.087533: suspend_resume: console_resume_all[1] end
+    binder:358_4-2161    [001] .....   382.087538: suspend_resume: thaw_processes[0] begin
+    AlarmManager-870     [006] d..1.   382.091061: wakeup_source_activate: eventpoll state=0x9540003
+    AlarmManager-870     [006] d..1.   382.091065: wakeup_source_deactivate: [timerfd] state=0x9550002
+    AlarmManager-870     [006] d..1.   382.091069: wakeup_source_activate: [timerfd] state=0x9550003
+    AlarmManager-870     [006] d..1.   382.091071: wakeup_source_deactivate: [timerfd] state=0x9560002
+    AlarmManager-870     [006] d..1.   382.091073: wakeup_source_activate: [timerfd] state=0x9560003
+    AlarmManager-870     [006] d..2.   382.091074: wakeup_source_deactivate: eventpoll state=0x9570002
+    binder:358_4-986     [006] d..1.   382.091667: wakeup_source_activate: userspace-abort state=0x9570003
+    binder:358_4-2161    [001] .....   382.101035: suspend_resume: thaw_processes[0] end
+    binder:358_4-986     [003] d..1.   382.101978: wakeup_source_deactivate: userspace-abort state=0x9580002
+    AlarmManager-870     [003] d..1.   382.103466: wakeup_source_activate: eventpoll state=0x9580003
+    AlarmManager-870     [003] d..1.   382.103470: wakeup_source_deactivate: [timerfd] state=0x9590002
+    AlarmManager-870     [003] d..1.   382.103474: wakeup_source_deactivate: [timerfd] state=0x95a0001
+    AlarmManager-870     [003] d..2.   382.103475: wakeup_source_deactivate: eventpoll state=0x95b0000
+ android.system.-358     [005] d..1.   382.111636: wakeup_source_activate: userspace-abort state=0x95b0001
+ android.system.-358     [005] d..1.   382.111641: wakeup_source_deactivate: userspace-abort state=0x95c0000
+ android.system.-358     [002] d..1.   382.144773: wakeup_source_activate: userspace-abort state=0x95c0001
+ android.system.-358     [002] d..1.   382.144789: wakeup_source_deactivate: userspace-abort state=0x95d0000
+    binder:358_4-986     [007] d..1.   382.147008: wakeup_source_activate: userspace-abort state=0x95d0001
+    binder:358_4-986     [007] d..1.   382.147013: wakeup_source_deactivate: userspace-abort state=0x95e0000
+ atchdog.monitor-790     [000] d..3.   382.156838: wakeup_source_activate:  state=0x95e0001
+     InputReader-878     [007] d..1.   382.156861: wakeup_source_activate: eventpoll state=0x95e0002
+     InputReader-878     [007] d..1.   382.156863: wakeup_source_deactivate:  state=0x95f0001
+     InputReader-878     [007] d..1.   382.156864: wakeup_source_activate:  state=0x95f0002
+     InputReader-878     [007] d..2.   382.156865: wakeup_source_deactivate: eventpoll state=0x9600001
+     InputReader-878     [007] d..1.   382.156888: wakeup_source_activate: eventpoll state=0x9600002
+     InputReader-878     [007] d..1.   382.156889: wakeup_source_deactivate:  state=0x9610001
+     InputReader-878     [007] d..2.   382.156890: wakeup_source_deactivate: eventpoll state=0x9620000
+    irq/182-dwc3-4970    [000] D..3.   382.311941: wakeup_source_activate: a600000.usb state=0x9620001

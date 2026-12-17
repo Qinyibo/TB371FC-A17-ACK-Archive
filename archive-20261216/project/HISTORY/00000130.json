@@ -1,0 +1,10 @@
+{
+  "rev": 130,
+  "time": "2026-12-16T17:00:57+08:00",
+  "id": "47",
+  "action": "note",
+  "status": "active",
+  "result": "离线复核现行 #47 候选：已有 input-candidate.md 与 InputDispatcher 补丁70a717cf...，针对同窗口touch+cursor重复FOREGROUND去重和notifyInputDevicesChanged清理已移除设备指针；测试设计7项与备份边界已列；候选未改framework、未编译libinputflinger/未跑单测、未上机；需专项授权才能在一致AOSP树编译/测试/评估system镜像，不可与QMP等混刷",
+  "next": "等待用户/主控专项授权：隔离AOSP树应用候选、编译libinputflinger及相关InputDispatcher单测，跑正反/不同前台/移除设备/键盘分离/多display/弹窗边界，再评估system构建与回退；当前不改产品树",
+  "git": null
+}

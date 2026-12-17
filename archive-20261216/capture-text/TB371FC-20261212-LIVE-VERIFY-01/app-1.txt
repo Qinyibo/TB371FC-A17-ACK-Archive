@@ -1,0 +1,34 @@
+    package=com.android.server.telecom
+      package=com.luna.music
+      state=PlaybackState {state=PLAYING(3), position=6625, buffered position=0, speed=1.0, updated=686457, actions=822, custom actions=[], activ
+closed
+closed
+ 16725  10211  com.luna.music
+     5385    1   16725  10211  com.luna.music
+Output thread 0xb400e899d0481790, name AudioOut_D, tid 4520, type 0 (MIXER):
+  Standby: no
+  Frames written: 0
+  2 Tracks of which 1 are active
+-   Standby: yes
+-   Standby: yes
+  Track-1:  start: 17:19:48.540 (active) uid: 10211 com.luna.music  sessions: 2  actual_seconds: 14.321365 { 16725 }
+  (active) uid: 10211 com.luna.music  sessions: 2  actual_seconds: 14.321410 { 16725 }{ { 17:19:47.759, ~:48.447} { ~:48.540, ~} }
+12-11 17:19:47.761  4502  4519 E alsa_device_proxy:   proxy_open() pcm_is_ready() failed: cannot set hw params: Invalid argument
+12-11 17:19:47.761  4502  4519 E AHAL_AlsaUtils: openProxyForAttachedDevice: failed to open device, address=<0,0> error=-12
+12-11 17:19:47.761  4502  4519 D alsa_device_proxy: proxy_close() [pcm:0x0]
+12-11 17:19:47.761  4502  4519 E AHAL_StreamPrimary: Function: start Line: 86 Failed 
+12-11 17:19:47.761  4502  4519 E AHAL_Stream: cycle: start failed: -19
+12-11 17:19:47.761  4502  4519 D AHAL_Stream: cycle: writing reply Reply{status: -22, fmqByteCount: 0, observable: Position{frames: -1, timeNs: -1}, hardware: Position{frames: -1, timeNs: -1}, latencyMs: 0, xrunFrames: 0, state: ERROR, flushFromPosition: 0}
+12-11 17:19:47.856  4502  4510 D AHAL_Stream: updateMetadataCommon
+12-11 17:19:48.442  4502  4510 D AHAL_Stream: updateMetadataCommon
+12-11 17:19:48.445  4502  4510 D AHAL_Stream: updateMetadataCommon
+12-11 17:19:48.448  4502  4510 D AHAL_Stream: updateMetadataCommon
+12-11 17:19:48.541  4502  4510 D AHAL_Stream: updateMetadataCommon
+12-11 17:19:48.588  4502  4510 D AHAL_Stream: updateMetadataCommon
+12-11 17:19:48.634  4502  4510 D AHAL_Stream: updateMetadataCommon
+12-11 17:19:49.235  4502  4510 D AHAL_Stream: updateMetadataCommon
+[  646.036629] tfa98xx 15-0035: TB371FC: supervised stream stopped; mute requested
+[  646.036654] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=1 direction=0
+[  646.042354] tfa98xx 15-0036: TB371FC: supervised stream stopped; mute requested
+[  646.042375] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=1 direction=0
+[  646.049426] tfa98xx 15-0037: TB371FC: supervised stream stopped; mute requested

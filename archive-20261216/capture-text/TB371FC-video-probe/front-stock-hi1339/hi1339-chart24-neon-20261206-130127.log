@@ -1,0 +1,59 @@
+**********************
+PowerShell transcript start
+Start time: 20261206130127
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop';$a='E:\android-sdk\platform-tools\adb.exe';$s='<LAN-IP>:46369';$d='D:\capture\TB371FC-video-probe\front-stock-hi1339';$m=Join-Path $d 'camera-dual-chart24-neon.qcom.so';$h='c70ea6b310f3e5012a8e8936e85941aeb5f0c22ea3bb39e460f1a734dcfda300';$old='1cc8883b079402bd358bf3aa319fabb4b9a1d15bafb0252f0e8f8a8dfb4910a2';$log=Join-Path $d ('hi1339-chart24-neon-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log');Start-Transcript -LiteralPath $log|Out-Null
+function A($q){& $a -s $s shell $q};function M($q){A $q;if($LASTEXITCODE -ne 0){throw "Device command failed $LASTEXITCODE"}}
+$mount=$false;$pause=$false;$keep=$false
+try{
+$v=A 'getprop ro.boot.serialno; getprop sys.boot_completed; nsenter -t 1 -m -- sha256sum /vendor/lib64/hw/camera.qcom.so';if($v[0] -ne 'TB371FC-UNIT-A' -or $v[1] -ne '1' -or $v[2] -notmatch "^$old\s"){throw 'Unexpected baseline'}
+if((Get-FileHash -LiteralPath $m).Hash -ne $h){throw 'Host hash mismatch'}
+& $a -s $s push $m '/dev/camera-dual-chart24-neon.so';if($LASTEXITCODE -ne 0 -or (A 'sha256sum /dev/camera-dual-chart24-neon.so') -notmatch "^$h\s"){throw 'Device hash mismatch'}
+M 'chmod 0644 /dev/camera-dual-chart24-neon.so && chcon u:object_r:vendor_file:s0 /dev/camera-dual-chart24-neon.so'
+M 'am force-stop org.lineageos.aperture; stop vendor.camera-provider-2-4';$pause=$true;Start-Sleep 1
+if((A 'getprop init.svc.vendor.camera-provider-2-4') -ne 'stopped'){throw 'Provider did not stop'}
+M 'nsenter -t 1 -m -- mount --bind /dev/camera-dual-chart24-neon.so /vendor/lib64/hw/camera.qcom.so';$mount=$true
+M 'start vendor.camera-provider-2-4';$end=(Get-Date).AddSeconds(18)
+do{Start-Sleep 1;$du=A 'timeout 4 dumpsys media.camera | grep "Number of camera devices"';if($du -match 'devices: 2'){break}}while((Get-Date)-lt $end)
+if($du -notmatch 'devices: 2'){throw 'Dual registration failed'}
+M 'am start -S -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n org.lineageos.aperture/.CameraLauncher'
+Start-Sleep 2
+$r=A 'for i in 1 2; do cat /proc/uptime; timeout 5 dumpsys media.camera | grep -E "Camera ID: 1, Cost:|TB371FC_FRAME_COUNTS" | head -2; [ "$i" = 1 ] && sleep 4; done; true';$r
+$q=[regex]::Matches(($r -join ' '),'preview=(\d+).*?buffer_errors=(\d+)')
+if(($r -join ' ') -notmatch 'Camera ID: 1,.*org.lineageos.aperture' -or $q.Count -lt 2 -or ([int]$q[1].Groups[1].Value-[int]$q[0].Groups[1].Value) -lt 28 -or [int]$q[1].Groups[2].Value -ne 0){throw 'Chart optimization did not meet preview gate'}
+$keep=$true;'FRONT_CHART24_NEON_PREVIEW_PASS'
+}finally{
+if(!$keep -and $pause){A 'am force-stop org.lineageos.aperture; stop vendor.camera-provider-2-4';if($mount){A 'nsenter -t 1 -m -- umount /vendor/lib64/hw/camera.qcom.so'};A 'start vendor.camera-provider-2-4';Start-Sleep 2;A 'am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n org.lineageos.aperture/.CameraLauncher'}
+Stop-Transcript|Out-Null;"LOG=$log"
+}
+Process ID: 2120
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+
+
+
+
+999.58 6278.50
+(Camera ID: 1, Cost: 100, PID: 23682, Score: 0, State: 2User Id: 0, Client Package Name: org.lineageos.aperture, Conflicting Client Devices: {})
+TB371FC_FRAME_COUNTS preview=11 jpeg=0 buffer_errors=0
+1003.74 6304.12
+(Camera ID: 1, Cost: 100, PID: 23682, Score: 0, State: 2User Id: 0, Client Package Name: org.lineageos.aperture, Conflicting Client Devices: {})
+TB371FC_FRAME_COUNTS preview=42 jpeg=0 buffer_errors=0
+FRONT_CHART24_NEON_PREVIEW_PASS
+**********************
+PowerShell transcript end
+End time: 20261206130137
+**********************

@@ -1,0 +1,32 @@
+﻿Loading tb371fc_goodix_fp.ko dry_run=0 ...
+[   32.269188] tb371fc_goodix_fp: version V1.2.11
+[   32.269724] tb371fc_goodix_fp: status = 0x0
+crw------- 1 root root u:object_r:vendor_goodix_fp_device:s0  506,   0 2026-01-08 20:55 /dev/goodix_fp
+Running goodix_fp_bench (touch the fingerprint sensor multiple times during the 8s window)...
+OPEN /dev/goodix_fp OK (fd=3)
+NETLINK_REGISTER pid=3471 OK
+GF_IOC_INIT OK (netlink_route=25)
+GF_IOC_ENABLE_POWER OK
+GF_IOC_RESET OK
+GF_IOC_ENABLE_IRQ OK
+LISTENING for finger touch IRQ events for 8 seconds...
+NETLINK_EVENT #1 type=1 (GF_NET_EVENT_IRQ=1)
+NETLINK_EVENT #2 type=1 (GF_NET_EVENT_IRQ=1)
+NETLINK_EVENT #3 type=1 (GF_NET_EVENT_IRQ=1)
+NETLINK_EVENT #4 type=1 (GF_NET_EVENT_IRQ=1)
+NETLINK_EVENT #5 type=1 (GF_NET_EVENT_IRQ=1)
+NETLINK_EVENT #6 type=1 (GF_NET_EVENT_IRQ=1)
+NETLINK_EVENT #7 type=1 (GF_NET_EVENT_IRQ=1)
+NETLINK_EVENT #8 type=1 (GF_NET_EVENT_IRQ=1)
+BENCH_DONE irq_events=8
+[   32.269188] tb371fc_goodix_fp: version V1.2.11
+[   32.269724] tb371fc_goodix_fp: status = 0x0
+[   33.394289] tb371fc_goodix_fp: Found
+[   33.394335] tb371fc_goodix_fp: Succeed to open device. irq = 0
+[   33.398060] goodix_fp goodix_fp: goodix_fp: goodix_vdd enabled (uV=3104000)
+[   33.398154] goodix_fp goodix_fp: goodix_fp: parsed dts reset_gpio=607 irq_gpio=545 dry_run=0
+[   33.451653] tb371fc_goodix_fp: IRQ has been enabled.
+[   33.563939] tb371fc_goodix_fp: disble_irq. irq = 207
+[   33.563983] tb371fc_goodix_fp: IRQ has been disabled.
+GOODIX_FP_LIVE_BENCH_COMPLETE
+

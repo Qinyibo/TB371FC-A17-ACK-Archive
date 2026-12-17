@@ -1,0 +1,10 @@
+--- /mnt/aosp17/tb371fc-p0-clock-1215/night-1216-0237/ramoops-audit/candidate/work/base.dts	2026-12-16 06:26:03.662764634 +0800
++++ /mnt/aosp17/tb371fc-p0-clock-1215/night-1216-0237/ramoops-audit/candidate/work/cand.dts	2026-12-16 06:26:03.670025139 +0800
+@@ -1082,6 +1082,7 @@
+ 		ramoops@9e400000 {
+ 			compatible = "ramoops";
+ 			console-size = <0x80000>;
++			max-reason = <0x04>;
+ 			record-size = <0x10000>;
+ 			reg = <0x00 0x9e400000 0x00 0x100000>;
+ 		};

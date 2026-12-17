@@ -1,0 +1,82 @@
+# TB371FC 实机三段源码：供 Gemini 复核
+来源：Linux 6.18.65，21:49 日志版实际编译源；只摘取相关片段。已恢复原版本和循环。
+最新实测（内核秒）：55.642429 mute(0)，55.642454 init_work，55.644394 DSP start，56.022698 start rc=0，56.025420 UNMUTE rc=0，56.088772 mute(1)。现场明确没有听到短音；UNMUTE 返回离 mute(0) 请求约 383ms，离停流 63ms。不是功放出声或硬件锁钟的直接证明。播放器只有 120ms 前导静音和约 100ms 有效音。
+
+## 1. 实验 TFA9894 codec: mute_stream / DAI ops
+当前 DAI ops 没有显式设置 mute_unmute_on_trigger 和 no_capture_mute；保留原文，不补写不存在的字段。
+
+~~~c
+static int tfa98xx_mute(struct snd_soc_dai *dai, int mute, int stream)
+{
+	struct snd_soc_component *codec = dai->component;
+	struct tfa98xx *tfa98xx = snd_soc_component_get_drvdata(codec);
+	dev_dbg(&tfa98xx->i2c->dev, "%s: state: %d\n", __func__, mute);
+
+	if (tb371fc_audio_board())
+		dev_info(tfa98xx->dev, "TB371FC_TRACE: mute_stream=%d direction=%d\n", mute, stream);
+	if (tb371fc_audio_board() &&
+	    (tb371fc_output_locked() || stream != SNDRV_PCM_STREAM_PLAYBACK))
+		return 0;
+
+	if (mute) {
+		/* stop DSP only when both playback and capture streams
+		 * are deactivated
+		 */
+		if (stream == SNDRV_PCM_STREAM_PLAYBACK)
+			tfa98xx->pstream = 0;
+		else
+			tfa98xx->cstream = 0;
+		if (tfa98xx->pstream != 0 || tfa98xx->cstream != 0)
+			return 0;
+
+		mutex_lock(&tfa98xx_mutex);
+		tfa98xx_sync_count = 0;
+		mutex_unlock(&tfa98xx_mutex);
+
+		cancel_delayed_work_sync(&tfa98xx->monitor_work);
+
+		cancel_delayed_work_sync(&tfa98xx->init_work);
+		if (tfa98xx->dsp_fw_state != TFA98XX_DSP_FW_OK)
+			return 0;
+		mutex_lock(&tfa98xx->dsp_lock);
+		if (tb371fc_audio_board())
+			tfa_dev_set_state(tfa98xx->tfa, TFA_STATE_MUTE, 0);
+		tfa_dev_stop(tfa98xx->tfa);
+		tfa98xx->dsp_init = TFA98XX_DSP_INIT_STOPPED;
+		if (tb371fc_audio_board())
+			dev_info(tfa98xx->dev, "TB371FC: supervised stream stopped; mute requested\n");
+		mutex_unlock(&tfa98xx->dsp_lock);
+		if (tfa98xx->flags & TFA98XX_FLAG_ADAPT_NOISE_MODE)
+			cancel_delayed_work_sync(&tfa98xx->nmodeupdate_work);
+	} else {
+		if (stream == SNDRV_PCM_STREAM_PLAYBACK)
+			tfa98xx->pstream = 1;
+		else
+			tfa98xx->cstream = 1;
+
+		/* Start DSP */
+#if 1
+		if (tfa98xx->dsp_init != TFA98XX_DSP_INIT_PENDING)
+			queue_delayed_work(tfa98xx->tfa98xx_wq,
+					   &tfa98xx->init_work, 0);
+#else
+		tfa98xx_dsp_init(tfa98xx);
+#endif //
+		if (tfa98xx->flags & TFA98XX_FLAG_ADAPT_NOISE_MODE)
+			queue_delayed_work(tfa98xx->tfa98xx_wq,
+					   &tfa98xx->nmodeupdate_work, 0);
+	}
+
+	return 0;
+}
+
+static const struct snd_soc_dai_ops tfa98xx_dai_ops = {
+	.startup = tfa98xx_startup,
+	.set_fmt = tfa98xx_set_fmt,
+	.set_sysclk = tfa98xx_set_dai_sysclk,
+	.set_tdm_slot = tfa98xx_set_tdm_slot,
+	.hw_params = tfa98xx_hw_params,
+	.mute_stream = tfa98xx_mute,
+};
+~~~
+

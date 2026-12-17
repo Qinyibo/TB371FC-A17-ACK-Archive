@@ -1,0 +1,25 @@
+work=/var/tmp/tb371fc-ack-usb-erofs.1JmPaL
+Image: OK
+board.dtb: OK
+initramfs.cpio.gz: OK
+cmdline: OK
+--- /var/tmp/tb371fc-ack-usb-erofs.1JmPaL/before.dts	2026-12-03 11:28:11.914825108 +0800
++++ /var/tmp/tb371fc-ack-usb-erofs.1JmPaL/after.dts	2026-12-03 11:28:11.922825107 +0800
+@@ -722,8 +722,8 @@
+ 
+ 				system {
+ 					fsmgr_flags = "wait,first_stage_mount";
+-					mnt_flags = "ro,noload";
+-					type = "ext4";
++					mnt_flags = "ro";
++					type = "erofs";
+ 					dev = "/dev/block/loop0";
+ 				};
+ 			};
+boot image header version: 2
+Image: OK
+board.dtb: OK
+initramfs.cpio.gz: OK
+cmdline: OK
+(/bin/busybox sleep 140; /bin/tb371fc-reboot; /bin/busybox reboot -f) &
+074c8de95e79e762efd32c1ff804a5f122bede2724df9e138425478e011c6ad7  tb371fc-android16-firststage.img

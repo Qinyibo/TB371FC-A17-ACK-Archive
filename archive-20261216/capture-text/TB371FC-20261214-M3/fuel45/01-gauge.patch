@@ -1,0 +1,125 @@
+Subject: [PATCH] power: supply: mm8013: account for the board USB supplier
+
+On TB371FC, CHG remains asserted at zero measured charge flow.
+Query the designated supplier for external power and use the signed
+current. Carry supplier and gauge errors to the caller.
+
+---
+diff --git a/drivers/power/supply/mm8013.c b/drivers/power/supply/mm8013.c
+--- a/drivers/power/supply/mm8013.c
++++ b/drivers/power/supply/mm8013.c
+@@ -22,12 +22,10 @@
+  #define MM8013_FLAG_BATLOW		BIT(12)
+  #define MM8013_FLAG_CHG_INH		BIT(11)
+  #define MM8013_FLAG_FC			BIT(9)
+- #define MM8013_FLAG_CHG		BIT(8)
+  #define MM8013_FLAG_OCC		BIT(6)
+  #define MM8013_FLAG_ODC		BIT(5)
+  #define MM8013_FLAG_OT			BIT(4)
+  #define MM8013_FLAG_UT			BIT(3)
+- #define MM8013_FLAG_DSG		BIT(0)
+ #define REG_FULL_CHARGE_CAPACITY	0x0e
+ #define REG_NOMINAL_CHARGE_CAPACITY	0x0c
+ #define REG_AVERAGE_CURRENT		0x14
+@@ -93,6 +91,38 @@
+ 	POWER_SUPPLY_PROP_VOLTAGE_NOW,
+ };
+ 
++/* The MM8013 signed current is positive when charge is entering the cell. */
++static int mm8013_current_ua(s16 raw)
++{
++	return raw * 1000;
++}
++
++static int mm8013_read_current(struct mm8013_chip *chip, int *ua)
++{
++	u32 raw;
++	int ret;
++
++	ret = regmap_read(chip->regmap, REG_AVERAGE_CURRENT, &raw);
++	if (ret)
++		return ret;
++
++	*ua = mm8013_current_ua(raw);
++	return 0;
++}
++
++static int mm8013_charge_status(bool online, u32 flags, int ua)
++{
++	/* The gauge's direction flags can lag behind actual charge flow. */
++	if (!online)
++		return POWER_SUPPLY_STATUS_DISCHARGING;
++	if (flags & MM8013_FLAG_CHG_INH)
++		return POWER_SUPPLY_STATUS_NOT_CHARGING;
++	if (flags & MM8013_FLAG_FC)
++		return POWER_SUPPLY_STATUS_FULL;
++
++	return ua > 0 ? POWER_SUPPLY_STATUS_CHARGING : POWER_SUPPLY_STATUS_NOT_CHARGING;
++}
++
+ static int mm8013_get_property(struct power_supply *psy,
+ 			       enum power_supply_property psp,
+ 			       union power_supply_propval *val)
+@@ -138,12 +168,7 @@
+ 		val->intval = -1000 * (s16)regval;
+ 		break;
+ 	case POWER_SUPPLY_PROP_CURRENT_NOW:
+-		ret = regmap_read(chip->regmap, REG_AVERAGE_CURRENT, &regval);
+-		if (ret < 0)
+-			return ret;
+-
+-		val->intval = -1000 * (s16)regval;
+-		break;
++		return mm8013_read_current(chip, &val->intval);
+ 	case POWER_SUPPLY_PROP_CYCLE_COUNT:
+ 		ret = regmap_read(chip->regmap, REG_CYCLE_COUNT, &regval);
+ 		if (ret < 0)
+@@ -176,22 +201,25 @@
+ 
+ 		val->intval = ((s16)regval > 0);
+ 		break;
+-	case POWER_SUPPLY_PROP_STATUS:
++	case POWER_SUPPLY_PROP_STATUS: {
++		union power_supply_propval online;
++		int ua;
++
++		ret = power_supply_get_property_from_supplier(psy, POWER_SUPPLY_PROP_ONLINE,
++							     &online);
++		if (ret)
++			return ret;
++
+ 		ret = regmap_read(chip->regmap, REG_FLAGS, &regval);
+-		if (ret < 0)
+-			return ret;
+-
+-		if (regval & MM8013_FLAG_DSG)
+-			val->intval = POWER_SUPPLY_STATUS_DISCHARGING;
+-		else if (regval & MM8013_FLAG_CHG_INH)
+-			val->intval = POWER_SUPPLY_STATUS_NOT_CHARGING;
+-		else if (regval & MM8013_FLAG_CHG)
+-			val->intval = POWER_SUPPLY_STATUS_CHARGING;
+-		else if (regval & MM8013_FLAG_FC)
+-			val->intval = POWER_SUPPLY_STATUS_FULL;
+-		else
+-			val->intval = POWER_SUPPLY_STATUS_UNKNOWN;
+-		break;
++		if (ret)
++			return ret;
++		ret = mm8013_read_current(chip, &ua);
++		if (ret)
++			return ret;
++
++		val->intval = mm8013_charge_status(online.intval, regval, ua);
++		break;
++	}
+ 	case POWER_SUPPLY_PROP_TEMP:
+ 		ret = regmap_read(chip->regmap, REG_TEMPERATURE, &regval);
+ 		if (ret < 0)
+@@ -241,6 +269,7 @@
+ 	.properties		= mm8013_battery_props,
+ 	.num_properties		= ARRAY_SIZE(mm8013_battery_props),
+ 	.get_property		= mm8013_get_property,
++	.external_power_changed	= power_supply_changed,
+ };
+ 
+ static const struct regmap_config mm8013_regmap_config = {

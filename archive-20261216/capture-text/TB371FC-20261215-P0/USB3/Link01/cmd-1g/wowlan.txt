@@ -1,0 +1,31 @@
+1599.21 12341.80
+disabled
+WoWLAN is disabled.
+	WoWLAN support:
+		 * wake up on disconnect
+		 * wake up on magic packet
+		 * wake up on pattern match, up to 22 patterns of 1-134 bytes,
+		   maximum packet offset 114 bytes
+		 * can do GTK rekeying
+		 * wake up on GTK rekey failure
+		 * wake up on network detection, up to 16 match sets
+	software interface modes (can always be added):
+		 * monitor
+	valid interface combinations:
+		 * #{ managed } <= 2, #{ AP, P2P-client, P2P-GO } <= 16, #{ P2P-device } <= 1,
+		   total <= 16, #channels <= 1, STA/AP BI must match, radar detect widths: { 20 MHz (no HT), 20 MHz, 40 MHz, 80 MHz, 80+80 MHz, 160 MHz }
+
+[ 1526.363383] PM: suspend entry (s2idle)
+[ 1526.381250] PM: PM: Pending Wakeup Sources: userspace-abort 
+[ 1526.384100] PM: suspend exit
+[ 1526.585696] PM: suspend entry (s2idle)
+[ 1526.595971] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1526.607238] [NVT-ts-spi] nvt_ts_suspend 1692: Touch is already suspend
+[ 1526.610210] wlan0: deauthenticating from station by local choice (Reason: 3=DEAUTH_LEAVING)
+[ 1526.919692] PM: PM: Pending Wakeup Sources: [timerfd] 
+[ 1526.919714] PM: pm_system_irq_wakeup: 221 triggered pm8xxx_rtc_alarm
+[ 1527.528151] ath11k_pci 0000:01:00.0: chip_id 0x0 chip_family 0xb board_id 0xff soc_id 0xffffffff
+[ 1527.528172] ath11k_pci 0000:01:00.0: fw_version 0x10121492 fw_build_timestamp 2021-11-04 11:23 fw_build_id 
+[ 1527.984594] PM: suspend exit
+4
+down

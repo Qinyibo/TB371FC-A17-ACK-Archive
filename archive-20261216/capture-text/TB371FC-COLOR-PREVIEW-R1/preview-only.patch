@@ -1,0 +1,93 @@
+--- a/tb371fc_camera_provider_rear_color.cpp
++++ b/tb371fc_camera_provider_rear_color.cpp
+@@ -936,6 +936,7 @@
+ static void unpack_and_isp_bayer10p(const uint8_t *raw, uint32_t raw_stride,
+                                     uint32_t raw_w, uint32_t raw_h, uint32_t bayer_fmt,
+                                     bool front, IspState &isp, std::vector<uint8_t> &rgb_out,
++                                    std::vector<uint8_t> *preview_out,
+                                     uint32_t &out_w, uint32_t &out_h,
+                                     int sensor_subdev_fd) {
+     pthread_once(&g_lut_once, init_gamma_lut);
+@@ -944,6 +945,7 @@
+     out_w = raw_w / 2;
+     out_h = raw_h / 2;
+     rgb_out.resize((size_t)out_w * out_h * 3);
++    if (preview_out) preview_out->resize(rgb_out.size());
+ 
+     const int32_t rg_q8 = std::clamp((int32_t)(isp.r_gain * 256.0f), front ? 128 : 160, front ? 1280 : 768);
+     const int32_t bg_q8 = std::clamp((int32_t)(isp.b_gain * 256.0f), front ? 128 : 160, front ? 1280 : 768);
+@@ -1020,6 +1022,13 @@
+             emit_cell(r0_0, r0_1, r1_0, r1_1, dst);
+             emit_cell(r0_2, r0_3, r1_2, r1_3, dst + 3);
+             dst += 6;
++        }
++        // Keep archival color processing intact. Blend less chroma on the separate RGB preview.
++        if (preview_out) {
++            uint8_t *pr = preview_out->data() + (size_t)y * out_w * 3;
++            memcpy(pr, rgb_out.data() + (size_t)y * out_w * 3, (size_t)out_w * 3);
++            if (front) chart_chroma_row<8,-3,6,18>(pr, out_w);
++            else chart_chroma_row<14,-2,4,14>(pr, out_w);
+         }
+         if (front) chart_chroma_row<34,-13,26,74>(rgb_out.data() + (size_t)y * out_w * 3, out_w);
+         else chart_chroma_row<56,-8,17,56>(rgb_out.data() + (size_t)y * out_w * 3, out_w);
+@@ -1836,7 +1845,8 @@
+ }
+ static std::atomic<unsigned> g_preview_ok{0},g_jpeg_ok{0},g_buffer_error{0};
+ static bool fill_stream_buffer(int cam_id, camera3_stream_buffer_t &sb,
+-                               const std::vector<uint8_t> &rgb, uint32_t rw, uint32_t rh,
++                               const std::vector<uint8_t> &rgb, const std::vector<uint8_t> *preview_rgb,
++                               uint32_t rw, uint32_t rh,
+                                int quality, int orientation) {
+     if (!sb.buffer || !*sb.buffer || !sb.stream || rgb.empty() || !rw || !rh) return false;
+     const unsigned w=sb.stream->width, h=sb.stream->height;
+@@ -1862,7 +1872,9 @@
+             }
+         }
+     } else if(b.rgba) {
+-        scale_rgb_to_rgba(rgb.data(),rw,rh,fh,fv,b.y,b.stride,w,h);
++        const bool use_preview = preview_rgb && preview_rgb->size() == rgb.size() &&
++            sb.stream->format == HAL_PF_IMPLEMENTATION_DEFINED && !(sb.stream->usage & 0x00010000U);
++        scale_rgb_to_rgba((use_preview ? *preview_rgb : rgb).data(),rw,rh,fh,fv,b.y,b.stride,w,h);
+     } else {
+         scale_rgb_to_nv12(rgb.data(),rw,rh,fh,fv,b.y,b.stride,b.uv,b.uv_stride,w,h,b.vu!=0);
+     }
+@@ -1931,7 +1943,8 @@
+ }
+ 
+ static void camera_worker_loop(ElishCameraDevice *dev) {
+-    std::vector<uint8_t> rgb_frame;
++    std::vector<uint8_t> rgb_frame, preview_frame;
++    const bool softened_preview = get_prop_int("debug.tb371fc.camera.chroma_preview", 1) == 1;
+     uint32_t rgb_w = 0, rgb_h = 0;
+ 
+     while (!dev->stop_worker.load()) {
+@@ -1968,6 +1981,9 @@
+         }
+ 
+         const SensorSpec &spec = kSensorSpecs[dev->cam_id];
++        const bool need_preview = softened_preview && std::any_of(req.out_bufs.begin(), req.out_bufs.end(),
++            [](const auto &sb) { return sb.stream && sb.stream->format == HAL_PF_IMPLEMENTATION_DEFINED &&
++                                       !(sb.stream->usage & 0x00010000U); });
+         bool got_hw_frame = false;
+         uint64_t ts_ns = monotonic_ns();
+ 
+@@ -1995,7 +2011,8 @@
+                 const auto *raw = static_cast<const uint8_t *>(dev->v4l2_bufs[vbuf.index].addr);
+                 unpack_and_isp_bayer10p(raw, dev->raw_stride, spec.raw_width, spec.raw_height,
+                                         dev->cam_id == 1 ? V4L2_PIX_FMT_SGBRG10P : dev->raw_pixfmt,
+-                                        dev->cam_id == 1, dev->isp, rgb_frame, rgb_w, rgb_h,
++                                        dev->cam_id == 1, dev->isp, rgb_frame,
++                                        need_preview ? &preview_frame : nullptr, rgb_w, rgb_h,
+                                         dev->cam_id == 1 ? -1 : dev->sensor_fd);
+                 ioctl(dev->video_fd, VIDIOC_QBUF, &vbuf);
+                 got_hw_frame = true;
+@@ -2043,7 +2060,8 @@
+                 close(sb.acquire_fence);
+                 sb.acquire_fence = -1;
+             }
+-            bool ok = fill_stream_buffer(dev->cam_id, sb, rgb_frame, rgb_w, rgb_h,
++            bool ok = fill_stream_buffer(dev->cam_id, sb, rgb_frame,
++                                         need_preview ? &preview_frame : nullptr, rgb_w, rgb_h,
+                                          jpeg_quality, jpeg_orientation);
+             sb.status = ok ? CAMERA3_BUFFER_STATUS_OK : CAMERA3_BUFFER_STATUS_ERROR;
+         }

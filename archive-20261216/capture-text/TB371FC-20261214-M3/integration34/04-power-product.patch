@@ -1,0 +1,583 @@
+diff --git base/power/Android.bp target/power/Android.bp
+index c13ac1b..312fee2 100644
+--- base/power/Android.bp
++++ target/power/Android.bp
+@@ -4,13 +4,16 @@ cc_binary {
+     relative_install_path: "hw",
+     compile_multilib: "64",
+     defaults: ["android.hardware.power-ndk_shared"],
+-    srcs: ["Power.cpp", "PerfHints.cpp"],
++    srcs: ["Power.cpp", "PerfHints.cpp", "Sessions.cpp"],
+     header_libs: ["libutils_headers"],
+     shared_libs: [
+         "android.hardware.common-V2-ndk",
+         "android.hardware.common.fmq-V1-ndk",
+         "libbinder_ndk",
+         "liblog",
++        "libfmq",
++        "libcutils",
++        "libbase",
+         "libperfmgr",
+     ],
+     required: ["tb371fc.powerhint"],
+diff --git base/power/INTEGRATION.md target/power/INTEGRATION.md
+index 4cdf3f7..494ad2c 100644
+--- base/power/INTEGRATION.md
++++ target/power/INTEGRATION.md
+@@ -46,12 +46,19 @@ textproto file instead.
+ 
+ ## Bounded hints
+ 
+-Only LAUNCH, INTERACTION and DISPLAY_UPDATE_IMMINENT vote on the four
+-minimum frequency nodes. The default durations are 600, 80 and 14 ms.
+-An explicit boost is capped at 150 ms. Noninteractive mode ends active
+-hints. There is no fixed-performance mode, persistent GPU vote, or access
+-to frequency ceilings. The installed thermal-engine profile also contains
+-CPU/GPU limit actions. ADPF sessions and headroom remain unsupported.
++LAUNCH, INTERACTION and DISPLAY_UPDATE_IMMINENT retain their 600, 80
++and 14 ms defaults. An explicit boost is capped at 150 ms. Noninteractive
++mode cancels votes. There is no frequency ceiling or fixed performance vote.
++
++The Power V7 implementation accepts duration reports over Binder and
++per-process synchronized FMQ. A missed CPU budget or CPU_LOAD_UP requests
++a 14 ms minimum of 1,171,200 kHz on the shared policy for CPUs 4 through 6.
++A GPU-dominated sample does not trigger a CPU request. The newest sample
++in a batch decides. Session pause, close, thread replacement, efficiency
++mode and screen-off clear the corresponding request. The frame budget
++reference is 1 s / 144. This controls a shared frequency floor. It does
++not change thread affinities, per-thread clamps, thermal limits or GPU
++clocks. Headroom and composition reporting remain unsupported.
+ 
+ ## Read-only validation
+ 
+diff --git base/power/PerfHints.cpp target/power/PerfHints.cpp
+index 5cdb461..b3fa46e 100644
+--- base/power/PerfHints.cpp
++++ target/power/PerfHints.cpp
+@@ -19,7 +19,7 @@ class PixelHints final : public PerfHints {
+ std::unique_ptr<PerfHints> loadHints() {
+     auto* manager = HintManager::GetFromJSON("/vendor/etc/powerhint.json", true);
+     if (!manager) return nullptr;
+-    for (const auto* name : {"INTERACTION", "DISPLAY_UPDATE_IMMINENT", "LAUNCH"}) {
++    for (const auto* name : {"INTERACTION", "DISPLAY_UPDATE_IMMINENT", "LAUNCH", "ADPF_CPU"}) {
+         if (!manager->IsHintSupported(name)) return nullptr;
+     }
+     return std::make_unique<PixelHints>(*manager);
+diff --git base/power/Power.cpp target/power/Power.cpp
+index 13902a0..ac349cd 100644
+--- base/power/Power.cpp
++++ target/power/Power.cpp
+@@ -1,4 +1,4 @@
+-#include "PerfHints.h"
++#include "Sessions.h"
+ #include <aidl/android/hardware/power/BnPower.h>
+ #include <android/binder_manager.h>
+ #include <android/binder_process.h>
+@@ -23,7 +23,8 @@ template<class T> bool supports(T type, int64_t mask) {
+ Status unavailable() { return Status::fromExceptionCode(EX_UNSUPPORTED_OPERATION); }
+ 
+ class BoardPower final : public BnPower {
+-    std::unique_ptr<tb371fc::PerfHints> hints;
++    std::shared_ptr<tb371fc::PerfHints> hints;
++    tb371fc::Sessions sessions;
+     bool interactive = true;
+ 
+     Status vote(const std::string& name, bool on, int ms = 0) {
+@@ -34,7 +35,7 @@ class BoardPower final : public BnPower {
+     }
+ 
+   public:
+-    explicit BoardPower(std::unique_ptr<tb371fc::PerfHints> input) : hints(std::move(input)) {}
++    explicit BoardPower(std::unique_ptr<tb371fc::PerfHints> input) : hints(std::move(input)), sessions(hints) {}
+     Status isModeSupported(Mode mode, bool* result) override {
+         *result = supports(mode, modes);
+         return Status::ok();
+@@ -47,8 +48,8 @@ class BoardPower final : public BnPower {
+         if (!supports(mode, modes)) return unavailable();
+         if (mode == Mode::INTERACTIVE) {
+             interactive = enabled;
++            bool ok = sessions.interactive(enabled);
+             if (enabled) return Status::ok();
+-            bool ok = true;
+             for (const auto* name : {"INTERACTION", "DISPLAY_UPDATE_IMMINENT", "LAUNCH"}) {
+                 if (!vote(name, false).isOk()) ok = false;
+             }
+@@ -68,15 +69,28 @@ class BoardPower final : public BnPower {
+         *out = {};
+         out->boosts = boosts;
+         out->modes = modes;
++        tb371fc::Sessions::describe(out);
+         return Status::ok();
+     }
+-    Status createHintSession(int32_t, int32_t, const std::vector<int32_t>&, int64_t,
+-                             Session*) override { return unavailable(); }
+-    Status createHintSessionWithConfig(int32_t, int32_t, const std::vector<int32_t>&, int64_t,
+-        SessionTag, SessionConfig*, Session*) override { return unavailable(); }
+-    Status getHintSessionPreferredRate(int64_t*) override { return unavailable(); }
+-    Status getSessionChannel(int32_t, int32_t, ChannelConfig*) override { return unavailable(); }
+-    Status closeSessionChannel(int32_t, int32_t) override { return unavailable(); }
++    Status createHintSession(int32_t tgid, int32_t uid, const std::vector<int32_t>& tids,
++                             int64_t target, Session* result) override {
++        SessionConfig config;
++        return sessions.create(tgid, uid, tids, target, SessionTag::OTHER, &config, result);
++    }
++    Status createHintSessionWithConfig(int32_t tgid, int32_t uid, const std::vector<int32_t>& tids,
++        int64_t target, SessionTag tag, SessionConfig* config, Session* result) override {
++        return sessions.create(tgid, uid, tids, target, tag, config, result);
++    }
++    Status getHintSessionPreferredRate(int64_t* ns) override {
++        *ns = tb371fc::Sessions::kPeriodNs;
++        return Status::ok();
++    }
++    Status getSessionChannel(int32_t tgid, int32_t uid, ChannelConfig* config) override {
++        return sessions.open(tgid, uid, config);
++    }
++    Status closeSessionChannel(int32_t tgid, int32_t uid) override {
++        return sessions.close(tgid, uid);
++    }
+     Status getCpuHeadroom(const CpuHeadroomParams&, CpuHeadroomResult*) override { return unavailable(); }
+     Status getGpuHeadroom(const GpuHeadroomParams&, GpuHeadroomResult*) override { return unavailable(); }
+     Status sendCompositionData(const std::vector<CompositionData>&) override { return unavailable(); }
+diff --git target/power/Sessions.cpp target/power/Sessions.cpp
+new file mode 100644
+index 0000000..2844644
+--- /dev/null
++++ target/power/Sessions.cpp
+@@ -0,0 +1,359 @@
++// SPDX-License-Identifier: Apache-2.0
++#include "Sessions.h"
++#include <aidl/android/hardware/power/BnPowerHintSession.h>
++#include <android/log.h>
++#include <fmq/AidlMessageQueue.h>
++#include <fmq/EventFlag.h>
++#include <pthread.h>
++#include <algorithm>
++#include <atomic>
++#include <chrono>
++#include <map>
++#include <mutex>
++
++namespace tb371fc {
++namespace {
++using namespace power;
++using ndk::ScopedAStatus;
++using Owner = std::pair<int32_t, int32_t>; // tgid, uid
++using Clock = std::chrono::steady_clock;
++using Message = ChannelMessage::ChannelMessageContents;
++using Flag = ::android::hardware::EventFlag;
++using Queue =
++        ::android::AidlMessageQueue<ChannelMessage,
++                                    aidl::android::hardware::common::fmq::SynchronizedReadWrite>;
++
++constexpr char kVote[] = "ADPF_CPU";
++constexpr char kLog[] = "TB371FC-ADPF";
++constexpr auto kPulse = std::chrono::milliseconds(14); // two frames at 144 Hz
++constexpr int kRead = 1, kWrite = 2, kStop = 4;
++
++ScopedAStatus invalid(const char* reason) {
++    return ScopedAStatus::fromExceptionCodeWithMessage(EX_ILLEGAL_ARGUMENT, reason);
++}
++ScopedAStatus failed(const char* reason) {
++    __android_log_print(ANDROID_LOG_ERROR, kLog, "%s", reason);
++    return ScopedAStatus::fromExceptionCodeWithMessage(EX_ILLEGAL_STATE, reason);
++}
++
++bool validThreads(const std::vector<int32_t>& tids) {
++    return !tids.empty() && std::all_of(tids.begin(), tids.end(), [](int tid) { return tid > 0; });
++}
++
++struct Group {
++    Owner owner;
++    std::vector<int32_t> threads;
++    int64_t target;
++    bool paused = false;
++    bool efficient = false;
++    Clock::time_point until{};
++    int64_t lastSample = 0;
++};
++
++// Feedback applies to the shared CPU4 frequency policy. Never change a client's
++// scheduler parameters or reserve a minimum frequency for the life of a session.
++struct Controller {
++    explicit Controller(std::shared_ptr<PerfHints> backend) : hints(std::move(backend)) {}
++    std::shared_ptr<PerfHints> hints;
++    std::mutex lock;
++    int32_t lastId = 0;
++    std::map<int32_t, Group> groups;
++    bool interactive = true;
++
++    ScopedAStatus release(Group& g) {
++        const auto now = Clock::now();
++        if (g.until > now &&
++            std::none_of(groups.begin(), groups.end(),
++                         [now, &g](const auto& pair) {
++                             return &pair.second != &g && pair.second.until > now;
++                         }) &&
++            !hints->end(kVote))
++            return failed("ADPF_CPU: EndHint failed");
++        g.until = {};
++        return ScopedAStatus::ok();
++    }
++
++    ScopedAStatus pulse(Group& g) {
++        if (!interactive || g.paused || g.efficient) return ScopedAStatus::ok();
++        if (!hints->start(kVote, kPulse.count())) return failed("ADPF_CPU: DoHint failed");
++        g.until = Clock::now() + kPulse;
++        return ScopedAStatus::ok();
++    }
++
++    ScopedAStatus target(Group& g, int64_t duration) {
++        if (duration <= 0) return invalid("non-positive target");
++        if (g.target == duration) return ScopedAStatus::ok();
++        g.target = duration;
++        return release(g);
++    }
++
++    template <class Work>
++    static bool validWork(const Work& w) {
++        return w.durationNanos > 0 && w.cpuDurationNanos >= 0 && w.gpuDurationNanos >= 0;
++    }
++
++    template <class Work>
++    ScopedAStatus report(Group& g, const Work& w, int64_t timestamp) {
++        if (!validWork(w) || timestamp < g.lastSample)
++            return invalid("invalid or stale work duration");
++        g.lastSample = timestamp;
++        if (w.durationNanos <= g.target || w.gpuDurationNanos > w.cpuDurationNanos)
++            return release(g);
++        return pulse(g);
++    }
++
++    ScopedAStatus hint(Group& g, SessionHint h) {
++        switch (h) {
++            case SessionHint::CPU_LOAD_UP:
++                return pulse(g);
++            case SessionHint::CPU_LOAD_DOWN:
++            case SessionHint::CPU_LOAD_RESET:
++                return release(g);
++            default:
++                return ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
++        }
++    }
++
++    ScopedAStatus mode(Group& g, SessionMode type, bool enabled) {
++        if (type != SessionMode::POWER_EFFICIENCY)
++            return ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
++        g.efficient = enabled;
++        return enabled ? release(g) : ScopedAStatus::ok();
++    }
++
++    void receive(Owner owner, const ChannelMessage& msg) {
++        std::lock_guard guard(lock);
++        auto it = groups.find(msg.sessionID);
++        // A channel can contain messages queued before a session was closed.
++        if (it == groups.end() || it->second.owner != owner) return;
++        Group& g = it->second;
++        const auto& data = msg.data;
++        using Tag = Message::Tag;
++        auto dispatch = [&]() -> ScopedAStatus {
++            switch (data.getTag()) {
++                case Tag::workDuration:
++                    return report(g, data.get<Tag::workDuration>(), msg.timeStampNanos);
++                case Tag::targetDuration:
++                    return target(g, data.get<Tag::targetDuration>());
++                case Tag::hint:
++                    return hint(g, data.get<Tag::hint>());
++                case Tag::mode: {
++                    const auto& m = data.get<Tag::mode>();
++                    return mode(g, m.modeInt, m.enabled);
++                }
++                default:
++                    return invalid("unknown FMQ tag");
++            }
++        };
++        auto status = dispatch();
++        if (!status.isOk())
++            __android_log_print(ANDROID_LOG_ERROR, kLog, "session %d FMQ: %s", msg.sessionID,
++                                status.getDescription().c_str());
++    }
++};
++
++class Session final : public BnPowerHintSession {
++    const std::shared_ptr<Controller> state;
++    const int32_t id;
++    template <class Fn>
++    ScopedAStatus update(Fn fn) {
++        std::lock_guard guard(state->lock);
++        auto it = state->groups.find(id);
++        if (it == state->groups.end()) return failed("closed session");
++        return fn(it->second);
++    }
++
++public:
++    Session(std::shared_ptr<Controller> s, int32_t n) : state(std::move(s)), id(n) {}
++    ~Session() override { close(); }
++    ScopedAStatus close() override {
++        std::lock_guard guard(state->lock);
++        auto it = state->groups.find(id);
++        if (it == state->groups.end()) return ScopedAStatus::ok();
++        auto status = state->release(it->second);
++        state->groups.erase(it);
++        return status;
++    }
++    ScopedAStatus pause() override {
++        return update([&](Group& g) {
++            g.paused = true;
++            return state->release(g);
++        });
++    }
++    ScopedAStatus resume() override {
++        return update([](Group& g) {
++            g.paused = false;
++            return ScopedAStatus::ok();
++        });
++    }
++    ScopedAStatus setThreads(const std::vector<int32_t>& threads) override {
++        if (!validThreads(threads)) return invalid("empty or invalid thread list");
++        return update([&](Group& g) {
++            if (g.threads == threads) return ScopedAStatus::ok();
++            g.threads = threads;
++            return state->release(g);
++        });
++    }
++    ScopedAStatus updateTargetWorkDuration(int64_t ns) override {
++        return update([&](Group& g) { return state->target(g, ns); });
++    }
++    ScopedAStatus reportActualWorkDuration(const std::vector<WorkDuration>& batch) override {
++        if (batch.empty()) return invalid("no work samples");
++        const auto* latest = &batch.front();
++        for (const auto& w : batch) {
++            if (!Controller::validWork(w) || w.timeStampNanos < 0)
++                return invalid("invalid batch sample");
++            if (w.timeStampNanos >= latest->timeStampNanos) latest = &w;
++        }
++        return update([&](Group& g) { return state->report(g, *latest, latest->timeStampNanos); });
++    }
++    ScopedAStatus sendHint(SessionHint h) override {
++        return update([&](Group& g) { return state->hint(g, h); });
++    }
++    ScopedAStatus setMode(SessionMode m, bool enabled) override {
++        return update([&](Group& g) { return state->mode(g, m, enabled); });
++    }
++    ScopedAStatus getSessionConfig(SessionConfig* config) override {
++        return update([&](Group&) {
++            config->id = id;
++            return ScopedAStatus::ok();
++        });
++    }
++};
++
++class Channel {
++    Controller& controller;
++    const Owner owner;
++    Queue queue{64, true};
++    Flag* event = nullptr;
++    pthread_t worker{};
++    bool started = false;
++    std::atomic<bool> stopped{false};
++    void loop() {
++        pthread_setname_np(pthread_self(), "TB-ADPF");
++        while (!stopped.load()) {
++            uint32_t flags;
++            if (event->wait(kWrite | kStop, &flags, 0, true) != 0) break;
++            if (stopped.load()) return;
++            const auto n = queue.availableToRead();
++            if (n > queue.getQuantumCount()) break;
++            for (size_t i = 0; i < n; i++) {
++                ChannelMessage msg;
++                if (!queue.read(&msg)) return broken();
++                controller.receive(owner, msg);
++            }
++            if (n && event->wake(kRead) != 0) break;
++        }
++        if (!stopped.load()) broken();
++    }
++    void broken() {
++        stopped.store(true);
++        if (event->wake(kRead)) failed("FMQ writer wake failed");
++        __android_log_print(ANDROID_LOG_ERROR, kLog, "FMQ failed tgid=%d uid=%d", owner.first,
++                            owner.second);
++    }
++
++public:
++    Channel(Controller& state, Owner key) : controller(state), owner(key) {}
++    bool start() {
++        if (!queue.isValid() || Flag::createEventFlag(queue.getEventFlagWord(), &event) != 0)
++            return false;
++        int rc = pthread_create(
++                &worker, nullptr,
++                [](void* ptr) -> void* {
++                    static_cast<Channel*>(ptr)->loop();
++                    return nullptr;
++                },
++                this);
++        if (rc) __android_log_print(ANDROID_LOG_ERROR, kLog, "pthread_create: %d", rc);
++        started = rc == 0;
++        return started;
++    }
++    ~Channel() {
++        if (started) {
++            stopped.store(true);
++            if (event->wake(kStop | kRead)) failed("FMQ stop signal failed");
++            const int rc = pthread_join(worker, nullptr);
++            if (rc) __android_log_assert("pthread_join", kLog, "FMQ join error: %d", rc);
++        }
++        if (event && Flag::deleteEventFlag(&event)) failed("FMQ event release failed");
++    }
++    bool isStopped() const { return stopped.load(); }
++    ScopedAStatus config(ChannelConfig* out) {
++        if (stopped.load()) return failed("FMQ consumer stopped");
++        out->channelDescriptor = queue.dupeDesc();
++        out->readFlagBitmask = kRead;
++        out->writeFlagBitmask = kWrite;
++        return ScopedAStatus::ok();
++    }
++};
++} // namespace
++
++// IPower has a single Binder thread. FMQ consumers never touch the channel map.
++struct Sessions::Store {
++    std::shared_ptr<Controller> state;
++    std::map<Owner, std::unique_ptr<Channel>> channels;
++};
++
++Sessions::Sessions(std::shared_ptr<PerfHints> hints) : store(std::make_unique<Store>()) {
++    store->state = std::make_shared<Controller>(std::move(hints));
++}
++Sessions::~Sessions() = default;
++
++void Sessions::describe(SupportInfo* info) {
++    auto bit = [](auto x) { return int64_t{1} << static_cast<unsigned>(x); };
++    info->usesSessions = true;
++    info->sessionHints = bit(SessionHint::CPU_LOAD_UP) | bit(SessionHint::CPU_LOAD_DOWN) |
++            bit(SessionHint::CPU_LOAD_RESET);
++    info->sessionModes = bit(SessionMode::POWER_EFFICIENCY);
++    info->sessionTags = bit(SessionTag::OTHER) | bit(SessionTag::SURFACEFLINGER) |
++            bit(SessionTag::HWUI) | bit(SessionTag::GAME) | bit(SessionTag::APP) |
++            bit(SessionTag::SYSUI);
++}
++
++ScopedAStatus Sessions::create(int32_t tgid, int32_t uid, const std::vector<int32_t>& threads,
++                               int64_t target, SessionTag tag, SessionConfig* config,
++                               std::shared_ptr<IPowerHintSession>* result) {
++    if (tgid <= 0 || uid < 0 || target <= 0 || !validThreads(threads) || tag < SessionTag::OTHER ||
++        tag > SessionTag::SYSUI)
++        return invalid("invalid session arguments");
++    auto& s = *store->state;
++    std::lock_guard guard(s.lock);
++    if (s.lastId == INT32_MAX) return failed("session IDs exhausted");
++    int32_t id = ++s.lastId;
++    s.groups.emplace(id, Group{{tgid, uid}, threads, target});
++    config->id = id;
++    *result = ndk::SharedRefBase::make<Session>(store->state, id);
++    return ScopedAStatus::ok();
++}
++
++ScopedAStatus Sessions::open(int32_t tgid, int32_t uid, ChannelConfig* out) {
++    if (tgid <= 0 || uid < 0) return invalid("invalid channel owner");
++    Owner key{tgid, uid};
++    auto it = store->channels.find(key);
++    if (it == store->channels.end()) {
++        auto channel = std::make_unique<Channel>(*store->state, key);
++        if (!channel->start()) return failed("cannot open ADPF channel");
++        it = store->channels.emplace(key, std::move(channel)).first;
++    }
++    return it->second->config(out);
++}
++
++ScopedAStatus Sessions::close(int32_t tgid, int32_t uid) {
++    auto it = store->channels.find({tgid, uid});
++    if (it == store->channels.end()) return invalid("unknown channel");
++    bool broken = it->second->isStopped();
++    store->channels.erase(it);
++    return broken ? failed("closing broken FMQ") : ScopedAStatus::ok();
++}
++
++bool Sessions::interactive(bool enabled) {
++    auto& s = *store->state;
++    std::lock_guard guard(s.lock);
++    s.interactive = enabled;
++    if (enabled) return true;
++    if (!s.hints->end(kVote)) return false;
++    for (auto& entry : s.groups) entry.second.until = {};
++    return true;
++}
++} // namespace tb371fc
+diff --git target/power/Sessions.h target/power/Sessions.h
+new file mode 100644
+index 0000000..8e0751e
+--- /dev/null
++++ target/power/Sessions.h
+@@ -0,0 +1,29 @@
++// SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++#include <aidl/android/hardware/power/ChannelConfig.h>
++#include <aidl/android/hardware/power/IPowerHintSession.h>
++#include <aidl/android/hardware/power/SessionTag.h>
++#include <aidl/android/hardware/power/SupportInfo.h>
++#include "PerfHints.h"
++
++namespace tb371fc {
++namespace power = ::aidl::android::hardware::power;
++class Sessions {
++public:
++    explicit Sessions(std::shared_ptr<PerfHints> hints);
++    ~Sessions();
++    static void describe(power::SupportInfo* info);
++    static constexpr int64_t kPeriodNs = 1'000'000'000LL / 144;
++    ndk::ScopedAStatus create(int32_t tgid, int32_t uid, const std::vector<int32_t>& threads,
++                              int64_t target, power::SessionTag tag, power::SessionConfig* config,
++                              std::shared_ptr<power::IPowerHintSession>* result);
++    ndk::ScopedAStatus open(int32_t tgid, int32_t uid, power::ChannelConfig* channel);
++    ndk::ScopedAStatus close(int32_t tgid, int32_t uid);
++    bool interactive(bool enabled);
++
++private:
++    struct Store;
++    std::unique_ptr<Store> store;
++};
++} // namespace tb371fc
+diff --git base/power/inputs.sha256 target/power/inputs.sha256
+index 266907a..9ba31c9 100644
+--- base/power/inputs.sha256
++++ target/power/inputs.sha256
+@@ -1,2 +1,2 @@
+-3f988624fa40ca0e837a007020bfc81eb3478321bb9f7d2483b4b2413dbf7637  android.hardware.power-service.tb371fc
++7f40b9bf3940d90e492b2fb3d1e3c913997994c38607bd53f989edf37ae3d7b4  android.hardware.power-service.tb371fc
+ 2b788bcfec885c429c2e9be8e1593bfa5834cf0d4a59fe49f820735fd7451b0c  libperfmgr.so
+diff --git base/power/powerhint.json target/power/powerhint.json
+index d5ceb39..17636ec 100644
+--- base/power/powerhint.json
++++ target/power/powerhint.json
+@@ -92,6 +92,12 @@
+       "Node": "GpuMin",
+       "Duration": 600,
+       "Value": "490000000"
++    },
++    {
++      "PowerHint": "ADPF_CPU",
++      "Node": "Cpu4Min",
++      "Duration": 14,
++      "Value": "1171200"
+     }
+   ]
+ }
+diff --git base/tools/check-power.py target/tools/check-power.py
+index 1a9d07b..f85c4c1 100644
+--- base/tools/check-power.py
++++ target/tools/check-power.py
+@@ -28,11 +28,12 @@ for a in config['Actions']:
+     assert a['Node'] not in h
+     assert a['Value'] in nodes[a['Node']]['Values'][:-1]
+     h[a['Node']] = a['Value']
+-durations = {'INTERACTION': 80, 'DISPLAY_UPDATE_IMMINENT': 14, 'LAUNCH': 600}
++durations = {'INTERACTION': 80, 'DISPLAY_UPDATE_IMMINENT': 14, 'LAUNCH': 600, 'ADPF_CPU': 14}
+ assert set(hints) == set(durations)
+ assert all(a['Duration'] == durations[a['PowerHint']] for a in config['Actions'])
+ assert 'max_freq' not in rc
+ assert set(hints['LAUNCH']) == set(nodes)
++assert hints['ADPF_CPU'] == {'Cpu4Min': '1171200'}, hints['ADPF_CPU']
+ for hint in ('INTERACTION', 'DISPLAY_UPDATE_IMMINENT'):
+     assert set(hints[hint]) == {'Cpu4Min', 'GpuMin'}
+ print(len(nodes), 'nodes,', len(hints), 'hints,', len(config['Actions']), 'votes')

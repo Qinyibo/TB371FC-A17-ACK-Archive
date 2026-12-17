@@ -1,0 +1,57 @@
+
+2: wlan0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default qlen 1000
+    link/ether <MAC> brd <MAC>
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+local ::1 dev lo table local proto kernel metric 0 pref medium
+12-31 13:01:35.427  1176  1176 I netd    : type=1400 audit(0.0:319): avc:  denied  { search } for  name="/" dev="overlay" ino=2 scontext=u:r:netd:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:01:35.427  1176  1176 I netd    : type=1400 audit(0.0:320): avc:  denied  { getattr } for  path="/vendor/lib64" dev="overlay" ino=3 scontext=u:r:netd:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-31 13:01:35.495  1176  1176 I netdClient: Skipping libnetd_client init since *we* are netd
+12-31 13:01:35.513  1176  1176 I NetdUpdatable: libnetd_updatable_init: Initializing
+12-31 13:01:35.524  1176  1176 I netdUnsolicited: ~Log()
+12-31 13:01:35.526  1176  1176 I netd    : ~Log()
+12-31 13:01:35.544     0     0 I init    : Service 'netd1shot' (pid 1176) exited with status 0 waiting took 0.146000 seconds
+12-31 13:01:35.544     0     0 I init    : Sending SIGKILL to service 'netd1shot' (pid 1176) process group...
+12-31 13:01:35.546     0     0 I init    : starting service 'netd'...
+12-31 13:01:35.582     0     0 I init    : ... started service 'netd' has pid 1177
+12-31 13:01:35.586  1177  1177 I netdClient: Skipping libnetd_client init since *we* are netd
+12-31 13:01:35.588  1177  1177 I netd    : netd starting
+12-31 13:01:35.589  1177  1177 I NetdUpdatable: libnetd_updatable_init: Initializing
+12-31 13:01:35.590  1177  1177 I netd    : libnetd_updatable_init success
+12-31 13:01:35.590  1177  1177 I netd    : NetlinkManager instanced
+12-31 13:01:35.590  1177  1177 I netd    : enter NetworkController ctor
+12-31 13:01:35.590  1177  1177 I netd    : leave NetworkController ctor
+12-31 13:01:35.590  1177  1177 I netd    : enter TetherController ctor
+12-31 13:01:35.591  1177  1177 I netd    : leave TetherController ctor
+12-31 13:01:35.620  1177  1177 I netd    : Creating child chains: 27670us
+12-31 13:01:35.620  1177  1177 I netd    : Setting up OEM hooks: 59us
+12-31 13:01:35.620  1177  1177 I netd    : Setting up FirewallController hooks: 243us
+12-31 13:01:35.621  1177  1177 I netd    : Setting up TetherController hooks: 1279us
+12-31 13:01:35.622  1177  1177 I netd    : Setting up BandwidthController hooks: 956us
+12-31 13:01:35.622  1177  1177 I netd    : Setting up IdletimerController hooks: 22us
+12-31 13:01:35.624  1177  1177 I netd    : Setting up StrictController hooks: 2037us
+12-31 13:01:35.625  1177  1177 I netd    : Setting up connmark hooks: 577us
+12-31 13:01:35.629  1177  1177 I netd    : Enabling bandwidth control: 3593us
+12-31 13:01:35.629  1177  1177 E netd    : cannot find interface dummy0: No such device
+12-31 13:01:35.629  1177  1177 I netd    : Initializing RouteController: 620us
+12-31 13:01:35.660  1177  1177 I netd    : Initializing XfrmController: 30915us
+12-31 13:01:35.661  1177  1177 E Netd    : Unable to create netlink socket for family 5: Protocol not supported
+12-31 13:01:35.661  1177  1177 W Netd    : Unable to open qlog quota socket, check if xt_quota2 can send via UeventHandler
+12-31 13:01:35.698  1177  1177 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: dnsresolver
+12-31 13:01:35.699  1177  1177 I netd    : Registering NetdNativeService: 209us
+12-31 13:01:35.708     0     0 I servicemanager: Caller(pid=1177,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+12-31 13:01:35.720  1177  1177 I HidlServiceManagement: Registered android.system.net.netd@1.1::INetd/default
+12-31 13:01:35.720  1177  1177 I netd    : Registering NetdHwService: 21599us
+12-31 13:01:35.720  1177  1177 I netd    : Netd started in 132462us
+12-31 13:01:35.775  1217  1217 I health@2.1-serv: type=1400 audit(0.0:401): avc:  denied  { read } for  name="u:object_r:bpf_progs_loaded_prop:s0" dev="tmpfs" ino=100 scontext=u:r:hal_health_default:s0 tcontext=u:object_r:bpf_progs_loaded_prop:s0 tclass=file permissive=1
+12-31 13:01:35.775  1217  1217 I health@2.1-serv: type=1400 audit(0.0:402): avc:  denied  { open } for  path="/dev/__properties__/u:object_r:bpf_progs_loaded_prop:s0" dev="tmpfs" ino=100 scontext=u:r:hal_health_default:s0 tcontext=u:object_r:bpf_progs_loaded_prop:s0 tclass=file permissive=1
+12-31 13:01:35.775  1217  1217 I health@2.1-serv: type=1400 audit(0.0:403): avc:  denied  { getattr } for  path="/dev/__properties__/u:object_r:bpf_progs_loaded_prop:s0" dev="tmpfs" ino=100 scontext=u:r:hal_health_default:s0 tcontext=u:object_r:bpf_progs_loaded_prop:s0 tclass=file permissive=1
+12-31 13:01:35.775  1217  1217 I health@2.1-serv: type=1400 audit(0.0:404): avc:  denied  { map } for  path="/dev/__properties__/u:object_r:bpf_progs_loaded_prop:s0" dev="tmpfs" ino=100 scontext=u:r:hal_health_default:s0 tcontext=u:object_r:bpf_progs_loaded_prop:s0 tclass=file permissive=1
+12-31 13:01:35.775  1217  1217 I health@2.1-serv: type=1400 audit(0.0:406): avc:  denied  { search } for  name="/" dev="bpf" ino=1 scontext=u:r:hal_health_default:s0 tcontext=u:object_r:fs_bpf:s0 tclass=dir permissive=1
+12-31 13:01:35.787     0     0 W HealthLoop: failed to load BPF program /sys/fs/bpf/vendor/prog_filterPowerSupplyEvents_skfilter_power_supply: No such file or directory (charger:0).
+12-31 13:01:36.356     0     0 I init    : processing action (bpf.progs_loaded=1) from (/system/etc/init/cpustats.rc:11)
+12-31 13:01:36.471     0     0 I init    : service 'netd' requested start, but it is already running (flags: 132, pid: 1177, started 918ms ago)
+12-31 13:01:37.149  1390  1390 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:getprop sys.boot_completed; ip addr show wlan0; ip route show table all | head -n 40; ping -c 3 -W 2 223.5.5.5; ping -c 3 -W 2 www.baidu.com; command -v curl; dumpsys connectivity | grep -iE "NetworkAgentInfo|VALIDATED|DnsAddresses|LinkAddresses" | head -n 20; logcat -d | grep -iE "netd|bpf|DnsResolver|iptables|ConnectivityService" | tail -n 50'
+12-31 13:01:37.226  1177  1549 E resolv  : reportDnsEvent: DNS event not sent since no INetdEventListener receiver is available.
+12-31 13:01:37.433  1534  1596 I PowerAttributionServiceJNI: PowerAttribution BPF maps not found. Feature is disabled on this device.: No such file or directory

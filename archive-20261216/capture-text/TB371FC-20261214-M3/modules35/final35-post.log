@@ -1,0 +1,30 @@
+{('EM_AARCH64', 'aligned'): 65}
+{('EM_AARCH64', 'aligned'): 15}
+audio.tsv 65 all 16K
+gatekeeper.tsv 15 all 16K
+unchanged ELFs 168
+5485d017eddc0257542b0e9ea8b1bb108a446bd8da36fdf567d6de2a9fc1a323  /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/peripherals33/graph34/policy35.UlV4F28M/vendor.raw
+106164224
+payload delta 21 ['etc/init/hw/init.tb371fc.rc', 'etc/init/init.tb371fc.audio.rc', 'etc/selinux/vendor_file_contexts', 'etc/selinux/vendor_sepolicy.cil', 'lib/modules/camcc-sm8250.ko', 'lib/modules/fuse.ko', 'lib/modules/hi1339_raw.ko', 'lib/modules/i2c-qcom-cci.ko', 'lib/modules/qcom-camss.ko', 'lib/modules/qcom_pd_mapper.ko', 'lib/modules/qcom_q6v5_pas.ko', 'lib/modules/s5k4h7.ko', 'lib/modules/sdhci-msm.ko', 'lib/modules/snd-soc-tfa98xx.ko', 'lib/modules/tb371fc_ctn730.ko', 'lib/modules/tb371fc_firstcard_listen.ko', 'lib/modules/tb371fc_gt9772.ko', 'lib/modules/tb371fc_smb1396_pps.ko', 'lib/modules/venus-core.ko', 'lib/modules/venus-dec.ko', 'lib/modules/videobuf2-dma-sg.ko']
+exact delta of two RC, two policy files and 17 ko labels PASS
+    0x010e0082 -> 0x7f020000 (integer/config_defaultPeakRefreshRate -> integer/config_defaultPeakRefreshRate)
+    0x011101cc -> 0x7f010000 (bool/config_enableUdcSysfsUsbStateUpdate -> bool/config_enableUdcSysfsUsbStateUpdate)
+    0x01110298 -> 0x7f010001 (bool/config_showNavigationBar -> bool/config_showNavigationBar)
+    0x01170018 -> 0x7f030000 (xml/power_profile -> xml/power_profile)
+Constraints:
+    None
+Mapping:
+    0x7f050074 -> 0x7f010000 (bool/config_show_smooth_display -> bool/config_show_smooth_display)
+    0x01170018 -> 0x7f030000 (xml/power_profile -> xml/power_profile)
+    0x011101cc -> 0x7f010000 (bool/config_enableUdcSysfsUsbStateUpdate -> bool/config_enableUdcSysfsUsbStateUpdate)
+    0x7f02007a -> 0x7f010000 (bool/config_wifiSwPnoEnabled -> bool/config_wifiSwPnoEnabled)
+7f40b9bf3940d90e492b2fb3d1e3c913997994c38607bd53f989edf37ae3d7b4  /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/peripherals33/graph34/policy35.UlV4F28M/mounted/bin/hw/android.hardware.power-service.tb371fc
+2b788bcfec885c429c2e9be8e1593bfa5834cf0d4a59fe49f820735fd7451b0c  /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/peripherals33/graph34/policy35.UlV4F28M/mounted/lib64/libperfmgr.so
+a428ffb3cc846eff0ad171d9c971a5ac2f290564ca42ceee30a449ad403e8114  /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/peripherals33/graph34/policy35.UlV4F28M/mounted/bin/hw/android.hardware.usb.gadget-service.tb371fc
+d497b86427db7d8bc48007e697f80f13033cdd94920c7c753778d701e2127a8d  /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/peripherals33/graph34/policy35.UlV4F28M/merged-202704
+0 17 excluded []
+4 18 excluded []
+7 20 excluded [3187200]
+offline resource verification PASS
+Mon Dec 14 05:02:39 CST 2026
+Done verification

@@ -1,0 +1,268 @@
+[statNight]
+57dfca7f-236c-40be-b12c-a6f62e87762f
+6343.40 48890.07
+1
+614 772
+running
+Off
+disabled
+high-speed
+high-speed
+[device]
+[sink]
+default
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_VOLTAGE_NOW=3847000
+POWER_SUPPLY_CURRENT_NOW=-111000
+POWER_SUPPLY_CHARGE_FULL_DESIGN=10000000
+POWER_SUPPLY_CAPACITY=43
+POWER_SUPPLY_TEMP=195
+MemTotal:        7637860 kB
+MemAvailable:    3996540 kB
+SwapTotal:             0 kB
+some avg10=0.00 avg60=0.00 avg300=0.00 total=1225674
+full avg10=0.00 avg60=0.00 avg300=0.00 total=974254
+Filename				Type		Size		Used		Priority
+max
+max
+[s2idle]
+0
+1
+spi14.0
+-16
+[always] madvise never
+map_cpustats_cpu_stat_events_percpu
+map_cpustats_cpustats_enabled_map
+map_cpustats_cpustats_ringbuf_0
+map_cpustats_cpustats_ringbuf_1
+map_cpustats_cpustats_ringbuf_10
+map_cpustats_cpustats_ringbuf_11
+map_cpustats_cpustats_ringbuf_12
+map_cpustats_cpustats_ringbuf_13
+map_cpustats_cpustats_ringbuf_14
+map_cpustats_cpustats_ringbuf_15
+map_cpustats_cpustats_ringbuf_2
+map_cpustats_cpustats_ringbuf_3
+map_cpustats_cpustats_ringbuf_4
+map_cpustats_cpustats_ringbuf_5
+map_cpustats_cpustats_ringbuf_6
+map_cpustats_cpustats_ringbuf_7
+map_cpustats_cpustats_ringbuf_8
+map_cpustats_cpustats_ringbuf_9
+map_cpustats_cpustats_ringbuf_reserve_failures_map
+prog_cpustats_bpf_prog_cpu_frequency
+prog_cpustats_bpf_prog_sched_process_free
+prog_cpustats_bpf_prog_sched_switch_arm64
+prog_cpustats_bpf_prog_test_inject
+mm8013
+pm8150b-usb-observed
+smb1396-cp
+tcpm-source-psy-c440000.spmi:pmic@2:typec@1500
+0-7
+wlan0          
+
+
+[pmNight]
+[ 1332.936328] PM: suspend entry (s2idle)
+[ 1332.981533] (NULL device *): Direct firmware load for qcom/tb371fc/venus.mdt failed with error -2
+[ 1332.981891] type=1400 audit(1797182189.289:4271): avc:  denied  { firmware_load } for  comm="kworker/u32:7" path="/vendor/firmware/ath11k/QCA6390/hw2.0/m3.bin" dev="dm-4" ino=1996120 scontext=u:r:kernel:s0 tcontext=u:object_r:vendor_firmware_file:s0 tclass=system permissive=1
+[ 1333.007001] printk: Suspending console(s) (use no_console_suspend to debug)
+[ 1333.111903] [NVT-ts-spi] nvt_ts_suspend 1692: Touch is already suspend
+[ 1333.111969] dwc3 a600000.usb: PM: dpm_run_callback(): platform_pm_suspend returns -16
+[ 1333.112003] dwc3 a600000.usb: PM: failed to suspend: error -16
+[ 1333.112553] PM: Some devices failed to suspend, or early wake event detected
+[ 1333.114574] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[ 1333.114594] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[ 1333.417541] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[ 1333.716506] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[ 1334.017418] [NVT-ts-spi] nvt_download_firmware_hw_crc 721: nvt_check_fw_reset_state failed. (-1)
+[ 1334.017428] [NVT-ts-spi] nvt_download_firmware_hw_crc 730: error, retry=3
+[ 1334.019037] [NVT-ts-spi] nvt_update_firmware 844: Download Firmware failed. (-1)
+[ 1334.019060] NVT-ts-spi spi14.0: error -EPERM: touch firmware did not resume
+[ 1334.019075] NVT-ts-spi spi14.0: PM: dpm_run_callback(): nvt_pm_resume [nt36523_ts] returns -1
+[ 1334.019122] NVT-ts-spi spi14.0: PM: failed to resume: error -1
+[ 1334.126799] Abort: Device a600000.usb failed to suspend: error -16
+[ 1334.126850] PM: suspend exit
+[ 1339.232608] type=1400 audit(1797182195.537:4304): avc:  denied  { open } for  comm="hexagonrpcd" path="/sys/firmware/devicetree/base/compatible" dev="sysfs" ino=37 scontext=u:r:vendor_tb_hexagonrpcd:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[ 1339.232787] type=1400 audit(1797182195.537:4305): avc:  denied  { getattr } for  comm="hexagonrpcd" path="/sys/firmware/devicetree/base/compatible" dev="sysfs" ino=37 scontext=u:r:vendor_tb_hexagonrpcd:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+/sys/class/power_supply/pm8150b-usb-observed
+POWER_SUPPLY_ONLINE=1
+/sys/class/power_supply/smb1396-cp
+POWER_SUPPLY_STATUS=Not charging
+POWER_SUPPLY_ONLINE=0
+POWER_SUPPLY_VOLTAGE_NOW=0
+POWER_SUPPLY_CURRENT_MAX=0
+/sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_VOLTAGE_MAX=5000000
+POWER_SUPPLY_VOLTAGE_MIN=5000000
+POWER_SUPPLY_VOLTAGE_NOW=5000000
+POWER_SUPPLY_CURRENT_MAX=0
+POWER_SUPPLY_CURRENT_NOW=0
+POWER_SUPPLY_USB_TYPE=[C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS
+up
+1
+[stderr]
+cat: /sys/kernel/debug/wakeup_sources: No such file or directory
+
+
+[warnNight]
+[    0.719129] ------------[ cut here ]------------
+[    0.719163] WARNING: CPU: 5 PID: 1 at fs/debugfs/file.c:1078 debugfs_create_str+0x58/0x60
+[    0.719476] ------------[ cut here ]------------
+[    0.719501] WARNING: CPU: 5 PID: 1 at fs/debugfs/file.c:1078 debugfs_create_str+0x58/0x60
+[    7.429950] NetBpfLoad: map /sys/fs/bpf/tethering/map_offload_tether_error_map id 1
+[    7.586044] BpfLoader-rs: Error when loading /system/etc/bpf/fuseMedia.bpf: Failed to read fuse prog type: No such file or directory (os error 2)
+[    7.726174] BpfLoader-rs: Error when loading /system/etc/bpf/kernelstats/dmabufStats.bpf: Failed to attach prog dma_buf_export_entry: failed to attach BPF program
+[ 1306.401919] binder_debug: 37 callbacks suppressed
+Off
+aoss0-thermal 32300
+cpu0-thermal 37400
+cpu7-top-thermal 47900
+cpu4-bottom-thermal 39700
+cpu5-bottom-thermal 37000
+cpu6-bottom-thermal 40100
+cpu7-bottom-thermal 37400
+gpu-top-thermal 30300
+aoss1-thermal 31800
+wlan-thermal 30200
+video-thermal 32900
+mem-thermal 32100
+cpu1-thermal 35800
+q6-hvx-thermal 31400
+camera-thermal 29800
+compute-thermal 31400
+npu-thermal 30200
+gpu-bottom-thermal 31000
+mm8013 19600
+cpu2-thermal 34200
+cpu3-thermal 36200
+cluster0-thermal 38100
+cluster1-thermal 38100
+cpu4-top-thermal 35000
+cpu5-top-thermal 35000
+cpu6-top-thermal 37000
+cpufreq-cpu0 0 16
+cpufreq-cpu4 0 17
+cpufreq-cpu7 0 19
+devfreq-3d00000.gpu 0 6
+ath11k_thermal 0 100
+
+
+[warnings]
+[    0.719163] WARNING: CPU: 5 PID: 1 at fs/debugfs/file.c:1078 debugfs_create_str+0x58/0x60
+[    0.719216] pc : debugfs_create_str+0x58/0x60
+[    0.719224] lr : debugfs_create_str+0x58/0x60
+[    0.719349] Call trace:
+[    0.719354] debugfs_create_str+0x58/0x60 (P)
+[    0.719363] icc_debugfs_client_init+0xa4/0x1b8
+[    0.719380] icc_init+0xa0/0xb4
+[    0.719394] do_one_initcall+0xc4/0x2c4
+[    0.719405] do_initcall_level+0x94/0x124
+[    0.719416] do_initcalls+0x54/0x94
+[    0.719426] do_basic_setup+0x1c/0x28
+[    0.719435] kernel_init_freeable+0xd8/0x178
+[    0.719444] kernel_init+0x20/0x128
+[    0.719459] ret_from_fork+0x10/0x20
+[    0.719501] WARNING: CPU: 5 PID: 1 at fs/debugfs/file.c:1078 debugfs_create_str+0x58/0x60
+[    0.719547] pc : debugfs_create_str+0x58/0x60
+[    0.719554] lr : debugfs_create_str+0x58/0x60
+[    0.719672] Call trace:
+[    0.719677] debugfs_create_str+0x58/0x60 (P)
+[    0.719685] icc_debugfs_client_init+0xc0/0x1b8
+[    0.719698] icc_init+0xa0/0xb4
+[    0.719708] do_one_initcall+0xc4/0x2c4
+[    0.719717] do_initcall_level+0x94/0x124
+[    0.719726] do_initcalls+0x54/0x94
+[    0.719735] do_basic_setup+0x1c/0x28
+[    0.719743] kernel_init_freeable+0xd8/0x178
+[    0.719753] kernel_init+0x20/0x128
+[    0.719764] ret_from_fork+0x10/0x20
+Off
+0
+43
+Charging
+
+
+[displayNight]
+Off
+disabled
+144.0
+144.0
+0
+[x] com.lenovo.tb371fc.framework.overlay
+[ ] com.android.internal.systemui.navbar.threebutton
+[ ] com.android.internal.systemui.navbar.transparent
+[x] com.android.internal.systemui.navbar.gestural
+[x] com.lenovo.tb371fc.settings.overlay
+    mActiveModeId=1
+    mDefaultModeId=1
+    mSupportedModes=
+    mDesiredDisplayModeSpecs={baseModeId=1 allowGroupSwitching=false primary=physical: (144.0 144.0) render:  (144.0 144.0) appRequest=physical: (0.0 144.0) render:  (0.0 144.0) idleScreenRefreshRateConfig=null workDurationsData=null}
+  mScreenState=OFF
+    mDefaultPeakRefreshRate: 144.0
+      PRIORITY_DEFAULT_REFRESH_RATE -> RenderVote{ RefreshRateVote{  mMinRefreshRate=0.0, mMaxRefreshRate=60.0 } }
+      PRIORITY_USER_SETTING_PEAK_RENDER_FRAME_RATE -> RenderVote{ RefreshRateVote{  mMinRefreshRate=0.0, mMaxRefreshRate=144.0 } }
+      PRIORITY_USER_SETTING_PEAK_REFRESH_RATE -> CombinedVote{ mVotes=[PhysicalVote{ RefreshRateVote{  mMinRefreshRate=0.0, mMaxRefreshRate=144.0 } }, DisableRefreshRateSwitchingVote{ mDisableRefreshRateSwitching=false }] }
+      PRIORITY_USER_SETTING_MIN_RENDER_FRAME_RATE -> RenderVote{ RefreshRateVote{  mMinRefreshRate=144.0, mMaxRefreshRate=Infinity } }
+  mLightEnabled=false  mDeepEnabled=false
+  mScreenOn=false
+  mCharging=true
+  mState=ACTIVE mLightState=ACTIVE
+  mWakefulness=Asleep
+  mStayOn=true
+mWakefulness=0
+mesa
+freedreno
+
+
+[wifiNight]
+Off
+up
+PING www.a.shifen.com (223.109.82.16) from [local-ip] wlan0: 56(84) bytes of data.
+64 bytes from 223.109.82.16: icmp_seq=1 ttl=52 time=17.7 ms
+64 bytes from 223.109.82.16: icmp_seq=2 ttl=52 time=28.8 ms
+64 bytes from 223.109.82.16: icmp_seq=3 ttl=52 time=27.5 ms
+
+--- www.a.shifen.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 17.751/24.725/28.857/4.959 ms
+[stderr]
+/system/bin/sh: curl: inaccessible or not found
+
+
+[httpNight]
+Off
+INTERNET
+NOT_SUSPENDED
+VALIDATED
+HTTP/1.1 200 OK
+Off
+
+
+[rest25]
+57dfca7f-236c-40be-b12c-a6f62e87762f
+6671.21 51155.14
+Off
+44
+Charging
+3870000
+-342000
+196
+1
+Not charging
+0
+high-speed
+configured
+up
+1
+772
+running
+0
+0
+0
+0
+false
+0
+  mWakefulness=Asleep
+mWakefulness=0

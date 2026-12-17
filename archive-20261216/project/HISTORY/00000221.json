@@ -1,0 +1,10 @@
+{
+  "rev": 221,
+  "time": "2026-12-16T17:52:23+08:00",
+  "id": "48",
+  "action": "note",
+  "status": "active",
+  "result": "现场只读抢救完成并留档于pre-reboot-rescue-1741；确认F2FS CP:Error导致/data写入EIO，scsi ioerr_cnt=0x3、UFS健康在线；已拉取dropbox/anr/tombstones及local-tmp文本日志；sudo节点errors/cp_status不存在；已执行adb reboot recovery但70秒内ADB未再出现（无device/recovery/sideload），待核实recovery状态",
+  "next": "确认Recovery/TWRP是否带ADB或处于无ADB恢复界面；如进TWRP先核/data未自动rw挂载并核对fsck.f2fs/dump.f2fs版本，仅只读/dry-run；严禁未授权修复/清数据",
+  "git": null
+}

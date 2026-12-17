@@ -1,0 +1,34 @@
+Info: Force to fix corruption
+Info: Dry run
+Info: not exist /proc/version!
+Info: MKFS version
+  "6.18.58.1-microsoft-standard-WSL2"
+Info: FSCK version
+  from "6.18.58.1-microsoft-standard-WSL2"
+    to "6.18.58.1-microsoft-standard-WSL2"
+Info: superblock features = 829 :  encrypt extra_attr inode_checksum sb_checksum
+Info: superblock encrypt level = 0, salt = 00000000000000000000000000000000
+Info: Segments per section = 1
+Info: Sections per zone = 1
+Info: total FS sectors = 327680 (160 MB)
+Info: CKPT version = 75eec15b
+Info: Casefold: linear_lookup [enable]
+Info: version timestamp cur: 0, prev: 0
+[update_superblock: 941] Info: Done to update superblock
+Info: Checked valid nat_bits in checkpoint
+Info: checkpoint state = 281 :  allow_nocrc nat_bits unmount
+
+[FSCK] Max image size: 32 MB, Free space: 128 MB
+[FSCK] Unreachable nat entries                        [Ok..] [0x0]
+[FSCK] SIT valid block bitmap checking                [Ok..]
+[FSCK] Hard link checking for regular file            [Ok..] [0x0]
+[FSCK] valid_block_count matching with CP             [Ok..] [0xc07]
+[FSCK] valid_node_count matching with CP (de lookup)  [Ok..] [0x6]
+[FSCK] valid_node_count matching with CP (nat lookup) [Ok..] [0x6]
+[FSCK] valid_inode_count matched with CP              [Ok..] [0x2]
+[FSCK] free segment_count matched with CP             [Ok..] [0x39]
+[FSCK] next block offset is free                      [Ok..]
+[FSCK] fixing SIT types
+[FSCK] other corrupted bugs                           [Ok..]
+
+Done: 0.002734 secs

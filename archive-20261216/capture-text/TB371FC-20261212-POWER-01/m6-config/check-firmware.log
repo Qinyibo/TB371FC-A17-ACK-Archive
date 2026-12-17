@@ -1,0 +1,29 @@
+[1/24] //system/sepolicy:sepolicy_neverallows.checkpolicy.conf Transform policy to conf: sepolicy_neverallows.checkpolicy.conf [common]
+[2/24] //system/sepolicy:sepolicy_neverallows.sepolicy_analyze.conf Transform policy to conf: sepolicy_neverallows.sepolicy_analyze.conf [common]
+[3/24] //system/sepolicy:odm_sepolicy.unversioned.cil Transform policy to conf: odm_sepolicy.unversioned.cil [common]
+[4/24] //system/sepolicy:vendor_sepolicy.unversioned.cil Transform policy to conf: vendor_sepolicy.unversioned.cil [common]
+[5/24] //system/sepolicy/contexts:vendor_file_contexts building contexts: vendor_file_contexts [common]
+[6/24] //system/sepolicy/contexts:vendor_file_contexts copy vendor_file_contexts [common]
+[7/24] Install: out/target/product/tb371fc/vendor/etc/selinux/vendor_file_contexts
+[8/24] target Prebuilt: vendor_file_contexts (out/target/product/tb371fc/obj/ETC/vendor_file_contexts_intermediates/vendor_file_contexts)
+[9/24] //system/sepolicy:vendor_sepolicy.unversioned.cil Building cil for vendor_sepolicy.unversioned.cil [common]
+[10/24] //system/sepolicy:odm_sepolicy.unversioned.cil Building cil for odm_sepolicy.unversioned.cil [common]
+[11/24] //system/sepolicy:vendor_sepolicy.cil Versioning mapping file vendor_sepolicy.cil [common]
+[12/24] Install: out/target/product/tb371fc/vendor/etc/selinux/vendor_sepolicy.cil
+[13/24] target Prebuilt: vendor_sepolicy.cil (out/target/product/tb371fc/obj/ETC/vendor_sepolicy.cil_intermediates/vendor_sepolicy.cil)
+[14/24] //system/sepolicy:odm_sepolicy.cil Versioning mapping file odm_sepolicy.cil [common]
+[15/24] //system/sepolicy:sepolicy_neverallows Neverallow check: sepolicy_neverallows [common]
+[16/24] //system/sepolicy:sepolicy_neverallows Neverallow check: sepolicy_neverallows [common]
+[17/24] Fake: out/target/product/tb371fc/obj/FAKE/sepolicy_neverallows_intermediates/sepolicy_neverallows-timestamp
+[18/24] Install: out/target/product/tb371fc/fake_packages/sepolicy_neverallows-timestamp
+[19/24] //system/sepolicy:precompiled_sepolicy Compiling cil files for precompiled_sepolicy [common]
+[20/24] Install: out/target/product/tb371fc/vendor/etc/selinux/precompiled_sepolicy
+[21/24] target Prebuilt: precompiled_sepolicy (out/target/product/tb371fc/obj/ETC/precompiled_sepolicy_intermediates/precompiled_sepolicy)
+[22/24] //system/sepolicy/contexts:vendor_file_contexts_test running contexts test: vendor_file_contexts_test [common]
+[23/24] Fake: out/target/product/tb371fc/obj/FAKE/vendor_file_contexts_test_intermediates/vendor_file_contexts_test-timestamp
+[24/24] Install: out/target/product/tb371fc/fake_packages/vendor_file_contexts_test-timestamp
+Permissive domains in compiled policy: su
+verified board entries: 20 file contexts, 35 sysfs labels
+503f828a3e6b80eb29f2ae133a5865878e0dc2fc962fda894960fc4953f48e8a  out/target/product/tb371fc/vendor/etc/selinux/vendor_sepolicy.cil
+77d178a253b55c6b55245fb0e903e20ecc9641edf41a653f03a755d33309b60e  out/target/product/tb371fc/vendor/etc/selinux/vendor_file_contexts
+94e857a9ee7b741df0faffd33e21beb2e16e9727b9e6854c68d0c7b0153edd5b  out/target/product/tb371fc/vendor/etc/selinux/precompiled_sepolicy

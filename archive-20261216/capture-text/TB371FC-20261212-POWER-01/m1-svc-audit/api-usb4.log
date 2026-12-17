@@ -1,0 +1,134 @@
+@VintfStability
+interface IUsb {
+  oneway void enableContaminantPresenceDetection(in String portName, in boolean enable, long transactionId);
+  oneway void enableUsbData(in String portName, boolean enable, long transactionId);
+  oneway void enableUsbDataWhileDocked(in String portName, long transactionId);
+  oneway void queryPortStatus(long transactionId);
+  oneway void setCallback(in android.hardware.usb.IUsbCallback callback);
+  oneway void switchRole(in String portName, in android.hardware.usb.PortRole role, long transactionId);
+  oneway void limitPowerTransfer(in String portName, boolean limit, long transactionId);
+  oneway void resetUsbPort(in String portName, long transactionId);
+  oneway void queryStaticPortInformation(in String portName, long transactionId);
+}
+@VintfStability
+interface IUsbCallback {
+  oneway void notifyPortStatusChange(in android.hardware.usb.PortStatus[] currentPortStatus, in android.hardware.usb.Status retval);
+  oneway void notifyRoleSwitchStatus(in String portName, in android.hardware.usb.PortRole newRole, in android.hardware.usb.Status retval, long transactionId);
+  oneway void notifyEnableUsbDataStatus(in String portName, boolean enable, in android.hardware.usb.Status retval, long transactionId);
+  oneway void notifyEnableUsbDataWhileDockedStatus(in String portName, in android.hardware.usb.Status retval, long transactionId);
+  oneway void notifyContaminantEnabledStatus(in String portName, boolean enable, in android.hardware.usb.Status retval, long transactionId);
+  oneway void notifyQueryPortStatus(in String portName, in android.hardware.usb.Status retval, long transactionId);
+  oneway void notifyLimitPowerTransferStatus(in String portName, boolean limit, in android.hardware.usb.Status retval, long transactionId);
+  oneway void notifyResetUsbPortStatus(in String portName, in android.hardware.usb.Status retval, long transactionId);
+  oneway void notifyQueryStaticPortInformation(in String portName, in android.hardware.usb.StaticPortInformation portInfo, in android.hardware.usb.Status retval, long transactionId);
+}
+@VintfStability
+parcelable PortStatus {
+  String portName;
+  android.hardware.usb.PortDataRole currentDataRole = android.hardware.usb.PortDataRole.NONE;
+  android.hardware.usb.PortPowerRole currentPowerRole = android.hardware.usb.PortPowerRole.NONE;
+  android.hardware.usb.PortMode currentMode = android.hardware.usb.PortMode.NONE;
+  boolean canChangeMode;
+  boolean canChangeDataRole;
+  boolean canChangePowerRole;
+  android.hardware.usb.PortMode[] supportedModes;
+  android.hardware.usb.ContaminantProtectionMode[] supportedContaminantProtectionModes;
+  boolean supportsEnableContaminantPresenceProtection;
+  android.hardware.usb.ContaminantProtectionStatus contaminantProtectionStatus = android.hardware.usb.ContaminantProtectionStatus.NONE;
+  boolean supportsEnableContaminantPresenceDetection;
+  android.hardware.usb.ContaminantDetectionStatus contaminantDetectionStatus = android.hardware.usb.ContaminantDetectionStatus.NOT_SUPPORTED;
+  android.hardware.usb.UsbDataStatus[] usbDataStatus;
+  boolean powerTransferLimited;
+  android.hardware.usb.PowerBrickStatus powerBrickStatus;
+  boolean supportsComplianceWarnings = false;
+  android.hardware.usb.ComplianceWarning[] complianceWarnings = {};
+  android.hardware.usb.PlugOrientation plugOrientation = android.hardware.usb.PlugOrientation.UNKNOWN;
+  android.hardware.usb.AltModeData[] supportedAltModes = {};
+  @nullable android.hardware.usb.PortPartnerStatus partnerStatus;
+  boolean supportsPartnerBc12Type = false;
+  boolean supportsPowerProfiles = false;
+  @nullable android.hardware.usb.PowerProfile[] sinkPowerProfiles;
+  @nullable android.hardware.usb.PowerProfile[] sourcePowerProfiles;
+  @nullable android.hardware.usb.PowerProfileMatchResult[] sinkMatchResults;
+  @nullable android.hardware.usb.PowerProfileMatchResult[] sourceMatchResults;
+  @nullable android.hardware.usb.CableStatus cableStatus;
+  android.hardware.usb.UsbDeviceRef[] downstreamConnections = {};
+}
+@VintfStability
+parcelable StaticPortInformation {
+  String portName = "";
+  String sysfsPath = "";
+  android.hardware.usb.ConnectorType connectorType = android.hardware.usb.ConnectorType.UNKNOWN;
+  android.hardware.usb.PhysicalLocation physicalLocation;
+  android.hardware.usb.Capability[] capabilities = {};
+  android.hardware.usb.PortPowerRole[] powerRolesSupported = {android.hardware.usb.PortPowerRole.NONE};
+  android.hardware.usb.PortDataRole[] dataRolesSupported = {android.hardware.usb.PortDataRole.NONE};
+  String[] linkedHostUSBPortPaths = {};
+  String[] linkedDeviceUSBPortPaths = {};
+  String[] linkedDisplayPaths = {};
+  String[] linkedUsb4TbtPaths = {};
+  String[] linkedPowerSupplyPaths = {};
+  android.hardware.usb.UsbSpeed[] usbRootHubSpeedsSupported = {};
+  android.hardware.usb.UsbSpeed[] usb4TbtSpeedsSupported = {};
+  android.hardware.usb.DisplayLinkSpeed[] displayLinkSpeedsSupported = {};
+}
+@VintfStability
+parcelable PortPartnerStatus {
+  android.hardware.usb.Bc12Type bc12Type = android.hardware.usb.Bc12Type.UNKNOWN;
+  @nullable android.hardware.usb.PowerProfile[] sinkPowerProfiles;
+  @nullable android.hardware.usb.PowerProfile[] sourcePowerProfiles;
+  android.hardware.usb.AltModeData[] supportedAltModes = {};
+  android.hardware.usb.PortPowerRole activePowerRole = android.hardware.usb.PortPowerRole.NONE;
+  android.hardware.usb.PortDataRole activeDataRole = android.hardware.usb.PortDataRole.NONE;
+  @nullable android.hardware.usb.PeripheralIdentity identity;
+}
+@Backing(type="int") @VintfStability
+enum Status {
+  SUCCESS = 0,
+  ERROR = 1,
+  INVALID_ARGUMENT = 2,
+  UNRECOGNIZED_ROLE = 3,
+  NOT_SUPPORTED = 4,
+}
+@Backing(type="int") @VintfStability
+enum PlugOrientation {
+  UNKNOWN = 0,
+  UNPLUGGED = 1,
+  PLUGGED_UNKNOWN = 2,
+  PLUGGED_NORMAL = 3,
+  PLUGGED_FLIPPED = 4,
+}
+@VintfStability
+enum UsbDataStatus {
+  UNKNOWN = 0,
+  ENABLED = 1,
+  DISABLED_OVERHEAT = 2,
+  DISABLED_CONTAMINANT = 3,
+  DISABLED_DOCK = 4,
+  DISABLED_FORCE = 5,
+  DISABLED_DEBUG = 6,
+  DISABLED_DOCK_HOST_MODE = 7,
+  DISABLED_DOCK_DEVICE_MODE = 8,
+}
+@Backing(type="int") @VintfStability
+enum ConnectorType {
+  UNKNOWN = (-1) /* -1 */,
+  OTHER = 0,
+  A = 1,
+  C = 2,
+}
+@VintfStability
+enum PortMode {
+  NONE = 0,
+  UFP = 1,
+  DFP = 2,
+  DRP = 3,
+  AUDIO_ACCESSORY = 4,
+  DEBUG_ACCESSORY = 5,
+}
+@VintfStability
+enum PowerBrickStatus {
+  UNKNOWN = 0,
+  CONNECTED = 1,
+  NOT_CONNECTED = 2,
+}

@@ -1,0 +1,99 @@
+2890.49 21835.27
+[sink]
+default
+reverse
+DEVTYPE=power_supply
+OF_NAME=fuel-gauge
+OF_FULLNAME=/soc@0/geniqup@9c0000/i2c@98c000/fuel-gauge@55
+OF_COMPATIBLE_0=mitsumi,mm8013
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=mm8013
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Discharging
+POWER_SUPPLY_HEALTH=Good
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_CYCLE_COUNT=137
+POWER_SUPPLY_VOLTAGE_NOW=3790000
+POWER_SUPPLY_CURRENT_MAX=3444000
+POWER_SUPPLY_CURRENT_NOW=0
+POWER_SUPPLY_CHARGE_FULL_DESIGN=10000000
+POWER_SUPPLY_CHARGE_FULL=9012000
+POWER_SUPPLY_CHARGE_NOW=2434000
+POWER_SUPPLY_CAPACITY=28
+POWER_SUPPLY_TEMP=184
+POWER_SUPPLY_TIME_TO_EMPTY_AVG=297
+POWER_SUPPLY_TYPE=Battery
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=pm8150b-usb-observed
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_TYPE=USB
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=smb1396-cp
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_STATUS=Not charging
+POWER_SUPPLY_ONLINE=0
+POWER_SUPPLY_VOLTAGE_NOW=0
+POWER_SUPPLY_CURRENT_MAX=0
+POWER_SUPPLY_TYPE=USB
+DEVTYPE=power_supply
+OF_NAME=typec
+OF_FULLNAME=/soc@0/spmi@c440000/pmic@2/typec@1500
+OF_COMPATIBLE_0=qcom,pm8150b-typec
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=tcpm-source-psy-c440000.spmi:pmic@2:typec@1500
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_VOLTAGE_MAX=5000000
+POWER_SUPPLY_VOLTAGE_MIN=5000000
+POWER_SUPPLY_VOLTAGE_NOW=5000000
+POWER_SUPPLY_CURRENT_MAX=0
+POWER_SUPPLY_CURRENT_NOW=0
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_USB_TYPE=[C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS
+mm8013 16384 0 - Live 0x0000000000000000 (O)
+tb371fc_smb1396_pps 20480 0 - Live 0x0000000000000000 (O)
+qcom_pmic_tcpm 24576 0 - Live 0x0000000000000000 (O)
+tcpm 86016 1 qcom_pmic_tcpm, Live 0x0000000000000000
+typec 102400 1 tcpm, Live 0x0000000000000000
+aux_hpd_bridge 20480 1 qcom_pmic_tcpm, Live 0x0000000000000000
+qcom_pmic_tcpm
+ 04 00 00 00 14 00 00 00 03 00 00 00 47 4e 55 00
+ d9 dc e7 e2 d3 d4 e2 83 2d 50 b9 44 e4 17 9c e0
+ 37 03 69 74
+tcpm
+ 04 00 00 00 14 00 00 00 03 00 00 00 47 4e 55 00
+ b0 67 fd 81 18 e0 b8 b6 e7 58 85 f9 43 3d 7e 00
+ e5 5a 65 62
+tb371fc_smb1396_pps
+ 04 00 00 00 14 00 00 00 03 00 00 00 47 4e 55 00
+ 35 83 0c 3f 95 12 7f 31 06 ff ca 42 9d e2 f4 0d
+ 9a 5d 8f 4f
+mm8013
+ 04 00 00 00 14 00 00 00 03 00 00 00 47 4e 55 00
+ 7a 61 e4 7f 7c aa 7b bb 20 87 cc bf 91 8d e8 4f
+ 3c 0c b6 d0
+128:          8          0          0          0          0          0          0          0 pmic_arb 8388621 Edge      pm8941_pwrkey
+129:          0          0          0          0          0          0          0          0 pmic_arb 8454157 Edge      pm8941_resin
+232:          0          0          0          0          0          0          0          0 pmic_arb 558956579 Edge      vpd-detect
+233:        337          0          0          0          0          0          0          0 pmic_arb 559022115 Edge      cc-state-change
+234:          0          0          0          0          0          0          0          0 pmic_arb 559087651 Edge      vconn-oc
+235:        334          0          0          0          0          0          0          0 pmic_arb 559153187 Edge      vbus-change
+236:        336          0          0          0          0          0          0          0 pmic_arb 559218723 Edge      attach-detach
+237:          4          0          0          0          0          0          0          0 pmic_arb 559284259 Edge      legacy-cable-detect
+238:          0          0          0          0          0          0          0          0 pmic_arb 559349795 Edge      try-snk-src-detect
+239:        169          0          0          0          0          0          0          0 pmic_arb 560988197 Edge      sig-tx
+240:          0          0          0          0          0          0          0          0 pmic_arb 561053733 Edge      sig-rx
+241:          0          0          0          0          0          0          0          0 pmic_arb 561119269 Edge      msg-tx
+242:          0          0          0          0          0          0          0          0 pmic_arb 561184805 Edge      msg-rx
+243:        171          0          0          0          0          0          0          0 pmic_arb 561250341 Edge      msg-tx-failed
+244:          0          0          0          0          0          0          0          0 pmic_arb 561315877 Edge      msg-tx-discarded
+245:          0          0          0          0          0          0          0          0 pmic_arb 561381413 Edge      msg-rx-discarded
+compatible
+connector
+interrupt-names
+interrupts
+name
+reg
+vdd-pdphy-supply
+vdd-vbus-supply

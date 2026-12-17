@@ -1,0 +1,30 @@
+int main(){
+ auto cb=std::make_shared<Recorder>();
+ Gadget g;
+ files["/test/UDC"]="";
+ for (auto fn:{"adb","mtp","ptp"})files[string(root)+"functions/ffs."+fn+"/ready"]="1";
+ auto set=[&](int64_t mask,int64_t id){g.setCurrentUsbFunctions(mask,cb,0,id);assert(cb->tx==id);};
+ auto get=[&](){g.getCurrentUsbFunctions(cb,99);assert(cb->tx==99);};
+ set(F::ADB,10);assert(cb->setResult==Status::SUCCESS);
+ failLink=linkPath(2);
+ set(F::ADB|F::MTP,11);
+ assert(cb->setResult==Status::ERROR && links.size()<=1 && files["/test/UDC"].empty());
+ g.endpointsChanged();get();
+ std::cout<<"failed selection mask="<<cb->mask<<" status="<<int(cb->snapshot)<<"\n";
+ g.reset(cb,12);get();
+ bool unsafe=cb->resetResult==Status::SUCCESS || cb->snapshot==Status::FUNCTIONS_APPLIED || !files["/test/UDC"].empty();
+ std::cout<<"reset after partial link count="<<links.size()<<" reports="<<cb->mask<<" bound="<<files["/test/UDC"]<<" unsafe="<<unsafe<<"\n";
+ if(unsafe)return 3;
+ failLink.clear();set(F::ADB,13);get();
+ assert(cb->mask==F::ADB && cb->snapshot==Status::FUNCTIONS_APPLIED && links.size()==1 && links.at(linkPath(1))=="/test/functions/ffs.adb");
+ set(F::MTP|F::PTP,14);get();assert(cb->setResult==Status::CONFIGURATION_NOT_SUPPORTED && cb->mask==F::ADB);
+ files["/test/functions/ffs.ptp/ready"]="0";
+ set(F::ADB|F::PTP,15);get();assert(cb->setResult==Status::ERROR && cb->snapshot==Status::FUNCTIONS_NOT_APPLIED && files.at("/test/UDC").empty());
+ files["/test/functions/ffs.ptp/ready"]="1";g.endpointsChanged();get();
+ assert(cb->snapshot==Status::FUNCTIONS_APPLIED && cb->mask==(F::ADB|F::PTP));
+ files["/test/functions/ffs.adb/ready"]="0";g.endpointsChanged();get();assert(cb->snapshot==Status::FUNCTIONS_NOT_APPLIED && files.at("/test/UDC").empty());
+ files["/test/functions/ffs.adb/ready"]="1";g.endpointsChanged();g.reset(cb,16);assert(cb->resetResult==Status::SUCCESS);
+ set(F::NONE,17);get();assert(cb->setResult==Status::SUCCESS && cb->mask==F::NONE && links.empty() && files.at("/test/UDC").empty());
+ g.reset(cb,18);assert(cb->resetResult==Status::ERROR);
+ std::cout<<"PASS reselect, unsupported, deadline, late endpoints, close, reopen, reset, NONE\n";
+}

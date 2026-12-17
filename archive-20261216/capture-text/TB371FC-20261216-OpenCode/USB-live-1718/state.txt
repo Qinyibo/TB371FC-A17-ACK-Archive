@@ -1,0 +1,105 @@
+﻿===NOW
+Tue Dec 15 17:18:49 SST 2026
+STATE=not attached
+PSY
+TYPEC
+data_role=[host] device 
+orientation=unknown 
+port_type=[sink] 
+power_operation_mode=usb_power_delivery 
+power_role=[sink] 
+preferred_role=
+select_usb_power_delivery=[pd0] 
+supported_accessory_modes=none 
+uevent=DEVTYPE=typec_port TYPEC_PORT=port0 
+usb_power_delivery_revision=3.0 
+usb_typec_revision=1.2 
+vconn_source=no 
+waiting_for_supplier=0 
+===DMESG_USB
+[ 3374.175869] type=1400 audit(1797394642.935:13026): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3375.217546] type=1400 audit(1797394643.979:13027): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3375.217748] type=1400 audit(1797394643.979:13028): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3375.218526] type=1400 audit(1797394643.979:13029): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3375.218649] type=1400 audit(1797394643.979:13030): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3376.261470] type=1400 audit(1797394645.023:13031): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3376.262198] type=1400 audit(1797394645.023:13032): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3376.263433] type=1400 audit(1797394645.023:13033): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3377.305302] type=1400 audit(1797394646.067:13034): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3377.305498] type=1400 audit(1797394646.067:13035): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3377.305615] type=1400 audit(1797394646.067:13036): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3377.306131] type=1400 audit(1797394646.067:13037): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3377.306252] type=1400 audit(1797394646.067:13038): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3378.036016] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=0mA
+[ 3378.036177] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[ 3378.042469] usb usb2: USB disconnect, device number 1
+[ 3378.043436] xhci-hcd xhci-hcd.2.auto: USB bus 2 deregistered
+[ 3378.043454] usb usb1: USB disconnect, device number 1
+[ 3378.058397] xhci-hcd xhci-hcd.2.auto: USB bus 1 deregistered
+[ 3378.220154] TB371FC_KDIAG: usb_irq registered irq=252
+[ 3378.277218] dwc3 a600000.usb: failed to enable ep0out
+[ 3380.199953] type=1400 audit(1797394648.959:13055): avc:  denied  { read } for  comm="android.hardwar" scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:r:hal_usb_gadget_default:s0 tclass=netlink_kobject_uevent_socket permissive=1
+[ 3381.733148] dwc3 a600000.usb: wait for SETUP phase timed out
+[ 3381.737326] dwc3 a600000.usb: failed to set STALL on ep0out
+[ 3381.741483] dwc3 a600000.usb: ep0 out start transfer failed: -110
+[ 3385.734332] dwc3 a600000.usb: request 000000006bb577f4 was not queued to ep0out
+[ 3385.738534] type=1400 audit(1797394654.495:13056): avc:  denied  { search } for  comm="binder:579_1" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3385.738627] type=1400 audit(1797394654.495:13057): avc:  denied  { search } for  comm="binder:579_1" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3385.738732] TB371FC_KDIAG: usb_irq registered irq=252
+[ 3385.797253] dwc3 a600000.usb: failed to enable ep0out
+[ 3385.805485] type=1400 audit(1797394654.567:13058): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3385.805662] type=1400 audit(1797394654.567:13059): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3385.806159] type=1400 audit(1797394654.567:13060): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3385.806486] type=1400 audit(1797394654.567:13061): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3389.806043] dwc3 a600000.usb: request 0000000044fa11be was not queued to ep0out
+[ 3389.809755] type=1400 audit(1797394658.567:13066): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3389.809965] type=1400 audit(1797394658.567:13067): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3389.810132] type=1400 audit(1797394658.567:13068): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3389.810297] type=1400 audit(1797394658.567:13069): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3389.811681] TB371FC_KDIAG: usb_irq registered irq=252
+[ 3389.869365] dwc3 a600000.usb: failed to enable ep0out
+[ 3389.873564] type=1400 audit(1797394658.635:13070): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3389.873642] type=1400 audit(1797394658.635:13071): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[ 3422.969096] type=1400 audit(1797394691.727:13078): avc:  denied  { read } for  comm="android.hardwar" scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:r:hal_usb_gadget_default:s0 tclass=netlink_kobject_uevent_socket permissive=1
+[ 3433.209848] type=1400 audit(1797394701.971:13747): avc:  denied  { read } for  comm="android.hardwar" scontext=u:r:hal_usb_gadget_default:s0 tcontext=u:r:hal_usb_gadget_default:s0 tclass=netlink_kobject_uevent_socket permissive=1
+===USB_SYS
+a600000.usb-role-switch
+/sys/class/usb_role/*/role=cat: /sys/class/usb_role/*/role: No such file or directory
+===HAL
+system         579     1   10899112   6440 0                   0 S android.hardware.usb.gadget-service.tb371fc
+system         585     1   10870708   6848 0                   0 S android.hardware.usb-service.tb371fc
+===LOGCAT_USB
+12-09 21:59:28.312   771  1156 E UsbDeviceManager: Usb setCurrentUsbFunctionsCb failed ,functions:1 ,status:1 ,transactionId:7
+12-09 21:59:28.312   771  1156 I UsbDeviceManager: notifyCurrentFunction request:1 status:1
+12-15 16:22:30.585   771   821 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.usb.UsbService$Lifecycle
+12-15 16:22:30.585   771   821 V SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.usb.UsbService$Lifecycle took to complete: 0ms
+12-15 16:22:30.654   771   821 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.usb.UsbService$Lifecycle
+12-15 16:22:30.654   771   821 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.usb.UsbService$Lifecycle took to complete: 0ms
+12-15 16:22:35.662   771  2758 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.usb.UsbService$Lifecycle
+12-15 16:22:35.662   771  2758 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.usb.UsbService$Lifecycle took to complete: 0ms
+12-15 17:17:26.804   771  1579 I UsbPortManager: AIDL UsbDataStatus:0
+12-15 17:17:26.804   771  1579 I UsbPortManager: ClientCallback AIDL V1: port0
+12-15 17:17:26.805   771   811 I UsbPortManager: USB port changed: port=UsbPort{id=port0, supportedModes=dual, supportedContaminantProtectionModes=0, supportsEnableContaminantPresenceProtection=false, supportsEnableContaminantPresenceDetection=false, supportsComplianceWarnings=false, supportsPartnerBc12Type=false, supportsPowerProfiles=false, status=UsbPortStatus{connected=false, currentMode=none, currentPowerRole=no-power, currentDataRole=no-data, supportedRoleCombinations=[no-power:no-data], contaminantDetectionStatus=0, contaminantProtectionStatus=0, usbDataStatus=unknown, isPowerTransferLimited=false, powerBrickConnectionStatus=disconnected, complianceWarnings=[], plugState=1, displayPortAltModeInfo=null, bc12Type=Unknown,  mPortSinkPowerProfiles={} , mPortSourcePowerProfiles={} , mPartnerSinkPowerProfiles={} , mPartnerSourcePowerProfiles={} , mPortSinkPowerProfileMatches={} , mPortSourcePowerProfileMatches={}, canChangeMode=false, canChangePowerRole=false, canChangeDataRole=false, connectedAtMillis=0, lastConnectDurationMillis=3367103
+12-15 17:17:26.807   771  1579 I UsbPortManager: AIDL UsbDataStatus:0
+12-15 17:17:26.807   771  1579 I UsbPortManager: ClientCallback AIDL V1: port0
+12-15 17:17:26.807   771   771 I UsbService: Broadcast ACTION_USB_PORT_CHANGED received, setting USB data signal to true
+12-15 17:17:26.986   771  6460 D UsbDeviceManager: Usb state update DISCONNECTED
+12-15 17:17:26.986   771  1579 I UsbPortManager: AIDL UsbDataStatus:0
+12-15 17:17:26.986   771  1579 I UsbPortManager: ClientCallback AIDL V1: port0
+12-15 17:17:27.046   771  1579 I UsbPortManager: AIDL UsbDataStatus:0
+12-15 17:17:27.046   771  1579 I UsbPortManager: ClientCallback AIDL V1: port0
+12-15 17:17:29.988   771   811 I UsbDeviceManager: Setting USB config to 
+12-15 17:17:29.988   771   811 D UsbDeviceManager: setUsbConfig(1) request:2
+12-15 17:17:32.991   771   811 E UsbDeviceManager: Set functions timed out! no reply from usb hal ,operationId:11
+12-15 17:17:34.504   771  1854 I UsbPortManager: AIDL UsbDataStatus:0
+12-15 17:17:34.504   771  1854 I UsbPortManager: ClientCallback AIDL V1: port0
+12-15 17:17:34.566   771  1854 I UsbPortManager: AIDL UsbDataStatus:0
+12-15 17:17:34.566   771  1854 I UsbPortManager: ClientCallback AIDL V1: port0
+12-15 17:17:34.567   771  1579 I UsbDeviceManager: Usb setCurrentUsbFunctionsCb ,functions:1 ,status:0 ,transactionId:10
+12-15 17:17:38.574   771  1854 I UsbPortManager: AIDL UsbDataStatus:0
+12-15 17:17:38.574   771  1854 I UsbPortManager: ClientCallback AIDL V1: port0
+12-15 17:17:38.638   771  1854 I UsbPortManager: AIDL UsbDataStatus:0
+12-15 17:17:38.638   771  1854 I UsbPortManager: ClientCallback AIDL V1: port0
+12-15 17:18:14.268   771  1579 W UsbDeviceManager: Ignore missing legacy kernel path in bugreport dump: kernel state:/sys/class/android_usb/android0/state
+12-15 17:18:14.268   771  1579 W UsbDeviceManager: Ignore missing legacy kernel path in bugreport dump: kernel function list:/sys/class/android_usb/android0/functions
+12-15 17:18:14.268   771  1579 I UsbPortManager: USB HAL AIDL version: USB_HAL_V2_0

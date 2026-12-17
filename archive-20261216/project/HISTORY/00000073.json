@@ -1,0 +1,10 @@
+{
+  "rev": 73,
+  "time": "2026-12-16T16:03:24+08:00",
+  "id": "02",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 #02：角色包/DR01 有 480/10000Mb/s 双下游Hub；DP/UG03 出图2560x1440@60 且 data_role=host 但仅根Hub usb1/usb2；PORTSC port01=0x206e1 Connected Disabled Polling PortSpeed1 CSC、port02未连接、over_current=0；核对 FSA4480/PS5169 仅管 SBU/SuperSpeed 不管 USB2 D+/D-，QMP历史告警早于当前QMP01；缺DP Configure前后连续PORTSC/IRQ/mux/dock行为证据，不能离线定因",
+  "next": "需安全现场同坞同向同供电、已配对无线只读采集；同UG03严格比较角色包vs DP包、空坞/预插外设、只拔HDMI；禁止带坞合盖/息屏/自动重训；不改源码",
+  "git": null
+}

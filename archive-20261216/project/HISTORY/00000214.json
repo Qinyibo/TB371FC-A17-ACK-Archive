@@ -1,0 +1,10 @@
+{
+  "rev": 214,
+  "time": "2026-12-16T17:12:14+08:00",
+  "id": "45",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 #45：ro.virtual_ab.enabled等为空、DM_SNAPSHOT/DM_VERITY_FEC未开、/metadata/ota/state 0字节、snapshots空、apexd-snapshotde stopped、update_engine running、bootctl/update_engine_client存在；update_engine运行不证明Virtual A/B/OTA回滚；缺B槽/成功标记/回滚实测，B槽/GPT/bootloader禁止或专项，标记blocked",
+  "next": "等待专项构建/独立环境/设备冷启/安全长时窗口/B槽OTA授权；保持现状不改配置/槽位/设备，不自动push/回锁",
+  "git": null
+}

@@ -1,0 +1,59 @@
+**********************
+PowerShell transcript start
+Start time: 20261206122335
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop'; $a='E:\android-sdk\platform-tools\adb.exe'; $s='TB371FC-LINUX618-DIAG'; $d='D:\capture\TB371FC-video-probe\front-stock-hi1339'; $log=Join-Path $d ('hi1339-raw-topology-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log'); Start-Transcript -LiteralPath $log|Out-Null
+function A($q){& $a -s $s shell $q}
+function Must($q){A $q;if($LASTEXITCODE -ne 0){throw "Device status $LASTEXITCODE"}}
+function Push($m,$h){$p=Join-Path $d $m;if((Get-FileHash -LiteralPath $p).Hash -ne $h){throw 'Local hash mismatch'};& $a -s $s push $p "/dev/$m";if($LASTEXITCODE -ne 0 -or (A "sha256sum /dev/$m") -notmatch "^$h\s"){throw 'Remote hash mismatch'}}
+$paused=$false
+try{
+ $v=A 'getprop ro.boot.serialno; getprop sys.boot_completed; sha256sum /dev/block/by-name/boot_a; readlink /sys/bus/i2c/devices/22-0020/driver';$v
+ if($v[0] -ne 'TB371FC-UNIT-A' -or $v[1] -ne '1' -or $v[2] -notmatch '^7c590153f7bf149bc44d4d5f05cb81c7a1a681c45f385a19f9f9e106c6bbf7c7\s' -or $v[3] -notmatch 'tb371fc-hi1339-id'){throw 'Not the validated live front probe state'}
+ $c=A 'timeout 5 dumpsys media.camera | grep -E "Number of camera devices|Client package name"';if(($c -join ' ') -notmatch 'Number of camera devices: 1' -or ($c -join ' ') -match 'Client package name'){throw 'Camera is busy or not ready'}
+ Push 'tb371fc-hi1339-live-raw.ko' '20c8cc4cf2c699898bfa132389817ec4f53f7c42ce8d50ebaca3c339b0f75622'
+ Push 'hi1339-raw.ko' 'f39596d932657a732b44de4f634f478e20eeefb9154c05a6657c909416b46355'
+ Push 'tb371fc-front-raw-probe' '18f404e60f424ce979685307df361d455c5890fbf67951829ecd69a4f494c371'
+ Must 'chmod 700 /dev/tb371fc-front-raw-probe; timeout 12 insmod /dev/tb371fc-hi1339-live-raw.ko armed=1'
+ Must 'rmmod hi1339_id && timeout 12 insmod /dev/hi1339-raw.ko && readlink /sys/bus/i2c/devices/22-0020/driver | grep hi1339-raw'
+ Must 'stop vendor.camera-provider-2-4';$paused=$true;Start-Sleep 2
+ if((A 'getprop init.svc.vendor.camera-provider-2-4') -ne 'stopped'){throw 'Camera provider did not stop'}
+ $fds=A 'lsof 2>/dev/null | grep -E "/dev/(media[0-9]|v4l-subdev[0-9]|video[0-9])" | head -12';if($fds){$fds;throw 'A process still uses video nodes'}
+ Must 'timeout 12 sh -c "printf %s ac6a000.camss > /sys/bus/platform/drivers/qcom-camss/unbind"'
+ Must 'timeout 12 sh -c "printf %s ac6a000.camss > /sys/bus/platform/drivers/qcom-camss/bind"'
+ Start-Sleep 2
+ Must 'timeout 8 /dev/tb371fc-front-raw-probe /dev/media0'
+}finally{
+ if($paused){A 'start vendor.camera-provider-2-4'}
+ A 'dmesg | grep -Ei "TB371FC_HI1339|hi1339-raw|ac6a000.camss" | tail -25'
+ Stop-Transcript|Out-Null;"LOG=$log"
+}
+Process ID: 40708
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+TB371FC-UNIT-A
+1
+7c590153f7bf149bc44d4d5f05cb81c7a1a681c45f385a19f9f9e106c6bbf7c7  /dev/block/by-name/boot_a
+../../../../../../bus/i2c/drivers/tb371fc-hi1339-id
+
+
+
+
+
+PS>TerminatingError(): "Device status 1"
+
+**********************
+PowerShell transcript end
+End time: 20261206122338
+**********************

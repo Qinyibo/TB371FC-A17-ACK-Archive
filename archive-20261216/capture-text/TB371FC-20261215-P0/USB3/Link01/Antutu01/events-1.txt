@@ -1,0 +1,105 @@
+723.81 4612.43
+[    0.117489] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.117546] /soc@0/cci@ac50000/i2c-bus@0/camera@20: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.117583] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac50000/i2c-bus@0/camera@20
+[    0.117605] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.138113] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.138438] /soc@0/cci@ac50000/i2c-bus@0/camera@20: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.138851] /soc@0/cci@ac50000/i2c-bus@0/camera@20: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.138908] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    0.138958] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac50000/i2c-bus@0/camera@20
+[    0.138987] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    0.664130] arm-smmu 3da0000.iommu: probing hardware configuration...
+[    0.664137] arm-smmu 3da0000.iommu: SMMUv2 with:
+[    0.664161] arm-smmu 3da0000.iommu: 	stage 1 translation
+[    0.664166] arm-smmu 3da0000.iommu: 	coherent table walk
+[    0.664172] arm-smmu 3da0000.iommu: 	stream matching with 6 register groups
+[    0.664186] arm-smmu 3da0000.iommu: 	5 context banks (0 stage-2 only)
+[    0.664199] arm-smmu 3da0000.iommu: 	Supported page sizes: 0x61311000
+[    0.664205] arm-smmu 3da0000.iommu: 	Stage-1: 48-bit VA -> 36-bit IPA
+[    0.664263] arm-smmu 3da0000.iommu: 	preserved 0 boot mappings
+[    0.667865] arm-smmu 15000000.iommu: probing hardware configuration...
+[    0.667872] arm-smmu 15000000.iommu: SMMUv2 with:
+[    0.667883] arm-smmu 15000000.iommu: 	stage 1 translation
+[    0.667888] arm-smmu 15000000.iommu: 	coherent table walk
+[    0.667893] arm-smmu 15000000.iommu: 	stream matching with 87 register groups
+[    0.667903] arm-smmu 15000000.iommu: 	74 context banks (0 stage-2 only)
+[    0.668290] arm-smmu 15000000.iommu: 	Supported page sizes: 0x61311000
+[    0.668295] arm-smmu 15000000.iommu: 	Stage-1: 36-bit VA -> 36-bit IPA
+[    0.668340] arm-smmu 15000000.iommu: 	preserved 0 boot mappings
+[    0.670525] platform ac6a000.camss: Adding to iommu group 12
+[    0.734511] qcom_wdt 17c10000.watchdog: TB371FC_WDT_PROBE irq=134 request_nmi_rc=-22 fallback=IRQ pretimeout=8
+[    3.150325] init: Loading module /lib/modules/videobuf2-v4l2.ko with args ''
+[    3.151190] init: Loaded kernel module /lib/modules/videobuf2-v4l2.ko
+[    3.152763] init: Loading module /lib/modules/v4l2-mem2mem.ko with args ''
+[    3.153836] init: Loaded kernel module /lib/modules/v4l2-mem2mem.ko
+[    3.156427] qcom-venus aa00000.video-codec: non legacy binding
+[    3.302726] init: Loading module /lib/modules/v4l2-async.ko with args ''
+[    3.303545] init: Loaded kernel module /lib/modules/v4l2-async.ko
+[    3.303767] init: Loading module /lib/modules/v4l2-fwnode.ko with args ''
+[    3.304533] init: Loaded kernel module /lib/modules/v4l2-fwnode.ko
+[    3.304747] init: Loading module /lib/modules/v4l2-cci.ko with args ''
+[    3.305338] init: Loaded kernel module /lib/modules/v4l2-cci.ko
+[    3.313217] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[    3.313225] msm_dpu ae01000.display-controller: bound ae96000.dsi (ops dsi_ops)
+[    3.313395] adreno 3d00000.gpu: supply vdd not found, using dummy regulator
+[    3.313424] adreno 3d00000.gpu: supply vddcx not found, using dummy regulator
+[    3.321280] msm_dpu ae01000.display-controller: bound 3d00000.gpu (ops a3xx_ops)
+[    3.322642] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a650_sqe.fw from new location
+[    3.322671] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a650_gmu.bin from new location
+[    3.705053] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[    7.679429] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac4f000/i2c-bus@0/camera@10
+[    7.679615] /soc@0/cci@ac4f000/i2c-bus@0/camera@10: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    7.683120] /soc@0/camss@ac6a000: Fixed dependency cycle(s) with /soc@0/cci@ac50000/i2c-bus@0/camera@20
+[    7.683232] /soc@0/cci@ac50000/i2c-bus@0/camera@20: Fixed dependency cycle(s) with /soc@0/camss@ac6a000
+[    7.878010] tb371fc-rear-gt9772 20-000c: GT9772 V4L2 focus node registered (static DT, VAF=2.800V)
+[  692.750083] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x00000000, fsynr=0x2f0023, cbfrsynra=0x820, cb=13
+[  692.750101] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x820
+[  692.750112] arm-smmu 15000000.iommu: FSYNR0 = 002f0023 [S1CBNDX=47 PNU PLVL=3]
+[  692.750122] arm-smmu: TB371FC_SMMU cbndx=13 iova=0x0 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.750659] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x00000d00, fsynr=0x2f0023, cbfrsynra=0xc20, cb=13
+[  692.750673] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0xc20
+[  692.750683] arm-smmu 15000000.iommu: FSYNR0 = 002f0023 [S1CBNDX=47 PNU PLVL=3]
+[  692.750693] arm-smmu: TB371FC_SMMU cbndx=13 iova=0xd00 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.750757] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x00000c80, fsynr=0x2f0023, cbfrsynra=0x820, cb=13
+[  692.750768] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x820
+[  692.750778] arm-smmu 15000000.iommu: FSYNR0 = 002f0023 [S1CBNDX=47 PNU PLVL=3]
+[  692.750788] arm-smmu: TB371FC_SMMU cbndx=13 iova=0xc80 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.764020] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x00000000, fsynr=0x2f0023, cbfrsynra=0x820, cb=13
+[  692.764035] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x820
+[  692.764044] arm-smmu 15000000.iommu: FSYNR0 = 002f0023 [S1CBNDX=47 PNU PLVL=3]
+[  692.764054] arm-smmu: TB371FC_SMMU cbndx=13 iova=0x0 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.764562] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x00000d00, fsynr=0x2f0023, cbfrsynra=0xc20, cb=13
+[  692.764575] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0xc20
+[  692.764584] arm-smmu 15000000.iommu: FSYNR0 = 002f0023 [S1CBNDX=47 PNU PLVL=3]
+[  692.764594] arm-smmu: TB371FC_SMMU cbndx=13 iova=0xd00 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.764660] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x00000c80, fsynr=0x2f0023, cbfrsynra=0x820, cb=13
+[  692.764671] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x820
+[  692.764680] arm-smmu 15000000.iommu: FSYNR0 = 002f0023 [S1CBNDX=47 PNU PLVL=3]
+[  692.764689] arm-smmu: TB371FC_SMMU cbndx=13 iova=0xc80 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.771105] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x00000000, fsynr=0x2f0023, cbfrsynra=0x820, cb=13
+[  692.771120] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x820
+[  692.771130] arm-smmu 15000000.iommu: FSYNR0 = 002f0023 [S1CBNDX=47 PNU PLVL=3]
+[  692.771139] arm-smmu: TB371FC_SMMU cbndx=13 iova=0x0 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.771491] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x00000d00, fsynr=0x2f0023, cbfrsynra=0xc20, cb=13
+[  692.771503] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0xc20
+[  692.771512] arm-smmu 15000000.iommu: FSYNR0 = 002f0023 [S1CBNDX=47 PNU PLVL=3]
+[  692.771522] arm-smmu: TB371FC_SMMU cbndx=13 iova=0xd00 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.771605] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x00000c80, fsynr=0x2f0023, cbfrsynra=0x820, cb=13
+[  692.771615] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x820
+[  692.771625] arm-smmu 15000000.iommu: FSYNR0 = 002f0023 [S1CBNDX=47 PNU PLVL=3]
+[  692.771634] arm-smmu: TB371FC_SMMU cbndx=13 iova=0xc80 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.777818] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0x00000000, fsynr=0x2f0023, cbfrsynra=0x820, cb=13
+[  692.777834] arm-smmu 15000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x820
+[  692.777843] arm-smmu 15000000.iommu: FSYNR0 = 002f0023 [S1CBNDX=47 PNU PLVL=3]
+[  692.777851] arm-smmu: TB371FC_SMMU cbndx=13 iova=0x0 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.778425] arm-smmu: TB371FC_SMMU cbndx=13 iova=0xd00 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.778531] arm-smmu: TB371FC_SMMU cbndx=13 iova=0xd80 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.784761] arm-smmu: TB371FC_SMMU cbndx=13 iova=0x500 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.785369] arm-smmu: TB371FC_SMMU cbndx=13 iova=0xd00 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.785477] arm-smmu: TB371FC_SMMU cbndx=13 iova=0xc80 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.791704] arm-smmu: TB371FC_SMMU cbndx=13 iova=0x0 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.792321] arm-smmu: TB371FC_SMMU cbndx=13 iova=0xd00 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.792428] arm-smmu: TB371FC_SMMU cbndx=13 iova=0xd80 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.798652] arm-smmu: TB371FC_SMMU cbndx=13 iova=0x0 phys=0x0 wnr=0 dom=0xffff000081717768
+[  692.799258] arm-smmu: TB371FC_SMMU cbndx=13 iova=0xd00 phys=0x0 wnr=0 dom=0xffff000081717768

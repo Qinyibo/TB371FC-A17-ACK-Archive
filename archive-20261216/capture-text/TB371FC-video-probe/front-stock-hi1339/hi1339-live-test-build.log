@@ -1,0 +1,16 @@
+make: Entering directory '/var/tmp/tb371fc-222-fbe-quota.kgMWlt'
+make[1]: Entering directory '/var/tmp/tb371fc-hi1339-no-unload.mlFr2j'
+  CC [M]  hi1339-live-test.o
+hi1339-live-test.c:2426:2: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+ 2426 |         if (!ret)
+      |         ^
+hi1339-live-test.c:2424:5: note: previous statement is here
+ 2424 |     if (!ret)
+      |     ^
+1 warning generated.
+  MODPOST Module.symvers
+  CC [M]  hi1339-live-test.mod.o
+  CC [M]  .module-common.o
+  LD [M]  hi1339-live-test.ko
+make[1]: Leaving directory '/var/tmp/tb371fc-hi1339-no-unload.mlFr2j'
+make: Leaving directory '/var/tmp/tb371fc-222-fbe-quota.kgMWlt'

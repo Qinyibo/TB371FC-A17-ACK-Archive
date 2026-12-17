@@ -1,0 +1,66 @@
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/sysfb/vesadrm.c:302:	.get_scanout_buffer = drm_sysfb_plane_helper_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/sysfb/drm_sysfb_helper.h:97:int drm_sysfb_plane_helper_get_scanout_buffer(struct drm_plane *plane,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/sysfb/drm_sysfb_helper.h:112:	.get_scanout_buffer = drm_sysfb_plane_helper_get_scanout_buffer
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c:309:int drm_sysfb_plane_helper_get_scanout_buffer(struct drm_plane *plane,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/sysfb/drm_sysfb_modeset.c:322:EXPORT_SYMBOL(drm_sysfb_plane_helper_get_scanout_buffer);
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/i915/display/intel_plane.c:1385:static int intel_get_scanout_buffer(struct drm_plane *plane,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/i915/display/intel_plane.c:1441:	.get_scanout_buffer = intel_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/nouveau/dispnv50/wndw.c:596:/* Only used by drm_panic get_scanout_buffer() and set_pixel(), so it is
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/nouveau/dispnv50/wndw.c:651:nv50_wndw_get_scanout_buffer(struct drm_plane *plane, struct drm_scanout_buffer *sb)
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/nouveau/dispnv50/wndw.c:716:	.get_scanout_buffer = nv50_wndw_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_fb_dma_helper.c:156: * drm_fb_dma_get_scanout_buffer - Provide a scanout buffer in case of panic
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_fb_dma_helper.c:161: * Generic get_scanout_buffer() implementation, for drivers that uses the
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_fb_dma_helper.c:166:int drm_fb_dma_get_scanout_buffer(struct drm_plane *plane,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_fb_dma_helper.c:197:EXPORT_SYMBOL(drm_fb_dma_get_scanout_buffer);
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_crtc_internal.h:320:#ifdef CONFIG_DRM_PANIC
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_crtc_internal.h:322:void drm_panic_register(struct drm_device *dev);
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_crtc_internal.h:328:static inline void drm_panic_register(struct drm_device *dev) {}
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:42:static char drm_panic_screen[16] = CONFIG_DRM_PANIC_SCREEN;
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:46:		 CONFIG_DRM_PANIC_SCREEN "]");
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:52: * &drm_plane_helper_funcs.get_scanout_buffer helper function. It is then
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:54: * When a panic occurs, the &drm_plane_helper_funcs.get_scanout_buffer will be
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:111:static int drm_panic_setup_logo(void)
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:139:device_initcall(drm_panic_setup_logo);
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:489:	u32 fg_color = drm_draw_color_from_xrgb8888(CONFIG_DRM_PANIC_FOREGROUND_COLOR,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:491:	u32 bg_color = drm_draw_color_from_xrgb8888(CONFIG_DRM_PANIC_BACKGROUND_COLOR,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:558:	u32 fg_color = drm_draw_color_from_xrgb8888(CONFIG_DRM_PANIC_FOREGROUND_COLOR,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:560:	u32 bg_color = drm_draw_color_from_xrgb8888(CONFIG_DRM_PANIC_BACKGROUND_COLOR,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:605:#if defined(CONFIG_DRM_PANIC_SCREEN_QR_CODE)
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:620: * If CONFIG_DRM_PANIC_SCREEN_QR_CODE_URL is not set, the kmsg data will be put
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:627:static uint panic_qr_version = CONFIG_DRM_PANIC_SCREEN_QR_VERSION;
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:673:			   CONFIG_DRM_PANIC_SCREEN_QR_CODE_URL,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:741:	if (strlen(CONFIG_DRM_PANIC_SCREEN_QR_CODE_URL) > 0)
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:752:	u32 fg_color = drm_draw_color_from_xrgb8888(CONFIG_DRM_PANIC_FOREGROUND_COLOR,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:754:	u32 bg_color = drm_draw_color_from_xrgb8888(CONFIG_DRM_PANIC_BACKGROUND_COLOR,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:891:	ret = plane->helper_private->get_scanout_buffer(plane, &sb);
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:931:#ifdef CONFIG_DRM_PANIC_DEBUG
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:963:#endif /* CONFIG_DRM_PANIC_DEBUG */
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:979:		if (plane->helper_private && plane->helper_private->get_scanout_buffer)
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:986: * drm_panic_register() - Initialize DRM panic for a device
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:989:void drm_panic_register(struct drm_device *dev)
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:998:		if (!plane->helper_private || !plane->helper_private->get_scanout_buffer)
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_panic.c:1025:		if (!plane->helper_private || !plane->helper_private->get_scanout_buffer)
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/mgag200/mgag200_drv.h:374:int mgag200_primary_plane_helper_get_scanout_buffer(struct drm_plane *plane,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/mgag200/mgag200_drv.h:383:	.get_scanout_buffer = mgag200_primary_plane_helper_get_scanout_buffer
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/mgag200/mgag200_mode.c:560:int mgag200_primary_plane_helper_get_scanout_buffer(struct drm_plane *plane,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c:1452:	.get_scanout_buffer = amdgpu_display_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.h:55:int amdgpu_display_get_scanout_buffer(struct drm_plane *plane,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/amd/amdgpu/dce_v10_0.c:2707:	.get_scanout_buffer = amdgpu_display_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c:1794:/* panic_bo is set in amdgpu_dm_plane_get_scanout_buffer() and only used in amdgpu_dm_set_pixel()
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c:1823:int amdgpu_display_get_scanout_buffer(struct drm_plane *plane,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/amd/amdgpu/dce_v6_0.c:2674:	.get_scanout_buffer = amdgpu_display_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/amd/amdgpu/dce_v8_0.c:2632:	.get_scanout_buffer = amdgpu_display_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/tiny/bochs.c:473:static int bochs_primary_plane_helper_get_scanout_buffer(struct drm_plane *plane,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/tiny/bochs.c:494:	.get_scanout_buffer = bochs_primary_plane_helper_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/ast/ast_mode.c:614:static int ast_primary_plane_helper_get_scanout_buffer(struct drm_plane *plane,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/ast/ast_mode.c:636:	.get_scanout_buffer = ast_primary_plane_helper_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/virtio/virtgpu_plane.c:553:static int virtio_drm_get_scanout_buffer(struct drm_plane *plane,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/virtio/virtgpu_plane.c:616:	.get_scanout_buffer	= virtio_drm_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/drm_drv.c:1111:	drm_panic_register(dev);
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/renesas/rcar-du/rcar_du_plane.c:686:	.get_scanout_buffer = drm_fb_dma_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/renesas/shmobile/shmob_drm_plane.c:280:	.get_scanout_buffer = drm_fb_dma_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/imx/ipuv3/ipuv3-plane.c:780:	.get_scanout_buffer = drm_fb_dma_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/tidss/tidss_plane.c:183:	.get_scanout_buffer = drm_fb_dma_get_scanout_buffer,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/hyperv/hyperv_drm_drv.c:153:	if (IS_ENABLED(CONFIG_DRM_PANIC))
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/hyperv/hyperv_drm_modeset.c:185:static int hyperv_plane_get_scanout_buffer(struct drm_plane *plane,
+/var/tmp/ack-61865-build/src/kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a/drivers/gpu/drm/hyperv/hyperv_drm_modeset.c:223:	.get_scanout_buffer = hyperv_plane_get_scanout_buffer,

@@ -1,0 +1,21 @@
+"tid","substr(s.name,1,47)","start_ms","ms","id","parent_id"
+"surfaceflinger","composite 50530",0.000000,10.386000,122515,"[NULL]"
+"surfaceflinger","present",0.081000,9.875000,122527,122515
+"surfaceflinger","present for Primary display (0) vsyncIn 7.02ms",0.158000,0.002000,122536,122527
+"surfaceflinger","finishFrame",0.719000,8.424000,122577,122527
+"surfaceflinger","HWC release fence 1486 has signaled",0.746000,0.001000,122586,122579
+"surfaceflinger","composeSurfaces",0.754000,8.269000,122587,122577
+"surfaceflinger","addEntry",0.768000,8.412000,122590,"[NULL]"
+"surfaceflinger","drawLayers",0.820000,0.013000,122603,122587
+"RenderEngine","REThreaded::drawLayers",0.843000,8.149000,122605,"[NULL]"
+"RenderEngine","drawLayersInternal for Primary display (0)",0.847000,8.141000,122607,122605
+"RenderEngine","flushGL",1.696000,7.216000,122757,122607
+"RenderEngine","st_context_flush",1.707000,7.161000,122759,122757
+"RenderEngine","st_flush",1.709000,7.158000,122760,122759
+"RenderEngine","tc_flush",1.711000,7.016000,122762,122760
+"RenderEngine","eglDupNativeFenceFDANDROID",8.892000,0.001000,123287,122757
+"RenderEngine","fd_pipe_fence_get_fd",8.895000,0.008000,123289,122757
+"RenderEngine","fence_flush",8.897000,0.003000,123290,123289
+"RenderEngine","fd_fence_flush",8.898000,0.001000,123291,123290
+"RenderEngine","Trace RE Completion fence 1671",8.952000,0.015000,123307,122607
+"surfaceflinger","Trace GPU completion fence 1486",9.092000,0.019000,123340,123332

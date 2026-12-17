@@ -1,0 +1,61 @@
+114707d6cc18dfeb5ea1c9ccb66ea470f251e5e24fe609d791386ca8ad9d6e56  pass1/fsa4480.ko
+81341071b1e5635b29efd6338ac325b07c4a6c0293d952fa05502ebf65dd70aa  pass1/out/out/drivers/usb/typec/mux/fsa4480.ko
+typec
+not packaged: []
+unmatched live IDs: ['hi1339_raw', 'i2c_qcom_cci', 'qcom_pmic_tcpm', 'tb371fc_goodix_fp']
+outside modules.order: ['hi1339_raw', 'led_class_flash', 'leds_qcom_flash', 'nt36523_ts', 's5k4h7', 'sg', 'snd_soc_tfa98xx', 'tb371fc_charge_report', 'tb371fc_ctn730', 'tb371fc_firstcard_listen', 'tb371fc_goodix_fp', 'tb371fc_gt9772', 'tb371fc_qseecom_compat', 'tb371fc_smb1396_pps', 'tb371fc_torch']
+{
+  "additional_packaged_names": 15,
+  "board_bad_modules": 0,
+  "board_layout": "0xe2d15697",
+  "board_mismatches": 0,
+  "boot": 105,
+  "built_names": 1355,
+  "imports": 6854,
+  "live_only": 0,
+  "loaded_names": 119,
+  "matched_live_names": 115,
+  "not_packaged_by_name": 1250,
+  "packaged": 120,
+  "trial_bad_modules": 0,
+  "trial_layout": "0xe2d15697",
+  "trial_mismatches": 0,
+  "unique_names": 120,
+  "unversioned_imports": 0,
+  "vendor": 15
+}
+{('keep', 'match'): 223, ('m3', 'match'): 19, ('review', 'review'): 44, ('review', 'match'): 4} blocking mismatches: 0
+sched_switch FUNC_PROTO parameters 5
+cpu_frequency FUNC_PROTO parameters 3
+sched_process_free FUNC_PROTO parameters 2
+A17 BPF providers in /mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/out/vmlinux: dma_buf_export register_kprobe perf_kprobe_init fuse_prog_ops fuse_verifier_ops
+A17 BPF providers in aux-checked/modules/vendor/fuse.ko: bpf_prog_type_fuse_attr bpf_prog_type_fuse_show
+not packaged: []
+unmatched live IDs: ['hi1339_raw', 'i2c_qcom_cci', 'qcom_pmic_tcpm', 'tb371fc_goodix_fp']
+outside modules.order: ['hi1339_raw', 'led_class_flash', 'leds_qcom_flash', 'nt36523_ts', 's5k4h7', 'sg', 'snd_soc_tfa98xx', 'tb371fc_charge_report', 'tb371fc_ctn730', 'tb371fc_firstcard_listen', 'tb371fc_goodix_fp', 'tb371fc_gt9772', 'tb371fc_qseecom_compat', 'tb371fc_smb1396_pps', 'tb371fc_torch']
+{
+  "additional_packaged_names": 15,
+  "board_bad_modules": 0,
+  "board_layout": "0xe2d15697",
+  "board_mismatches": 0,
+  "boot": 106,
+  "built_names": 1355,
+  "imports": 6892,
+  "live_only": 0,
+  "loaded_names": 119,
+  "matched_live_names": 115,
+  "not_packaged_by_name": 1249,
+  "packaged": 121,
+  "trial_bad_modules": 0,
+  "trial_layout": "0xe2d15697",
+  "trial_mismatches": 0,
+  "unique_names": 121,
+  "unversioned_imports": 0,
+  "vendor": 15
+}
+{('keep', 'match'): 223, ('m3', 'match'): 19, ('review', 'review'): 43, ('review', 'match'): 5} blocking mismatches: 0
+sched_switch FUNC_PROTO parameters 5
+cpu_frequency FUNC_PROTO parameters 3
+sched_process_free FUNC_PROTO parameters 2
+A17 BPF providers in /mnt/aosp17/tb371fc-p0-clock-1215/align01/clean/out/vmlinux: dma_buf_export register_kprobe perf_kprobe_init fuse_prog_ops fuse_verifier_ops
+A17 BPF providers in dp-checked/modules/vendor/fuse.ko: bpf_prog_type_fuse_attr bpf_prog_type_fuse_show

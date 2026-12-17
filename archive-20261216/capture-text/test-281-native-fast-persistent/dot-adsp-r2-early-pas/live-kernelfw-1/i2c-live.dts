@@ -1,0 +1,10 @@
+/dts-v1/;
+/plugin/;
+/ {
+ fragment@0 {
+  target-path = "/soc@0/geniqup@8c0000/i2c@884000";
+  __overlay__ {
+   status = "okay";
+  };
+ };
+};

@@ -1,0 +1,85 @@
+--- a/app/src/main/java/org/lineageos/jelly/webview/WebClient.kt
++++ b/app/src/main/java/org/lineageos/jelly/webview/WebClient.kt
+@@ -80,6 +80,10 @@
+     }
+ 
+     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
++        val scheme = request.url.scheme?.lowercase()
++        if (scheme != null && scheme !in WEBVIEW_SCHEMES) {
++            return handleExternalNavigation(view as WebViewExt, request, scheme)
++        }
+         if (request.isForMainFrame) {
+             val webViewExt = view as WebViewExt
+             val url = request.url.toString()
+@@ -87,8 +91,8 @@
+                     || !TextUtils.equals(url, webViewExt.lastLoadedUrl))
+             if (!webViewExt.isIncognito
+                 && needsLookup
++                && !request.isRedirect
+                 && startActivityForUrl(view, url)
+-                && !request.isRedirect
+             ) {
+                 return true
+             } else if (webViewExt.requestHeaders.isNotEmpty()) {
+@@ -97,6 +101,61 @@
+             }
+         }
+         return false
++    }
++
++
++    private fun handleExternalNavigation(
++        view: WebViewExt, request: WebResourceRequest, scheme: String,
++    ): Boolean {
++        // A declined external request must not replace the current page.
++        if (!request.isForMainFrame || !request.hasGesture() || request.isRedirect ||
++            view.isIncognito
++        ) return true
++
++        val parsed = if (scheme == "intent") {
++            try {
++                Intent.parseUri(request.url.toString(), Intent.URI_INTENT_SCHEME)
++            } catch (_: URISyntaxException) {
++                null
++            }
++        } else {
++            Intent(Intent.ACTION_VIEW, request.url)
++        }
++        val target = parsed?.data
++        val targetScheme = target?.scheme?.lowercase()
++        if (target != null && targetScheme != null && targetScheme !in BLOCKED_TARGET_SCHEMES) {
++            val launch = Intent(Intent.ACTION_VIEW, target)
++                .addCategory(Intent.CATEGORY_BROWSABLE)
++                .setPackage(parsed?.getPackage())
++            try {
++                view.context.startActivity(launch)
++                return true
++            } catch (_: ActivityNotFoundException) {
++                // Keep the page, or use an explicit HTTPS fallback.
++            } catch (_: SecurityException) {
++                // Keep the page rather than forcing another app to open.
++            }
++        }
++        val fallback = parsed?.getStringExtra("browser_fallback_url")?.let(Uri::parse)
++        if (fallback != null && fallback.scheme.equals("https", ignoreCase = true) &&
++            !fallback.host.isNullOrEmpty() && fallback.userInfo == null
++        ) {
++            // Do not copy the current page's custom headers to the fallback origin.
++            view.loadUrl(fallback.toString(), emptyMap())
++        } else {
++            Snackbar.make(
++                view, view.context.getString(R.string.error_no_activity_found),
++                Snackbar.LENGTH_LONG,
++            ).show()
++        }
++        return true
++    }
++
++    private companion object {
++        val WEBVIEW_SCHEMES = setOf(
++            "http", "https", "about", "data", "blob", "filesystem", "file", "content", "javascript",
++        )
++        val BLOCKED_TARGET_SCHEMES = WEBVIEW_SCHEMES + setOf("intent", "market")
+     }
+ 
+     override fun onReceivedHttpAuthRequest(

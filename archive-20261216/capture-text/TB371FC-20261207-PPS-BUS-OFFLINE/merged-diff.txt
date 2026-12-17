@@ -1,0 +1,19 @@
+--- merged-v7.dts	2026-12-07 21:29:21.402526300 +0800
++++ merged-pps.dts	2026-12-07 21:29:21.423120000 +0800
+@@ -2442,6 +2442,7 @@
+ 			i2c@888000 {
+ 				#address-cells = <0x01>;
+ 				#size-cells = <0x00>;
++				clock-frequency = <0x61a80>;
+ 				clock-names = "se";
+ 				clocks = <0x30 0x7b>;
+ 				compatible = "qcom,geni-i2c";
+@@ -2454,7 +2455,7 @@
+ 				pinctrl-names = "default";
+ 				power-domains = <0x34 0x00>;
+ 				reg = <0x00 0x888000 0x00 0x4000>;
+-				status = "disabled";
++				status = "okay";
+ 			};
+ 
+ 			i2c@88c000 {

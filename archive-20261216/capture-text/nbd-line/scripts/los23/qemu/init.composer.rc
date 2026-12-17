@@ -1,0 +1,22 @@
+
+on early-init
+    setprop ro.vendor.hwcomposer.mode noop
+    setprop ro.vendor.hwcomposer.display_finder_mode gem5
+    setprop debug.sf.boot_animation 0
+
+on property:apexd.status=activated
+    stop vendor.qti.hardware.display.composer
+    start tb371fc-qemu-composer
+    start tb371fc-qemu-allocator
+
+service tb371fc-qemu-composer /system/etc/tb371fc-qemu/android.hardware.graphics.composer3-service.ranchu
+    disabled
+    user system
+    group graphics
+    setenv LD_LIBRARY_PATH /system/etc/tb371fc-qemu/lib64
+
+service tb371fc-qemu-allocator /system/etc/tb371fc-qemu/android.hardware.graphics.allocator-service.ranchu
+    disabled
+    user system
+    group graphics
+    setenv LD_LIBRARY_PATH /system/etc/tb371fc-qemu/lib64

@@ -1,0 +1,53 @@
+service android.thermal-hal /vendor/bin/hw/android.hardware.thermal@2.0-service.qti
+	interface android.hardware.thermal@1.0::IThermal default
+	interface android.hardware.thermal@2.0::IThermal default
+	class hal
+	user root
+	group root
+    disabled
+service vendor.usb-hal-1-2 /vendor/bin/hw/android.hardware.usb@1.2-service-qti
+    class hal
+    user root
+    group root system mtp
+service vendor.limits-hal /vendor/bin/hw/vendor.qti.hardware.limits@1.0-service
+	interface vendor.qti.hardware.limits@1.0::ILimits default
+	class hal
+	user root
+	group root
+/var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/etc/vintf/manifest/vendor.qti.hardware.limits@1.0-service.xml:9:        <name>vendor.qti.hardware.limits</name>
+/mnt/aosp17/aosp17-qpr2-work/hardware/interfaces/usb/aidl/default
+Android.bp
+Usb.cpp
+Usb.h
+android.hardware.usb-service.example.rc
+android.hardware.usb-service.example.xml
+apex
+service.cpp
+/mnt/aosp17/aosp17-qpr2-work/hardware/interfaces/thermal/aidl/default
+Android.bp
+Thermal.cpp
+Thermal.h
+apex_file_contexts
+apex_manifest.json
+main.cpp
+thermal-example.rc
+thermal-example.xml
+MISSING: /mnt/aosp17/aosp17-qpr2-work/hardware/google/pixel
+/mnt/aosp17/aosp17-qpr2-work/hardware/interfaces/usb/aidl
+Android.bp
+aidl_api
+android
+conversion.log
+default
+utils
+vts
+/mnt/aosp17/aosp17-qpr2-work/hardware/interfaces/thermal/aidl
+Android.bp
+aidl_api
+android
+default
+vts
+-rw-r--r--. 1 root root   119272 Jan  1  2009 android.hardware.thermal@1.0.so
+-rw-r--r--. 1 root root    38136 Jan  1  2009 libthermalclient.so
+-rw-r--r--. 1 root root  1175984 Jan  1  2009 libxml2.so
+-rw-r--r--. 1 root root   110704 Jan  1  2009 vendor.qti.hardware.limits@1.0.so

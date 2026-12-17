@@ -1,0 +1,234 @@
+{
+  "scope": "offline evidence; no runtime, enrollment or security class proof",
+  "vendor": {
+    "hal_declarations": [
+      {
+        "name": "vendor.goodix.hardware.biometrics.fingerprint",
+        "format": "hidl",
+        "versions": [
+          "2.1"
+        ],
+        "file": "etc/vintf/manifest.xml"
+      },
+      {
+        "name": "android.hardware.biometrics.fingerprint",
+        "format": "hidl",
+        "versions": [
+          "2.1"
+        ],
+        "file": "etc/vintf/manifest/android.hardware.biometrics.fingerprint@2.1-service.xml"
+      },
+      {
+        "name": "android.hardware.security.keymint",
+        "format": "aidl",
+        "versions": [
+          "4"
+        ],
+        "file": "etc/vintf/manifest/android.hardware.security.keymint-service.xml"
+      },
+      {
+        "name": "android.hardware.security.keymint",
+        "format": "aidl",
+        "versions": [
+          "3"
+        ],
+        "file": "etc/vintf/manifest/android.hardware.security.keymint-service.xml"
+      }
+    ],
+    "features": [
+      {
+        "name": "android.hardware.fingerprint",
+        "kind": "feature",
+        "file": "etc/permissions/android.hardware.fingerprint.xml"
+      },
+      {
+        "name": "android.hardware.fingerprint",
+        "kind": "unavailable-feature",
+        "file": "etc/permissions/tb371fc-no-fingerprint.xml"
+      }
+    ],
+    "elf_inventory": {
+      "bin/hw/android.hardware.biometrics.fingerprint@2.1-service": {
+        "needed": [
+          "libcutils.so",
+          "liblog.so",
+          "libhidlbase.so",
+          "libhardware.so",
+          "libutils.so",
+          "android.hardware.biometrics.fingerprint@2.1.so",
+          "libc++.so",
+          "libc.so",
+          "libm.so",
+          "libdl.so"
+        ],
+        "sha256": "dde1dab5bc1d4197b7d37309d220bcbfecf3d075961cab6a127fdbbff3bcec5c"
+      },
+      "lib64/hw/fingerprint.default.so": {
+        "needed": [
+          "libbinder.so",
+          "libgf_hal.so",
+          "libgoodixhwfingerprint.so",
+          "libc.so",
+          "libm.so",
+          "libdl.so",
+          "liblog.so"
+        ],
+        "sha256": "9a1fed93cb87c9e7519264364c23b14b5b1277e3d334bf88ab76c9f3fbed5ba8"
+      },
+      "lib64/libgoodixhwfingerprint.so": {
+        "needed": [
+          "liblog.so",
+          "libion.so",
+          "libcutils.so",
+          "libutils.so",
+          "libhardware.so",
+          "libhidlbase.so",
+          "libc++.so",
+          "libvndksupport.so",
+          "libcgrouprc.so",
+          "libbase.so",
+          "libunwindstack.so",
+          "libprocessgroup.so",
+          "liblzma.so",
+          "libvendor.goodix.hardware.biometrics.fingerprint@2.1.so",
+          "libgf_hal.so",
+          "libgf_ca.so",
+          "libQSEEComAPI.so",
+          "libc.so",
+          "libm.so",
+          "libdl.so"
+        ],
+        "sha256": "9f0d632107014879946e2e55df3a16cf58eefdff1c80247debba16efd394b386"
+      },
+      "lib64/libgf_hal.so": {
+        "needed": [
+          "libcutils.so",
+          "libbinder.so",
+          "libutils.so",
+          "liblog.so",
+          "libgf_ca.so",
+          "libc.so",
+          "libm.so",
+          "libdl.so"
+        ],
+        "sha256": "28f75af7a91ee8031cb1166a17b0529ffb521bf68c6351bc17a5c25a7ad2a5d8"
+      },
+      "lib64/libgf_ca.so": {
+        "needed": [
+          "libQSEEComAPI.so",
+          "libhardware.so",
+          "libcutils.so",
+          "libion.so",
+          "libc.so",
+          "libm.so",
+          "libdl.so",
+          "liblog.so"
+        ],
+        "sha256": "8bfe6cc8c714d6ae01dc7a8340ba8366c23840a95b106814442af1e8f94c0461"
+      },
+      "lib64/libQSEEComAPI.so": {
+        "needed": [
+          "libion.so",
+          "libcutils.so",
+          "libutils.so",
+          "liblog.so",
+          "libc++.so",
+          "libc.so",
+          "libm.so",
+          "libdl.so"
+        ],
+        "sha256": "9eb8f64786212d93fb213732f5309e7190605e4858b357270a1c06aa3a7b0a6f"
+      }
+    },
+    "related_init_files": [
+      "etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc",
+      "etc/init/android.hardware.security.keymint-service.rc"
+    ],
+    "xml_parse_errors": [],
+    "face_declared": false,
+    "fingerprint_declared": true,
+    "legacy_security_declarations": []
+  },
+  "board": [
+    {
+      "file": "port-dtbo.2.dts",
+      "sha256": "1e1e204fe55187fc3339d39a87b7ea017535de53a9523285caa4486e55554df0",
+      "nodes": [
+        {
+          "name": "goodix_fp",
+          "properties": {
+            "status": "\"okay\"",
+            "interrupt-parent": "<0xffffffff>",
+            "interrupts": "<0x17 0x00>",
+            "fp-gpio-irq": "<0xffffffff 0x17 0x00>",
+            "fp-gpio-reset": "<0xffffffff 0x55 0x00>",
+            "goodix_vdd-supply": "<0xffffffff>"
+          }
+        }
+      ],
+      "external_fixups": [
+        {
+          "symbol": "tlmm",
+          "references": [
+            "/fragment@73/__overlay__/goodix_fp:interrupt-parent:0",
+            "/fragment@73/__overlay__/goodix_fp:fp-gpio-irq:0",
+            "/fragment@73/__overlay__/goodix_fp:fp-gpio-reset:0"
+          ]
+        },
+        {
+          "symbol": "pm8150a_l11",
+          "references": [
+            "/fragment@73/__overlay__/goodix_fp:goodix_vdd-supply:0"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "port-dtbo.7.dts",
+      "sha256": "f379a4f5864635976efa97da3eeb855d0aa9506d860c688a70af696475df1274",
+      "nodes": [
+        {
+          "name": "goodix_fp",
+          "properties": {
+            "status": "\"okay\"",
+            "interrupt-parent": "<0xffffffff>",
+            "interrupts": "<0x17 0x00>",
+            "fp-gpio-irq": "<0xffffffff 0x17 0x00>",
+            "fp-gpio-reset": "<0xffffffff 0x55 0x00>",
+            "goodix_vdd-supply": "<0xffffffff>"
+          }
+        }
+      ],
+      "external_fixups": [
+        {
+          "symbol": "tlmm",
+          "references": [
+            "/fragment@73/__overlay__/goodix_fp:interrupt-parent:0",
+            "/fragment@73/__overlay__/goodix_fp:fp-gpio-irq:0",
+            "/fragment@73/__overlay__/goodix_fp:fp-gpio-reset:0"
+          ]
+        },
+        {
+          "symbol": "pm8150a_l11",
+          "references": [
+            "/fragment@73/__overlay__/goodix_fp:goodix_vdd-supply:0"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "tb371fc-rear-camss.dtb",
+      "sha256": "c28af441ef7ea09ce3cde78977662dd41da448545bbd1cf15406a4ab77713306",
+      "nodes": [],
+      "external_fixups": []
+    }
+  ],
+  "kernel_config": {
+    "CONFIG_GOODIX_FINGERPRINT": "not set or not present",
+    "CONFIG_INPUT_FINGERPRINT": "not set or not present",
+    "CONFIG_QCOM_QSEECOM": "y",
+    "CONFIG_QCOMTEE": "not set or not present",
+    "CONFIG_QCOM_SCM": "y",
+    "CONFIG_TEE": "y"
+  }
+}

@@ -1,0 +1,50 @@
+apex/com.android.hardware.audio.apex 202aa6634e2e40a2c657831d0a63bc95faefd5a22ed1ee88e8448e50dfd57f82
+lib/modules/snd-soc-tfa98xx.ko 2656500b37c810a6ddbb100141b6b3bf76904f9d5f69ec06a5f243aecab3f20c
+firmware/tfa98xx_QS.cnt a3f641609cbb617ea2c3169e5a9edc6c04f89a342e99fd96dacc44f216cdfa81
+etc/audio_effects_config.xml 834bd23e17a980ba81cddfa72c44871fd39e4df95a26c78aa477fdfcada3a8d5
+Speaker MUSIC DEFAULT_DEVICE_CATEGORY_SPEAKER_VOLUME_CURVE ['1,-5800', '20,-4000', '60,-1700', '100,0']
+Same named reference used by ['AUDIO_STREAM_MUSIC']
+audio_effects.xml DAP ['dap'] postprocessing sections 1
+audio_effects_config.xml DAP [] postprocessing sections 0
+speaker_landscape 48000 channels 4 regulator true speaker-dist true bands 20
+speaker_portrait 48000 channels 4 regulator true speaker-dist true bands 20
+0x34 pri_l music VP3 filename, NrOfVsteps [('spinel_230619v4music.vstep', 1)]
+0x37 pri_r music VP3 filename, NrOfVsteps [('spinel_230619v4music.vstep', 1)]
+0x36 sec_l music VP3 filename, NrOfVsteps [('spinel_230619v4music.vstep', 1)]
+0x35 sec_r music VP3 filename, NrOfVsteps [('spinel_230619v4music.vstep', 1)]
+pcm-00.txt track56 G/L/R/VS/PortVol dB -33 0 0 0 -33
+pcm-01.txt track56 G/L/R/VS/PortVol dB -33 0 0 0 -33
+pcm-02.txt track56 G/L/R/VS/PortVol dB -33 0 0 0 -33
+pcm-03.txt track56 G/L/R/VS/PortVol dB -33 0 0 0 -33
+pcm-04.txt track56 G/L/R/VS/PortVol dB -33 0 0 0 -33
+pcm-05.txt track56 G/L/R/VS/PortVol dB -33 0 0 0 -33
+pcm-06.txt track56 G/L/R/VS/PortVol dB -33 0 0 0 -33
+pcm-07.txt track56 G/L/R/VS/PortVol dB -33 0 0 0 -33
+pcm-08.txt track56 G/L/R/VS/PortVol dB -33 0 0 0 -33
+pcm-09.txt track56 G/L/R/VS/PortVol dB -33 0 0 0 -33
+pcm-10.txt track56 G/L/R/VS/PortVol dB -33 0 0 0 -33
+pcm-11.txt track56 G/L/R/VS/PortVol dB -33 0 0 0 -33
+DEG_0 left mask=c PASS
+DEG_90 left mask=5 PASS
+DEG_180 left mask=3 PASS
+DEG_270 left mask=a PASS
+26c85cdf1163776a0ad54414a3acd81e8c42a207c872e09f8999fdae90da2ac5  apex/bin/hw/android.hardware.audio.effect.service-aidl.tb371fc
+a91c610585312da266aa48eb99b444e2e1d40cce0538155e8ea33f007512ee84  apex/bin/hw/android.hardware.audio.service-aidl.tb371fc
+C208_MODULE_MATCH
+C208_POLICY_MATCH audio_policy_volumes.xml
+C208_POLICY_MATCH default_volume_tables.xml
+C208_POLICY_MATCH mixer_paths_tb371fc.xml
+C208_POLICY_MATCH audio_policy_configuration.xml
+C208_POLICY_MATCH primary_audio_policy_configuration.xml
+[  509.967892] tfa98xx 15-0034: TB371FC: factory music profile=0 rate=48000 width=16
+[  509.967901] tfa98xx 15-0035: TB371FC: factory music profile=0 rate=48000 width=16
+[  509.967905] tfa98xx 15-0036: TB371FC: factory music profile=0 rate=48000 width=16
+[  509.967909] tfa98xx 15-0037: TB371FC: factory music profile=0 rate=48000 width=16
+[  509.975299] tfa98xx 15-0034: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6593
+[  509.975308] tfa98xx 15-0034: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[  509.990816] tfa98xx 15-0035: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=7028
+[  509.990822] tfa98xx 15-0035: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[  510.008213] tfa98xx 15-0036: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6815
+[  510.008238] tfa98xx 15-0036: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[  510.027408] tfa98xx 15-0037: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6955
+[  510.027429] tfa98xx 15-0037: TB371FC_TRACE: DSP start enter profile=0 vstep=0

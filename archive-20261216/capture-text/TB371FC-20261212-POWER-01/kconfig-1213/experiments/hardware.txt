@@ -1,0 +1,129 @@
+
+$ service list | grep -E 'android[.]hardware[.]'|cut -c1-162
+19	android.hardware.audio.core.IConfig/default: [android.hardware.audio.core.IConfig]
+20	android.hardware.audio.core.IModule/bluetooth: [android.hardware.audio.core.IModule]
+21	android.hardware.audio.core.IModule/default: [android.hardware.audio.core.IModule]
+22	android.hardware.audio.core.IModule/r_submix: [android.hardware.audio.core.IModule]
+23	android.hardware.audio.core.IModule/usb: [android.hardware.audio.core.IModule]
+24	android.hardware.audio.effect.IFactory/default: [android.hardware.audio.effect.IFactory]
+25	android.hardware.bluetooth.IBluetoothHci/default: [android.hardware.bluetooth.IBluetoothHci]
+26	android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default: [android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory]
+27	android.hardware.boot.IBootControl/default: [android.hardware.boot.IBootControl]
+28	android.hardware.graphics.allocator.IAllocator/default: [android.hardware.graphics.allocator.IAllocator]
+29	android.hardware.graphics.composer3.IComposer/default: [android.hardware.graphics.composer3.IComposer]
+30	android.hardware.light.ILights/default: [android.hardware.light.ILights]
+31	android.hardware.media.c2.IComponentStore/default: [android.hardware.media.c2.IComponentStore]
+32	android.hardware.media.c2.IComponentStore/software: [android.hardware.media.c2.IComponentStore]
+33	android.hardware.power.IPower/default: [android.hardware.power.IPower]
+34	android.hardware.security.keymint.IKeyMintDevice/default: [android.hardware.security.keymint.IKeyMintDevice]
+35	android.hardware.security.keymint.IRemotelyProvisionedComponent/default: [android.hardware.security.keymint.IRemotelyProvisionedComponent]
+36	android.hardware.security.secureclock.ISecureClock/default: [android.hardware.security.secureclock.ISecureClock]
+37	android.hardware.security.sharedsecret.ISharedSecret/default: [android.hardware.security.sharedsecret.ISharedSecret]
+38	android.hardware.thermal.IThermal/default: [android.hardware.thermal.IThermal]
+39	android.hardware.usb.IUsb/default: [android.hardware.usb.IUsb]
+40	android.hardware.vibrator.IVibrator/default: [android.hardware.vibrator.IVibrator]
+41	android.hardware.vibrator.IVibratorManager/default: [android.hardware.vibrator.IVibratorManager]
+42	android.hardware.wifi.IWifi/default: [android.hardware.wifi.IWifi]
+43	android.hardware.wifi.supplicant.ISupplicant/default: [android.hardware.wifi.supplicant.ISupplicant]
+72	auth: [android.hardware.biometrics.IAuthService]
+82	biometric: [android.hardware.biometrics.IBiometricService]
+89	color_display: [android.hardware.display.IColorDisplayManager]
+110	device_state: [android.hardware.devicestate.IDeviceStateManager]
+114	display: [android.hardware.display.IDisplayManager]
+136	hid_permission: [android.hardware.hid.IHidPermissionManager]
+139	input: [android.hardware.input.IInputManager]
+149	lights: [android.hardware.lights.ILightsManager]
+159	media.camera: [android.hardware.ICameraService]
+160	media.camera.proxy: [android.hardware.ICameraServiceProxy]
+174	memtrack.proxy: [android.hardware.memtrack.IMemtrack]
+235	sensor_privacy: [android.hardware.ISensorPrivacyManager]
+237	serial: [android.hardware.serial.ISerialManager]
+281	usb: [android.hardware.usb.IUsbManager]
+
+
+$ ls /vendor/etc/vintf/manifest |wc -l
+28
+
+
+$ cat /sys/class/power_supply/battery/{status,capacity}
+cat: /sys/class/power_supply/battery/status: No such file or directory
+cat: /sys/class/power_supply/battery/capacity: No such file or directory
+
+
+$ getprop sys.usb.state
+adb
+
+
+$ cat /sys/class/udc/*/{current_speed,maximum_speed,state}
+high-speed
+high-speed
+configured
+
+
+$ ls /sys/class/typec
+port0  port0-partner
+
+
+$ cat /sys/class/typec/port0/{data_role,power_role,power_operation_mode}
+[device]
+[sink]
+default
+
+
+$ ls /sys/class/drm
+card0  card0-DSI-1  card0-Writeback-1  renderD128  version
+
+
+$ grep -E 'fat|fuse|overlay|incfs' /proc/filesystems
+	vfat
+	fuseblk
+nodev	fuse
+nodev	fusectl
+
+
+$ ls /system/bin/*exfat*
+/system/bin/fsck.exfat  /system/bin/mkfs.exfat
+
+
+$ cat /sys/devices/system/cpu/cpufreq/policy*/scaling_governor
+schedutil
+schedutil
+schedutil
+
+
+$ for p in /proc/device-tree/soc*/usb@a6f8800/usb@a600000/{dr_mode,maximum-speed,phy-names} /proc/device-tree/soc*/phy@88e8000/status /proc/device-tree/soc*/displayport-controller@ae90000/status;do echo $p; tr '\0' ' ' < $p;echo;done
+/proc/device-tree/soc@0/usb@a6f8800/usb@a600000/dr_mode
+peripheral 
+/proc/device-tree/soc@0/usb@a6f8800/usb@a600000/maximum-speed
+high-speed 
+/proc/device-tree/soc@0/usb@a6f8800/usb@a600000/phy-names
+usb2-phy 
+/proc/device-tree/soc@0/phy@88e8000/status
+disabled 
+/proc/device-tree/soc*/displayport-controller@ae90000/status
+/system/bin/sh: can't open /proc/device-tree/soc*/displayport-controller@ae90000/status: No such file or directory
+
+
+
+$ cat /sys/devices/system/cpu/cpuidle/current_governor
+menu
+
+
+$ cat /sys/power/suspend_stats/{success,fail}
+0
+0
+
+
+$ cat /proc/uptime
+13229.48 103534.26
+
+
+$ ls /dev/video*
+/dev/video0   /dev/video11  /dev/video14  /dev/video4  /dev/video7
+/dev/video1   /dev/video12  /dev/video2   /dev/video5  /dev/video8
+/dev/video10  /dev/video13  /dev/video3   /dev/video6  /dev/video9
+
+
+$ ls /sys/class/thermal/thermal_zone*/type |wc -l
+26
+

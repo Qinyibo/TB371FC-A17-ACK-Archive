@@ -1,0 +1,58 @@
+**********************
+PowerShell transcript start
+Start time: 20261206124345
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop';$a='E:\android-sdk\platform-tools\adb.exe';$s='TB371FC-LINUX618-DIAG';$d='D:\capture\TB371FC-video-probe\front-stock-hi1339';$log=Join-Path $d ('hi1339-pattern-levels-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log');Start-Transcript -LiteralPath $log|Out-Null
+function A($q){& $a -s $s shell $q};function M($q){A $q;if($LASTEXITCODE -ne 0){throw "Device status $LASTEXITCODE"}}
+$m='hi1339-stock-pattern-levels.ko';$h='ba349bd24b2501f9294a704ceba7c1be1587c5cfc63e92e9052f2a364e5bbba0'
+$down='timeout 10 sh -c "printf %s ac6a000.camss > /sys/bus/platform/drivers/qcom-camss/unbind"';$up='timeout 10 sh -c "printf %s ac6a000.camss > /sys/bus/platform/drivers/qcom-camss/bind"'
+$paused=$false;$change=$false
+try{
+$v=A 'getprop ro.boot.serialno; getprop sys.boot_completed; grep "^hi1339_raw " /proc/modules';if($v[0] -ne 'TB371FC-UNIT-A' -or $v[1] -ne '1' -or $v[2] -notmatch '^hi1339_raw '){throw 'Unexpected driver'}
+$p=Join-Path $d $m;if((Get-FileHash -LiteralPath $p).Hash -ne $h){throw 'Local hash mismatch'}
+& $a -s $s push $p "/dev/$m";if($LASTEXITCODE -ne 0 -or (A "sha256sum /dev/$m") -notmatch "^$h\s"){throw 'Device hash mismatch'}
+if((A 'sha256sum /dev/tb371fc-front-pattern-read') -notmatch '^46609cbfd023aa5894b1b93eb5cf5e2f207420247c23a846fffced1491372175\s' -or (A 'sha256sum /dev/hi1339-raw.ko') -notmatch '^f39596d932657a732b44de4f634f478e20eeefb9154c05a6657c909416b46355\s'){throw 'Test and restore hashes did not match'}
+M 'am force-stop org.lineageos.aperture; stop vendor.camera-provider-2-4';$paused=$true;Start-Sleep 2
+if((A 'getprop init.svc.vendor.camera-provider-2-4') -ne 'stopped' -or (A 'lsof 2>/dev/null | grep -E "/dev/(media[0-9]|v4l-subdev[0-9]|video[0-9])" | head -8')){throw 'Camera not released'}
+$change=$true;M $down;M "rmmod hi1339_raw && timeout 12 insmod /dev/$m";M $up
+$o=A 'timeout 14 /dev/tb371fc-front-pattern-read /dev/media0 msm_vfe1_video0';$rc=$LASTEXITCODE;$o|Select-String 'BAND [0347] |RAW10 sites|STRIDE|FRAME'
+if($rc -ne 0){throw 'Pattern capture failed'}
+}finally{
+try{if($change){
+ if((A 'readlink /sys/bus/platform/devices/ac6a000.camss/driver') -match 'qcom-camss'){M $down}
+ if(A 'grep "^hi1339_stock_pattern " /proc/modules'){M 'rmmod hi1339_stock_pattern'}
+ if(!(A 'grep "^hi1339_raw " /proc/modules')){M 'timeout 12 insmod /dev/hi1339-raw.ko'}
+ M $up;M 'for f in /dev/media[0-9]* /dev/video[0-9]* /dev/v4l-subdev[0-9]*; do if [ -c "$f" ]; then chown root:camera "$f" && chmod 0660 "$f" || exit; fi; done';A 'getprop sys.boot_completed'
+}}finally{if($paused){A 'start vendor.camera-provider-2-4';Start-Sleep 2;A 'am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n org.lineageos.aperture/.CameraLauncher'};Stop-Transcript|Out-Null;"LOG=$log"}
+}
+Process ID: 31036
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+
+
+
+
+
+
+
+
+
+
+
+**********************
+PowerShell transcript end
+End time: 20261206124354
+**********************

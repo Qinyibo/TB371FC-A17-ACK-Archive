@@ -1,0 +1,41 @@
+18.85 111.87
+compatible=lenovo,tb371fc qcom,sm8250 
+model=Qualcomm Technologies, Inc. kona QRD 
+2
+rdinit=/init log_buf_len=4M clk_ignore_unused panic=10 console=ttyGS0 lsm=landlock,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive loglevel=8 cpuidle.off=1 cpufreq.off=1 androidboot.boot_devices=soc@0/1d84000.ufshc androidboot.verifiedbootstate=orange printk.devkmsg=on androidboot.tb371fc_usb_adb=1 androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=TB371FC-UNIT-A androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc androidboot.pcbaverinfo=SOVP androidboot.hwboardid=SOVP_Prc androidboot.secureboot=1
+[    0.780271] msm_dsi ae94000.dsi: supply refgen not found, using dummy regulator
+[    0.782132] msm_dsi ae96000.dsi: supply refgen not found, using dummy regulator
+[    0.782498] TB371FC_MK:msm_dsi_host_register enter
+[    0.782510] TB371FC_MK:msm_dsi_host_register enter
+[    1.868373] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    1.868428] TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+[    1.868470] TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+[    1.868508] TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+[    1.882979] TB371FC_NATIVE_CPUFREQ before-transfer [    0.693666] qcom-cpufreq-hw 18591000.cpufreq: CPUFreq HW driver failed to register
+[    1.883161] TB371FC_NATIVE_CPUFREQ before-transfer [    1.868373] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    1.883351] TB371FC_NATIVE_CPUFREQ before-transfer [    1.868428] TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+[    1.883537] TB371FC_NATIVE_CPUFREQ before-transfer [    1.868470] TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+[    1.883723] TB371FC_NATIVE_CPUFREQ before-transfer [    1.868508] TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+[    1.906815] TB371FC-LINUX618-DIAG: TB371FC_NATIVE_VENDOR_RAM_LAYER_MOUNTED
+[    1.909656] TB371FC-LINUX618-DIAG: TB371FC_NATIVE_SCRATCH_MISC dev=loop3 backing=/tb371fc-test-misc.img ro=0 sectors=128
+[    3.591440] TB371FC-LINUX618-DIAG: QCA6390 mac80211 phy0 ready before Android handoff
+[    3.612903] panel_novatek_nt36523: loading out-of-tree module taints kernel.
+[    3.614475] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[    3.614499] msm_dpu ae01000.display-controller: bound ae96000.dsi (ops dsi_ops)
+[    3.640291] msm_dpu ae01000.display-controller: bound 3d00000.gpu (ops a3xx_ops)
+[    3.642378] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a650_sqe.fw from new location
+[    3.642457] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a650_gmu.bin from new location
+[    4.030854] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[    4.031781] TB371FC-LINUX618-DIAG: TB371FC_NATIVE_PANEL_MODULES_LOADED
+[    4.036936] TB371FC-LINUX618-DIAG: TB371FC_NATIVE_TOUCH_MODULE_LOADED
+[    4.037754] TB371FC-LINUX618-DIAG: TB371FC_NATIVE_PANEL_READY connector=/sys/class/drm/card0-DSI-1/status mode=2944x1840
+[    4.042619] TB371FC-LINUX618-DIAG: TB371FC_NATIVE_FUEL_GAUGE_MODULE_LOADED
+[    4.042659] TB371FC-LINUX618-DIAG: TB371FC_NATIVE_FIRSTSTAGE_HANDOFF Android init with physical userdata and metadata
+[    4.044716] init: init first stage started!
+[    4.097701] init: [libfs_mgr] __mount(source=/dev/block/dm-2,target=/system,type=erofs)=0: Success
+[    4.099430] init: [libfs_mgr] __mount(source=/dev/block/dm-4,target=/vendor,type=erofs)=0: Success
+[    4.268803] init: init second stage started!
+[    4.404576] init: Parsing file /vendor/etc/init/init.spdaemon_wait_spunvm.rc...
+[    5.567996] init: processing action (post-fs) from (/vendor/etc/init/init.spdaemon_wait_spunvm.rc:1)
+[   10.568731] init: wait for '/mnt/vendor/spunvm' timed out and took 5000ms
+[   10.568849] init: Command 'wait /mnt/vendor/spunvm' action=post-fs (/vendor/etc/init/init.spdaemon_wait_spunvm.rc:2) took 5000ms and failed: wait_for_file() failed

@@ -1,0 +1,123 @@
+7429 7418 0:27 / /sys rw,relatime - sysfs sysfs rw,seclabel
+[    3.439955] state change INVALID_STATE -> SNK_UNATTACHED [rev1 NONE_AMS]
+[    3.439985] state change SNK_UNATTACHED -> SNK_ATTACH_WAIT [rev1 NONE_AMS]
+[    3.439987] state change SNK_ATTACH_WAIT -> PORT_RESET [rev1 NONE_AMS]
+[    3.440558] pending state change PORT_RESET -> PORT_RESET_WAIT_OFF @ 100 ms [rev1 NONE_AMS]
+[    3.440562] state change PORT_RESET -> PORT_RESET_WAIT_OFF [delayed 100 ms]
+[    3.440566] pending state change PORT_RESET_WAIT_OFF -> SNK_UNATTACHED @ 920 ms [rev1 NONE_AMS]
+[    4.360994] state change PORT_RESET_WAIT_OFF -> SNK_UNATTACHED [delayed 920 ms]
+[    4.361055] state change SNK_UNATTACHED -> TOGGLING [rev1 NONE_AMS]
+[    4.644796] state change TOGGLING -> SNK_ATTACH_WAIT [rev1 NONE_AMS]
+[    4.644801] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev1 NONE_AMS]
+[    4.845144] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[    4.845161] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev1 NONE_AMS]
+[    4.853499] state change SNK_ATTACHED -> SNK_STARTUP [rev1 NONE_AMS]
+[    4.853510] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[    4.853744] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[    4.854405] pending state change SNK_WAIT_CAPABILITIES -> SNK_SOFT_RESET @ 310 ms [rev3 NONE_AMS]
+[    5.164437] state change SNK_WAIT_CAPABILITIES -> SNK_SOFT_RESET [delayed 310 ms]
+[    5.164444] AMS SOFT_RESET_AMS start
+[    5.164445] state change SNK_SOFT_RESET -> AMS_START [rev3 SOFT_RESET_AMS]
+[    5.164447] state change AMS_START -> SOFT_RESET_SEND [rev3 SOFT_RESET_AMS]
+[    5.164449] PD TX, header: 0x8d
+[    5.169180] state change SOFT_RESET_SEND -> HARD_RESET_SEND [rev3 SOFT_RESET_AMS]
+[    5.169188] AMS SOFT_RESET_AMS finished
+[    5.169217] AMS HARD_RESET start
+[    5.169614] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[    5.169629] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[    5.169695] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[    5.819727] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON [delayed 650 ms]
+[    5.819732] AMS HARD_RESET finished
+[    5.819757] state change SNK_HARD_RESET_SINK_ON -> SNK_STARTUP [rev3 NONE_AMS]
+[    5.819760] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[    5.819873] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[    5.820483] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[    6.130758] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[    6.130766] PD TX, header: 0x87
+[    6.136043] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[    6.136079] AMS HARD_RESET start
+[    6.138147] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[    6.138174] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[    6.138371] pending state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON @ 650 ms [rev3 HARD_RESET]
+[    6.788708] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON [delayed 650 ms]
+[    6.788732] AMS HARD_RESET finished
+[    6.788753] state change SNK_HARD_RESET_SINK_ON -> SNK_STARTUP [rev3 NONE_AMS]
+[    6.788757] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[    6.788905] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[    6.789513] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[    7.099549] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[    7.099558] PD TX, header: 0x87
+[    7.104708] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> SNK_READY [rev3 NONE_AMS]
+[   63.445070] CC1: 0 -> 0, CC2: 3 -> 0 [state SNK_READY, polarity 1, disconnected]
+[   63.445076] state change SNK_READY -> SNK_UNATTACHED [rev3 NONE_AMS]
+[   66.989763] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[   66.989787] state change SNK_ATTACH_WAIT -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[   66.989789] pending state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED @ 200 ms [rev3 NONE_AMS]
+[   67.189803] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[   67.189809] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[   67.199610] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[   67.199734] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[   67.199903] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[   67.200519] pending state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT @ 310 ms [rev3 NONE_AMS]
+[   67.281838] PD RX, header: 0x51a1 [1]
+[   67.281971] state change SNK_WAIT_CAPABILITIES -> SNK_NEGOTIATE_CAPABILITIES [rev3 POWER_NEGOTIATION]
+[   67.281984] PD TX, header: 0x1082
+[   67.283390] pending state change SNK_NEGOTIATE_CAPABILITIES -> HARD_RESET_SEND @ 60 ms [rev3 POWER_NEGOTIATION]
+[   67.284635] PD RX, header: 0x3a3 [1]
+[   67.284638] state change SNK_NEGOTIATE_CAPABILITIES -> SNK_TRANSITION_SINK [rev3 POWER_NEGOTIATION]
+[   67.284745] pending state change SNK_TRANSITION_SINK -> HARD_RESET_SEND @ 500 ms [rev3 POWER_NEGOTIATION]
+[   67.589313] PD RX, header: 0x5a6 [1]
+[   67.589486] state change SNK_TRANSITION_SINK -> SNK_READY [rev3 POWER_NEGOTIATION]
+[   67.589604] AMS POWER_NEGOTIATION finished
+[   67.589607] AMS DISCOVER_IDENTITY start
+[   67.603667] CC1: 4 -> 5, CC2: 0 -> 0 [state SNK_READY, polarity 0, connected]
+[   67.689624] AMS DISCOVER_IDENTITY start
+[   67.689627] PD TX, header: 0x128f
+[   67.693166] PD RX, header: 0x57af [1]
+[   67.693172] Rx VDM cmd 0xff00a041 type 1 cmd 1 len 5
+[   67.693179] AMS DISCOVER_IDENTITY finished
+[   67.693305] AMS DISCOVER_SVIDS start
+[   67.693309] PD TX, header: 0x148f
+[   67.696488] PD RX, header: 0x39af [1]
+[   67.696498] Rx VDM cmd 0xff00a042 type 1 cmd 2 len 3
+[   67.696507] AMS DISCOVER_SVIDS finished
+[   67.696519] AMS DISCOVER_MODES start
+[   67.696523] PD TX, header: 0x168f
+[   67.699554] PD RX, header: 0x2baf [1]
+[   67.699560] Rx VDM cmd 0x57ea043 type 1 cmd 3 len 2
+[   67.699566] AMS DISCOVER_MODES finished
+[   67.699576] AMS DISCOVER_MODES start
+[   67.699579] PD TX, header: 0x188f
+[   67.702591] PD RX, header: 0x2daf [1]
+[   67.702595] Rx VDM cmd 0xff01a043 type 1 cmd 3 len 2
+[   67.702600] AMS DISCOVER_MODES finished
+[   67.984226] PD RX, header: 0xfa8 [1]
+[   67.984241] PD TX, header: 0x4a84
+[   67.986094] AMS GET_SINK_CAPABILITIES finished
+[   67.987679] PD RX, header: 0x1a9 [1]
+[   67.987689] state change SNK_READY -> DR_SWAP_ACCEPT [rev3 DATA_ROLE_SWAP]
+[   67.987699] PD TX, header: 0xc83
+[   67.988992] state change DR_SWAP_ACCEPT -> DR_SWAP_CHANGE_DR [rev3 DATA_ROLE_SWAP]
+[   67.990108] AMS DATA_ROLE_SWAP finished
+[   67.990114] state change DR_SWAP_CHANGE_DR -> SNK_READY [rev3 NONE_AMS]
+[   67.990141] AMS DISCOVER_IDENTITY start
+[   67.990150] PD TX, header: 0x1eaf
+[   67.993642] PD RX, header: 0x538f [1]
+[   67.993647] Rx VDM cmd 0xff00a041 type 1 cmd 1 len 5
+[   67.993652] AMS DISCOVER_IDENTITY finished
+[   67.993725] AMS DISCOVER_SVIDS start
+[   67.993728] PD TX, header: 0x10af
+[   67.996898] PD RX, header: 0x358f [1]
+[   67.996906] Rx VDM cmd 0xff00a042 type 1 cmd 2 len 3
+[   67.996915] AMS DISCOVER_SVIDS finished
+[   67.996930] AMS DISCOVER_MODES start
+[   67.996936] PD TX, header: 0x12af
+[   68.000025] PD RX, header: 0x278f [1]
+[   68.000033] Rx VDM cmd 0x57ea043 type 1 cmd 3 len 2
+[   68.000044] AMS DISCOVER_MODES finished
+[   68.000059] AMS DISCOVER_MODES start
+[   68.000063] PD TX, header: 0x14af
+[   68.003066] PD RX, header: 0x298f [1]
+[   68.003074] Rx VDM cmd 0xff01a043 type 1 cmd 3 len 2
+[   68.003082] AMS DISCOVER_MODES finished
+156.83 1096.03

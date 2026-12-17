@@ -1,0 +1,10 @@
+{
+  "rev": 15,
+  "time": "2026-12-16T12:12:04+08:00",
+  "id": "APEX",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 06:06 启动链：ro.boot.bootreason=bootloader,bootstrap-apexd-failed 对应 apexd.rc 的 apexd-bootstrap reboot_on_failure 配置，仅证某次启动在 bootstrap 阶段失败并重启；当前成功启动仅见预装 APEX 扫描，非失败启动日志；无 pstore 无法倒推第一次复位源；不与 #05 或 SS02 合并。",
+  "next": "不盲复现；下次异常窗口保存 bootreason.history/apexd init 日志/apex 挂载态；按 #43 主机侧实时日志方向",
+  "git": null
+}

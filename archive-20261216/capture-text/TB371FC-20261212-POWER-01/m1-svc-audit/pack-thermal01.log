@@ -1,0 +1,13 @@
+/mnt/d/capture/TB371FC-20261212-POWER-01/m1-svc-audit/vendor-usb01.img: OK
+/mnt/d/capture/TB371FC-20261212-POWER-01/m1-svc-audit/thermal-v3-01: OK
+orig/vendor/bin/hw/android.hardware.thermal@2.0-service.qti: OK
+orig/vendor/etc/init/android.hardware.thermal@2.0-service.qti.rc: OK
+orig/vendor/etc/selinux/vendor_file_contexts: OK
+entries=3214 unlabeled=0
+entries=3214 unlabeled=0
+bin/hw/android.hardware.thermal-service.tb371fc (33261, 0, 2000, 0, 1, {'security.selinux': b'u:object_r:hal_thermal_default_exec:s0'}, '937d8f5ac3c9c58474acab56fc745f838decc7d10a7f32f4942722438e1ddfc7')
+etc/init/thermal-tb371fc.rc (33188, 0, 0, 0, 1, {'security.selinux': b'u:object_r:vendor_configs_file:s0'}, 'a450e5373af77c9b72c1fa2dc70c08cc7e3ff85cd0009981046646b64d5eadd1')
+etc/vintf/manifest/thermal-tb371fc.xml (33188, 0, 0, 0, 1, {'security.selinux': b'u:object_r:vendor_configs_file:s0'}, '1fb0b258b4628a44fa2c67fd571291d4b0c365c3d0655753c058099bd9123764')
+Removed ['bin/hw/android.hardware.thermal@2.0-service.qti', 'etc/init/android.hardware.thermal@2.0-service.qti.rc'] updated etc/selinux/vendor_file_contexts entries 3214
+558559232 bytes
+95fe73ba0b760c0c28838802835d71960699fd67dc3c49e2e083d021c3e28ab7  vendor-thermal.img

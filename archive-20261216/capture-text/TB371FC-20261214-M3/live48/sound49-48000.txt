@@ -1,0 +1,65 @@
+7e4d078ba08c1102b8d1d504669129f097a63d27346e0737ee4497a311ef43d5  /dev/music48.ozWwechr/play
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:5
+   Current: 2 (speaker): 5, 80 (bt_a2dp): 2, 100 (bt_a2dp_hp): 2, 4000000 (usb_headset): 3, 20000000 (ble_headset): 2, 20000002 (ble_broadcast): 2, 40000000 (default): 5
+   Devices: speaker(2)
+closed
+session s123 started (pid 31120)
+rate=48000 burst=4098 buffer=8196
+0.752 sec=1 written=48000 read=40960 xrun=0
+1.774 sec=2 written=96000 read=90112 xrun=0
+2.794 sec=3 written=144000 read=139264 xrun=0
+[2860ms · session s123 · pid 31120]3.814 sec=4 written=192000 read=188416 xrun=0
+[229ms · session s123 · running]4.833 sec=5 written=240000 read=237568 xrun=0
+[1007ms · session s123 · running]5.882 sec=6 written=288000 read=286720 xrun=0
+[1030ms · session s123 · running]6.902 sec=7 written=336000 read=335872 xrun=0
+[1010ms · session s123 · running]late_xruns=0 max_write_ms=179.98
+[0ms · session s123 · exited 0]
+54.69 374.91
+state: RUNNING
+owner_pid   : 666
+trigger_time: 51.868048728
+tstamp      : 54.694203154
+delay       : 5760
+avail       : 0
+avail_max   : 5280
+-----
+hw_ptr      : 136800
+appl_ptr    : 142560
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 4
+rate: 48000 (48000/1)
+period_size: 1440
+buffer_size: 5760
+tstamp_mode: ENABLE
+period_step: 1
+avail_min: 1440
+start_threshold: 2880
+stop_threshold: 5760
+silence_threshold: 0
+silence_size: 0
+boundary: 6485183463413514240
+Output thread 0xb400fa7e2e1cc790, name AudioOut_D, tid 669, type 0 (MIXER):
+  Standby: no
+  Sample rate: 48000 Hz
+  Timestamp stats: n=2 disc=1 cold=0 nRdy=0 err=33 rate=nan jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  Hal write jitter ms stats: ave=-1.42751 std=12.7231 min=-39.8708 max=5.59307
+  Delayed writes: 0
+  Normal mixer raw underrun counters: partial=0 empty=0
+    Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate x ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+             55    yes    2345/      0      65       8 A  0x000 00000001 00000003  48000 1  3   1  2   -33     0     0     0          -33      false 00022000   8196    8196 A         0        0      false        false  310.11 t
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate x ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+[   52.258204] tfa98xx 15-0034: TB371FC_TRACE: DSP start returned 0
+[   52.652791] tfa98xx 15-0035: TB371FC_TRACE: DSP start returned 0
+[   53.079488] tfa98xx 15-0036: TB371FC_TRACE: DSP start returned 0
+[   53.517378] tfa98xx 15-0037: TB371FC_TRACE: DSP start returned 0
+[   53.530762] tfa98xx 15-0034: TB371FC_GROUP: UNMUTE rc=0
+[   53.533021] tfa98xx 15-0035: TB371FC_GROUP: UNMUTE rc=0
+[   53.535292] tfa98xx 15-0036: TB371FC_GROUP: UNMUTE rc=0
+[   53.537548] tfa98xx 15-0037: TB371FC_GROUP: UNMUTE rc=0

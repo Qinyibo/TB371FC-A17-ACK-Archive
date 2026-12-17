@@ -1,0 +1,304 @@
+[
+  {
+    "node": "/soc/qcom,glink/adsp",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,glink/adsp/qcom,adsp_qrtr",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,glink/adsp/qcom,apr_tal_rpmsg",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,glink/adsp/qcom,msm_fastrpc_rpmsg",
+    "compatible": [
+      "qcom,msm-fastrpc-rpmsg"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,glink/adsp/qcom,adsp_glink_ssr",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,glink/adsp/qcom,gpr",
+    "compatible": [
+      "qcom,gpr"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,glink/adsp/qcom,gpr/spf_core",
+    "compatible": [
+      "qcom,spf_core"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,glink/adsp/qcom,gpr/audio-pkt",
+    "compatible": [
+      "qcom,audio-pkt"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,glink/adsp/qcom,gpr/q6prm",
+    "compatible": [
+      "qcom,audio_prm"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,glink/adsp/qcom,gpr/voice-mhi",
+    "compatible": [
+      "qcom,voice_mhi_gpr"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,lpass@17300000",
+    "compatible": [
+      "qcom,pil-tz-generic"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,msm-adsprpc-mem",
+    "compatible": [
+      "qcom,msm-adsprpc-mem-region"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/mem_dump/etf_lpass",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/mem_dump/etflpass_reg",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/ad-hoc-bus/slv-qhs-lpass-cfg",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/apps-smmu@15000000/adsp_tbu@1519d000",
+    "compatible": [
+      "qcom,qsmmuv500-tbu"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/pinctrl@f000000/wcd938x_reset_active",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/pinctrl@f000000/wcd938x_reset_active/mux",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/pinctrl@f000000/wcd938x_reset_active/config",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/pinctrl@f000000/wcd938x_reset_sleep",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/pinctrl@f000000/wcd938x_reset_sleep/mux",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/pinctrl@f000000/wcd938x_reset_sleep/config",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,smp2p-adsp",
+    "compatible": [
+      "qcom,smp2p"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,smp2p-adsp/master-kernel",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,smp2p-adsp/slave-kernel",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,smp2p-adsp/qcom,smp2p-rdbg2-out",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,smp2p-adsp/qcom,smp2p-rdbg2-in",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/i2c@884000/tfa98xx@34",
+    "compatible": [
+      "tfa,tfa98xx"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/i2c@884000/tfa98xx@35",
+    "compatible": [
+      "tfa,tfa98xx"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/i2c@884000/tfa98xx@36",
+    "compatible": [
+      "tfa,tfa98xx"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/i2c@884000/tfa98xx@37",
+    "compatible": [
+      "tfa,tfa98xx"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,msm-audio-apr/qcom,q6core-audio/vote_lpass_core_hw",
+    "compatible": [
+      "qcom,audio-ref-clk"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,msm-audio-apr/qcom,q6core-audio/vote_lpass_audio_hw",
+    "compatible": [
+      "qcom,audio-ref-clk"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@3220000/tx_swr_master/wcd938x-tx-slave",
+    "compatible": [
+      "qcom,wcd938x-slave"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@3200000/rx_swr_master/wcd938x-rx-slave",
+    "compatible": [
+      "qcom,wcd938x-slave"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/wcd938x-codec",
+    "compatible": [
+      "qcom,wcd938x-codec"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/qcom,msm-adsp-loader",
+    "compatible": [
+      "qcom,adsp-loader"
+    ],
+    "status": "ok",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/spf_core_platform/vote_lpass_core_hw_ar",
+    "compatible": [
+      "qcom,audio-ref-clk"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/spf_core_platform/vote_lpass_audio_hw_ar",
+    "compatible": [
+      "qcom,audio-ref-clk"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc/ipcc-self-ping-adsp",
+    "compatible": [
+      "qcom,ipcc-self-ping"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/reserved-memory/pil_adsp_region@8a100000",
+    "compatible": [
+      "removed-dma-pool"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/reserved-memory/adsp_region",
+    "compatible": [
+      "shared-dma-pool"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  }
+]

@@ -1,0 +1,22 @@
+2120.42 12687.65
+Not connected.
+  connect-network <ssid> open|owe|wpa2|wpa3|wep [<passphrase>] [-x] [-m] [-d] [-b <bssid>] [-r auto|none|persistent|non_persistent]
+  start-scan
+    -l - Remove suggestion with lingering, if not set will disconnect immediately 
+  set-connected-score <score>
+    Set connected wifi network score (to choose between LTE & Wifi for default route).
+    This turns off the active connected scorer (default or external).
+    Only works while connected to a wifi network. This score will stay in effect until you call reset-connected-score or the device disconnects from the current network.
+  reset-connected-score
+    Turns on the default connected scorer.
+    set the delay for the next screen-on connectivity scan in milliseconds.
+  set-ipreach-disconnect enabled|disabled
+    Sets whether CMD_IP_REACHABILITY_LOST events should trigger disconnects.
+  get-ipreach-disconnect
+    Gets setting of CMD_IP_REACHABILITY_LOST events triggering disconnects.
+count 22 5745 2
+netId 0 security wpa2-psk
+netId 0 security wpa3-sae^
+devcd3
+disabled
+2120.54 12688.41

@@ -1,0 +1,13 @@
+1
+--- no soundcards ---
+audioserver   1255     1   11065864  13528 binder_ioctl_write_read 0 S android.hardware.audio.service-aidl.example
+audioserver   1258     1   10871656  11732 binder_ioctl_write_read 0 S android.hardware.audio.effect.service-aidl.example
+audioserver   1264     1   11221400  32844 binder_ioctl_write_read 0 S audioserver
+Output thread 0xb400e3c0d4edf790, name AudioOut_D, tid 1335, type 0 (MIXER):
+  Standby: yes
+  Sample rate: 44100 Hz
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+Service android.hardware.audio.core.IModule/usb: not found
+ed7f3b4a72819f73c9480b27c1d6cee67b7f20a70203a2e46614ef7a96b9a4f1  /vendor/lib/modules/tb371fc_qseecom_compat.ko
+/dev/tb371fc-vendor-loop /postinstall erofs ro,seclabel,nosuid,nodev,noexec,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+overlay /vendor overlay ro,seclabel,noatime,lowerdir=/postinstall:/vendor,redirect_dir=nofollow,userxattr 0 0

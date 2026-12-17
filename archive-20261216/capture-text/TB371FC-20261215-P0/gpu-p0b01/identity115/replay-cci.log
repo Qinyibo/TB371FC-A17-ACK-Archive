@@ -1,0 +1,65 @@
+make: Entering directory '/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src'
+make[1]: Entering directory '/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/out'
+  SYNC    include/config/auto.conf.cmd
+  GEN     Makefile
+*
+* Restart config...
+*
+*
+* Compile-time checks and compiler options
+*
+Debug information
+  1. Disable debug information (DEBUG_INFO_NONE)
+> 2. Rely on the toolchain's implicit default DWARF version (DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT)
+  3. Generate DWARF Version 4 debuginfo (DEBUG_INFO_DWARF4)
+  4. Generate DWARF Version 5 debuginfo (DEBUG_INFO_DWARF5)
+choice[1-4?]: 2
+Reduce debugging information (DEBUG_INFO_REDUCED) [N/y/?] n
+Compressed Debug information
+> 1. Don't compress debug information (DEBUG_INFO_COMPRESSED_NONE)
+  2. Compress debugging information with zlib (DEBUG_INFO_COMPRESSED_ZLIB)
+  3. Compress debugging information with zstd (DEBUG_INFO_COMPRESSED_ZSTD)
+choice[1-3?]: 1
+Produce split debuginfo in .dwo files (DEBUG_INFO_SPLIT) [N/y/?] n
+Generate BTF type information (DEBUG_INFO_BTF) [N/y/?] (NEW) llvm-strip --strip-debug -o "$REPRO/identity-i2c-qcom-cci.ko" "out/$f.ko"
+Generate BTF type information (DEBUG_INFO_BTF) [N/y/?] (NEW) sha256sum "$REPRO/"{identity,base}-i2c-qcom-cci.ko
+Generate BTF type information (DEBUG_INFO_BTF) [N/y/?] (NEW) 
+Error in reading or end of file.
+
+Provide GDB scripts for kernel debugging (GDB_SCRIPTS) [N/y/?] n
+Warn for stack frames larger than (FRAME_WARN) [2048] 2048
+Strip assembler-generated symbols during link (STRIP_ASM_SYMS) [N/y/?] n
+Install uapi headers to usr/include (HEADERS_INSTALL) [N/y/?] n
+Make section mismatch errors non-fatal (SECTION_MISMATCH_WARN_ONLY) [Y/n/?] y
+Compile the kernel with frame pointers (FRAME_POINTER) [Y/?] y
+Force weak per-cpu definitions (DEBUG_FORCE_WEAK_PER_CPU) [N/y/?] n
+  GEN     Makefile
+  CC      scripts/mod/empty.o
+  CC      scripts/mod/devicetable-offsets.s
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTCC  scripts/mod/symsearch.o
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+  CC      arch/arm64/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CALL    /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src/scripts/checksyscalls.sh
+  CC      arch/arm64/kernel/vdso/vgettimeofday.o
+  CC      arch/arm64/kernel/vdso/vgetrandom.o
+  LD      arch/arm64/kernel/vdso/vdso.so.dbg
+  VDSOSYM include/generated/vdso-offsets.h
+  OBJCOPY arch/arm64/kernel/vdso/vdso.so
+  CC [M]  drivers/i2c/busses/i2c-qcom-cci.o
+  MODPOST Module.symvers
+WARNING: modpost: EXPORT symbol "__alloc_bucket_spinlocks" [vmlinux] version generation failed, symbol will not be versioned.
+Is "__alloc_bucket_spinlocks" prototyped in <asm/asm-prototypes.h>?
+WARNING: modpost: EXPORT symbol "free_bucket_spinlocks" [vmlinux] version generation failed, symbol will not be versioned.
+Is "free_bucket_spinlocks" prototyped in <asm/asm-prototypes.h>?
+  CC [M]  drivers/i2c/busses/i2c-qcom-cci.mod.o
+  CC [M]  .module-common.o
+  LD [M]  drivers/i2c/busses/i2c-qcom-cci.ko
+make[1]: Leaving directory '/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/out'
+make: Leaving directory '/mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/clean/src'
+END

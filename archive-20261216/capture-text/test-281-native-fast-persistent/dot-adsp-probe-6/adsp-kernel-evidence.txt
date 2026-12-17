@@ -1,0 +1,49 @@
+[    0.000000] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: [Firmware Bug]: failed to set PC mode: -3
+[    0.105022] scmi_core: SCMI protocol bus registered
+[    0.105116] qcom_scm: convention: smc arm 64
+[    0.107157] qcom_scm firmware:scm: qseecom: found qseecom with version 0x1402000
+[    0.107194] qcom_scm firmware:scm: qseecom: untested machine, skipping
+[    0.668113] Loading compiled-in X.509 certificates
+[    1.968519] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.585756] [drm] Loaded GMU firmware v2.1.8
+[    3.978305] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[    3.987518] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    3.998910] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[    3.998924] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[    4.123638] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    4.151382] SELinux:  Permission firmware_load in class system not defined in policy.
+[    4.186129] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <187156 us>
+[    4.272437] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    4.344815] init: Parsing file /vendor/etc/init/vendor.qti.adsprpc-service.rc...
+[    4.410891] ueventd: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[   14.049770] qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to 17300000.remoteproc
+[   14.265964] init: processing action (firmware_mounts_complete) from (/system/etc/init/hw/init.rc:546)
+[   14.306572] type=1400 audit(14.299:327): avc:  denied  { read } for  comm="kcmdlinectrl" name="compatible" dev="sysfs" ino=643 scontext=u:r:kcmdlinectrl:s0 tcontext=u:object_r:sysfs_dt_firmware_android:s0 tclass=file permissive=1
+[   14.306668] type=1400 audit(14.299:328): avc:  denied  { open } for  comm="kcmdlinectrl" path="/sys/firmware/devicetree/base/firmware/android/compatible" dev="sysfs" ino=643 scontext=u:r:kcmdlinectrl:s0 tcontext=u:object_r:sysfs_dt_firmware_android:s0 tclass=file permissive=1
+[   14.306724] type=1400 audit(14.299:329): avc:  denied  { getattr } for  comm="kcmdlinectrl" path="/sys/firmware/devicetree/base/firmware/android/compatible" dev="sysfs" ino=643 scontext=u:r:kcmdlinectrl:s0 tcontext=u:object_r:sysfs_dt_firmware_android:s0 tclass=file permissive=1
+[   14.936077] type=1400 audit(14.927:352): avc:  denied  { read } for  comm="misctrl" name="compatible" dev="sysfs" ino=643 scontext=u:r:misctrl:s0 tcontext=u:object_r:sysfs_dt_firmware_android:s0 tclass=file permissive=1
+[   14.936170] type=1400 audit(14.927:353): avc:  denied  { open } for  comm="misctrl" path="/sys/firmware/devicetree/base/firmware/android/compatible" dev="sysfs" ino=643 scontext=u:r:misctrl:s0 tcontext=u:object_r:sysfs_dt_firmware_android:s0 tclass=file permissive=1
+[   14.936226] type=1400 audit(14.927:354): avc:  denied  { getattr } for  comm="misctrl" path="/sys/firmware/devicetree/base/firmware/android/compatible" dev="sysfs" ino=643 scontext=u:r:misctrl:s0 tcontext=u:object_r:sysfs_dt_firmware_android:s0 tclass=file permissive=1
+[   14.943295] type=1400 audit(14.935:359): avc:  denied  { read } for  comm="misctrl" name="compatible" dev="sysfs" ino=643 scontext=u:r:misctrl:s0 tcontext=u:object_r:sysfs_dt_firmware_android:s0 tclass=file permissive=1
+[   14.943348] type=1400 audit(14.935:360): avc:  denied  { open } for  comm="misctrl" path="/sys/firmware/devicetree/base/firmware/android/compatible" dev="sysfs" ino=643 scontext=u:r:misctrl:s0 tcontext=u:object_r:sysfs_dt_firmware_android:s0 tclass=file permissive=1
+[   14.943417] type=1400 audit(14.935:361): avc:  denied  { getattr } for  comm="misctrl" path="/sys/firmware/devicetree/base/firmware/android/compatible" dev="sysfs" ino=643 scontext=u:r:misctrl:s0 tcontext=u:object_r:sysfs_dt_firmware_android:s0 tclass=file permissive=1
+[   15.924096] [NVT-ts-spi] nvt_panel_resume_work 1841: panel_enabled: initializing/reloading touch firmware
+[   15.924134] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[   15.924147] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[   16.007626] type=1400 audit(15.999:411): avc:  denied  { read } for  comm="kcmdlinectrl" name="compatible" dev="sysfs" ino=643 scontext=u:r:kcmdlinectrl:s0 tcontext=u:object_r:sysfs_dt_firmware_android:s0 tclass=file permissive=1
+[   16.007709] type=1400 audit(15.999:412): avc:  denied  { open } for  comm="kcmdlinectrl" path="/sys/firmware/devicetree/base/firmware/android/compatible" dev="sysfs" ino=643 scontext=u:r:kcmdlinectrl:s0 tcontext=u:object_r:sysfs_dt_firmware_android:s0 tclass=file permissive=1
+[   16.007765] type=1400 audit(15.999:413): avc:  denied  { getattr } for  comm="kcmdlinectrl" path="/sys/firmware/devicetree/base/firmware/android/compatible" dev="sysfs" ino=643 scontext=u:r:kcmdlinectrl:s0 tcontext=u:object_r:sysfs_dt_firmware_android:s0 tclass=file permissive=1
+[   16.112522] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <188334 us>
+[   16.554558] init: starting service 'vendor.adsprpcd'...
+[   16.565926] init: ... started service 'vendor.adsprpcd' has pid 1133
+[   16.566975] init: starting service 'vendor.adsprpcd_audiopd'...
+[   16.570751] init: ... started service 'vendor.adsprpcd_audiopd' has pid 1134
+[   41.038519] type=1400 audit(1767945365.035:14523): avc:  denied  { module_load } for  comm="insmod" path="/dev/tb371fc-adsp-probe-6/qcom_sysmon.ko" dev="tmpfs" ino=1784 scontext=u:r:su:s0 tcontext=u:object_r:device:s0 tclass=system permissive=1
+[   41.135332] type=1400 audit(1767945365.131:14524): avc:  denied  { module_load } for  comm="insmod" path="/dev/tb371fc-adsp-probe-6/qcom_q6v5.ko" dev="tmpfs" ino=1782 scontext=u:r:su:s0 tcontext=u:object_r:device:s0 tclass=system permissive=1
+[   41.484511] remoteproc remoteproc0: adsp is available
+[   41.484680] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[   41.484756] remoteproc remoteproc0: powering up adsp
+[   41.484792] remoteproc remoteproc0: Direct firmware load for adsp.mdt failed with error -2
+[   41.484800] remoteproc remoteproc0: request_firmware failed: -2

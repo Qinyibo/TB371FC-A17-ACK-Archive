@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Check the actual A17 vendor image against the matching unified build."""
+import argparse
+import csv
+import hashlib
+import os
+from pathlib import Path
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def check_loads(candidate, gate):
+    with gate.open() as stream:
+        modules = {r["filename"]: r for r in csv.DictReader(stream, delimiter="\t")}
+    loads = set()
+
+    def accept(file, where, seen):
+        if file in loads:
+            raise ValueError(("duplicate module load", file))
+        loads.add(file)
+        row = modules[file]
+        missing = {s.replace("-", "_") for s in row["depends"].split(",") if s} - seen
+        if row["origin"] != where or missing:
+            raise ValueError(("module order/location", where, file, missing))
+        seen.add(row["name"])
+
+    boot = set()
+    for file in Path(__file__).with_name("boot.load").read_text().splitlines():
+        accept(file, "boot", boot)
+    vendor = set()
+    for rc in (candidate / "etc/init").rglob("*.rc"):
+        seen = boot.copy()
+        for line in rc.read_text().splitlines():
+            fields = line.split()
+            if fields[:1] == ["insmod"] and fields[1].startswith("/vendor/lib/modules/"):
+                file = Path(fields[1]).name
+                accept(file, "vendor", seen)
+                vendor.add(file)
+    optional = {"hi1339_raw.ko", "tb371fc_gt9772.ko"}
+    if vendor != {k for k, v in modules.items() if v["origin"] == "vendor"} - optional:
+        raise ValueError(("vendor rc coverage", vendor))
+    print("load order: boot", len(boot), "vendor rc", len(vendor), "optional", sorted(optional))
+
+
+def verify(root, release):
+    modules = release / "modules/vendor"
+    with (release / "gate/modules.tsv").open() as table:
+        pins = {row["filename"]: row["sha256"] for row in csv.DictReader(table, delimiter="\t")
+                if row["origin"] == "vendor"}
+    expected = set(Path(__file__).with_name("vendor.list").read_text().splitlines())
+    if pins.keys() != expected or {p.name for p in modules.glob("*.ko")} != expected:
+        raise ValueError("module build and board inventory differ")
+    found = set()
+    entries = 0
+    for path in [root, *root.rglob("*")]:
+        label = os.getxattr(path, "security.selinux", follow_symlinks=False).rstrip(b"\0")
+        fields = label.split(b":")
+        if len(fields) < 4 or fields[:2] != [b"u", b"object_r"] or fields[2] in (b"", b"unlabeled"):
+            raise ValueError(("invalid label", path, label))
+        entries += 1
+        if path.suffix != ".ko":
+            continue
+        if path.parent != root / "lib/modules" or path.is_symlink() or path.name not in pins:
+            raise ValueError(("unexpected module", path))
+        if pins[path.name] != digest(path) or pins[path.name] != digest(modules / path.name):
+            raise ValueError(("module content differs", path))
+        found.add(path.name)
+    if found != expected:
+        raise ValueError(("missing modules", sorted(expected - found)))
+    check_loads(root, release / "gate/modules.tsv")
+    print(f"vendor entries {entries}, unlabeled 0, matching modules {len(found)}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("vendor", type=Path, help="root of the mounted EROFS image")
+    parser.add_argument("release", type=Path, help="release.sh output")
+    args = parser.parse_args()
+    verify(args.vendor, args.release)

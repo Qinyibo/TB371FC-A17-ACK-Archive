@@ -1,0 +1,7 @@
+current/bin/tb371fc-autoconfig.sh:200:PDB_BLOCK=/dev/block/bootdevice
+current/etc/tb371fc-boot-media/start.sh:187:   if [ -d /dev/block/bootdevice ] && [ ! -L /dev/block/bootdevice ]; then
+current/etc/tb371fc-boot-media/start.sh:188:     mv /dev/block/bootdevice /dev/block/bootdevice.frp_bak 2>/dev/null || :
+current/etc/tb371fc-boot-media/start.sh:190:   ln -sfn /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+current/etc/tb371fc-boot-media/start.sh:193:   if [ -d /dev/block/bootdevice.frp_bak ]; then
+current/etc/tb371fc-boot-media/start.sh:194:     rm -f /dev/block/bootdevice
+current/etc/tb371fc-boot-media/start.sh:195:     mv /dev/block/bootdevice.frp_bak /dev/block/bootdevice

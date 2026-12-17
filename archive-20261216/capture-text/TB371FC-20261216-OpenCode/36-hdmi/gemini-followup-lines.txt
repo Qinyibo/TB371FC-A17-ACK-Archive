@@ -1,0 +1,36 @@
+141:	bool link_clks_on;
+142:	bool stream_clks_on;
+1705:		   str_on_off(ctrl->stream_clks_on),
+1706:		   str_on_off(ctrl->link_clks_on),
+1724:		   str_on_off(ctrl->stream_clks_on),
+1725:		   str_on_off(ctrl->link_clks_on),
+1736:	if (ctrl->link_clks_on) {
+1751:	ctrl->link_clks_on = true;
+1755:		   str_on_off(ctrl->stream_clks_on),
+1756:		   str_on_off(ctrl->link_clks_on),
+1770:	ctrl->link_clks_on = false;
+1774:		   str_on_off(ctrl->stream_clks_on),
+1775:		   str_on_off(ctrl->link_clks_on),
+1779:static int msm_dp_ctrl_enable_mainlink_clocks(struct msm_dp_ctrl_private *ctrl)
+1956:	ret = msm_dp_ctrl_enable_mainlink_clocks(ctrl);
+1965:static int msm_dp_ctrl_deinitialize_mainlink(struct msm_dp_ctrl_private *ctrl)
+2162:	msm_dp_ctrl_off(&ctrl->msm_dp_ctrl);
+2164:	ret = msm_dp_ctrl_on_link(&ctrl->msm_dp_ctrl);
+2177:	if (ctrl->stream_clks_on) {
+2185:		ctrl->stream_clks_on = true;
+2259:int msm_dp_ctrl_on_link(struct msm_dp_ctrl *msm_dp_ctrl)
+2297:	rc = msm_dp_ctrl_enable_mainlink_clocks(ctrl);
+2380:		msm_dp_ctrl_deinitialize_mainlink(ctrl);
+2387:static int msm_dp_ctrl_link_retrain(struct msm_dp_ctrl_private *ctrl)
+2462:int msm_dp_ctrl_on_stream(struct msm_dp_ctrl *msm_dp_ctrl, bool force_link_train)
+2486:		ctrl->core_clks_on, ctrl->link_clks_on, ctrl->stream_clks_on);
+2488:	if (!ctrl->link_clks_on) { /* link clk is off */
+2489:		ret = msm_dp_ctrl_enable_mainlink_clocks(ctrl);
+2502:	if (ctrl->stream_clks_on) {
+2510:		ctrl->stream_clks_on = true;
+2514:		msm_dp_ctrl_link_retrain(ctrl);
+2565:	if (ctrl->stream_clks_on) {
+2567:		ctrl->stream_clks_on = false;
+2605:void msm_dp_ctrl_off(struct msm_dp_ctrl *msm_dp_ctrl)
+2619:	if (ctrl->stream_clks_on) {
+2621:		ctrl->stream_clks_on = false;

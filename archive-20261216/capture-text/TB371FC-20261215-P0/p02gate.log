@@ -1,0 +1,29 @@
+not packaged: []
+unmatched live IDs: []
+outside modules.order: ['hi1339_raw', 'led_class_flash', 'leds_qcom_flash', 'nt36523_ts', 's5k4h7', 'sg', 'snd_soc_tfa98xx', 'tb371fc_charge_report', 'tb371fc_ctn730', 'tb371fc_firstcard_listen', 'tb371fc_goodix_fp', 'tb371fc_gt9772', 'tb371fc_qseecom_compat', 'tb371fc_smb1396_pps', 'tb371fc_torch']
+{
+  "additional_packaged_names": 15,
+  "board_bad_modules": 0,
+  "board_layout": "0xe2d15697",
+  "board_mismatches": 0,
+  "boot": 101,
+  "built_names": 1355,
+  "imports": 6622,
+  "live_only": 0,
+  "loaded_names": 115,
+  "matched_live_names": 115,
+  "not_packaged_by_name": 1255,
+  "packaged": 115,
+  "trial_bad_modules": 0,
+  "trial_layout": "0xe2d15697",
+  "trial_mismatches": 0,
+  "unique_names": 115,
+  "unversioned_imports": 0,
+  "vendor": 14
+}
+{('keep', 'match'): 223, ('m3', 'match'): 19, ('review', 'review'): 47, ('review', 'match'): 1} blocking mismatches: 0
+sched_switch FUNC_PROTO parameters 5
+cpu_frequency FUNC_PROTO parameters 3
+sched_process_free FUNC_PROTO parameters 2
+A17 BPF providers in /mnt/aosp17/tb371fc-p0-clock-1215/clock/out/vmlinux: dma_buf_export register_kprobe perf_kprobe_init fuse_prog_ops fuse_verifier_ops
+A17 BPF providers in /mnt/aosp17/tb371fc-p0b02-1215/mounted/lib/modules/fuse.ko: bpf_prog_type_fuse_attr bpf_prog_type_fuse_show

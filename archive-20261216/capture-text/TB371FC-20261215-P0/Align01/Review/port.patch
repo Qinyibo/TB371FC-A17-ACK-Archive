@@ -1,0 +1,74 @@
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -393,19 +393,24 @@
+ 	return kind == TB371FC_SMB5_CHGR_TYPE;
+ }
+ 
++static u32 tb371fc_smb5_input_limit(bool sink, u32 apsd_ma, u32 req_ma)
++{
++	if (req_ma)
++		return req_ma;
++	if (sink && apsd_ma)
++		return apsd_ma;
++	return TB371FC_SMB5_SAFE_ICL_MA;
++}
++
+ static int tb371fc_smb5_set_icl_ma(struct pmic_typec_port *port,
+ 				   struct tcpc_dev *tcpc, u32 req_ma)
+ {
+ 	bool fixed_5v_only = fwnode_property_read_bool(tcpc->fwnode,
+ 						       "lenovo,fixed-5v-test-only");
+ 	u32 cap_ma = fixed_5v_only ? TB371FC_SMB5_SAFE_ICL_MA : TB371FC_SMB5_MAX_ICL_MA;
+-	/* TCPM passes 0 mA for TYPEC_CC_RP_DEF (non-PD default 500mA); true sink-off uses 0x1340 bit 0. */
+-	u32 eff_ma = req_ma;
+-
+-	if (port->sink_enabled && port->apsd_target_ma &&
+-	    req_ma <= TB371FC_SMB5_SAFE_ICL_MA)
+-		eff_ma = max(eff_ma, port->apsd_target_ma);
+-	eff_ma = eff_ma ? eff_ma : TB371FC_SMB5_SAFE_ICL_MA;
++	/* TCPM reports zero for default Rp. Respect every explicit limit. */
++	u32 eff_ma = tb371fc_smb5_input_limit(port->sink_enabled,
++					      port->apsd_target_ma, req_ma);
+ 	u32 target_ma = min(eff_ma, cap_ma);
+ 	u8 code = target_ma / TB371FC_SMB5_ICL_STEP_MA;
+ 	unsigned int cfg_rb = 0, aicl_rb = 0;
+@@ -431,25 +436,21 @@
+ 	return 0;
+ }
+ 
+-/*
+- * Match the stock SMB5 APSD current selection: FLOAT, OCP, DCP and
+- * QC-classified sources use the DCP current, CDP uses CDP current.
+- */
++/* FLOAT is also observed on a configured USB data port after replug. */
+ static u32 tb371fc_smb5_apsd_icl_ma(u32 result, bool *known)
+ {
+ 	u32 type = result & TB371FC_SMB5_APSD_RESULT_MASK;
+ 
+ 	*known = true;
++	if (type & (TB371FC_SMB5_APSD_SDP_BIT | TB371FC_SMB5_APSD_FLOAT_BIT))
++		return TB371FC_SMB5_SAFE_ICL_MA;
++	if (type & TB371FC_SMB5_APSD_CDP_BIT)
++		return TB371FC_SMB5_CDP_ICL_MA;
+ 	if (type & (TB371FC_SMB5_APSD_QC_3P0_BIT |
+ 		    TB371FC_SMB5_APSD_QC_2P0_BIT |
+ 		    TB371FC_SMB5_APSD_DCP_BIT |
+-		    TB371FC_SMB5_APSD_FLOAT_BIT |
+ 		    TB371FC_SMB5_APSD_OCP_BIT))
+ 		return TB371FC_SMB5_DCP_ICL_MA;
+-	if (type & TB371FC_SMB5_APSD_CDP_BIT)
+-		return TB371FC_SMB5_CDP_ICL_MA;
+-	if (type & TB371FC_SMB5_APSD_SDP_BIT)
+-		return TB371FC_SMB5_SAFE_ICL_MA;
+ 	*known = false;
+ 	return 0;
+ }
+@@ -495,7 +496,7 @@
+ 		goto out;
+ 	}
+ 	port->apsd_target_ma = target_ma;
+-	dev_info(port->dev, "tb371fc smb5 APSD result=0x%02x floor=%umA\n",
++	dev_info(port->dev, "tb371fc smb5 APSD result=0x%02x source=%umA\n",
+ 		 result, target_ma);
+ 	tb371fc_smb5_set_icl_ma(port, tcpc, port->requested_icl_ma);
+ out:

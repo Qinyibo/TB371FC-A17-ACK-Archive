@@ -1,0 +1,44 @@
+uptime 162.74 1106.40 uid 10211
+{
+    "key": 10211,
+    "value": {
+        "rxPackets": 3718,
+        "rxBytes": 9116995,
+        "txPackets": 2321,
+        "txBytes": 6641556
+    }
+}
+      package=com.luna.music
+      state=PlaybackState {state=PLAYING(3), position=3949, buffered position=0, speed=1.0, updated=155561, actions=822, custom acti
+ 15150  10211  com.luna.music
+      777    1   15150  10211  com.luna.music
+      785    1   15150  10211  com.luna.music
+Output thread 0xb400ff8a0a434790, name AudioOut_D, tid 1346, type 0 (MIXER):
+  Standby: no
+  Sample rate: 48000 Hz
+  Frames written: 692224
+             56    yes   15150/  10211     777       9 A  0x000 00000001 00000003  44100 1  3   1  2   -33     0     0     0          -33      false 0007A319   7534    3771 A         0        0   
+             57     no   15150/  10211     785      10 A  0x009 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      false 00000000   7534       0 f     94175        0   
+   12-11 18:28:55.264 AT::add       (0xb400ff8785407e60)          56     no   15150/  10211     777       9 A  0x000 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -37      
+   12-11 18:28:55.667 AT::add       (0xb400ff878540a6a0)          57     no   15150/  10211     785      10 A  0x000 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -37      
+   12-11 18:28:57.775 AT::remove    (0xb400ff878540a6a0)          57     no   15150/  10211     785      10 A  0x009 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      
+  Track-1:  start: 22:00:16.822 (active) uid: 10211 com.luna.music  sessions: 1  actual_seconds: 11.321552 { 15150 }
+  (active) uid: 10211 com.luna.music  sessions: 1  actual_seconds: 11.321691 { 15150 }{ { 22:00:16.822, ~} }
+state: XRUN
+owner_pid   : 1345
+trigger_time: 151.858116816
+tstamp      : 162.952834155
+delay       : 0
+avail       : 6208
+avail_max   : 0
+-----
+hw_ptr      : 8640
+appl_ptr    : 8192
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 4
+rate: 48000 (48000/1)
+period_size: 1440
+buffer_size: 5760
+PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1: On

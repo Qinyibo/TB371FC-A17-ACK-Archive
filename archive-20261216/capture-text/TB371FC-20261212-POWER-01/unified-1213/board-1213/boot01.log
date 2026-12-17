@@ -1,0 +1,545 @@
+[1/549] export JAVA_HOME=prebuilts/jdk/jdk25/linux-x86; prebuilts/build-tools/path/linux-x86/sed  s/%s/android.hardware.boot/g  system/tools/aidl/build/message_check_equality_frozen.txt  >  out/soong/.intermediates/hardware/interfaces/boot/aidl/android.hardware.boot_interface/message_check_equality.txt # hash of input list: 59fcdaae73664ad06c5a36cda0085df8a4c845c26f9725096ceee755ca874b26
+[2/549] create out/soong/.intermediates/hardware/interfaces/boot/aidl/android.hardware.boot-V1-ndk-source/gen/timestamp
+[3/549] Verify hardware/interfaces/boot/aidl/aidl_api/android.hardware.boot/1 files have not been modified
+[4/549] AIDL CHECK API: out/soong/.intermediates/hardware/interfaces/boot/aidl/android.hardware.boot_interface/dump against hardware/interfaces/boot/aidl/aidl_api/android.hardware.boot/current
+[5/549] AIDL CHECK API: hardware/interfaces/boot/aidl/aidl_api/android.hardware.boot/current against hardware/interfaces/boot/aidl/aidl_api/android.hardware.boot/1
+[6/549] //hardware/interfaces/boot/aidl:android.hardware.boot-V1-ndk-source raw android.hardware.boot.h
+[7/549] Install: out/target/product/tb371fc/vendor/etc/init/bootctrl.rc
+[8/549] AIDL ndk hardware/interfaces/boot/aidl/aidl_api/android.hardware.boot/1/android/hardware/boot/MergeStatus.aidl
+[9/549] AIDL ndk hardware/interfaces/boot/aidl/aidl_api/android.hardware.boot/1/android/hardware/boot/IBootControl.aidl
+[10/549] //build/make/tools:check_elf_file python library archive [linux_glibc]
+[11/549] //hardware/interfaces/boot/aidl:android.hardware.boot-V1-ndk clang++ android/hardware/boot/MergeStatus.cpp
+[12/549] //device/lenovo/tb371fc/bootctrl:android.hardware.boot-service.tb371fc clang++ ActiveSlot.cpp
+[13/549] //device/lenovo/tb371fc/bootctrl:android.hardware.boot-service.tb371fc clang++ service.cpp
+[14/549] //build/make/tools:check_elf_file Precompile the python sources of check_elf_file [linux_glibc]
+[15/549] //hardware/interfaces/boot/aidl:android.hardware.boot-V1-ndk clang++ android/hardware/boot/IBootControl.cpp
+[16/549] //hardware/interfaces/boot/aidl:android.hardware.boot-V1-ndk static link android.hardware.boot-V1-ndk.a
+[17/549] //vendor/lenovo/tb371fc:libboot_control_qti prebuilt shared library
+[18/549] //build/make/tools:check_elf_file embedded python archive [linux_glibc]
+[19/549] //vendor/lenovo/tb371fc:libboot_control_qti generate toc libboot_control_qti.so
+[20/549] Install: out/host/linux-x86/bin/check_elf_file
+[21/549] //external/boringssl:libcrypto clang++ src/crypto/aes/aes.cc [linux_glibc]
+[22/549] //system/tools/hidl:hidl-gen clang++ main.cpp [linux_glibc]
+[23/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_bitstr.cc [linux_glibc]
+[24/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_d2i_fp.cc [linux_glibc]
+[25/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_bool.cc [linux_glibc]
+[26/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_dup.cc [linux_glibc]
+[27/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_i2d_fp.cc [linux_glibc]
+[28/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_gentm.cc [linux_glibc]
+[29/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_int.cc [linux_glibc]
+[30/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_mbstr.cc [linux_glibc]
+[31/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_octet.cc [linux_glibc]
+[32/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_object.cc [linux_glibc]
+[33/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_strex.cc [linux_glibc]
+[34/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_strnid.cc [linux_glibc]
+[35/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_time.cc [linux_glibc]
+[36/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_type.cc [linux_glibc]
+[37/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/a_utctm.cc [linux_glibc]
+[38/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/asn1_par.cc [linux_glibc]
+[39/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/asn1_lib.cc [linux_glibc]
+[40/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/asn_pack.cc [linux_glibc]
+[41/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/f_int.cc [linux_glibc]
+[42/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/f_string.cc [linux_glibc]
+[43/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/posix_time.cc [linux_glibc]
+[44/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/tasn_dec.cc [linux_glibc]
+[45/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/tasn_enc.cc [linux_glibc]
+[46/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/tasn_fre.cc [linux_glibc]
+[47/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/tasn_new.cc [linux_glibc]
+[48/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/tasn_typ.cc [linux_glibc]
+[49/549] //external/boringssl:libcrypto clang++ src/crypto/asn1/tasn_utl.cc [linux_glibc]
+[50/549] //external/boringssl:libcrypto clang++ src/crypto/base64/base64.cc [linux_glibc]
+[51/549] //external/boringssl:libcrypto clang++ src/crypto/bio/bio.cc [linux_glibc]
+[52/549] //external/boringssl:libcrypto clang++ src/crypto/bio/bio_mem.cc [linux_glibc]
+[53/549] //external/boringssl:libcrypto clang++ src/crypto/bio/connect.cc [linux_glibc]
+[54/549] //external/boringssl:libcrypto clang++ src/crypto/bio/errno.cc [linux_glibc]
+[55/549] //external/boringssl:libcrypto clang++ src/crypto/bio/fd.cc [linux_glibc]
+[56/549] //external/boringssl:libcrypto clang++ src/crypto/bio/file.cc [linux_glibc]
+[57/549] //external/boringssl:libcrypto clang++ src/crypto/bio/hexdump.cc [linux_glibc]
+[58/549] //external/boringssl:libcrypto clang++ src/crypto/bio/printf.cc [linux_glibc]
+[59/549] //external/boringssl:libcrypto clang++ src/crypto/bio/pair.cc [linux_glibc]
+[60/549] //external/boringssl:libcrypto clang++ src/crypto/bio/socket.cc [linux_glibc]
+[61/549] //external/boringssl:libcrypto clang++ src/crypto/bio/socket_helper.cc [linux_glibc]
+[62/549] //external/boringssl:libcrypto clang++ src/crypto/blake2/blake2.cc [linux_glibc]
+[63/549] //external/boringssl:libcrypto clang++ src/crypto/bn/bn_asn1.cc [linux_glibc]
+[64/549] //external/boringssl:libcrypto clang++ src/crypto/bn/convert.cc [linux_glibc]
+[65/549] //external/boringssl:libcrypto clang++ src/crypto/bn/div.cc [linux_glibc]
+[66/549] //external/boringssl:libcrypto clang++ src/crypto/bn/sqrt.cc [linux_glibc]
+[67/549] //external/boringssl:libcrypto clang++ src/crypto/bn/exponentiation.cc [linux_glibc]
+[68/549] //external/boringssl:libcrypto clang++ src/crypto/buf/buf.cc [linux_glibc]
+[69/549] //external/boringssl:libcrypto clang++ src/crypto/bytestring/asn1_compat.cc [linux_glibc]
+[70/549] //external/boringssl:libcrypto clang++ src/crypto/bytestring/ber.cc [linux_glibc]
+[71/549] //external/boringssl:libcrypto clang++ src/crypto/bytestring/unicode.cc [linux_glibc]
+[72/549] //external/boringssl:libcrypto clang++ src/crypto/bytestring/cbs.cc [linux_glibc]
+[73/549] //external/boringssl:libcrypto clang++ src/crypto/bytestring/cbb.cc [linux_glibc]
+[74/549] //external/boringssl:libcrypto clang++ src/crypto/cipher/derive_key.cc [linux_glibc]
+[75/549] //external/boringssl:libcrypto clang++ src/crypto/chacha/chacha.cc [linux_glibc]
+[76/549] //external/boringssl:libcrypto clang++ src/crypto/cipher/e_aesctrhmac.cc [linux_glibc]
+[77/549] //external/boringssl:libcrypto clang++ src/crypto/cipher/e_aeseax.cc [linux_glibc]
+[78/549] //external/boringssl:libcrypto clang++ src/crypto/cipher/e_chacha20poly1305.cc [linux_glibc]
+[79/549] //external/boringssl:libcrypto clang++ src/crypto/cipher/e_des.cc [linux_glibc]
+[80/549] //external/boringssl:libcrypto clang++ src/crypto/cipher/e_aesgcmsiv.cc [linux_glibc]
+[81/549] //external/boringssl:libcrypto clang++ src/crypto/cipher/e_null.cc [linux_glibc]
+[82/549] //external/boringssl:libcrypto clang++ src/crypto/cipher/e_rc2.cc [linux_glibc]
+[83/549] //external/boringssl:libcrypto clang++ src/crypto/cipher/e_rc4.cc [linux_glibc]
+[84/549] //external/boringssl:libcrypto clang++ src/crypto/cipher/get_cipher.cc [linux_glibc]
+[85/549] //external/boringssl:libcrypto clang++ src/crypto/cipher/e_tls.cc [linux_glibc]
+[86/549] //external/boringssl:libcrypto clang++ src/crypto/cipher/tls_cbc.cc [linux_glibc]
+[87/549] //external/boringssl:libcrypto clang++ src/crypto/cms/cms.cc [linux_glibc]
+[88/549] //external/boringssl:libcrypto clang++ src/crypto/conf/conf.cc [linux_glibc]
+[89/549] //external/boringssl:libcrypto clang++ src/crypto/cpu_aarch64_apple.cc [linux_glibc]
+[90/549] //external/boringssl:libcrypto clang++ src/crypto/cpu_aarch64_openbsd.cc [linux_glibc]
+[91/549] //external/boringssl:libcrypto clang++ src/crypto/cpu_aarch64_fuchsia.cc [linux_glibc]
+[92/549] //external/boringssl:libcrypto clang++ src/crypto/cpu_aarch64_linux.cc [linux_glibc]
+[93/549] //external/boringssl:libcrypto clang++ src/crypto/cpu_aarch64_sysreg.cc [linux_glibc]
+[94/549] //external/boringssl:libcrypto clang++ src/crypto/cpu_aarch64_win.cc [linux_glibc]
+[95/549] //external/boringssl:libcrypto clang++ src/crypto/cpu_arm_freebsd.cc [linux_glibc]
+[96/549] //external/boringssl:libcrypto clang++ src/crypto/cpu_arm_linux.cc [linux_glibc]
+[97/549] //external/boringssl:libcrypto clang++ src/crypto/cpu_intel.cc [linux_glibc]
+[98/549] //external/boringssl:libcrypto clang++ src/crypto/crypto.cc [linux_glibc]
+[99/549] //external/boringssl:libcrypto clang++ src/crypto/curve25519/curve25519_64_adx.cc [linux_glibc]
+[100/549] //external/boringssl:libcrypto clang++ src/crypto/curve25519/spake25519.cc [linux_glibc]
+[101/549] //external/boringssl:libcrypto clang++ src/crypto/des/des.cc [linux_glibc]
+[102/549] //external/boringssl:libcrypto clang++ src/crypto/dh/dh_asn1.cc [linux_glibc]
+[103/549] //external/boringssl:libcrypto clang++ src/crypto/dh/params.cc [linux_glibc]
+[104/549] //external/boringssl:bcm_object clang++ src/crypto/fipsmodule/bcm.cc [linux_glibc]
+[105/549] cp out/soong/.intermediates/external/boringssl/bcm_object/linux_glibc_x86_64/bcm_object.o
+[106/549] //external/boringssl:libcrypto clang++ src/crypto/curve25519/curve25519.cc [linux_glibc]
+[107/549] //external/boringssl:libcrypto clang++ src/crypto/digest/digest_extra.cc [linux_glibc]
+[108/549] //external/boringssl:libcrypto clang++ src/crypto/dsa/dsa_asn1.cc [linux_glibc]
+[109/549] //external/boringssl:libcrypto clang++ src/crypto/dsa/dsa.cc [linux_glibc]
+[110/549] //external/boringssl:libcrypto clang++ src/crypto/ec/ec_derive.cc [linux_glibc]
+[111/549] //external/boringssl:libcrypto clang++ src/crypto/ec/ec_asn1.cc [linux_glibc]
+[112/549] //external/boringssl:libcrypto clang++ src/crypto/ecdh/ecdh.cc [linux_glibc]
+[113/549] //external/boringssl:libcrypto clang++ src/crypto/ecdsa/ecdsa_p1363.cc [linux_glibc]
+[114/549] //external/boringssl:libcrypto clang++ src/crypto/ecdsa/ecdsa_asn1.cc [linux_glibc]
+[115/549] //external/boringssl:libcrypto clang++ src/crypto/ec/hash_to_curve.cc [linux_glibc]
+[116/549] //external/boringssl:libcrypto clang++ src/crypto/engine/engine.cc [linux_glibc]
+[117/549] //external/boringssl:libcrypto clang++ src/crypto/err/err.cc [linux_glibc]
+[118/549] //external/boringssl:libcrypto clang++ src/crypto/evp/evp.cc [linux_glibc]
+[119/549] //external/boringssl:libcrypto clang++ src/crypto/evp/evp_asn1.cc [linux_glibc]
+[120/549] //external/boringssl:libcrypto clang++ src/crypto/evp/evp_ctx.cc [linux_glibc]
+[121/549] //external/boringssl:libcrypto clang++ src/crypto/evp/evp_kem.cc [linux_glibc]
+[122/549] //external/boringssl:libcrypto clang++ src/crypto/evp/p_dh.cc [linux_glibc]
+[123/549] //external/boringssl:libcrypto clang++ src/crypto/evp/p_dsa.cc [linux_glibc]
+[124/549] //external/boringssl:libcrypto clang++ src/crypto/evp/p_ed25519.cc [linux_glibc]
+[125/549] //external/boringssl:libcrypto clang++ src/crypto/evp/p_ec.cc [linux_glibc]
+[126/549] //external/boringssl:libcrypto clang++ src/crypto/evp/p_hkdf.cc [linux_glibc]
+[127/549] //external/boringssl:libcrypto clang++ src/crypto/evp/p_mldsa.cc [linux_glibc]
+[128/549] //external/boringssl:libcrypto clang++ src/crypto/evp/p_mlkem.cc [linux_glibc]
+[129/549] //external/boringssl:libcrypto clang++ src/crypto/evp/p_x25519.cc [linux_glibc]
+[130/549] //external/boringssl:libcrypto clang++ src/crypto/evp/p_rsa.cc [linux_glibc]
+[131/549] //external/boringssl:libcrypto clang++ src/crypto/evp/p_xwing.cc [linux_glibc]
+[132/549] //external/boringssl:libcrypto clang++ src/crypto/evp/pbkdf.cc [linux_glibc]
+[133/549] //external/boringssl:libcrypto clang++ src/crypto/evp/print.cc [linux_glibc]
+[134/549] //external/boringssl:libcrypto clang++ src/crypto/fipsmodule/fips_shared_support.cc [linux_glibc]
+[135/549] //external/boringssl:libcrypto clang++ src/crypto/evp/scrypt.cc [linux_glibc]
+[136/549] //external/boringssl:libcrypto clang++ src/crypto/evp/sign.cc [linux_glibc]
+[137/549] //external/boringssl:libcrypto clang++ src/crypto/ex_data.cc [linux_glibc]
+[138/549] //external/boringssl:libcrypto clang++ src/crypto/fuzzer_mode.cc [linux_glibc]
+[139/549] //external/boringssl:libcrypto clang++ src/crypto/hpke/hpke.cc [linux_glibc]
+[140/549] //external/boringssl:libcrypto clang++ src/crypto/lhash/lhash.cc [linux_glibc]
+[141/549] //external/boringssl:libcrypto clang++ src/crypto/hrss/hrss.cc [linux_glibc]
+[142/549] //external/boringssl:libcrypto clang++ src/crypto/kyber/kyber.cc [linux_glibc]
+[143/549] //external/boringssl:libcrypto clang++ src/crypto/md4/md4.cc [linux_glibc]
+[144/549] //external/boringssl:libcrypto clang++ src/crypto/mldsa/mldsa.cc [linux_glibc]
+[145/549] //external/boringssl:libcrypto clang++ src/crypto/mlkem/mlkem.cc [linux_glibc]
+[146/549] //external/boringssl:libcrypto clang++ src/crypto/md5/md5.cc [linux_glibc]
+[147/549] //external/boringssl:libcrypto clang++ src/crypto/mem.cc [linux_glibc]
+[148/549] //external/boringssl:libcrypto clang++ src/crypto/obj/obj_xref.cc [linux_glibc]
+[149/549] //external/boringssl:libcrypto clang++ src/crypto/obj/obj.cc [linux_glibc]
+[150/549] //external/boringssl:libcrypto clang++ src/crypto/pem/pem_all.cc [linux_glibc]
+[151/549] //external/boringssl:libcrypto clang++ src/crypto/pem/pem_info.cc [linux_glibc]
+[152/549] //external/boringssl:libcrypto clang++ src/crypto/pem/pem_oth.cc [linux_glibc]
+[153/549] //external/boringssl:libcrypto clang++ src/crypto/pem/pem_lib.cc [linux_glibc]
+[154/549] //external/boringssl:libcrypto clang++ src/crypto/pem/pem_pk8.cc [linux_glibc]
+[155/549] //external/boringssl:libcrypto clang++ src/crypto/pem/pem_pkey.cc [linux_glibc]
+[156/549] //external/boringssl:libcrypto clang++ src/crypto/pem/pem_x509.cc [linux_glibc]
+[157/549] //external/boringssl:libcrypto clang++ src/crypto/pem/pem_xaux.cc [linux_glibc]
+[158/549] //external/boringssl:libcrypto clang++ src/crypto/pkcs7/pkcs7.cc [linux_glibc]
+[159/549] //external/boringssl:libcrypto clang++ src/crypto/pkcs7/pkcs7_x509.cc [linux_glibc]
+[160/549] //external/boringssl:libcrypto clang++ src/crypto/pkcs8/p5_pbev2.cc [linux_glibc]
+[161/549] //external/boringssl:libcrypto clang++ src/crypto/pkcs8/pkcs8.cc [linux_glibc]
+[162/549] //external/boringssl:libcrypto clang++ src/crypto/poly1305/poly1305.cc [linux_glibc]
+[163/549] //external/boringssl:libcrypto clang++ src/crypto/pkcs8/pkcs8_x509.cc [linux_glibc]
+[164/549] //external/boringssl:libcrypto clang++ src/crypto/poly1305/poly1305_arm.cc [linux_glibc]
+[165/549] //external/boringssl:libcrypto clang++ src/crypto/rand/deterministic.cc [linux_glibc]
+[166/549] //external/boringssl:libcrypto clang++ src/crypto/poly1305/poly1305_vec.cc [linux_glibc]
+[167/549] //external/boringssl:libcrypto clang++ src/crypto/rand/getentropy.cc [linux_glibc]
+[168/549] //external/boringssl:libcrypto clang++ src/crypto/pool/pool.cc [linux_glibc]
+[169/549] //external/boringssl:libcrypto clang++ src/crypto/rand/fork_detect.cc [linux_glibc]
+[170/549] //external/boringssl:libcrypto clang++ src/crypto/rand/forkunsafe.cc [linux_glibc]
+[171/549] //external/boringssl:libcrypto clang++ src/crypto/rand/ios.cc [linux_glibc]
+[172/549] //external/boringssl:libcrypto clang++ src/crypto/rand/rand.cc [linux_glibc]
+[173/549] //external/boringssl:libcrypto clang++ src/crypto/rand/trusty.cc [linux_glibc]
+[174/549] //external/boringssl:libcrypto clang++ src/crypto/rc4/rc4.cc [linux_glibc]
+[175/549] //external/boringssl:libcrypto clang++ src/crypto/rand/urandom.cc [linux_glibc]
+[176/549] //external/boringssl:libcrypto clang++ src/crypto/rand/windows.cc [linux_glibc]
+[177/549] //external/boringssl:libcrypto clang++ src/crypto/refcount.cc [linux_glibc]
+[178/549] //external/boringssl:libcrypto clang++ src/crypto/rsa/rsa_extra.cc [linux_glibc]
+[179/549] //external/boringssl:libcrypto clang++ src/crypto/rsa/rsa_print.cc [linux_glibc]
+[180/549] //external/boringssl:libcrypto clang++ src/crypto/sha/sha1.cc [linux_glibc]
+[181/549] //external/boringssl:libcrypto clang++ src/crypto/rsa/rsa_asn1.cc [linux_glibc]
+[182/549] //external/boringssl:libcrypto clang++ src/crypto/sha/sha256.cc [linux_glibc]
+[183/549] //external/boringssl:libcrypto clang++ src/crypto/sha/sha512.cc [linux_glibc]
+[184/549] //external/boringssl:libcrypto clang++ src/crypto/rsa/rsa_crypt.cc [linux_glibc]
+[185/549] //external/boringssl:libcrypto clang++ src/crypto/slhdsa/slhdsa.cc [linux_glibc]
+[186/549] //external/boringssl:libcrypto clang++ src/crypto/siphash/siphash.cc [linux_glibc]
+[187/549] //external/boringssl:libcrypto clang++ src/crypto/thread.cc [linux_glibc]
+[188/549] //external/boringssl:libcrypto clang++ src/crypto/spake2plus/spake2plus.cc [linux_glibc]
+[189/549] //external/boringssl:libcrypto clang++ src/crypto/stack/stack.cc [linux_glibc]
+[190/549] //external/boringssl:libcrypto clang++ src/crypto/thread_none.cc [linux_glibc]
+[191/549] //external/boringssl:libcrypto clang++ src/crypto/thread_pthread.cc [linux_glibc]
+[192/549] //external/boringssl:libcrypto clang++ src/crypto/thread_win.cc [linux_glibc]
+[193/549] //external/boringssl:libcrypto clang++ src/crypto/trust_token/trust_token.cc [linux_glibc]
+[194/549] //external/boringssl:libcrypto clang++ src/crypto/x509/a_digest.cc [linux_glibc]
+[195/549] //external/boringssl:libcrypto clang++ src/crypto/trust_token/pmbtoken.cc [linux_glibc]
+[196/549] //external/boringssl:libcrypto clang++ src/crypto/trust_token/voprf.cc [linux_glibc]
+[197/549] //external/boringssl:libcrypto clang++ src/crypto/x509/a_sign.cc [linux_glibc]
+[198/549] //external/boringssl:libcrypto clang++ src/crypto/x509/a_verify.cc [linux_glibc]
+[199/549] //external/boringssl:libcrypto clang++ src/crypto/x509/algorithm.cc [linux_glibc]
+[200/549] //external/boringssl:libcrypto clang++ src/crypto/x509/asn1_gen.cc [linux_glibc]
+[201/549] //external/boringssl:libcrypto clang++ src/crypto/x509/i2d_pr.cc [linux_glibc]
+[202/549] //external/boringssl:libcrypto clang++ src/crypto/x509/by_file.cc [linux_glibc]
+[203/549] //external/boringssl:libcrypto clang++ src/crypto/x509/name_print.cc [linux_glibc]
+[204/549] //external/boringssl:libcrypto clang++ src/crypto/x509/by_dir.cc [linux_glibc]
+[205/549] //external/boringssl:libcrypto clang++ src/crypto/x509/rsa_pss.cc [linux_glibc]
+[206/549] //external/boringssl:libcrypto clang++ src/crypto/x509/t_crl.cc [linux_glibc]
+[207/549] //external/boringssl:libcrypto clang++ src/crypto/x509/t_req.cc [linux_glibc]
+[208/549] //external/boringssl:libcrypto clang++ src/crypto/x509/policy.cc [linux_glibc]
+[209/549] //external/boringssl:libcrypto clang++ src/crypto/x509/t_x509a.cc [linux_glibc]
+[210/549] //external/boringssl:libcrypto clang++ src/crypto/x509/t_x509.cc [linux_glibc]
+[211/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_akey.cc [linux_glibc]
+[212/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_akeya.cc [linux_glibc]
+[213/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_bcons.cc [linux_glibc]
+[214/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_alt.cc [linux_glibc]
+[215/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_bitst.cc [linux_glibc]
+[216/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_conf.cc [linux_glibc]
+[217/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_cpols.cc [linux_glibc]
+[218/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_crld.cc [linux_glibc]
+[219/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_enum.cc [linux_glibc]
+[220/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_extku.cc [linux_glibc]
+[221/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_genn.cc [linux_glibc]
+[222/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_ia5.cc [linux_glibc]
+[223/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_info.cc [linux_glibc]
+[224/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_int.cc [linux_glibc]
+[225/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_lib.cc [linux_glibc]
+[226/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_ocsp.cc [linux_glibc]
+[227/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_pcons.cc [linux_glibc]
+[228/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_ncons.cc [linux_glibc]
+[229/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_pmaps.cc [linux_glibc]
+[230/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_prn.cc [linux_glibc]
+[231/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_skey.cc [linux_glibc]
+[232/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_purp.cc [linux_glibc]
+[233/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509.cc [linux_glibc]
+[234/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_att.cc [linux_glibc]
+[235/549] //external/boringssl:libcrypto clang++ src/crypto/x509/v3_utl.cc [linux_glibc]
+[236/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_cmp.cc [linux_glibc]
+[237/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_d2.cc [linux_glibc]
+[238/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_def.cc [linux_glibc]
+[239/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_ext.cc [linux_glibc]
+[240/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_obj.cc [linux_glibc]
+[241/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_lu.cc [linux_glibc]
+[242/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_req.cc [linux_glibc]
+[243/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_set.cc [linux_glibc]
+[244/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_txt.cc [linux_glibc]
+[245/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_trs.cc [linux_glibc]
+[246/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_v3.cc [linux_glibc]
+[247/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_vpm.cc [linux_glibc]
+[248/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509cset.cc [linux_glibc]
+[249/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509_vfy.cc [linux_glibc]
+[250/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509name.cc [linux_glibc]
+[251/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509spki.cc [linux_glibc]
+[252/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x509rset.cc [linux_glibc]
+[253/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x_algor.cc [linux_glibc]
+[254/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x_all.cc [linux_glibc]
+[255/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x_attrib.cc [linux_glibc]
+[256/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x_crl.cc [linux_glibc]
+[257/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x_exten.cc [linux_glibc]
+[258/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x_req.cc [linux_glibc]
+[259/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x_sig.cc [linux_glibc]
+[260/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x_pubkey.cc [linux_glibc]
+[261/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x_name.cc [linux_glibc]
+[262/549] //external/boringssl:libcrypto clang++ src/crypto/xwing/xwing.cc [linux_glibc]
+[263/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x_spki.cc [linux_glibc]
+[264/549] //external/boringssl:libcrypto clang src/crypto/curve25519/asm/x25519-asm-arm.S [linux_glibc]
+[265/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x_x509a.cc [linux_glibc]
+[266/549] //external/boringssl:libcrypto clang src/crypto/poly1305/poly1305_arm_asm.S [linux_glibc]
+[267/549] //external/boringssl:libcrypto clang src/crypto/hrss/asm/poly_rq_mul.S [linux_glibc]
+[268/549] //external/boringssl:libcrypto clang src/gen/bcm/aes-gcm-avx2-x86_64-apple.S [linux_glibc]
+[269/549] //external/boringssl:libcrypto clang src/gen/bcm/aes-gcm-avx2-x86_64-linux.S [linux_glibc]
+[270/549] //external/boringssl:libcrypto clang src/gen/bcm/aes-gcm-avx512-x86_64-apple.S [linux_glibc]
+[271/549] //external/boringssl:libcrypto clang src/gen/bcm/aes-gcm-avx512-x86_64-linux.S [linux_glibc]
+[272/549] //external/boringssl:libcrypto clang src/gen/bcm/aesni-gcm-x86_64-apple.S [linux_glibc]
+[273/549] //external/boringssl:libcrypto clang++ src/crypto/x509/x_x509.cc [linux_glibc]
+[274/549] //external/boringssl:libcrypto clang src/gen/bcm/aesni-gcm-x86_64-linux.S [linux_glibc]
+[275/549] //external/boringssl:libcrypto clang src/gen/bcm/aesni-x86-apple.S [linux_glibc]
+[276/549] //external/boringssl:libcrypto clang src/gen/bcm/aesni-x86-linux.S [linux_glibc]
+[277/549] //external/boringssl:libcrypto clang src/gen/bcm/aesni-x86_64-apple.S [linux_glibc]
+[278/549] //external/boringssl:libcrypto clang++ src/gen/crypto/err_data.cc [linux_glibc]
+[279/549] //external/boringssl:libcrypto clang src/gen/bcm/aesni-x86_64-linux.S [linux_glibc]
+[280/549] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-armv7-linux.S [linux_glibc]
+[281/549] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-armv8-apple.S [linux_glibc]
+[282/549] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-armv8-linux.S [linux_glibc]
+[283/549] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-armv8-win.S [linux_glibc]
+[284/549] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-gcm-armv8-apple.S [linux_glibc]
+[285/549] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-gcm-armv8-linux.S [linux_glibc]
+[286/549] //external/boringssl:libcrypto clang src/gen/bcm/aesv8-gcm-armv8-win.S [linux_glibc]
+[287/549] //external/boringssl:libcrypto clang src/gen/bcm/armv4-mont-linux.S [linux_glibc]
+[288/549] //external/boringssl:libcrypto clang src/gen/bcm/armv8-mont-win.S [linux_glibc]
+[289/549] //external/boringssl:libcrypto clang src/gen/bcm/armv8-mont-apple.S [linux_glibc]
+[290/549] //external/boringssl:libcrypto clang src/gen/bcm/armv8-mont-linux.S [linux_glibc]
+[291/549] //external/boringssl:libcrypto clang src/gen/bcm/bn-586-apple.S [linux_glibc]
+[292/549] //external/boringssl:libcrypto clang src/gen/bcm/bn-armv8-linux.S [linux_glibc]
+[293/549] //external/boringssl:libcrypto clang src/gen/bcm/bn-586-linux.S [linux_glibc]
+[294/549] //external/boringssl:libcrypto clang src/gen/bcm/bn-armv8-apple.S [linux_glibc]
+[295/549] //external/boringssl:libcrypto clang src/gen/bcm/bn-armv8-win.S [linux_glibc]
+[296/549] //external/boringssl:libcrypto clang src/gen/bcm/co-586-apple.S [linux_glibc]
+[297/549] //external/boringssl:libcrypto clang src/gen/bcm/co-586-linux.S [linux_glibc]
+[298/549] //external/boringssl:libcrypto clang src/gen/bcm/bsaes-armv7-linux.S [linux_glibc]
+[299/549] //external/boringssl:libcrypto clang src/gen/bcm/ghash-armv4-linux.S [linux_glibc]
+[300/549] //external/boringssl:libcrypto clang src/gen/bcm/ghash-neon-armv8-apple.S [linux_glibc]
+[301/549] //external/boringssl:libcrypto clang src/gen/bcm/ghash-neon-armv8-win.S [linux_glibc]
+[302/549] //external/boringssl:libcrypto clang src/gen/bcm/ghash-neon-armv8-linux.S [linux_glibc]
+[303/549] //external/boringssl:libcrypto clang src/gen/bcm/ghash-ssse3-x86-apple.S [linux_glibc]
+[304/549] //external/boringssl:libcrypto clang src/gen/bcm/ghash-ssse3-x86-linux.S [linux_glibc]
+[305/549] //external/boringssl:libcrypto clang src/gen/bcm/ghash-ssse3-x86_64-apple.S [linux_glibc]
+[306/549] //external/boringssl:libcrypto clang src/gen/bcm/ghash-ssse3-x86_64-linux.S [linux_glibc]
+[307/549] //external/boringssl:libcrypto clang src/gen/bcm/ghash-x86-apple.S [linux_glibc]
+[308/549] //external/boringssl:libcrypto clang src/gen/bcm/ghash-x86-linux.S [linux_glibc]
+[309/549] //external/boringssl:libcrypto clang src/gen/bcm/ghash-x86_64-apple.S [linux_glibc]
+[310/549] //external/boringssl:libcrypto clang src/gen/bcm/ghash-x86_64-linux.S [linux_glibc]
+[311/549] //external/boringssl:libcrypto clang src/gen/bcm/ghashv8-armv7-linux.S [linux_glibc]
+[312/549] //external/boringssl:libcrypto clang src/gen/bcm/ghashv8-armv8-apple.S [linux_glibc]
+[313/549] //external/boringssl:libcrypto clang src/gen/bcm/ghashv8-armv8-linux.S [linux_glibc]
+[314/549] //external/boringssl:libcrypto clang src/gen/bcm/ghashv8-armv8-win.S [linux_glibc]
+[315/549] //external/boringssl:libcrypto clang src/gen/bcm/p256-armv8-asm-apple.S [linux_glibc]
+[316/549] //external/boringssl:libcrypto clang src/gen/bcm/p256-armv8-asm-linux.S [linux_glibc]
+[317/549] //external/boringssl:libcrypto clang src/gen/bcm/p256-armv8-asm-win.S [linux_glibc]
+[318/549] //external/boringssl:libcrypto clang src/gen/bcm/p256-x86_64-asm-apple.S [linux_glibc]
+[319/549] //external/boringssl:libcrypto clang src/gen/bcm/p256-x86_64-asm-linux.S [linux_glibc]
+[320/549] //external/boringssl:libcrypto clang src/gen/bcm/p256_beeu-armv8-asm-win.S [linux_glibc]
+[321/549] //external/boringssl:libcrypto clang src/gen/bcm/p256_beeu-armv8-asm-apple.S [linux_glibc]
+[322/549] //external/boringssl:libcrypto clang src/gen/bcm/p256_beeu-armv8-asm-linux.S [linux_glibc]
+[323/549] //external/boringssl:libcrypto clang src/gen/bcm/p256_beeu-x86_64-asm-apple.S [linux_glibc]
+[324/549] //external/boringssl:libcrypto clang src/gen/bcm/rdrand-x86_64-apple.S [linux_glibc]
+[325/549] //external/boringssl:libcrypto clang src/gen/bcm/rdrand-x86_64-linux.S [linux_glibc]
+[326/549] //external/boringssl:libcrypto clang src/gen/bcm/p256_beeu-x86_64-asm-linux.S [linux_glibc]
+[327/549] //external/boringssl:libcrypto clang src/gen/bcm/rsaz-avx2-apple.S [linux_glibc]
+[328/549] //external/boringssl:libcrypto clang src/gen/bcm/sha1-586-apple.S [linux_glibc]
+[329/549] //external/boringssl:libcrypto clang src/gen/bcm/sha1-586-linux.S [linux_glibc]
+[330/549] //external/boringssl:libcrypto clang src/gen/bcm/rsaz-avx2-linux.S [linux_glibc]
+[331/549] //external/boringssl:libcrypto clang src/gen/bcm/sha1-armv4-large-linux.S [linux_glibc]
+[332/549] //external/boringssl:libcrypto clang src/gen/bcm/sha1-armv8-linux.S [linux_glibc]
+[333/549] //external/boringssl:libcrypto clang src/gen/bcm/sha1-armv8-win.S [linux_glibc]
+[334/549] //external/boringssl:libcrypto clang src/gen/bcm/sha1-armv8-apple.S [linux_glibc]
+[335/549] //external/boringssl:libcrypto clang src/gen/bcm/sha1-x86_64-apple.S [linux_glibc]
+[336/549] //external/boringssl:libcrypto clang src/gen/bcm/sha256-586-apple.S [linux_glibc]
+[337/549] //external/boringssl:libcrypto clang src/gen/bcm/sha256-586-linux.S [linux_glibc]
+[338/549] //external/boringssl:libcrypto clang src/gen/bcm/sha1-x86_64-linux.S [linux_glibc]
+[339/549] //external/boringssl:libcrypto clang src/gen/bcm/sha256-armv4-linux.S [linux_glibc]
+[340/549] //external/boringssl:libcrypto clang src/gen/bcm/sha256-armv8-apple.S [linux_glibc]
+[341/549] //external/boringssl:libcrypto clang src/gen/bcm/sha256-armv8-linux.S [linux_glibc]
+[342/549] //external/boringssl:libcrypto clang src/gen/bcm/sha256-x86_64-apple.S [linux_glibc]
+[343/549] //external/boringssl:libcrypto clang src/gen/bcm/sha256-armv8-win.S [linux_glibc]
+[344/549] //external/boringssl:libcrypto clang src/gen/bcm/sha512-586-apple.S [linux_glibc]
+[345/549] //external/boringssl:libcrypto clang src/gen/bcm/sha256-x86_64-linux.S [linux_glibc]
+[346/549] //external/boringssl:libcrypto clang src/gen/bcm/sha512-armv4-linux.S [linux_glibc]
+[347/549] //external/boringssl:libcrypto clang src/gen/bcm/sha512-586-linux.S [linux_glibc]
+[348/549] //external/boringssl:libcrypto clang src/gen/bcm/sha512-armv8-apple.S [linux_glibc]
+[349/549] //external/boringssl:libcrypto clang src/gen/bcm/sha512-armv8-linux.S [linux_glibc]
+[350/549] //external/boringssl:libcrypto clang src/gen/bcm/sha512-armv8-win.S [linux_glibc]
+[351/549] //external/boringssl:libcrypto clang src/gen/bcm/sha512-x86_64-apple.S [linux_glibc]
+[352/549] //external/boringssl:libcrypto clang src/gen/bcm/sha512-x86_64-linux.S [linux_glibc]
+[353/549] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-armv7-linux.S [linux_glibc]
+[354/549] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-armv8-apple.S [linux_glibc]
+[355/549] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-armv8-linux.S [linux_glibc]
+[356/549] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-armv8-win.S [linux_glibc]
+[357/549] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-x86-apple.S [linux_glibc]
+[358/549] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-x86-linux.S [linux_glibc]
+[359/549] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-x86_64-apple.S [linux_glibc]
+[360/549] //external/boringssl:libcrypto clang src/gen/bcm/x86-mont-apple.S [linux_glibc]
+[361/549] //external/boringssl:libcrypto clang src/gen/bcm/vpaes-x86_64-linux.S [linux_glibc]
+[362/549] //external/boringssl:libcrypto clang src/gen/bcm/x86-mont-linux.S [linux_glibc]
+[363/549] //external/boringssl:libcrypto clang src/gen/bcm/x86_64-mont-apple.S [linux_glibc]
+[364/549] //external/boringssl:libcrypto clang src/gen/bcm/x86_64-mont5-apple.S [linux_glibc]
+[365/549] //external/boringssl:libcrypto clang src/gen/bcm/x86_64-mont-linux.S [linux_glibc]
+[366/549] //external/boringssl:libcrypto clang src/gen/crypto/aes128gcmsiv-x86_64-apple.S [linux_glibc]
+[367/549] //external/boringssl:libcrypto clang src/gen/bcm/x86_64-mont5-linux.S [linux_glibc]
+[368/549] //external/boringssl:libcrypto clang src/gen/crypto/chacha-armv4-linux.S [linux_glibc]
+[369/549] //external/boringssl:libcrypto clang src/gen/crypto/chacha-armv8-apple.S [linux_glibc]
+[370/549] //external/boringssl:libcrypto clang src/gen/crypto/aes128gcmsiv-x86_64-linux.S [linux_glibc]
+[371/549] //external/boringssl:libcrypto clang src/gen/crypto/chacha-armv8-linux.S [linux_glibc]
+[372/549] //external/boringssl:libcrypto clang src/gen/crypto/chacha-armv8-win.S [linux_glibc]
+[373/549] //external/boringssl:libcrypto clang src/gen/crypto/chacha-x86-apple.S [linux_glibc]
+[374/549] //external/boringssl:libcrypto clang src/gen/crypto/chacha-x86-linux.S [linux_glibc]
+[375/549] //external/boringssl:libcrypto clang src/gen/crypto/chacha-x86_64-apple.S [linux_glibc]
+[376/549] //external/boringssl:libcrypto clang src/gen/crypto/chacha20_poly1305_armv8-apple.S [linux_glibc]
+[377/549] //external/boringssl:libcrypto clang src/gen/crypto/chacha20_poly1305_armv8-linux.S [linux_glibc]
+[378/549] //external/boringssl:libcrypto clang src/gen/crypto/chacha-x86_64-linux.S [linux_glibc]
+[379/549] //external/boringssl:libcrypto clang src/gen/crypto/chacha20_poly1305_armv8-win.S [linux_glibc]
+[380/549] //external/boringssl:libcrypto clang src/gen/crypto/md5-586-apple.S [linux_glibc]
+[381/549] //external/boringssl:libcrypto clang src/gen/crypto/chacha20_poly1305_x86_64-apple.S [linux_glibc]
+[382/549] //external/boringssl:libcrypto clang src/gen/crypto/md5-586-linux.S [linux_glibc]
+[383/549] //external/boringssl:libcrypto clang src/gen/crypto/chacha20_poly1305_x86_64-linux.S [linux_glibc]
+[384/549] //external/boringssl:libcrypto clang src/gen/crypto/md5-x86_64-apple.S [linux_glibc]
+[385/549] //external/boringssl:libcrypto clang src/gen/crypto/md5-x86_64-linux.S [linux_glibc]
+[386/549] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-armv4-linux.S [linux_glibc]
+[387/549] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-armv8-apple.S [linux_glibc]
+[388/549] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-armv8-linux.S [linux_glibc]
+[389/549] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-x86-apple.S [linux_glibc]
+[390/549] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-armv8-win.S [linux_glibc]
+[391/549] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-x86-linux.S [linux_glibc]
+[392/549] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-x86_64-apple.S [linux_glibc]
+[393/549] //external/boringssl:libcrypto clang src/gen/test_support/trampoline-x86_64-linux.S [linux_glibc]
+[394/549] //external/boringssl:libcrypto clang src/third_party/fiat/asm/fiat_curve25519_adx_mul.S [linux_glibc]
+[395/549] //external/boringssl:libcrypto clang src/third_party/fiat/asm/fiat_curve25519_adx_square.S [linux_glibc]
+[396/549] //external/boringssl:libcrypto clang src/third_party/fiat/asm/fiat_p256_adx_mul.S [linux_glibc]
+[397/549] //external/boringssl:libcrypto clang src/third_party/fiat/asm/fiat_p256_adx_sqr.S [linux_glibc]
+[398/549] //external/boringssl:libcrypto static link libcrypto-host.a [linux_glibc]
+[399/549] //system/tools/hidl:libhidl-gen clang++ Annotation.cpp [linux_glibc]
+[400/549] //system/tools/hidl:libhidl-gen clang++ ArrayType.cpp [linux_glibc]
+[401/549] //system/tools/hidl:libhidl-gen clang++ ConstantExpression.cpp [linux_glibc]
+[402/549] //system/tools/hidl:libhidl-gen clang++ CompoundType.cpp [linux_glibc]
+[403/549] //system/tools/hidl:libhidl-gen clang++ DeathRecipientType.cpp [linux_glibc]
+[404/549] //system/tools/hidl:libhidl-gen clang++ DocComment.cpp [linux_glibc]
+[405/549] //system/tools/hidl:libhidl-gen clang++ FmqType.cpp [linux_glibc]
+[406/549] //system/tools/hidl:libhidl-gen clang++ EnumType.cpp [linux_glibc]
+[407/549] //system/tools/hidl:libhidl-gen clang++ HandleType.cpp [linux_glibc]
+[408/549] //system/tools/hidl:libhidl-gen clang++ HidlTypeAssertion.cpp [linux_glibc]
+[409/549] //system/tools/hidl:libhidl-gen clang++ Location.cpp [linux_glibc]
+[410/549] //system/tools/hidl:libhidl-gen clang++ MemoryType.cpp [linux_glibc]
+[411/549] //system/tools/hidl:libhidl-gen clang++ Method.cpp [linux_glibc]
+[412/549] //system/tools/hidl:libhidl-gen clang++ Interface.cpp [linux_glibc]
+[413/549] //system/tools/hidl:libhidl-gen clang++ NamedType.cpp [linux_glibc]
+[414/549] //system/tools/hidl:libhidl-gen clang++ PointerType.cpp [linux_glibc]
+[415/549] //system/tools/hidl:libhidl-gen clang++ ScalarType.cpp [linux_glibc]
+[416/549] //system/tools/hidl:libhidl-gen clang++ StringType.cpp [linux_glibc]
+[417/549] //system/tools/hidl:libhidl-gen clang++ Scope.cpp [linux_glibc]
+[418/549] //system/tools/hidl:libhidl-gen-ast lex hidl-gen_l.ll [linux_glibc]
+[419/549] //system/tools/hidl:libhidl-gen-ast raw yacc.sbox.textproto [linux_glibc]
+[420/549] //system/tools/hidl:libhidl-gen clang++ Type.cpp [linux_glibc]
+[421/549] //system/tools/hidl:libhidl-gen clang++ TypeDef.cpp [linux_glibc]
+[422/549] //system/tools/hidl:libhidl-gen-ast gen yacc [linux_glibc]
+[423/549] //system/tools/hidl:libhidl-gen clang++ VectorType.cpp [linux_glibc]
+[424/549] //system/tools/hidl:libhidl-gen static link libhidl-gen.a [linux_glibc]
+[425/549] //system/tools/hidl/host_utils:libhidl-gen-host-utils clang++ Formatter.cpp [linux_glibc]
+[426/549] //system/tools/hidl:libhidl-gen-ast clang++ AST.cpp [linux_glibc]
+[427/549] //system/tools/hidl/hashing:libhidl-gen-hash clang++ Hash.cpp [linux_glibc]
+[428/549] //system/tools/hidl:libhidl-gen-ast clang++ Coordinator.cpp [linux_glibc]
+[429/549] //system/tools/hidl:libhidl-gen-ast clang++ generateCpp.cpp [linux_glibc]
+[430/549] //system/tools/hidl:libhidl-gen-ast clang++ generateDependencies.cpp [linux_glibc]
+[431/549] //system/tools/hidl:libhidl-gen-ast clang++ generateFormattedHidl.cpp [linux_glibc]
+[432/549] //system/tools/hidl:libhidl-gen-ast clang++ generateCppImpl.cpp [linux_glibc]
+[433/549] //system/tools/hidl:libhidl-gen-ast clang++ generateInheritanceHierarchy.cpp [linux_glibc]
+[434/549] //system/tools/hidl:libhidl-gen-ast clang++ generateJava.cpp [linux_glibc]
+[435/549] //system/tools/hidl:libhidl-gen-ast clang++ generateJavaImpl.cpp [linux_glibc]
+[436/549] //system/tools/hidl/hashing:libhidl-gen-hash static link libhidl-gen-hash.a [linux_glibc]
+[437/549] //system/tools/hidl:libhidl-gen-ast clang++ generateVts.cpp [linux_glibc]
+[438/549] //system/tools/hidl:libhidl-gen-ast clang++ lex/system/tools/hidl/hidl-gen_l.cpp [linux_glibc]
+[439/549] //system/tools/hidl/utils:libhidl-gen-utils clang++ FQName.cpp [linux_glibc]
+[440/549] //system/tools/hidl/utils:libhidl-gen-utils clang++ FqInstance.cpp [linux_glibc]
+[441/549] //system/tools/hidl/utils:libhidl-gen-utils static link libhidl-gen-utils.a [linux_glibc]
+[442/549] //system/tools/hidl:libhidl-gen-ast clang++ yacc/system/tools/hidl/hidl-gen_y.cpp [linux_glibc]
+[443/549] //system/tools/hidl:libhidl-gen-ast static link libhidl-gen-ast.a [linux_glibc]
+[444/549] //system/tools/hidl/host_utils:libhidl-gen-host-utils clang++ StringHelper.cpp [linux_glibc]
+[445/549] //system/tools/hidl/host_utils:libhidl-gen-host-utils static link libhidl-gen-host-utils.a [linux_glibc]
+[446/549] //system/libhwbinder:libhwbinder-impl-internal clang++ Binder.cpp
+[447/549] //system/libhwbinder:libhwbinder-impl-internal clang++ BpHwBinder.cpp
+[448/549] //system/libhwbinder:libhwbinder-impl-internal clang++ BufferedTextOutput.cpp
+[449/549] //system/libhwbinder:libhwbinder-impl-internal clang++ Debug.cpp
+[450/549] //system/libhwbinder:libhwbinder-impl-internal clang++ IInterface.cpp
+[451/549] //system/libhwbinder:libhwbinder-impl-internal clang++ IPCThreadState.cpp
+[452/549] //system/libhwbinder:libhwbinder-impl-internal clang++ ProcessState.cpp
+[453/549] //system/libhwbinder:libhwbinder-impl-internal clang++ Parcel.cpp
+[454/549] //system/memory/libion:libion clang ion.c
+[455/549] //system/memory/libion:libion link libion.so
+[456/549] //system/memory/libion:libion strip libion.so
+[457/549] //system/memory/libion:libion copy libion.so
+[458/549] Install: out/target/product/tb371fc/vendor/lib64/libion.so
+[459/549] //external/jsoncpp:libjsoncpp static link libjsoncpp.a [linux_glibc]
+[460/549] //system/tools/hidl:hidl-gen link hidl-gen [linux_glibc]
+[461/549] Install: out/host/linux-x86/bin/hidl-gen
+[462/549] //system/libhwbinder:libhwbinder-impl-internal clang++ Static.cpp
+[463/549] HIDL c++-sources: hardware/interfaces/boot/1.0/types.hal hardware/interfaces/boot/1.0/IBootControl.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/boot/1.0/android.hardware.boot@1.0_genc++/gen/android/hardware/boot/1.0/BootControlAll.cpp'
+[464/549] HIDL c++-headers: hardware/interfaces/boot/1.0/types.hal hardware/interfaces/boot/1.0/IBootControl.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/boot/1.0/android.hardware.boot@1.0_genc++_headers/gen/android/hardware/boot/1.0/IBootControl.h'
+[465/549] //system/libhwbinder:libhwbinder-impl-internal clang++ TextOutput.cpp
+[466/549] HIDL c++-sources: hardware/interfaces/boot/1.1/types.hal hardware/interfaces/boot/1.1/IBootControl.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/boot/1.1/android.hardware.boot@1.1_genc++/gen/android/hardware/boot/1.1/BootControlAll.cpp'
+[467/549] HIDL c++-sources: system/libhidl/transport/base/1.0/types.hal system/libhidl/transport/base/1.0/IBase.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/base/1.0/android.hidl.base@1.0_genc++/gen/android/hidl/base/1.0/BaseAll.cpp'
+[468/549] HIDL c++-headers: system/libhidl/transport/base/1.0/types.hal system/libhidl/transport/base/1.0/IBase.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/base/1.0/android.hidl.base@1.0_genc++_headers/gen/android/hidl/base/1.0/IBase.h'
+[469/549] HIDL c++-sources: system/libhidl/transport/manager/1.0/IServiceManager.hal system/libhidl/transport/manager/1.0/IServiceNotification.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/manager/1.0/android.hidl.manager@1.0_genc++/gen/android/hidl/manager/1.0/ServiceManagerAll.cpp'
+[470/549] HIDL c++-headers: system/libhidl/transport/manager/1.0/IServiceManager.hal system/libhidl/transport/manager/1.0/IServiceNotification.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/manager/1.0/android.hidl.manager@1.0_genc++_headers/gen/android/hidl/manager/1.0/IServiceManager.h'
+[471/549] HIDL c++-sources: system/libhidl/transport/manager/1.1/IServiceManager.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/manager/1.1/android.hidl.manager@1.1_genc++/gen/android/hidl/manager/1.1/ServiceManagerAll.cpp'
+[472/549] HIDL c++-headers: system/libhidl/transport/manager/1.1/IServiceManager.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/manager/1.1/android.hidl.manager@1.1_genc++_headers/gen/android/hidl/manager/1.1/IServiceManager.h'
+[473/549] HIDL c++-sources: system/libhidl/transport/manager/1.2/IClientCallback.hal system/libhidl/transport/manager/1.2/IServiceManager.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/manager/1.2/android.hidl.manager@1.2_genc++/gen/android/hidl/manager/1.2/ClientCallbackAll.cpp'
+[474/549] HIDL c++-headers: system/libhidl/transport/manager/1.2/IClientCallback.hal system/libhidl/transport/manager/1.2/IServiceManager.hal system/libhidl/transport/current.txt => 'out/soong/.intermediates/system/libhidl/transport/manager/1.2/android.hidl.manager@1.2_genc++_headers/gen/android/hidl/manager/1.2/IClientCallback.h'
+[475/549] HIDL c++-headers: hardware/interfaces/boot/1.1/types.hal hardware/interfaces/boot/1.1/IBootControl.hal hardware/interfaces/current.txt => 'out/soong/.intermediates/hardware/interfaces/boot/1.1/android.hardware.boot@1.1_genc++_headers/gen/android/hardware/boot/1.1/IBootControl.h'
+[476/549] //vendor/lenovo/tb371fc:librecovery_updater prebuilt shared library
+[477/549] //system/libhwbinder:libhwbinder-impl-internal clang++ Utils.cpp
+[478/549] //hardware/interfaces/boot/1.0:android.hardware.boot@1.0 clang++ android/hardware/boot/1.0/types.cpp
+[479/549] //hardware/interfaces/boot/1.1:android.hardware.boot@1.1 clang++ android/hardware/boot/1.1/types.cpp
+[480/549] //hardware/interfaces/boot/1.1:android.hardware.boot@1.1 clang++ android/hardware/boot/1.1/BootControlAll.cpp
+[481/549] //system/libhidl:libhidlbase clang++ base/HidlInternal.cpp
+[482/549] //hardware/interfaces/boot/1.0:android.hardware.boot@1.0 clang++ android/hardware/boot/1.0/BootControlAll.cpp
+[483/549] //system/libhidl:libhidlbase clang++ base/HidlSupport.cpp
+[484/549] //system/libhidl:libhidlbase clang++ base/Status.cpp
+[485/549] //system/libhidl:libhidlbase clang++ base/TaskRunner.cpp
+[486/549] //system/libhidl:libhidlbase clang++ transport/HidlBinderSupport.cpp
+[487/549] //system/libhidl:libhidlbase clang++ transport/HidlLazyUtils.cpp
+[488/549] //system/libhidl:libhidlbase clang++ transport/HidlPassthroughSupport.cpp
+[489/549] //system/libhidl:libhidlbase clang++ transport/HidlTransportSupport.cpp
+[490/549] //system/libhidl:libhidlbase clang++ transport/HidlTransportUtils.cpp
+[491/549] //system/libhidl:libhidlbase clang++ transport/LegacySupport.cpp
+[492/549] //system/libhidl:libhidlbase clang++ transport/Static.cpp
+[493/549] //system/libhidl:libhidlbase clang++ android/hidl/manager/1.0/ServiceManagerAll.cpp
+[494/549] //system/libhidl:libhidlbase clang++ android/hidl/manager/1.0/ServiceNotificationAll.cpp
+[495/549] //system/libhidl:libhidlbase clang++ transport/ServiceManagement.cpp
+[496/549] //system/libhidl:libhidlbase clang++ android/hidl/manager/1.1/ServiceManagerAll.cpp
+[497/549] //system/libhidl:libhidlbase clang++ android/hidl/manager/1.2/ClientCallbackAll.cpp
+[498/549] //system/libhwbinder:libhwbinder-impl-internal static link libhwbinder-impl-internal.a
+[499/549] //vendor/lenovo/tb371fc:librecovery_updater generate toc librecovery_updater.so
+[500/549] //device/lenovo/tb371fc/bootctrl:android.hardware.boot-service.tb371fc link android.hardware.boot-service.tb371fc
+[501/549] //system/libhidl:libhidlbase clang++ android/hidl/base/1.0/types.cpp
+[502/549] //device/lenovo/tb371fc/bootctrl:android.hardware.boot-service.tb371fc strip android.hardware.boot-service.tb371fc
+[503/549] //external/zlib:libz clang adler32.c
+[504/549] //external/zlib:libz clang compress.c
+[505/549] //external/zlib:libz clang adler32_simd.c
+[506/549] //external/zlib:libz clang cpu_features.c
+[507/549] //external/zlib:libz clang crc32.c
+[508/549] //external/zlib:libz clang crc_folding.c
+[509/549] //external/zlib:libz clang crc32_simd.c
+[510/549] //system/libhidl:libhidlbase clang++ android/hidl/manager/1.2/ServiceManagerAll.cpp
+[511/549] //external/zlib:libz clang gzclose.c
+[512/549] //external/zlib:libz clang gzlib.c
+[513/549] //external/zlib:libz clang gzread.c
+[514/549] //external/zlib:libz clang gzwrite.c
+[515/549] //external/zlib:libz clang inffast.c
+[516/549] //external/zlib:libz clang infback.c
+[517/549] //external/zlib:libz clang inftrees.c
+[518/549] //external/zlib:libz clang deflate.c
+[519/549] //external/zlib:libz clang uncompr.c
+[520/549] //external/zlib:libz clang zutil.c
+[521/549] //external/zlib:libz clang trees.c
+[522/549] cp out/soong/.intermediates/device/lenovo/tb371fc/audio/tb371fc.audio.usb.manifest/android_vendor_arm64_armv8-a/tb371fc-audio-usb-vintf.xml
+[523/549] Install: out/target/product/tb371fc/vendor/etc/vintf/manifest/tb371fc-audio-usb-vintf.xml
+[524/549] //external/zlib:libz clang contrib/optimizations/inffast_chunk.c
+[525/549] //external/zlib:libz clang contrib/optimizations/inflate.c
+[526/549] //system/libhidl:libhidlbase clang++ android/hidl/base/1.0/BaseAll.cpp
+[527/549] //external/zlib:libz link libz.so
+[528/549] //external/zlib:libz strip libz.so
+[529/549] //external/zlib:libz copy libz.so
+[530/549] Install: out/target/product/tb371fc/vendor/lib64/libz.so
+[531/549] Install: out/target/product/tb371fc/vendor/lib64/librecovery_updater.so
+[532/549] //vendor/lenovo/tb371fc:librecovery_updater check elf file
+FAILED: out/soong/.intermediates/vendor/lenovo/tb371fc/librecovery_updater/android_vendor_arm64_armv8-a_shared/librecovery_updater.so.check_elf_file 
+out/host/linux-x86/bin/check_elf_file --skip-unknown-elf-machine --max-page-size 16384 --soname librecovery_updater.so --shared-lib out/soong/.intermediates/system/core/libcutils/libcutils/android_vendor_arm64_armv8-a_shared/libcutils.so --shared-lib out/soong/.intermediates/system/memory/libion/libion/android_vendor_arm64_armv8-a_shared/libion.so --shared-lib out/soong/.intermediates/system/logging/liblog/liblog/android_vendor_arm64_armv8-a_shared/liblog.so --shared-lib out/soong/.intermediates/external/zlib/libz/android_vendor_arm64_armv8-a_shared/libz.so --shared-lib out/soong/.intermediates/prebuilts/clang/host/linux-x86/libc++/android_vendor_arm64_armv8-a_shared/libc++.so --shared-lib out/soong/.intermediates/bionic/libc/libc/android_vendor_arm64_armv8-a_shared/libc.so --system-shared-lib libc.so --shared-lib out/soong/.intermediates/bionic/libm/libm/android_vendor_arm64_armv8-a_shared/libm.so --system-shared-lib libm.so --shared-lib out/soong/.intermediates/bionic/libdl/libdl/android_vendor_arm64_armv8-a_shared/libdl.so --system-shared-lib libdl.so --llvm-readobj=prebuilts/clang/host/linux-x86/clang-r596125/bin/llvm-readobj vendor/lenovo/tb371fc/proprietary/vendor/lib64/librecovery_updater.so && prebuilts/build-tools/path/linux-x86/touch out/soong/.intermediates/vendor/lenovo/tb371fc/librecovery_updater/android_vendor_arm64_armv8-a_shared/librecovery_updater.so.check_elf_file
+vendor/lenovo/tb371fc/proprietary/vendor/lib64/librecovery_updater.so: error: Load segment has alignment 4096 but 16384 required.
+vendor/lenovo/tb371fc/proprietary/vendor/lib64/librecovery_updater.so: note:
+vendor/lenovo/tb371fc/proprietary/vendor/lib64/librecovery_updater.so: note: Fix suggestions:
+vendor/lenovo/tb371fc/proprietary/vendor/lib64/librecovery_updater.so: note:   use linker flag "-Wl,-z,max-page-size=16384" when compiling this lib
+vendor/lenovo/tb371fc/proprietary/vendor/lib64/librecovery_updater.so: note:
+vendor/lenovo/tb371fc/proprietary/vendor/lib64/librecovery_updater.so: note: If the fix above doesn't work, bypass this check with:
+vendor/lenovo/tb371fc/proprietary/vendor/lib64/librecovery_updater.so: note:   Android.bp: ignore_max_page_size: true,
+vendor/lenovo/tb371fc/proprietary/vendor/lib64/librecovery_updater.so: note:   Android.mk: LOCAL_IGNORE_MAX_PAGE_SIZE := true
+vendor/lenovo/tb371fc/proprietary/vendor/lib64/librecovery_updater.so: note:   Device mk: PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
+[533/549] //system/libhidl:libhidlbase link libhidlbase.so
+ninja: build stopped: subcommand failed.

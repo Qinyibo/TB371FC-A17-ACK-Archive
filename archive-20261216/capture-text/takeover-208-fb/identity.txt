@@ -1,0 +1,89 @@
+=== fastboot devices ===
+TB371FC-UNIT-A               fastboot
+--- serialno --
+serialno: TB371FC-UNIT-A
+Finished. Total time: 0.013s
+--- product --
+product: spinel
+Finished. Total time: 0.002s
+--- current-slot --
+current-slot: a
+Finished. Total time: 0.003s
+--- unlocked --
+unlocked: yes
+Finished. Total time: 0.011s
+--- secure --
+secure: yes
+Finished. Total time: 0.013s
+--- is-userspace --
+is-userspace: no
+Finished. Total time: 0.007s
+--- battery-voltage --
+battery-voltage: 3778
+Finished. Total time: 0.011s
+--- battery-soc-ok --
+battery-soc-ok: yes
+Finished. Total time: 0.006s
+--- slot-count --
+slot-count: 2
+Finished. Total time: 0.003s
+--- slot-retry-count:a --
+slot-retry-count:a: 7
+Finished. Total time: 0.003s
+--- slot-retry-count:b --
+slot-retry-count:b: 7
+Finished. Total time: 0.012s
+--- slot-successful:a --
+slot-successful:a: no
+Finished. Total time: 0.003s
+--- slot-successful:b --
+slot-successful:b: no
+Finished. Total time: 0.003s
+--- slot-unbootable:a --
+slot-unbootable:a: no
+Finished. Total time: 0.003s
+--- slot-unbootable:b --
+slot-unbootable:b: no
+Finished. Total time: 0.003s
+--- kernel --
+kernel: uefi
+Finished. Total time: 0.003s
+--- is-bootloader --
+getvar:is-bootloader                               FAILED (remote: 'GetVar Variable Not found')
+Finished. Total time: 0.004s
+--- is-fastsboot --
+getvar:is-fastsboot                                FAILED (remote: 'GetVar Variable Not found')
+Finished. Total time: 0.004s
+--- partition-size:boot_a --
+partition-size:boot_a:  0x6000000
+Finished. Total time: 0.004s
+--- partition-size:recovery_a --
+partition-size:recovery_a:  0x6400000
+Finished. Total time: 0.006s
+--- partition-size:vbmeta_a --
+partition-size:vbmeta_a:  0x10000
+Finished. Total time: 0.010s
+--- partition-size:vbmeta_system_a --
+partition-size:vbmeta_system_a:  0x10000
+Finished. Total time: 0.004s
+--- partition-size:dtbo_a --
+partition-size:dtbo_a:  0x1800000
+Finished. Total time: 0.003s
+--- partition-size:metadata --
+partition-size:metadata:  0x1000000
+Finished. Total time: 0.004s
+--- partition-size:userdata --
+partition-size:userdata:  0x1A1DDD3000
+Finished. Total time: 0.004s
+--- partition-size:logfs --
+partition-size:logfs:  0x800000
+Finished. Total time: 0.003s
+--- partition-size:logdump --
+partition-size:logdump:  0x4000000
+Finished. Total time: 0.004s
+--- partition-size:system_a --
+getvar:partition-size:system_a                     FAILED (remote: 'GetVar Variable Not found')
+Finished. Total time: 0.013s
+--- partition-size:vendor_a --
+getvar:partition-size:vendor_a                     FAILED (remote: 'GetVar Variable Not found')
+Finished. Total time: 0.005s

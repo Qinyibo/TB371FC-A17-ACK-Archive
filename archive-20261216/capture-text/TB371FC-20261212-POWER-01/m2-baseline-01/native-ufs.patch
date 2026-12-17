@@ -1,0 +1,149 @@
+--- a/etc/fstab.tb371fc
++++ b/etc/fstab.tb371fc
+@@ -3,2 +3,5 @@
+ /dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard latemount,wait,fileencryption=aes-256-xts:aes-256-cts:v2,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/tb371fc/metadata_encryption
+ /devices/platform/soc@0/a6f8800.usb* auto auto defaults voldmanaged=usbotg:auto
++/dev/block/by-name/modem /vendor/firmware_mnt vfat ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0 wait,slotselect
++/dev/block/by-name/dsp /vendor/dsp ext4 ro,nosuid,nodev,barrier=1 wait,slotselect
++/dev/block/by-name/bluetooth /vendor/bt_firmware vfat ro,shortname=lower,uid=1002,gid=3002,dmask=227,fmask=337,context=u:object_r:bt_firmware_file:s0 wait,slotselect
+--- a/etc/fstab.qcom
++++ b/etc/fstab.qcom
+@@ -3,2 +3,5 @@
+ /dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard latemount,wait,fileencryption=aes-256-xts:aes-256-cts:v2,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/tb371fc/metadata_encryption
+ /devices/platform/soc@0/a6f8800.usb* auto auto defaults voldmanaged=usbotg:auto
++/dev/block/by-name/modem /vendor/firmware_mnt vfat ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0 wait,slotselect
++/dev/block/by-name/dsp /vendor/dsp ext4 ro,nosuid,nodev,barrier=1 wait,slotselect
++/dev/block/by-name/bluetooth /vendor/bt_firmware vfat ro,shortname=lower,uid=1002,gid=3002,dmask=227,fmask=337,context=u:object_r:bt_firmware_file:s0 wait,slotselect
+--- a/etc/init/hw/init.target.rc
++++ b/etc/init/hw/init.target.rc
+@@ -29,51 +29,9 @@
+ #
+ 
+-on early-init
+-    # Audio & Core modules direct insmod (topological order)
+-    insmod /vendor/lib/modules/audio_q6_pdr.ko
+-    insmod /vendor/lib/modules/audio_q6_notifier.ko
+-    insmod /vendor/lib/modules/audio_snd_event.ko
+-    insmod /vendor/lib/modules/audio_apr.ko
+-    insmod /vendor/lib/modules/audio_adsp_loader.ko
+-    insmod /vendor/lib/modules/audio_q6.ko
+-    insmod /vendor/lib/modules/audio_platform.ko
+-    insmod /vendor/lib/modules/audio_native.ko
+-    insmod /vendor/lib/modules/audio_usf.ko
+-    insmod /vendor/lib/modules/audio_pinctrl_wcd.ko
+-    insmod /vendor/lib/modules/audio_pinctrl_lpi.ko
+-    insmod /vendor/lib/modules/audio_swr.ko
+-    insmod /vendor/lib/modules/audio_hdmi.ko
+-    insmod /vendor/lib/modules/audio_stub.ko
+-    insmod /vendor/lib/modules/audio_wcd_core.ko
+-    insmod /vendor/lib/modules/audio_wsa881x.ko
+-    insmod /vendor/lib/modules/audio_bolero_cdc.ko
+-    insmod /vendor/lib/modules/audio_swr_ctrl.ko
+-    insmod /vendor/lib/modules/audio_wsa_macro.ko
+-    insmod /vendor/lib/modules/audio_va_macro.ko
+-    insmod /vendor/lib/modules/audio_rx_macro.ko
+-    insmod /vendor/lib/modules/audio_tx_macro.ko
+-    insmod /vendor/lib/modules/audio_wcd9xxx.ko
+-    insmod /vendor/lib/modules/audio_mbhc.ko
+-    insmod /vendor/lib/modules/audio_wcd938x.ko
+-    insmod /vendor/lib/modules/audio_wcd938x_slave.ko
+-    insmod /vendor/lib/modules/audio_machine_kona.ko
+-    insmod /vendor/lib/modules/audio_tfa98xx.ko
+-    insmod /vendor/lib/modules/lcd.ko
+-    insmod /vendor/lib/modules/llcc_perfmon.ko
+-    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules audio_q6_pdr audio_q6_notifier audio_snd_event audio_apr audio_adsp_loader audio_q6 audio_native audio_usf audio_pinctrl_wcd audio_pinctrl_lpi audio_swr audio_platform audio_hdmi audio_stub audio_wcd_core audio_wsa881x audio_bolero_cdc audio_wsa_macro audio_va_macro audio_rx_macro audio_tx_macro audio_wcd938x audio_wcd938x_slave audio_machine_kona audio_tfa98xx
+-    write /proc/sys/kernel/sched_boost 1
+-
+ on init
+-    write /dev/stune/foreground/schedtune.sched_boost_no_override 1
+-    write /dev/stune/top-app/schedtune.sched_boost_no_override 1
+-    write /dev/stune/schedtune.colocate 0
+-    write /dev/stune/background/schedtune.colocate 0
+-    write /dev/stune/system-background/schedtune.colocate 0
+-    write /dev/stune/foreground/schedtune.colocate 0
+-    write /dev/stune/top-app/schedtune.colocate 1
+     wait /dev/block/platform/soc@0/1d84000.ufshc
+     symlink /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+-    chown system system /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
+-    chmod 0660 /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
++    chown system system /sys/devices/platform/soc@0/1d84000.ufshc/auto_hibern8
++    chmod 0660 /sys/devices/platform/soc@0/1d84000.ufshc/auto_hibern8
+     start logd
+     #Spinel code for OSPINEL-5678 by zhangyue65 at 2023/06/08 start
+@@ -110,8 +68,4 @@
+ on post-fs-data
+     mkdir /vendor/data/tombstones 0771 system system
+-    # Enable WLAN cold boot calibration
+-    write /sys/devices/platform/soc/b0000000.qcom,cnss-qca6390/fs_ready 1
+-    insmod /vendor/lib/modules/qca_cld3_qca6390.ko
+-
+     #Spinel code for OSPURCET-199 by houbo at 2023/3/16 start
+     chown root system sys/class/power_supply/battery/set_ship_mode
+@@ -160,12 +114,8 @@
+     setprop vendor.usb.dpl.inst.name "dpl"
+     setprop vendor.usb.qdss.inst.name "qdss"
+-    setprop vendor.usb.controller a600000.dwc3
++    setprop vendor.usb.controller a600000.usb
+     #Spinel code for OSPINEL-12 by gucheng1 at 20230116 start
+     setprop persist.vendor.cp.support_qc3p5 0
+     #Spinel code for OSPINEL-12 by gucheng1 at 20230116 End
+-    # Load all wlan drivers
+-    insmod /vendor/lib/modules/qca_cld3_qca6390.ko
+-    exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules/ qca_cld3_qca6390
+-
+     #Spinel code for OSPINEL-354 by wuxingyue at 2023-02-02 start
+     chmod 777 /sys/bus/i2c/devices/6-0034/reg
+@@ -204,9 +154,9 @@
+ 
+ on boot && property:persist.vendor.usb.controller.default=*
+-    setprop vendor.usb.controller ${persist.vendor.usb.controller.default}
++    setprop vendor.usb.controller a600000.usb
+ 
+ on charger
+     start vendor.power_off_alarm
+-    setprop sys.usb.controller a600000.dwc3
++    setprop sys.usb.controller a600000.usb
+     setprop sys.usb.configfs 1
+     #Spinel code for OSPINEL-12 by gucheng1 at 20230116 start
+--- a/etc/init/init.tb371fc.memfd.rc
++++ b/etc/init/init.tb371fc.memfd.rc
+@@ -9,11 +9,7 @@
+     start vendor.tb371fc-bluetooth
+ 
+-# A16 ueventd points bootdevice at soc/1d84000.ufshc (missing @0).
+ on post-fs
+-    rm /dev/block/bootdevice
+-    symlink /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+     chown system system /dev/block/sda5
+     chmod 0660 /dev/block/sda5
+-    mount vfat /dev/block/by-name/modem_a /vendor/firmware_mnt
+ 
+ # Real panel backlight node (lights HAL runs as system).
+--- a/etc/init/hw/init.qcom.rc
++++ b/etc/init/hw/init.qcom.rc
+@@ -39,9 +39,4 @@
+     chmod 0755 /sys/kernel/tracing
+ 
+-  # create symlink for vendor mount points
+-    symlink /vendor/firmware_mnt /firmware
+-    symlink /vendor/bt_firmware /bt_firmware
+-    symlink /vendor/dsp /dsp
+-
+   # Change ownership of hw_recovery related nodes
+     chown system graphics /sys/kernel/debug/dri/0/debug/dump
+@@ -63,7 +58,4 @@
+     chown root system /dev/kmsg
+     chmod 0620 /dev/kmsg
+-    # Load WIGIG platform driver
+-    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules msm_11ad_proxy
+-
+ on init
+ 
+@@ -655,7 +647,4 @@
+     oneshot
+ 
+-on property:vendor.wifi.ftmd.load=true
+-    insmod /system/lib/modules/pronto/pronto_wlan.ko con_mode=5
+-
+ service cnss-daemon /system/vendor/bin/cnss-daemon -n -l
+     class late_start

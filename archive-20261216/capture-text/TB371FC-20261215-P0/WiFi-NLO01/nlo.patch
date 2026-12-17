@@ -1,0 +1,249 @@
+Subject: [PATCH] wifi: ath11k: track net detect submission per station
+
+Only record NLO when the request was converted and the start command
+was queued. Stop each configured vdev on resume and suspend rollback,
+retaining the state for failed stops. A stop only needs the vdev ID.
+Free the command buffer if the transport refuses it.
+
+This change does not advertise runtime scheduled scan support.
+
+---
+--- a/drivers/net/wireless/ath/ath11k/core.h
++++ b/drivers/net/wireless/ath/ath11k/core.h
+@@ -378,6 +378,7 @@
+ 	union {
+ 		struct {
+ 			u32 uapsd;
++			bool nlo_configured;
+ 		} sta;
+ 		struct {
+ 			/* 127 stations; wmi limit */
+@@ -785,7 +786,6 @@
+ 	bool regdom_set_by_user;
+ 	int hw_rate_code;
+ 	u8 twt_enabled;
+-	bool nlo_enabled;
+ 	u8 alpha2[REG_ALPHA2_LEN + 1];
+ 	struct ath11k_fw_stats fw_stats;
+ 	struct completion fw_stats_complete;
+--- a/drivers/net/wireless/ath/ath11k/wmi.h
++++ b/drivers/net/wireless/ath/ath11k/wmi.h
+@@ -6126,8 +6126,6 @@
+ };
+ 
+ struct wmi_pno_scan_req {
+-	u8 enable;
+-	u8 vdev_id;
+ 	u8 uc_networks_count;
+ 	struct wmi_network_type a_networks[WMI_PNO_MAX_SUPP_NETWORKS];
+ 	u32 fast_scan_period;
+@@ -6521,7 +6519,7 @@
+ int ath11k_wmi_fw_dbglog_cfg(struct ath11k *ar, u32 *module_id_bitmap,
+ 			     struct ath11k_fw_dbglog *dbglog);
+ int ath11k_wmi_wow_config_pno(struct ath11k *ar, u32 vdev_id,
+-			      struct wmi_pno_scan_req  *pno_scan);
++			      struct wmi_pno_scan_req *pno_scan);
+ int ath11k_wmi_wow_del_pattern(struct ath11k *ar, u32 vdev_id, u32 pattern_id);
+ int ath11k_wmi_wow_add_pattern(struct ath11k *ar, u32 vdev_id, u32 pattern_id,
+ 			       const u8 *pattern, const u8 *mask,
+--- a/drivers/net/wireless/ath/ath11k/wmi.c
++++ b/drivers/net/wireless/ath/ath11k/wmi.c
+@@ -9506,7 +9506,7 @@
+ 	cmd->tlv_header = FIELD_PREP(WMI_TLV_TAG, WMI_TAG_NLO_CONFIG_CMD) |
+ 			  FIELD_PREP(WMI_TLV_LEN, sizeof(*cmd) - TLV_HDR_SIZE);
+ 
+-	cmd->vdev_id = pno->vdev_id;
++	cmd->vdev_id = vdev_id;
+ 	cmd->flags = WMI_NLO_CONFIG_START | WMI_NLO_CONFIG_SSID_HIDE_EN;
+ 
+ 	/* current FW does not support min-max range for dwell time */
+@@ -9607,19 +9607,25 @@
+ }
+ 
+ int ath11k_wmi_wow_config_pno(struct ath11k *ar, u32 vdev_id,
+-			      struct wmi_pno_scan_req  *pno_scan)
++			      struct wmi_pno_scan_req *pno_scan)
+ {
+ 	struct sk_buff *skb;
+-
+-	if (pno_scan->enable)
++	int ret;
++
++	/* A stop message carries only the virtual device identifier. */
++	if (pno_scan)
+ 		skb = ath11k_wmi_op_gen_config_pno_start(ar, vdev_id, pno_scan);
+ 	else
+ 		skb = ath11k_wmi_op_gen_config_pno_stop(ar, vdev_id);
+ 
+-	if (IS_ERR_OR_NULL(skb))
+-		return -ENOMEM;
+-
+-	return ath11k_wmi_cmd_send(ar->wmi, skb, WMI_NETWORK_LIST_OFFLOAD_CONFIG_CMDID);
++	if (IS_ERR(skb))
++		return PTR_ERR(skb);
++
++	ret = ath11k_wmi_cmd_send(ar->wmi, skb, WMI_NETWORK_LIST_OFFLOAD_CONFIG_CMDID);
++	if (ret)
++		dev_kfree_skb(skb);
++
++	return ret;
+ }
+ 
+ static void ath11k_wmi_fill_ns_offload(struct ath11k *ar,
+--- a/drivers/net/wireless/ath/ath11k/wow.c
++++ b/drivers/net/wireless/ath/ath11k/wow.c
+@@ -248,20 +248,17 @@
+ 	}
+ }
+ 
+-static int ath11k_wmi_pno_check_and_convert(struct ath11k *ar, u32 vdev_id,
+-					    struct cfg80211_sched_scan_request *nd_config,
+-					    struct wmi_pno_scan_req *pno)
++static int ath11k_wow_prepare_nlo(struct cfg80211_sched_scan_request *nd_config,
++				  struct wmi_pno_scan_req *pno)
+ {
+ 	int i, j;
+ 	u8 ssid_len;
+ 
+-	pno->enable = 1;
+-	pno->vdev_id = vdev_id;
++	if (nd_config->n_match_sets < 1 ||
++	    nd_config->n_match_sets > WMI_PNO_MAX_SUPP_NETWORKS)
++		return -EINVAL;
++
+ 	pno->uc_networks_count = nd_config->n_match_sets;
+-
+-	if (!pno->uc_networks_count ||
+-	    pno->uc_networks_count > WMI_PNO_MAX_SUPP_NETWORKS)
+-		return -EINVAL;
+ 
+ 	if (nd_config->n_channels > WMI_PNO_MAX_NETW_CHANNELS_EX)
+ 		return -EINVAL;
+@@ -323,8 +320,7 @@
+ 		pno->fast_scan_max_cycles = 1;
+ 		pno->slow_scan_period = nd_config->scan_plans[0].interval * MSEC_PER_SEC;
+ 	} else {
+-		ath11k_warn(ar->ab, "Invalid number of scan plans %d !!",
+-			    nd_config->n_scan_plans);
++		return -EINVAL;
+ 	}
+ 
+ 	if (nd_config->flags & NL80211_SCAN_FLAG_RANDOM_ADDR) {
+@@ -379,22 +375,20 @@
+ 
+ 		if (wowlan->nd_config) {
+ 			struct wmi_pno_scan_req *pno;
+-			int ret;
+ 
+ 			pno = kzalloc(sizeof(*pno), GFP_KERNEL);
+ 			if (!pno)
+ 				return -ENOMEM;
+ 
+-			ar->nlo_enabled = true;
+-
+-			ret = ath11k_wmi_pno_check_and_convert(ar, arvif->vdev_id,
+-							       wowlan->nd_config, pno);
+-			if (!ret) {
+-				ath11k_wmi_wow_config_pno(ar, arvif->vdev_id, pno);
+-				__set_bit(WOW_NLO_DETECTED_EVENT, &wow_mask);
+-			}
+-
++			ret = ath11k_wow_prepare_nlo(wowlan->nd_config, pno);
++			if (!ret)
++				ret = ath11k_wmi_wow_config_pno(ar, arvif->vdev_id, pno);
+ 			kfree(pno);
++			if (ret)
++				return ret;
++
++			arvif->u.sta.nlo_configured = true;
++			__set_bit(WOW_NLO_DETECTED_EVENT, &wow_mask);
+ 		}
+ 		break;
+ 	default:
+@@ -485,49 +479,30 @@
+ 	return 0;
+ }
+ 
+-static int ath11k_vif_wow_clean_nlo(struct ath11k_vif *arvif)
+-{
+-	int ret = 0;
+-	struct ath11k *ar = arvif->ar;
+-
+-	switch (arvif->vdev_type) {
+-	case WMI_VDEV_TYPE_STA:
+-		if (ar->nlo_enabled) {
+-			struct wmi_pno_scan_req *pno;
+-
+-			pno = kzalloc(sizeof(*pno), GFP_KERNEL);
+-			if (!pno)
+-				return -ENOMEM;
+-
+-			pno->enable = 0;
+-			ar->nlo_enabled = false;
+-			ret = ath11k_wmi_wow_config_pno(ar, arvif->vdev_id, pno);
+-			kfree(pno);
+-		}
+-		break;
+-	default:
+-		break;
+-	}
+-	return ret;
+-}
+-
+ static int ath11k_wow_nlo_cleanup(struct ath11k *ar)
+ {
+ 	struct ath11k_vif *arvif;
+-	int ret;
++	int ret, err = 0;
+ 
+ 	lockdep_assert_held(&ar->conf_mutex);
+ 
+ 	list_for_each_entry(arvif, &ar->arvifs, list) {
+-		ret = ath11k_vif_wow_clean_nlo(arvif);
+-		if (ret) {
+-			ath11k_warn(ar->ab, "failed to clean nlo settings on vdev %i: %d\n",
++		if (arvif->vdev_type != WMI_VDEV_TYPE_STA ||
++		    !arvif->u.sta.nlo_configured)
++			continue;
++
++		ret = ath11k_wmi_wow_config_pno(ar, arvif->vdev_id, NULL);
++		if (ret) {
++			ath11k_warn(ar->ab, "failed to stop NLO on vdev %u: %d\n",
+ 				    arvif->vdev_id, ret);
+-			return ret;
+-		}
+-	}
+-
+-	return 0;
++			if (!err)
++				err = ret;
++			continue;
++		}
++		arvif->u.sta.nlo_configured = false;
++	}
++
++	return err;
+ }
+ 
+ static int ath11k_wow_set_hw_filter(struct ath11k *ar)
+@@ -693,7 +668,11 @@
+ 		goto exit;
+ 	}
+ 
+-	ret =  ath11k_wow_cleanup(ar);
++	ret = ath11k_wow_nlo_cleanup(ar);
++	if (ret)
++		goto exit;
++
++	ret = ath11k_wow_cleanup(ar);
+ 	if (ret) {
+ 		ath11k_warn(ar->ab, "failed to clear wow wakeup events: %d\n",
+ 			    ret);
+@@ -761,6 +740,7 @@
+ 	ath11k_wow_wakeup(ar->ab);
+ 
+ cleanup:
++	ath11k_wow_nlo_cleanup(ar);
+ 	ath11k_wow_cleanup(ar);
+ 
+ exit:

@@ -1,0 +1,175 @@
+**********************
+PowerShell transcript start
+Start time: 20261205194329
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command try {
+[Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'; $PSNativeCommandUseErrorActionPreference=$false
+$a='E:\android-sdk\platform-tools\adb.exe'; $f='E:\android-sdk\platform-tools\fastboot.exe'
+$s='TB371FC-LINUX618-DIAG'; $hw='TB371FC-UNIT-A'
+$b='D:\capture\TB371FC-stockhost-android-loop-to-q6-DIAG.img'; $r='D:\capture\TB371FC-d11-dummy-pcm-unlocked-DIAG.img'
+$h='087cf33decc26b403f7757a4fca7f630367b81264bdd5434aff0e602c2dc5fd7'; $rh='d9f0edc8063414812d75ed943fbd9f9a50c0fdd8f2c2922871e727f807426ba4'
+$log=Join-Path 'D:\capture' ('TB371FC-stockhost-android-loop-to-q6-test-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log'); Start-Transcript -LiteralPath $log | Out-Null
+try {
+ if(!(Invoke-WebRequest -Uri 'http://127.0.0.1:8767/' -TimeoutSec 3).Content.Contains('TB371FC')){throw 'Playback test page unavailable; reboot not attempted'}
+ if((Get-Item -LiteralPath $b).Length -ne 100663296 -or (Get-Item -LiteralPath $r).Length -ne 100663296){throw 'Image sizes do not match boot_a'}
+ if((Get-FileHash -LiteralPath $b).Hash -ne $h -or (Get-FileHash -LiteralPath $r).Hash -ne $rh){throw 'Image hash mismatch'}
+ if( (& $a -s $s shell getprop ro.boot.serialno).Trim() -ne $hw -or (& $a -s $s shell getprop ro.boot.slot_suffix).Trim() -ne '_a' -or (& $a -s $s shell getprop sys.boot_completed).Trim() -ne '1'){throw 'Identity / boot preflight failed'}
+ $before=(& $a -s $s shell 'sha256sum /dev/block/by-name/boot_a' | Out-String)
+ if($before -notmatch $rh){throw 'Active boot_a is not the pinned fallback'}
+ & $a -s $s shell 'cat /proc/sys/kernel/random/boot_id; getprop ro.boot.dtbo_idx; cat /proc/asound/cards; dumpsys battery | grep "level:"'
+ & $a -s $s reboot bootloader; if($LASTEXITCODE){throw 'Failed to request bootloader'}
+ $ready=$false
+ for($i=0;$i -lt 35;$i++){if((& $f devices) -match "^$hw\s+fastboot"){ $ready=$true; break }; Start-Sleep -Seconds 1}
+ if(!$ready){throw 'Expected tablet did not enumerate in Fastboot; no write performed'}
+ $vars=@{}
+ foreach($v in @('product','current-slot','unlocked','is-userspace','partition-size:boot_a')) {
+  $value=(& $f -s $hw getvar $v 2>&1 | Out-String); Write-Output $value; $vars[$v]=$value
+ }
+ if($vars['product'] -notmatch 'product:\s*spinel\b' -or $vars['current-slot'] -notmatch 'current-slot:\s*a\b' -or $vars['unlocked'] -notmatch 'unlocked:\s*(yes|true)\b' -or $vars['is-userspace'] -notmatch 'is-userspace:\s*(no|false)\b' -or $vars['partition-size:boot_a'] -notmatch 'partition-size:boot_a:\s*0x0*6000000\b') {
+  & $f -s $hw reboot 2>&1 | Out-String; throw 'Fastboot guard failed, no write performed'
+ }
+ & $f -s $hw flash boot_a $b 2>&1 | Out-String
+ if($LASTEXITCODE){ & $f -s $hw flash boot_a $r 2>&1 | Out-String; if(!$LASTEXITCODE){& $f -s $hw reboot 2>&1 | Out-String}; throw 'Candidate write failed; fallback attempted and logged'}
+ & $f -s $hw reboot 2>&1 | Out-String; if($LASTEXITCODE){throw 'Fastboot reboot failed'}
+ $ok=$false
+ for($i=0;$i -lt 45;$i++){ if((& $a devices) -match "^$s\s+device\s*$") { if((& $a -s $s shell getprop sys.boot_completed | Out-String).Trim() -eq '1'){$ok=$true;break} }; Start-Sleep -Seconds 2 }
+ if(!$ok) {
+  if((& $a devices) -match "^$s\s+device\s*$"){& $a -s $s shell 'cat /proc/uptime; getprop sys.boot_completed; logcat -d -s SystemServerTiming Watchdog | tail -40'}
+  throw 'Candidate boot exceeded bounded observation window'
+ }
+ & $a -s $s shell 'cat /proc/uptime; getprop sys.boot_completed'
+ $post=@'
+getprop ro.boot.serialno
+getprop ro.boot.slot_suffix
+cat /proc/sys/kernel/random/boot_id
+sha256sum /dev/block/by-name/boot_a
+cat /sys/class/remoteproc/remoteproc*/state
+cat /proc/asound/cards
+cat /proc/asound/pcm
+ls -l /sys/bus/platform/devices/tb371fc-tdm-diag/driver
+cat /sys/module/tb371fc_tdm_diag/parameters/allow_pcm
+for f in /sys/firmware/devicetree/base/soc@0/geniqup@8c0000/i2c@884000/tfa98xx@3[4567]/status; do tr -d '\000' < "$f"; echo; done
+dmesg | grep -v "audit(" | grep -Ei 'tb371fc-tdm-diag|asoc:|fw.*adsp' | tail -28
+'@
+ $evidence=(& $a -s $s shell $post | Out-String)
+ $evidence
+ if($evidence -notmatch $h -or ([regex]::Matches($evidence,'(?m)^disabled\s*$')).Count -ne 4){throw 'Boot readback or amplifier disable guard did not match'}
+ $loaded=(& $a -s $s shell 'sha256sum /vendor/bin/hw/android.hardware.audio.service /vendor/lib/hw/audio.primary.kona.so; p=$(pidof android.hardware.audio.service|cut -d" " -f1); test -z "$p" || grep -E "bin/linker[[:space:]]|audio.primary.kona.so" /proc/$p/maps | head -12' | Out-String)
+ $loaded
+ if($loaded -notmatch '54959448a1fb708574a037024a981bee739c60c202a3fc0d3309dd59e2f2879b' -or $loaded -notmatch '28c66bc271a00a6dff71465449636c5bc80aae5ee239c91d5fa9c131d466b109' -or $loaded -notmatch '/proc|/apex/.+/linker' -or $loaded -notmatch '[0-9a-f]+-[0-9a-f]+\s+r-xp.*audio\.primary\.kona\.so'){throw 'Pinned stock host or candidate module not live'}
+ & $a -s $s reverse 'tcp:8767' 'tcp:8767'
+ & $a -s $s shell input keyevent KEYCODE_WAKEUP
+ & $a -s $s shell am start -W -a android.intent.action.VIEW -d 'http://127.0.0.1:8767/' -n org.lineageos.jelly/.MainActivity
+ $loopOk=$false
+ for($i=0;$i -lt 6;$i++){
+  $raw=(& $a -s $s shell 'uiautomator dump /data/local/tmp/tb371fc-loop-ui.xml >/dev/null && cat /data/local/tmp/tb371fc-loop-ui.xml'|Out-String).Trim()
+  if($raw.StartsWith('<?xml')){[xml]$ui=$raw;$z=$ui.SelectNodes('//node');if($z|Where-Object {$_.text -eq '低音量循环播放中' -or $_.text -eq '停止循环'}){'LOOP_CONFIRMED';$loopOk=$true;break};$btn=$z|Where-Object {$_.text -eq '开始循环播放' -and $_.package -eq 'org.lineageos.jelly'}|Select-Object -First 1
+   if($btn -and $btn.bounds -match '\[(\d+),(\d+)\]\[(\d+),(\d+)\]'){& $a -s $s shell input tap ([int](([int]$Matches[1]+[int]$Matches[3])/2)) ([int](([int]$Matches[2]+[int]$Matches[4])/2))}
+  };Start-Sleep -Seconds 2
+ }
+ if(!$loopOk){throw 'Browser loop not confirmed'}
+ $pcm=(& $a -s $s shell 'echo FIRST; cat /proc/asound/card0/pcm0p/sub0/status; sleep 2; echo SECOND; cat /proc/asound/card0/pcm0p/sub0/status; logcat -d -s TB371FC-Q6-Diag | tail -18' | Out-String)
+ $pcm
+ $ptr=[regex]::Matches($pcm,'(?m)^\s*hw_ptr\s*:\s*(\d+)')
+ if($ptr.Count -lt 2 -or ([long]$ptr[1].Groups[1].Value) -le ([long]$ptr[0].Groups[1].Value) -or ([regex]::Matches($pcm,'(?m)^state: RUNNING')).Count -lt 2){throw 'Android-to-Q6 hardware pointer not confirmed'}
+ 'ANDROID_Q6_POINTER_PASS'
+
+} finally {Stop-Transcript | Out-Null; Write-Output $log}
+} catch { 'CANDIDATE_FAILED: '+$_.Exception.Message
+[Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'; $PSNativeCommandUseErrorActionPreference=$false
+$a='E:\android-sdk\platform-tools\adb.exe'; $f='E:\android-sdk\platform-tools\fastboot.exe'; $hw='TB371FC-UNIT-A'; $s='TB371FC-LINUX618-DIAG'
+$old='D:\capture\TB371FC-d11-dummy-pcm-unlocked-DIAG.img'; $good='d9f0edc8063414812d75ed943fbd9f9a50c0fdd8f2c2922871e727f807426ba4'; $failed='087cf33decc26b403f7757a4fca7f630367b81264bdd5434aff0e602c2dc5fd7'
+$log=Join-Path 'D:\capture' ('TB371FC-stockhost-q6-rollback-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log'); Start-Transcript -LiteralPath $log | Out-Null
+try {
+ if((Get-Item -LiteralPath $old).Length -ne 100663296 -or (Get-FileHash -LiteralPath $old).Hash -ne $good){throw 'Rollback artifact invalid'}
+ $need=$true
+ if((& $a devices) -match "^$s\s+device\s*$"){
+   if((& $a -s $s shell getprop ro.boot.serialno).Trim() -ne $hw -or (& $a -s $s shell getprop ro.boot.slot_suffix).Trim() -ne '_a'){throw 'Identity guard failed'}
+   $h=(& $a -s $s shell 'sha256sum /dev/block/by-name/boot_a' | Out-String)
+   if($h -match $good){$need=$false}
+   elseif($h -match $failed){& $a -s $s reboot bootloader; if($LASTEXITCODE){throw 'Cannot enter bootloader'}}
+   else{throw 'Unexpected running image'}
+ } elseif(!((& $f devices) -match "^$hw\s+fastboot")) {throw 'Same tablet not accessible'}
+ if($need){
+   $seen=$false;for($i=0;$i -lt 35;$i++){if((& $f devices) -match "^$hw\s+fastboot"){$seen=$true;break};Start-Sleep -Seconds 1}
+   if(!$seen){throw 'Bootloader absent, no write'}
+   $vals=@{};foreach($k in @('product','current-slot','unlocked','is-userspace','partition-size:boot_a')){$vals[$k]=(& $f -s $hw getvar $k 2>&1|Out-String);$vals[$k]}
+   if($vals['product'] -notmatch 'product:\s*spinel\b' -or $vals['current-slot'] -notmatch 'current-slot:\s*a\b' -or $vals['unlocked'] -notmatch 'unlocked:\s*(yes|true)\b' -or $vals['is-userspace'] -notmatch 'is-userspace:\s*(no|false)\b' -or $vals['partition-size:boot_a'] -notmatch 'partition-size:boot_a:\s*0x0*6000000\b'){throw 'Bootloader guard failed, no write'}
+   & $f -s $hw flash boot_a $old 2>&1|Out-String;if($LASTEXITCODE){throw 'Rollback write failed'}
+   & $f -s $hw reboot 2>&1|Out-String
+ }
+ $ok=$false;for($i=0;$i -lt 90;$i++){if(((& $a devices) -match "^$s\s+device\s*$") -and ((& $a -s $s shell getprop sys.boot_completed|Out-String).Trim() -eq '1')){$ok=$true;break};Start-Sleep -Seconds 2}
+ if(!$ok){throw 'Rollback Android boot not yet verified'}
+ $h=(& $a -s $s shell 'sha256sum /dev/block/by-name/boot_a'|Out-String);$h;if($h -notmatch $good){throw 'Rollback readback mismatch'}
+ & $a -s $s reverse 'tcp:8767' 'tcp:8767'
+ & $a -s $s shell input keyevent KEYCODE_WAKEUP
+ & $a -s $s shell am start -W -a android.intent.action.VIEW -d 'http://127.0.0.1:8767/' -n org.lineageos.jelly/.MainActivity
+ for($i=0;$i -lt 6;$i++){
+  $raw=(& $a -s $s shell 'uiautomator dump /data/local/tmp/tb371fc-loop-ui.xml >/dev/null && cat /data/local/tmp/tb371fc-loop-ui.xml'|Out-String).Trim()
+  if($raw.StartsWith('<?xml')){[xml]$ui=$raw;$z=$ui.SelectNodes('//node');if($z|Where-Object {$_.text -eq '低音量循环播放中' -or $_.text -eq '停止循环'}){'LOOP_CONFIRMED';break};$btn=$z|Where-Object {$_.text -eq '开始循环播放' -and $_.package -eq 'org.lineageos.jelly'}|Select-Object -First 1
+   if($btn -and $btn.bounds -match '\[(\d+),(\d+)\]\[(\d+),(\d+)\]'){& $a -s $s shell input tap ([int](([int]$Matches[1]+[int]$Matches[3])/2)) ([int](([int]$Matches[2]+[int]$Matches[4])/2))}
+  };Start-Sleep -Seconds 2
+ }
+ & $a -s $s shell 'getprop sys.boot_completed; cat /proc/asound/cards; dumpsys media.audio_flinger | grep -m 1 "Frames written"; sleep 2; dumpsys media.audio_flinger | grep -m 1 "Frames written"'
+}finally{Stop-Transcript|Out-Null;$log}
+[Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'; $PSNativeCommandUseErrorActionPreference=$false
+$a='E:\android-sdk\platform-tools\adb.exe'; $f='E:\android-sdk\platform-tools\fastboot.exe'; $hw='TB371FC-UNIT-A'; $s='TB371FC-LINUX618-DIAG'
+$old='D:\capture\TB371FC-d11-dummy-pcm-unlocked-DIAG.img'; $good='d9f0edc8063414812d75ed943fbd9f9a50c0fdd8f2c2922871e727f807426ba4'; $failed='087cf33decc26b403f7757a4fca7f630367b81264bdd5434aff0e602c2dc5fd7'
+$log=Join-Path 'D:\capture' ('TB371FC-stockhost-q6-rollback-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log'); Start-Transcript -LiteralPath $log | Out-Null
+try {
+ if((Get-Item -LiteralPath $old).Length -ne 100663296 -or (Get-FileHash -LiteralPath $old).Hash -ne $good){throw 'Rollback artifact invalid'}
+ $need=$true
+ if((& $a devices) -match "^$s\s+device\s*$"){
+   if((& $a -s $s shell getprop ro.boot.serialno).Trim() -ne $hw -or (& $a -s $s shell getprop ro.boot.slot_suffix).Trim() -ne '_a'){throw 'Identity guard failed'}
+   $h=(& $a -s $s shell 'sha256sum /dev/block/by-name/boot_a' | Out-String)
+   if($h -match $good){$need=$false}
+   elseif($h -match $failed){& $a -s $s reboot bootloader; if($LASTEXITCODE){throw 'Cannot enter bootloader'}}
+   else{throw 'Unexpected running image'}
+ } elseif(!((& $f devices) -match "^$hw\s+fastboot")) {throw 'Same tablet not accessible'}
+ if($need){
+   $seen=$false;for($i=0;$i -lt 35;$i++){if((& $f devices) -match "^$hw\s+fastboot"){$seen=$true;break};Start-Sleep -Seconds 1}
+   if(!$seen){throw 'Bootloader absent, no write'}
+   $vals=@{};foreach($k in @('product','current-slot','unlocked','is-userspace','partition-size:boot_a')){$vals[$k]=(& $f -s $hw getvar $k 2>&1|Out-String);$vals[$k]}
+   if($vals['product'] -notmatch 'product:\s*spinel\b' -or $vals['current-slot'] -notmatch 'current-slot:\s*a\b' -or $vals['unlocked'] -notmatch 'unlocked:\s*(yes|true)\b' -or $vals['is-userspace'] -notmatch 'is-userspace:\s*(no|false)\b' -or $vals['partition-size:boot_a'] -notmatch 'partition-size:boot_a:\s*0x0*6000000\b'){throw 'Bootloader guard failed, no write'}
+   & $f -s $hw flash boot_a $old 2>&1|Out-String;if($LASTEXITCODE){throw 'Rollback write failed'}
+   & $f -s $hw reboot 2>&1|Out-String
+ }
+ $ok=$false;for($i=0;$i -lt 90;$i++){if(((& $a devices) -match "^$s\s+device\s*$") -and ((& $a -s $s shell getprop sys.boot_completed|Out-String).Trim() -eq '1')){$ok=$true;break};Start-Sleep -Seconds 2}
+ if(!$ok){throw 'Rollback Android boot not yet verified'}
+ $h=(& $a -s $s shell 'sha256sum /dev/block/by-name/boot_a'|Out-String);$h;if($h -notmatch $good){throw 'Rollback readback mismatch'}
+ & $a -s $s reverse 'tcp:8767' 'tcp:8767'
+ & $a -s $s shell input keyevent KEYCODE_WAKEUP
+ & $a -s $s shell am start -W -a android.intent.action.VIEW -d 'http://127.0.0.1:8767/' -n org.lineageos.jelly/.MainActivity
+ for($i=0;$i -lt 6;$i++){
+  $raw=(& $a -s $s shell 'uiautomator dump /data/local/tmp/tb371fc-loop-ui.xml >/dev/null && cat /data/local/tmp/tb371fc-loop-ui.xml'|Out-String).Trim()
+  if($raw.StartsWith('<?xml')){[xml]$ui=$raw;$z=$ui.SelectNodes('//node');if($z|Where-Object {$_.text -eq '低音量循环播放中' -or $_.text -eq '停止循环'}){'LOOP_CONFIRMED';break};$btn=$z|Where-Object {$_.text -eq '开始循环播放' -and $_.package -eq 'org.lineageos.jelly'}|Select-Object -First 1
+   if($btn -and $btn.bounds -match '\[(\d+),(\d+)\]\[(\d+),(\d+)\]'){& $a -s $s shell input tap ([int](([int]$Matches[1]+[int]$Matches[3])/2)) ([int](([int]$Matches[2]+[int]$Matches[4])/2))}
+  };Start-Sleep -Seconds 2
+ }
+ & $a -s $s shell 'getprop sys.boot_completed; cat /proc/asound/cards; dumpsys media.audio_flinger | grep -m 1 "Frames written"; sleep 2; dumpsys media.audio_flinger | grep -m 1 "Frames written"'
+}finally{Stop-Transcript|Out-Null;$log}
+}
+Process ID: 59208
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+d9f0edc8063414812d75ed943fbd9f9a50c0fdd8f2c2922871e727f807426ba4  /dev/block/by-name/boot_a
+
+
+
+LOOP_CONFIRMED
+
+**********************
+PowerShell transcript end
+End time: 20261205194335
+**********************

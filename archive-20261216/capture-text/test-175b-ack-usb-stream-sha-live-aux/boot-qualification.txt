@@ -1,0 +1,58 @@
+authenticated Android boot
+b979ea79-6185-417c-8c73-008999b9ae2e
+169.37 1136.07
+PDB
+755 0 0 /dev/block/bootdevice
+755 0 0 /dev/block/bootdevice/by-name
+LIGHTS
+664 0 1000 /sys/devices/platform/soc@0/9c0000.geniqup/994000.i2c/i2c-5/5-0011/backlight/panel0-backlight/brightness
+664 0 1000 /sys/devices/platform/soc@0/9c0000.geniqup/994000.i2c/i2c-5/5-0011/backlight/panel0-backlight/bl_power
+boot completed, RAM loops, display and power
+b979ea79-6185-417c-8c73-008999b9ae2e
+209.45 1262.59
+sys.boot_completed=1
+ro.adb.secure=1
+init.svc.wpa_supplicant=running
+1200000
+0-7
+1073741824
+Filesystem       1K-blocks   Used Available Use% Mounted on
+/dev/block/loop2    961452 353332    608120  37% /data_mirror/data_ce/null/0
+loop0
+/system.raw
+1
+loop1
+/vendor.raw
+1
+loop2
+/data.raw
+0
+loop3
+/misc.raw
+0
+/dev/block/loop0 / erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/loop1 /vendor erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/loop0 /vendor/etc/usb_audio_policy_configuration.xml erofs ro,seclabel,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/loop2 /data ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/data_ce/null ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/data_de/null ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/misc_ce/null ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/misc_de/null ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/storage_area ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/cur_profiles ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/ref_profiles ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data/user/0 ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/data_ce/null/0 ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop1 /vendor/lib/hw/audio.primary.kona.so erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/loop1 /vendor/etc/permissions/android.hardware.fingerprint.xml erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/sys/class/drm/card0-DSI-1/status
+connected
+/sys/class/drm/card0-DSI-1/modes
+2944x1840
+/sys/class/backlight/panel0-backlight/actual_brightness
+102
+N: Name="NVTCapacitiveTouchScreen"
+15
+3683000
+740000
+Discharging

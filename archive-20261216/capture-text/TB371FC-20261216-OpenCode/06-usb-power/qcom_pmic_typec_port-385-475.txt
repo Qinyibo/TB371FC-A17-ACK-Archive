@@ -1,0 +1,91 @@
+static bool tb371fc_smb5_verify(struct pmic_typec_port *port)
+{
+	unsigned int kind = 0;
+
+	if (!of_machine_is_compatible("lenovo,tb371fc"))
+		return false;
+	if (regmap_read(port->regmap, TB371FC_SMB5_PERPH_TYPE, &kind))
+		return false;
+	return kind == TB371FC_SMB5_CHGR_TYPE;
+}
+
+static int tb371fc_smb5_set_icl_ma(struct pmic_typec_port *port,
+				   struct tcpc_dev *tcpc, u32 req_ma)
+{
+	bool fixed_5v_only = fwnode_property_read_bool(tcpc->fwnode,
+						       "lenovo,fixed-5v-test-only");
+	u32 cap_ma = fixed_5v_only ? TB371FC_SMB5_SAFE_ICL_MA : TB371FC_SMB5_MAX_ICL_MA;
+	/* TCPM passes 0 mA for TYPEC_CC_RP_DEF (non-PD default 500mA); true sink-off uses 0x1340 bit 0. */
+	u32 eff_ma = req_ma;
+
+	if (port->sink_enabled && port->apsd_target_ma &&
+	    req_ma <= TB371FC_SMB5_SAFE_ICL_MA)
+		eff_ma = max(eff_ma, port->apsd_target_ma);
+	eff_ma = eff_ma ? eff_ma : TB371FC_SMB5_SAFE_ICL_MA;
+	u32 target_ma = min(eff_ma, cap_ma);
+	u8 code = target_ma / TB371FC_SMB5_ICL_STEP_MA;
+	unsigned int cfg_rb = 0, aicl_rb = 0;
+	int ret;
+
+	if (!tb371fc_smb5_verify(port))
+		return -ENODEV;
+
+	ret = regmap_write(port->regmap, TB371FC_SMB5_USBIN_ICL_CFG, code);
+	if (ret)
+		return ret;
+
+	ret = regmap_read(port->regmap, TB371FC_SMB5_USBIN_ICL_CFG, &cfg_rb);
+	if (ret)
+		return ret;
+	if ((u8)cfg_rb != code)
+		return -EIO;
+
+	regmap_read(port->regmap, TB371FC_SMB5_AICL_ICL_STATUS, &aicl_rb);
+	dev_info(port->dev, "tb371fc smb5 icl req=%umA target=%umA cfg=%umA aicl=%umA\n",
+		req_ma, target_ma, (u32)cfg_rb * TB371FC_SMB5_ICL_STEP_MA,
+		(u32)aicl_rb * TB371FC_SMB5_ICL_STEP_MA);
+	return 0;
+}
+
+/*
+ * Match the stock SMB5 APSD current selection: FLOAT, OCP, DCP and
+ * QC-classified sources use the DCP current, CDP uses CDP current.
+ */
+static u32 tb371fc_smb5_apsd_icl_ma(u32 result, bool *known)
+{
+	u32 type = result & TB371FC_SMB5_APSD_RESULT_MASK;
+
+	*known = true;
+	if (type & (TB371FC_SMB5_APSD_QC_3P0_BIT |
+		    TB371FC_SMB5_APSD_QC_2P0_BIT |
+		    TB371FC_SMB5_APSD_DCP_BIT |
+		    TB371FC_SMB5_APSD_FLOAT_BIT |
+		    TB371FC_SMB5_APSD_OCP_BIT))
+		return TB371FC_SMB5_DCP_ICL_MA;
+	if (type & TB371FC_SMB5_APSD_CDP_BIT)
+		return TB371FC_SMB5_CDP_ICL_MA;
+	if (type & TB371FC_SMB5_APSD_SDP_BIT)
+		return TB371FC_SMB5_SAFE_ICL_MA;
+	*known = false;
+	return 0;
+}
+
+static void tb371fc_smb5_apsd_work(struct work_struct *work)
+{
+	struct pmic_typec_port *port =
+		container_of(work, struct pmic_typec_port, apsd_dwork.work);
+	struct tcpc_dev *tcpc;
+	unsigned int status = 0, result = 0;
+	u32 target_ma;
+	bool known;
+	int ret;
+
+	mutex_lock(&port->vbus_lock);
+	if (!port->sink_enabled || !tb371fc_smb5_verify(port))
+		goto out;
+
+	tcpc = port->apsd_tcpc;
+	ret = regmap_read(port->regmap, TB371FC_SMB5_APSD_STATUS, &status);
+	if (ret)
+		goto out;
+	if (!(status & TB371FC_SMB5_APSD_DONE_BIT)) {

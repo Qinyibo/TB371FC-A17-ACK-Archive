@@ -1,0 +1,521 @@
+diff --git src.before/device.mk src.after/device.mk
+index cdcbae2..c37fa3a 100644
+--- src.before/device.mk
++++ src.after/device.mk
+@@ -7,6 +7,7 @@ PRODUCT_PACKAGES += \
+     android.hardware.power-service.tb371fc \
+     android.hardware.thermal-service.tb371fc \
+     android.hardware.usb-service.tb371fc \
++    android.hardware.usb.gadget-service.tb371fc \
+     android.hardware.wifi-service \
+     wpa_supplicant
+ 
+@@ -58,6 +59,7 @@ PRODUCT_PACKAGES += \
+ 
+ # Use platform feature declarations only for hardware present on this SKU.
+ PRODUCT_COPY_FILES += frameworks/native/data/etc/tablet_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/tablet_core_hardware.xml
++PRODUCT_COPY_FILES += device/lenovo/tb371fc/usb/android.hardware.usb.device.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.device.xml
+ tb371fc_features := \
+     bluetooth_le \
+     sensor.gyroscope sensor.light \
+diff --git src.before/rootdir/init.tb371fc.gadget.rc src.after/rootdir/init.tb371fc.gadget.rc
+index 4d5f484..67faf66 100644
+--- src.before/rootdir/init.tb371fc.gadget.rc
++++ src.after/rootdir/init.tb371fc.gadget.rc
+@@ -1,24 +1,35 @@
+-on boot
+-    mkdir /config/usb_gadget/g1 0770 shell shell
+-    mkdir /config/usb_gadget/g1/strings/0x409 0770 shell shell
+-    write /config/usb_gadget/g1/bcdUSB 0x0200
++# AOSP usbd owns the initial function request. No init trigger binds UDC.
++on post-fs
++    setprop sys.usb.configfs 2
++    mkdir /config/usb_gadget/g1 0750 system system
++    mkdir /config/usb_gadget/g1/strings/0x409 0750 system system
+     write /config/usb_gadget/g1/idVendor 0x18d1
+-    write /config/usb_gadget/g1/idProduct 0x4ee7
+     write /config/usb_gadget/g1/bcdDevice 0x0223
+     write /config/usb_gadget/g1/strings/0x409/serialnumber ${ro.serialno}
+     write /config/usb_gadget/g1/strings/0x409/manufacturer Lenovo
+     write /config/usb_gadget/g1/strings/0x409/product TB371FC
+     mkdir /config/usb_gadget/g1/functions/ffs.adb
+-    mkdir /config/usb_gadget/g1/configs/b.1 0770 shell shell
+-    mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0770 shell shell
++    mkdir /config/usb_gadget/g1/functions/ffs.mtp
++    mkdir /config/usb_gadget/g1/functions/ffs.ptp
++    mkdir /config/usb_gadget/g1/functions/ncm.gs6
++    mkdir /config/usb_gadget/g1/functions/rndis.gs4
++    mkdir /config/usb_gadget/g1/configs/b.1 0750 system system
++    mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0750 system system
+     write /config/usb_gadget/g1/configs/b.1/MaxPower 900
+     write /config/usb_gadget/g1/os_desc/b_vendor_code 0x1
+     write /config/usb_gadget/g1/os_desc/qw_sign "MSFT100"
+-    write /config/usb_gadget/g1/os_desc/use 1
+     symlink /config/usb_gadget/g1/configs/b.1 /config/usb_gadget/g1/os_desc/b.1
+-    mkdir /dev/usb-ffs 0775 shell shell
+-    mkdir /dev/usb-ffs/adb 0770 shell shell
+-    mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=2000
++    chown system system /config/usb_gadget/g1/UDC
++    chown system system /config/usb_gadget/g1/idProduct
++    chown system system /config/usb_gadget/g1/os_desc/use
++    chown system system /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration
++
++    mkdir /dev/usb-ffs 0755 root root
++    mkdir /dev/usb-ffs/adb 0750 shell system
++    mkdir /dev/usb-ffs/mtp 0750 mtp system
++    mkdir /dev/usb-ffs/ptp 0750 mtp system
++    mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=1000,rmode=0550,fmode=0640
++    mount functionfs mtp /dev/usb-ffs/mtp uid=1024,gid=1000,rmode=0550,fmode=0660
++    mount functionfs ptp /dev/usb-ffs/ptp uid=1024,gid=1000,rmode=0550,fmode=0660
+     setprop sys.usb.controller a600000.usb
+-    setprop sys.usb.configfs 1
+     setprop sys.usb.ffs.aio_compat 1
+diff --git src.before/rro/TB371FCFramework/res/values/config.xml src.after/rro/TB371FCFramework/res/values/config.xml
+index 38c2aea..44dbc06 100644
+--- src.before/rro/TB371FCFramework/res/values/config.xml
++++ src.after/rro/TB371FCFramework/res/values/config.xml
+@@ -1,4 +1,5 @@
+ <resources>
+     <bool name="config_showNavigationBar">true</bool>
+     <integer name="config_defaultPeakRefreshRate">144</integer>
++    <bool name="config_enableUdcSysfsUsbStateUpdate">true</bool>
+ </resources>
+diff --git src.before/sepolicy/file_contexts_test src.after/sepolicy/file_contexts_test
+index a084b65..9cf01a1 100644
+--- src.before/sepolicy/file_contexts_test
++++ src.after/sepolicy/file_contexts_test
+@@ -39,3 +39,4 @@
+ /dev/block/by-name/frp frp_block_device
+ /vendor/firmware_mnt vendor_firmware_file
+ /vendor/dsp vendor_firmware_file
++/vendor/bin/hw/android.hardware.usb.gadget-service.tb371fc hal_usb_gadget_default_exec
+diff --git src.before/sepolicy/vendor/file_contexts src.after/sepolicy/vendor/file_contexts
+index 93e1178..546f59f 100644
+--- src.before/sepolicy/vendor/file_contexts
++++ src.after/sepolicy/vendor/file_contexts
+@@ -32,3 +32,4 @@
+ /vendor/etc/hexagonrpcd-root(/.*)? u:object_r:vendor_tb_sensor_config:s0
+ /dev/fastrpc-sdsp u:object_r:vendor_tb_sdsp_device:s0
+ /dev/sns_reg_rw(/.*)? u:object_r:vendor_tb_sns_registry:s0
++/(vendor|system/vendor)/bin/hw/android\.hardware\.usb\.gadget-service\.tb371fc u:object_r:hal_usb_gadget_default_exec:s0
+diff --git src.before/sepolicy/vendor/genfs_contexts src.after/sepolicy/vendor/genfs_contexts
+index 2142abf..d3fb7ca 100644
+--- src.before/sepolicy/vendor/genfs_contexts
++++ src.after/sepolicy/vendor/genfs_contexts
+@@ -35,3 +35,7 @@ genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmi
+ genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/voltage_max u:object_r:sysfs_batteryinfo:s0
+ genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/voltage_min u:object_r:sysfs_batteryinfo:s0
+ genfscon sysfs /devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/voltage_now u:object_r:sysfs_batteryinfo:s0
++
++# UsbDeviceManager monitors this UDC state file through epoll.
++genfscon sysfs /devices/platform/soc@0/a6f8800.usb/a600000.usb/udc/a600000.usb/state u:object_r:sysfs_udc:s0
++genfscon sysfs /devices/platform/soc@0/a6f8800.usb/a600000.usb/udc/a600000.usb/current_speed u:object_r:sysfs_udc:s0
+diff --git src.before/sepolicy/vendor/hal_tb371fc.te src.after/sepolicy/vendor/hal_tb371fc.te
+index 9573f2f..4c1f5b8 100644
+--- src.before/sepolicy/vendor/hal_tb371fc.te
++++ src.after/sepolicy/vendor/hal_tb371fc.te
+@@ -26,3 +26,8 @@ allow vendor_init vendor_tb_tfa_firmware:system firmware_load;
+ 
+ # Files on the two read-only VFAT mounts are consumed by the firmware loader.
+ r_dir_file(kernel, { vendor_tb_modem_fw vendor_tb_bt_fw })
++
++# FunctionFS descriptors are written by adbd and system_server.
++allow hal_usb_gadget_default functionfs:dir watch;
++allow hal_usb_gadget_default functionfs:file watch;
++allow hal_usb_gadget_default sysfs_udc:file { open read getattr };
+diff --git src.before/usb/Android.bp src.after/usb/Android.bp
+index e1815ea..2d7e6cc 100644
+--- src.before/usb/Android.bp
++++ src.after/usb/Android.bp
+@@ -13,3 +13,18 @@ cc_binary {
+     cpp_std: "c++20",
+     cflags: ["-Wall", "-Wextra", "-Werror"],
+ }
++
++cc_binary {
++    name: "android.hardware.usb.gadget-service.tb371fc",
++    vendor: true,
++    relative_install_path: "hw",
++    compile_multilib: "64",
++    srcs: ["UsbGadget.cpp"],
++    init_rc: ["gadget.rc"],
++    vintf_fragments: ["gadget.xml"],
++    static_libs: ["android.hardware.usb.gadget-V2-ndk"],
++    shared_libs: ["libbinder_ndk", "liblog"],
++    stl: "libc++_static",
++    cpp_std: "c++20",
++    cflags: ["-Wall", "-Wextra", "-Werror"],
++}
+diff --git src.after/usb/UsbGadget.cpp src.after/usb/UsbGadget.cpp
+new file mode 100644
+index 0000000..447f189
+--- /dev/null
++++ src.after/usb/UsbGadget.cpp
+@@ -0,0 +1,333 @@
++// SPDX-License-Identifier: Apache-2.0
++// One Binder looper owns g1. init creates the fixed function instances only.
++#define LOG_TAG "UsbGadgetTB371FC"
++#include <aidl/android/hardware/usb/gadget/BnUsbGadget.h>
++#include <aidl/android/hardware/usb/gadget/GadgetFunction.h>
++#include <aidl/android/hardware/usb/gadget/IUsbGadgetCallback.h>
++#include <android/binder_manager.h>
++#include <android/binder_process.h>
++#include <android/log.h>
++#include <fcntl.h>
++#include <poll.h>
++#include <sys/inotify.h>
++#include <unistd.h>
++
++#include <chrono>
++#include <climits>
++#include <cstring>
++#include <optional>
++#include <string>
++#include <string_view>
++
++namespace {
++using namespace aidl::android::hardware::usb::gadget;
++using ndk::ScopedAStatus;
++using Callback = std::shared_ptr<IUsbGadgetCallback>;
++using F = GadgetFunction;
++constexpr int64_t kAdb = F::ADB;
++using Clock = std::chrono::steady_clock;
++using Ms = std::chrono::milliseconds;
++using std::string;
++using std::string_view;
++
++constexpr char kUdc[] = "a600000.usb";
++const string root = "/config/usb_gadget/g1/";
++const string config = root + "configs/b.1/";
++const string udc = root + "UDC";
++constexpr char speedFile[] = "/sys/class/udc/a600000.usb/current_speed";
++struct Profile {
++    int64_t mask;
++    const char* pid;
++    const char* name;
++    const char* first;
++};
++constexpr Profile profiles[] = {
++    {F::NONE, nullptr, "none", nullptr},
++    {kAdb, "0x4ee7", "adb", nullptr},
++    {F::MTP, "0x4ee1", "mtp", "ffs.mtp"},
++    {F::MTP | kAdb, "0x4ee2", "mtp_adb", "ffs.mtp"},
++    {F::PTP, "0x4ee5", "ptp", "ffs.ptp"},
++    {F::PTP | kAdb, "0x4ee6", "ptp_adb", "ffs.ptp"},
++    {F::RNDIS, "0x4ee3", "rndis", "rndis.gs4"},
++    {F::RNDIS | kAdb, "0x4ee4", "rndis_adb", "rndis.gs4"},
++    {F::NCM, "0x4eeb", "ncm", "ncm.gs6"},
++    {F::NCM | kAdb, "0x4eec", "ncm_adb", "ncm.gs6"},
++};
++
++bool fail(const string& path, int err) {
++    __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, "%s: %d (%s)", path.c_str(), err, strerror(err));
++    return false;
++}
++
++bool readValue(const string& path, string& value) {
++    int fd = TEMP_FAILURE_RETRY(open(path.c_str(), O_RDONLY | O_CLOEXEC));
++    if (fd < 0) return fail(path, errno);
++    char buf[64];
++    ssize_t n = TEMP_FAILURE_RETRY(read(fd, buf, sizeof(buf)));
++    int err = errno;
++    if (close(fd)) return fail(path, errno);
++    if (n <= 0 || size_t(n) == sizeof(buf)) return fail(path, n < 0 ? err : EIO);
++    value.assign(buf, n);
++    if (value.back() == '\n') value.pop_back();
++    return true;
++}
++
++bool writeValue(const string& path, string_view value) {
++    int fd = TEMP_FAILURE_RETRY(open(path.c_str(), O_WRONLY | O_CLOEXEC));
++    if (fd < 0) return fail(path, errno);
++    ssize_t n = TEMP_FAILURE_RETRY(write(fd, value.data(), value.size()));
++    int err = errno;
++    if (close(fd)) return fail(path, errno);
++    if (n < 0 || size_t(n) != value.size()) return fail(path, n < 0 ? err : EIO);
++    return true;
++}
++
++bool binding(bool& bound) {
++    string name;
++    if (!readValue(udc, name)) return false;
++    if (!name.empty() && name != kUdc) return fail(udc + " unexpected controller " + name, EBUSY);
++    bound = !name.empty();
++    return true;
++}
++
++bool readSlot(const char* slot, string& target) {
++    string path = config + slot;
++    char buf[256];
++    ssize_t size = readlink(path.c_str(), buf, sizeof(buf));
++    if (size < 0 && errno == ENOENT) {
++        target.clear();
++        return true;
++    }
++    if (size < 0 || size_t(size) == sizeof(buf)) return fail(path, size < 0 ? errno : ENAMETOOLONG);
++    target.assign(buf, size);
++    target.erase(0, target.rfind('/') + 1);
++    return true;
++}
++
++// configfs and FunctionFS outlive the service. Only adopt a complete configuration.
++const Profile* observed(bool& bound) {
++    string first, second, product;
++    if (!binding(bound) || !readSlot("f1", first) || !readSlot("f2", second)) return nullptr;
++    if (first.empty() && second.empty() && !bound) return &profiles[0];
++    if (!readValue(root + "idProduct", product)) return nullptr;
++    for (const auto& p : profiles) {
++        if (!p.pid || product != p.pid) continue;
++        if (first == (p.first ? p.first : "ffs.adb") &&
++            second == (p.first && (p.mask & kAdb) ? "ffs.adb" : "")) return &p;
++    }
++    fail(config + " " + product + " " + first + " " + second, EPROTO);
++    return nullptr;
++}
++
++bool disconnect() {
++    bool bound;
++    if (!binding(bound)) return false;
++    if (!bound) return true;
++    if (!writeValue(udc, "\n") || !binding(bound)) return false;
++    return !bound || fail(udc, EBUSY);
++}
++
++bool clearLinks() {
++    for (const char* f : {"f2", "f1"}) {
++        const string path = config + f;
++        // Unbound and single-function configurations have no second link.
++        if (unlink(path.c_str()) && errno != ENOENT) return fail(path, errno);
++    }
++    return true;
++}
++
++bool linkFunction(const string& target, const string& slot) {
++    string src = root + "functions/" + target;
++    string link = config + slot;
++    return symlink(src.c_str(), link.c_str()) == 0 || fail(link + " -> " + src, errno);
++}
++
++bool configure(const Profile& p) {
++    if (!disconnect() || !clearLinks()) return false;
++    if (p.mask == F::NONE) return true;
++    if (!writeValue(root + "idProduct", p.pid) ||
++        !writeValue(root + "os_desc/use", (p.mask & (kAdb | F::MTP | F::PTP)) ? "1" : "0") ||
++        !writeValue(config + "strings/0x409/configuration", p.name)) return false;
++    if (p.first && !linkFunction(p.first, "f1")) return false;
++    return !(p.mask & kAdb) || linkFunction("ffs.adb", p.first ? "f2" : "f1");
++}
++
++struct Ffs {
++    int64_t bit;
++    const char* name;
++};
++constexpr Ffs instances[] = {{kAdb,"adb"}, {F::MTP,"mtp"}, {F::PTP,"ptp"}};
++
++enum class State { Ready, Pending, Failed };
++State apply(const Profile& p) {
++    bool bound;
++    if (!binding(bound)) return State::Failed;
++    if (p.mask == F::NONE) return bound ? State::Failed : State::Ready;
++    for (auto [bit, name] : instances) {
++        if (!(p.mask & bit)) continue;
++        string path = root + "functions/ffs." + name + "/ready";
++        string value;
++        if (!readValue(path, value)) return State::Failed;
++        if (value == "0") return State::Pending;
++        if (value != "1") {
++            fail(path, EPROTO);
++            return State::Failed;
++        }
++    }
++    if (!bound && (!writeValue(udc, kUdc) || !binding(bound))) return State::Failed;
++    if (!bound) {
++        fail(udc, ENODEV);
++        return State::Failed;
++    }
++    return State::Ready;
++}
++
++class Gadget final : public BnUsbGadget {
++    struct Request {
++        Callback cb;
++        int64_t id;
++        Clock::time_point deadline;
++    };
++    const Profile* active = nullptr;
++    std::optional<Request> pending;
++
++    void finish(Status result) {
++        if (!pending) return;
++        auto req = std::move(*pending);
++        pending.reset();
++        auto ret = req.cb->setCurrentUsbFunctionsCb(active->mask, result, req.id);
++        if (!ret.isOk()) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, "callback: %s",
++                                             ret.getDescription().c_str());
++    }
++
++  public:
++    void adoptBound() {
++        bool bound = false;
++        const Profile* current = observed(bound);
++        active = bound ? current : nullptr;
++    }
++
++    ScopedAStatus setCurrentUsbFunctions(int64_t mask, const Callback& cb, int64_t ms,
++                                         int64_t id) override {
++        const Profile* next = nullptr;
++        for (const auto& p : profiles) if (p.mask == mask) next = &p;
++        if (!next || ms < 0 || (cb && ms == 0) || ms > INT_MAX) {
++            if (!cb) return ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
++            return cb->setCurrentUsbFunctionsCb(mask,
++                    !next ? Status::CONFIGURATION_NOT_SUPPORTED : Status::ERROR, id);
++        }
++        auto deadline = Clock::now() + Ms(ms);
++        finish(Status::ERROR);
++        if (!configure(*next)) {
++            adoptBound();
++            if (cb) return cb->setCurrentUsbFunctionsCb(mask, Status::ERROR, id);
++            return ScopedAStatus::fromServiceSpecificError(EIO);
++        }
++        active = next;
++        // AOSP usbd issues an asynchronous request without a callback or deadline.
++        if (cb) pending.emplace(Request{cb, id, deadline});
++        const bool accepted = update();
++        if (!accepted && !cb) return ScopedAStatus::fromServiceSpecificError(EIO);
++        return ScopedAStatus::ok();
++    }
++
++    ScopedAStatus getCurrentUsbFunctions(const Callback& cb, int64_t id) override {
++        if (!cb) return ScopedAStatus::fromExceptionCode(EX_NULL_POINTER);
++        bool bound = false;
++        const Profile* current = observed(bound);
++        if (!current) return cb->getCurrentUsbFunctionsCb(F::NONE, Status::ERROR, id);
++        bool applied = bound == (current->mask != F::NONE);
++        return cb->getCurrentUsbFunctionsCb(current->mask,
++                applied ? Status::FUNCTIONS_APPLIED : Status::FUNCTIONS_NOT_APPLIED, id);
++    }
++
++    ScopedAStatus getUsbSpeed(const Callback& cb, int64_t id) override {
++        if (!cb) return ScopedAStatus::fromExceptionCode(EX_NULL_POINTER);
++        string value;
++        if (!readValue(speedFile, value)) return cb->getUsbSpeedCb(UsbSpeed::UNKNOWN, id);
++        static constexpr std::pair<string_view,UsbSpeed> rates[] = {
++            {"low-speed",UsbSpeed::LOWSPEED}, {"full-speed",UsbSpeed::FULLSPEED},
++            {"high-speed",UsbSpeed::HIGHSPEED}, {"super-speed",UsbSpeed::SUPERSPEED},
++            {"super-speed-plus",UsbSpeed::SUPERSPEED_10Gb}, {"UNKNOWN",UsbSpeed::UNKNOWN}};
++        for (auto [name, speed] : rates)
++            if (name == value) return cb->getUsbSpeedCb(speed, id);
++        fail(string(speedFile) + " " + value, EPROTO);
++        return cb->getUsbSpeedCb(UsbSpeed::UNKNOWN, id);
++    }
++
++    ScopedAStatus reset(const Callback& cb, int64_t id) override {
++        if (!cb) return ScopedAStatus::fromExceptionCode(EX_NULL_POINTER);
++        if (!active || active->mask == F::NONE || pending)
++            return cb->resetCb(Status::ERROR, id);
++        bool ok = disconnect() && apply(*active) == State::Ready;
++        return cb->resetCb(ok ? Status::SUCCESS : Status::ERROR, id);
++    }
++
++    int timeout() const {
++        if (!pending) return -1;
++        auto left = std::chrono::ceil<Ms>(pending->deadline - Clock::now()).count();
++        return left > 0 ? static_cast<int>(left) : 0;
++    }
++
++    bool update() {
++        if (!active) return true;
++        if (pending && timeout() == 0) {
++            fail(active->name, ETIMEDOUT);
++            finish(Status::ERROR);
++            active = nullptr;
++            return false;
++        }
++        State state = apply(*active);
++        if (state == State::Ready) finish(Status::SUCCESS);
++        if (state != State::Failed) return true;
++        finish(Status::ERROR);
++        active = nullptr;
++        return false;
++    }
++};
++}  // namespace
++
++int main() {
++    int events = inotify_init1(IN_NONBLOCK | IN_CLOEXEC);
++    if (events < 0) return fail("inotify_init1", errno), 1;
++    for (auto [bit, name] : instances) {
++        string dir = string("/dev/usb-ffs/") + name;
++        if (inotify_add_watch(events, dir.c_str(), IN_DELETE | IN_ONLYDIR) < 0)
++            return fail(dir, errno), 1;
++        // ep0's descriptor/string writes complete after FunctionFS publishes readiness.
++        string control = dir + "/ep0";
++        if (inotify_add_watch(events, control.c_str(), IN_MODIFY | IN_CLOSE_WRITE) < 0)
++            return fail(control, errno), 1;
++    }
++    pollfd fds[] = {{-1,POLLIN,0}, {events,POLLIN,0}};
++    if (ABinderProcess_setupPolling(&fds[0].fd) != STATUS_OK)
++        return fail("Binder polling", EIO), 1;
++    auto hal = ndk::SharedRefBase::make<Gadget>();
++    hal->adoptBound();
++    string instance = string(Gadget::descriptor) + "/default";
++    if (AServiceManager_addService(hal->asBinder().get(), instance.c_str()) != STATUS_OK)
++        return fail(instance, EIO), 1;
++    for (;;) {
++        int result = poll(fds, 2, hal->timeout());
++        if (result < 0 && errno == EINTR) continue;
++        if (result < 0) return fail("poll", errno), 1;
++        if ((fds[0].revents | fds[1].revents) & (POLLERR | POLLHUP | POLLNVAL))
++            return fail("USB event descriptor", EIO), 1;
++        if (fds[1].revents & POLLIN) {
++            alignas(inotify_event) char buf[4096];
++            ssize_t size = TEMP_FAILURE_RETRY(read(events, buf, sizeof(buf)));
++            if (size <= 0) return fail("inotify read", size < 0 ? errno : EIO), 1;
++            for (ssize_t n=0; n<size;) {
++                auto* e = reinterpret_cast<inotify_event*>(buf+n);
++                // Reconcile once from current descriptor state if the queue overflowed.
++                if (e->mask & IN_Q_OVERFLOW) fail("FunctionFS queue", EOVERFLOW);
++                if (e->mask & (IN_IGNORED | IN_UNMOUNT))
++                    return fail("FunctionFS watch lost", EIO), 1;
++                n += sizeof(*e) + e->len;
++            }
++        }
++        if (!result || (fds[1].revents & POLLIN)) hal->update();
++        if ((fds[0].revents & POLLIN) && ABinderProcess_handlePolledCommands() != STATUS_OK)
++            return fail("handlePolledCommands", EIO), 1;
++    }
++}
+diff --git src.after/usb/android.hardware.usb.device.xml src.after/usb/android.hardware.usb.device.xml
+new file mode 100644
+index 0000000..dc154a2
+--- /dev/null
++++ src.after/usb/android.hardware.usb.device.xml
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="utf-8"?>
++<permissions>
++    <feature name="android.hardware.usb.device" />
++</permissions>
+diff --git src.after/usb/gadget.rc src.after/usb/gadget.rc
+new file mode 100644
+index 0000000..3b64311
+--- /dev/null
++++ src.after/usb/gadget.rc
+@@ -0,0 +1,5 @@
++service vendor.usb-gadget-tb371fc /vendor/bin/hw/android.hardware.usb.gadget-service.tb371fc
++    class hal
++    user system
++    group system
++    interface aidl android.hardware.usb.gadget.IUsbGadget/default
+diff --git src.after/usb/gadget.xml src.after/usb/gadget.xml
+new file mode 100644
+index 0000000..06f019a
+--- /dev/null
++++ src.after/usb/gadget.xml
+@@ -0,0 +1,7 @@
++<manifest version="1.0" type="device">
++    <hal format="aidl">
++        <name>android.hardware.usb.gadget</name>
++        <version>2</version>
++        <fqname>IUsbGadget/default</fqname>
++    </hal>
++</manifest>

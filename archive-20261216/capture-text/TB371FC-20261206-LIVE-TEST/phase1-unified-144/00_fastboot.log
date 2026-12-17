@@ -1,0 +1,34 @@
+﻿fastboot.exe : Sending 'boot.img' (98304 KB)                      OKAY [  2.527s]
+At <HOST-HOME>\.gemini\antigravity\brain\b627741f-03c8-4bcf-be59-1dbb7a492eb0\scratch\run_phase1.ps1:12 char
+:12
++     $out = & $Exe @CmdArgs 2>&1 | Out-String
++            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Sending 'boot.i...OKAY [  2.527s]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Booting                                            FAILED (remote: 'unknown command')
+fastboot: error: Command failed
+
+---FLASH---
+fastboot.exe : Sending 'boot_a' (98304 KB)                        OKAY [  2.511s]
+At <HOST-HOME>\.gemini\antigravity\brain\b627741f-03c8-4bcf-be59-1dbb7a492eb0\scratch\run_phase1.ps1:12 char
+:12
++     $out = & $Exe @CmdArgs 2>&1 | Out-String
++            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Sending 'boot_a...OKAY [  2.511s]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Writing 'boot_a'                                   OKAY [  0.279s]
+Finished. Total time: 2.821s
+
+---REBOOT---
+fastboot.exe : Rebooting                                          OKAY [  0.000s]
+At <HOST-HOME>\.gemini\antigravity\brain\b627741f-03c8-4bcf-be59-1dbb7a492eb0\scratch\run_phase1.ps1:12 char
+:12
++     $out = & $Exe @CmdArgs 2>&1 | Out-String
++            ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Rebooting      ...OKAY [  0.000s]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.000s
+

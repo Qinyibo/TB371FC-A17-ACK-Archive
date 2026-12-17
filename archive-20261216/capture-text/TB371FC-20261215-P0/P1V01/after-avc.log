@@ -1,0 +1,42 @@
+source 3840x2160-h264-36.mp4 {max-bitrate=50004460, sar-width=1, track-id=1, level=32768, mime=video/avc, frame-count=36, profile=65536, bitrate=50004460, language=und, display-width=3840, csd-1=java.nio.HeapByteBuffer[pos=0 lim=8 cap=8], sar-height=1, durationUs=1200000, display-height=2160, width=3840, max-input-size=292483, frame-rate=30, height=2160, csd-0=java.nio.HeapByteBuffer[pos=0 lim=29 cap=29]} selected=c2.v4l2.avc.decoder
+c2.v4l2.avc.decoder supports=true 4k30=true br=[1, 120000000] fps=[1, 120] bps=[128, 3840] align=2x2
+profile=1 level=32768
+profile=65536 level=32768
+profile=2 level=32768
+profile=8 level=32768
+c2.android.avc.decoder supports=false 4k30=true br=[1, 48000000] fps=[1, 960] bps=[2, 4096] align=2x2
+profile=65536 level=65536
+profile=1 level=65536
+profile=2 level=65536
+profile=524288 level=65536
+profile=8 level=65536
+OMX.google.h264.decoder supports=false 4k30=true br=[1, 48000000] fps=[1, 960] bps=[2, 4096] align=2x2
+profile=65536 level=65536
+profile=1 level=65536
+profile=2 level=65536
+profile=524288 level=65536
+profile=8 level=65536
+source 3840x2160-hevc-36.mp4 {max-bitrate=28840046, sar-width=1, track-id=1, level=16384, mime=video/hevc, frame-count=36, profile=1, bitrate=28840046, language=und, display-width=3840, sar-height=1, durationUs=1200000, display-height=2160, width=3840, max-input-size=159149, frame-rate=30, height=2160, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2393 cap=2393]} selected=c2.v4l2.hevc.decoder
+c2.v4l2.hevc.decoder supports=true 4k30=true br=[1, 120000000] fps=[1, 120] bps=[128, 3840] align=2x2
+profile=1 level=16777216
+profile=2 level=16777216
+c2.android.hevc.decoder supports=false 4k30=false br=[1, 10000000] fps=[1, 960] bps=[2, 4096] align=2x2
+profile=1 level=524288
+profile=4 level=524288
+profile=8 level=524288
+OMX.google.hevc.decoder supports=false 4k30=false br=[1, 10000000] fps=[1, 960] bps=[2, 4096] align=2x2
+profile=1 level=524288
+profile=4 level=524288
+profile=8 level=524288
+source u120.mp4 {max-bitrate=16000000, sar-width=1, track-id=1, level=262144, mime=video/hevc, frame-count=240, profile=1, bitrate=12018052, language=und, display-width=3840, sar-height=1, durationUs=2000000, display-height=2160, width=3840, max-input-size=91165, frame-rate=120, height=2160, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2510 cap=2510]} selected=c2.v4l2.hevc.decoder
+c2.v4l2.hevc.decoder supports=true 4k30=true br=[1, 120000000] fps=[1, 120] bps=[128, 3840] align=2x2
+profile=1 level=16777216
+profile=2 level=16777216
+c2.android.hevc.decoder supports=false 4k30=false br=[1, 10000000] fps=[1, 960] bps=[2, 4096] align=2x2
+profile=1 level=524288
+profile=4 level=524288
+profile=8 level=524288
+OMX.google.hevc.decoder supports=false 4k30=false br=[1, 10000000] fps=[1, 960] bps=[2, 4096] align=2x2
+profile=1 level=524288
+profile=4 level=524288
+profile=8 level=524288

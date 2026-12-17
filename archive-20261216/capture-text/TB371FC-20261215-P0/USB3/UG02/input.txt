@@ -1,0 +1,48 @@
+#include <cerrno>
+#include <chrono>
+#include <condition_variable>
+#include <memory>
+#include <mutex>
+#include <string>
+#include <iostream>
+#include <map>
+#include <cassert>
+#include <vector>
+#include <sstream>
+using std::string;
+enum class Status {SUCCESS,ERROR,FUNCTIONS_APPLIED,FUNCTIONS_NOT_APPLIED,CONFIGURATION_NOT_SUPPORTED};
+enum class UsbSpeed {UNKNOWN,FULLSPEED,HIGHSPEED,SUPERSPEED,SUPERSPEED_10Gb};
+struct F {static constexpr int64_t NONE=0,ADB=1,MTP=4,PTP=16;};
+struct ScopedAStatus { static ScopedAStatus ok(){return {};} };
+struct Recorder {
+ Status setResult{},snapshot{},resetResult{}; int64_t mask=-1,tx=-1;
+ ScopedAStatus setCurrentUsbFunctionsCb(int64_t,Status s,int64_t i){setResult=s;tx=i;return {};}
+ ScopedAStatus getCurrentUsbFunctionsCb(int64_t m, Status s, int64_t i){mask=m;snapshot=s;tx=i;return {};}
+ ScopedAStatus resetCb(Status s, int64_t i){resetResult=s;tx=i;return {};}
+ ScopedAStatus getUsbSpeedCb(UsbSpeed,int64_t){return {};}
+};
+using Callback=std::shared_ptr<Recorder>;
+struct BnUsbGadget {
+ virtual ScopedAStatus setCurrentUsbFunctions(int64_t,const Callback&,int64_t,int64_t)=0;
+ virtual ScopedAStatus getCurrentUsbFunctions(const Callback&,int64_t)=0;
+ virtual ScopedAStatus reset(const Callback&,int64_t)=0;
+ virtual ScopedAStatus getUsbSpeed(const Callback&,int64_t)=0;
+};
+#define __android_log_print(...) ((void)0)
+constexpr char root[]="/test/";
+constexpr char controller[]="a600000.usb";
+constexpr char speedPath[]="/test/speed";
+std::map<string,string> files,links;
+string failLink;
+int unlink(const char* p){if(links.erase(p))return 0;errno=ENOENT;return -1;}
+int symlink(const char* target,const char* p){
+ if(p==failLink){errno=EIO;return -1;}
+ if(!links.emplace(p,target).second){errno=EEXIST;return -1;}
+ return 0;
+}
+bool failure(const string&){return false;}
+bool readValue(const string& p,string& dst){if(!files.count(p))return false;dst=files[p];return true;}
+bool setValue(const string& p,const string& val){
+ if(p=="/test/UDC" && val==controller && links.empty())return false;
+ files[p]=(val=="none"?"":val);return true;
+}

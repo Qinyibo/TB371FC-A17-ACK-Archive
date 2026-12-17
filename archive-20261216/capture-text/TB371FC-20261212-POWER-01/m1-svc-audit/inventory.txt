@@ -1,0 +1,82 @@
+drwxr-xr-x  13 root root 4096 Dec 12 08:09 /mnt/aosp17/aosp17-qpr2-work/out/target/product/tb371fc
+drwxr-xr-x. 16 root 2000 4096 Jan  1  2009 /var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor
+android.hardware.power-service
+android.hardware.power-service.example
+android.hardware.thermal@2.0-service.qti
+android.hardware.usb@1.2-service-qti
+vendor.qti.esepowermanager@1.1-service
+vendor.qti.hardware.limits@1.0-service
+vendor.qti.power.pasrmanager@1.0-service
+/var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/etc/vintf/manifest/vendor.qti.hardware.limits@1.0-service.xml:9:        <name>vendor.qti.hardware.limits</name>
+/var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/etc/init/vendor.qti.hardware.limits@1.0-service.rc:5:service vendor.limits-hal /vendor/bin/hw/vendor.qti.hardware.limits@1.0-service
+/var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/etc/init/vendor.qti.hardware.limits@1.0-service.rc:6:	interface vendor.qti.hardware.limits@1.0::ILimits default
+/var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/etc/init/android.hardware.thermal@2.0-service.qti.rc:29:service android.thermal-hal /vendor/bin/hw/android.hardware.thermal@2.0-service.qti
+/var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/etc/init/android.hardware.thermal@2.0-service.qti.rc:30:	interface android.hardware.thermal@1.0::IThermal default
+/var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/etc/init/android.hardware.thermal@2.0-service.qti.rc:31:	interface android.hardware.thermal@2.0::IThermal default
+/var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/etc/init/android.hardware.usb@1.2-service-qti.rc:28:service vendor.usb-hal-1-2 /vendor/bin/hw/android.hardware.usb@1.2-service-qti
+/var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/bin/hw/android.hardware.usb@1.2-service-qti: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, BuildID[md5/uuid]=ac8ad6fa95115d103919db00b1e14ac1, stripped
+  0x0000000000000001 (NEEDED)          Shared library: [libbase.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libhidlbase.so]
+  0x0000000000000001 (NEEDED)          Shared library: [liblog.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libutils.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libhardware.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libcutils.so]
+  0x0000000000000001 (NEEDED)          Shared library: [android.hardware.usb@1.0.so]
+  0x0000000000000001 (NEEDED)          Shared library: [android.hardware.usb@1.1.so]
+  0x0000000000000001 (NEEDED)          Shared library: [android.hardware.usb@1.2.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libc++.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libc.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libm.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libdl.so]
+/sys/bus/platform/devices/
+/sys/class/typec/port0/power_operation_mode
+/sys/class/power_supply/usb/moisture_detected
+/sys/class/typec/
+/sys/bus/iio/devices/iio:device4/in_index_usb_moisture_detected_input
+/sys/class/typec
+Failed to open /sys/class/typec
+/sys/bus/usb/devices/
+/sys/class/qcom-battery/moisture_detection_status
+/var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, BuildID[md5/uuid]=b61dd1bff0bd58c12d14b6ba60b9427a, stripped
+  0x0000000000000001 (NEEDED)          Shared library: [libbase.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libcutils.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libhidlbase.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libutils.so]
+  0x0000000000000001 (NEEDED)          Shared library: [liblog.so]
+  0x0000000000000001 (NEEDED)          Shared library: [android.hardware.thermal@2.0.so]
+  0x0000000000000001 (NEEDED)          Shared library: [vendor.qti.hardware.limits@1.0.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libc++.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libc.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libm.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libdl.so]
+_ZNKSt3__18functionIFvRKN7android8hardware7thermal4V1_013ThermalStatusEdEEclES7_d
+_ZN7android8hardware7thermal4V2_08IThermal10getServiceERKNSt3__112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEEb
+android.hardware.thermal@2.0.so
+/mnt/aosp17/aosp17-qpr2-work/out/soong/.intermediates/hardware/interfaces/thermal/1.0/android.hardware.thermal@1.0/android_arm64_armv8-a_shared/android.hardware.thermal@1.0.so
+/mnt/aosp17/aosp17-qpr2-work/out/soong/.intermediates/hardware/interfaces/thermal/1.0/android.hardware.thermal@1.0/android_arm64_armv8-a_shared/before_final_validations/android.hardware.thermal@1.0.so
+/mnt/aosp17/aosp17-qpr2-work/out/soong/.intermediates/hardware/interfaces/thermal/1.0/android.hardware.thermal@1.0/android_arm64_armv8-a_shared/unstripped/android.hardware.thermal@1.0.so
+/mnt/aosp17/aosp17-qpr2-work/out/soong/.intermediates/hardware/interfaces/thermal/1.0/android.hardware.thermal@1.0/android_arm_armv7-a-neon_cortex-a15_shared/android.hardware.thermal@1.0.so
+/mnt/aosp17/aosp17-qpr2-work/out/soong/.intermediates/hardware/interfaces/thermal/1.0/android.hardware.thermal@1.0/android_arm_armv7-a-neon_cortex-a15_shared/before_final_validations/android.hardware.thermal@1.0.so
+/mnt/aosp17/aosp17-qpr2-work/out/soong/.intermediates/hardware/interfaces/thermal/1.0/android.hardware.thermal@1.0/android_arm_armv7-a-neon_cortex-a15_shared/unstripped/android.hardware.thermal@1.0.so
+/mnt/aosp17/aosp17-qpr2-work/out/target/product/tb371fc/symbols/system/lib/android.hardware.thermal@1.0.so
+/mnt/aosp17/aosp17-qpr2-work/out/target/product/tb371fc/symbols/system/lib64/android.hardware.thermal@1.0.so
+/mnt/aosp17/aosp17-qpr2-work/out/target/product/tb371fc/system/lib/android.hardware.thermal@1.0.so
+/mnt/aosp17/aosp17-qpr2-work/out/target/product/tb371fc/system/lib64/android.hardware.thermal@1.0.so
+/var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/lib/android.hardware.thermal@1.0.so
+/var/tmp/tb371fc-power-1212a/boot-control/packed/stage/vendor/lib64/android.hardware.thermal@1.0.so
+/mnt/aosp17/aosp17-qpr2-work/hardware/interfaces/thermal:
+1.0
+1.1
+2.0
+OWNERS
+aidl
+utils
+
+/mnt/aosp17/aosp17-qpr2-work/hardware/interfaces/usb:
+1.0
+1.1
+1.2
+1.3
+OWNERS
+aidl
+gadget

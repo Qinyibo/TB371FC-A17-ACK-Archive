@@ -1,0 +1,10 @@
+{
+  "rev": 100,
+  "time": "2026-12-16T16:41:55+08:00",
+  "id": "10",
+  "action": "note",
+  "status": "active",
+  "result": "按 Gemini 意见完成 #10 v2 隔离修正：smb_hw_state 三态(UNINIT/INIT_FAILED/READY)；smb_hw_init 失败置 INIT_FAILED 并立即 smb_hw_rollback(confirm switcher off)并限速日志；probe/poll enable_lock 保护并 module_param_cb 序列化 enable set/get；poll 在 enable_lock+chip lock 下运行且初始化后复检 enable；remove/shutdown 先 cancel_delayed_work_sync 再加锁，只要非 UNINIT(含 INIT_FAILED)就最多3次停泵确认；夹具25例含半初始化失败/回滚读失败/teardown重试通过，Werror 隔离编译成功候选 ko e08c946c... (424040 B)，源 480ac386...，补丁 a9902fb3...；旧候选和原树未变，未刷未启泵",
+  "next": "request Gemini re-review of v2 patch/lock/rollback; keep enable=0 and pump disabled until specialized authorization and cell/protection specs",
+  "git": null
+}

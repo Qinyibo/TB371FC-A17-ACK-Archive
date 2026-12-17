@@ -1,0 +1,13 @@
+init.svc.cpustatsd=running
+service cpustatsd /system/bin/cpustatsd
+m1-btf-01/cpustats-read: 1 file pushed, 0 skipped. 55.9 MB/s (9240 bytes in 0.000s)
+Observing cpustatsd pid=1397 for 60s
+cpu0 consumer=4788544->9225832 producer=4791440->9226232
+cpu1 consumer=3925904->8039192 producer=3930120->8039352
+cpu2 consumer=3634504->7758432 producer=3639320->7758632
+cpu3 consumer=4575504->9890352 producer=4582040->9891312
+cpu4 consumer=3746536->5247752 producer=3747640->5247792
+cpu5 consumer=3438016->5179032 producer=3441320->5179032
+cpu6 consumer=3851136->4832272 producer=3853680->4832272
+cpu7 consumer=3152472->3779600 producer=3153480->3779600
+AOSP cpustatsd stable pid=1397 boot=5672b971-027d-47b6-877a-ef77278ab007

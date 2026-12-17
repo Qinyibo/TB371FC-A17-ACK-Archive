@@ -1,0 +1,43 @@
+35.91 170.87
+--- no soundcards ---
+total 0
+crw-rw---- 1 system audio 116,  33 1970-02-12 10:01 timer
+snd_soc_tfa98xx 135168 0 - Live 0x0000000000000000 (O)
+snd_soc_qcom_sdw 16384 0 - Live 0x0000000000000000
+q6asm_dai 40960 0 - Live 0x0000000000000000
+q6routing 397312 1 q6asm_dai, Live 0x0000000000000000
+q6asm 36864 1 q6asm_dai, Live 0x0000000000000000
+q6adm 24576 1 q6routing, Live 0x0000000000000000
+q6afe_clocks 16384 0 - Live 0x0000000000000000
+q6afe_dai 81920 0 - Live 0x0000000000000000
+q6afe 28672 3 q6adm,q6afe_clocks,q6afe_dai, Live 0x0000000000000000
+q6core 16384 3 q6asm,q6adm,q6afe, Live 0x0000000000000000
+apr 24576 4 q6asm,q6adm,q6afe,q6core, Live 0x0000000000000000
+[    3.534205] init: Loading module /lib/modules/q6core.ko with args ''
+[    3.536161] init: Loaded kernel module /lib/modules/q6core.ko
+[    3.536445] init: Loading module /lib/modules/q6afe.ko with args ''
+[    3.538644] init: Loaded kernel module /lib/modules/q6afe.ko
+[    3.564998] init: Loading module /lib/modules/q6afe-dai.ko with args ''
+[    3.566079] init: Loaded kernel module /lib/modules/q6afe-dai.ko
+[    3.566350] init: Loading module /lib/modules/q6afe-clocks.ko with args ''
+[    3.568373] init: Loaded kernel module /lib/modules/q6afe-clocks.ko
+[    3.570796] init: Loading module /lib/modules/q6asm.ko with args ''
+[    3.572877] init: Loaded kernel module /lib/modules/q6asm.ko
+[    3.576364] init: Loading module /lib/modules/q6asm-dai.ko with args ''
+[    3.578351] init: Loaded kernel module /lib/modules/q6asm-dai.ko
+[    3.681455] remoteproc remoteproc1: adsp is available
+[    3.762677] remoteproc remoteproc1: powering up adsp
+[    3.762682] remoteproc remoteproc1: Booting fw image qcom/sm8250/adsp.mdt, size 8220
+[    3.770521] qcom_q6v5_pas 17300000.remoteproc: Direct firmware load for qcom/sm8250/adsp.b02 failed with error -2
+[    3.770526] qcom_q6v5_pas 17300000.remoteproc: error -2 loading qcom/sm8250/adsp.b02
+[    3.770606] remoteproc remoteproc1: can't start rproc adsp: -2
+[    6.095626] TFA98XX driver version v6.7.14
+[    6.098044] TFA9894 detected
+[    6.098074] tfa98xx_i2c_probe Probe completed successfully!
+[    6.098972] TFA9894 detected
+[    6.098993] tfa98xx_i2c_probe Probe completed successfully!
+[    6.100028] TFA9894 detected
+[    6.100049] tfa98xx_i2c_probe Probe completed successfully!
+[    6.100967] TFA9894 detected
+[    6.100988] tfa98xx_i2c_probe Probe completed successfully!
+[    6.108203] init: Command 'insmod /vendor/lib/modules/tb371fc_firstcard_listen.ko qs_group=1 permit_test_pcm=1 android_media=1' action=post-fs (/vendor/etc/init/init.tb371fc.audio.rc:5) took 5ms and failed: finit_module for "/vendor/lib/modules/tb371fc_firstcard_listen.ko" failed: Unknown error 517

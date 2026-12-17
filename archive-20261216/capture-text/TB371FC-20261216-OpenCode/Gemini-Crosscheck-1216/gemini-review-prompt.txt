@@ -1,0 +1,41 @@
+【TB371FC 离线隔离成果交叉复核 · 2026-12-16 · 仅离线，不请求刷机授权】
+
+请作为独立的高级内核/Android/电源与显示工程师，对下面本轮新增的离线审计与隔离候选逐项做严格复核。目标机型为 TB371FC / spinel（SM8250-AC，AOSP 17 QPR2 + ACK 6.18.65，4 KiB，A 槽）。当前设备保持已验证的 boot_a=QMP01（3a376b41…）、vendor_a=PNO01（a3e011a7…）、system_a=MEDIA32（c1861cbf…），ro.zygote=zygote64，SMB1396 enable=0，默认无人值守静默，未带坞、未解锁、不采集隐私。
+
+边界：下列候选和报告均未刷入、未提交产品树、未在真机验证；本轮只请你做离线交叉验证，不授权任何刷机/上机动作。请坚持原生、最小根因修复，不要提出常驻守护、固定延时、吞错、假能力、放宽温控/保护阈值、修改全局库或绕过门禁；如需硬件规格或现场证据请直接标缺证，不要拿其他机型参数当本机结论。不要索取账号、凭据或私人数据。
+
+请按以下格式逐项回答：①裁定（可保留/需修改/需补证/驳回）②最强支持证据与反例③缺失的决定性证据④下一项最小单变量验证与通过/失败判据⑤最小原生修改位置或暂缓理由。最后列出你特别担心的高风险点与建议优先送审项。
+
+1）#09 离线充电 UI 与 CHG02 隔离候选
+事实：当前 PNO01 vendor EROFS 确认不含 /vendor/etc/res/images/default/charger 与 animation.txt。AOSP17 healthd_mode_charger vendor NDK 路径在缺 animation.txt 时回退 BASE_ANIMATION，资源根 /vendor/etc/res/images/default/，需要 battery_scale/fail/overheat 三张 PNG；InitDefaultAnimationFrames 定义 6 帧，battery_scale.png 帧数必须等于 6。状态机源码：OnInit 先 ev_init/初始化显示；OnHealthInfoChanged 首份回调置 have_battery_state_=true 并启动动画；HandlePowerSupplyState 在 !have_battery_state_ 直接 return，拔线 10 秒倒计时依赖首回调；ProcessKey(KEY_POWER) 长按 2 秒路径不依赖首回调，但受 boot_min_cap/cur_level 约束；UpdateScreenState 在 !batt_anim_.run 或 healthd_draw_==nullptr 时提前返回。vendor.charger --charger 服务、seclabel charger_vendor 与 charger_type/hal_health sepolicy 已核，未发现离线权限阻断；当前参考 boot_min_cap_=0、cur_level 初值 0。
+本轮基于 PNO01 源树用 host mkfs.erofs 1.8.3（-Eforce-inode-extended）重打 control.img，再按 AOSP charger_res_images_vendor 规则增加 4 个目录（etc/res、etc/res/images、etc/res/images/default、etc/res/images/default/charger）和 3 张 PNG（battery_fail a6adc7aa…、battery_overheat 32be74d8…、battery_scale 7c95e165…）。候选 vendor-chg02.img：110,538,752 B，SHA256 af8ed7c3b01748e979130afa72ccb52baccd7813a2791f62ceedb2256b875e63；双次打包字节一致、fsck.erofs 通过；挂载逐项比较 PNO01：696→703 条目，缺失 0、已有条目变化 0，新增仅上述 7 项，目录 0:2000/0755、文件 0:0/0644、xattr 均为 u:object_r:vendor_configs_file:s0。基线 control.img 与 PNO01 内容/属性逐项一致（696 条零差异），但重打后字节 SHA256 为 aee46bcd…，与 PNO01 原哈希 a3e011a7… 不同（重打 inode checksum/布局字段不同），未重跑完整 Soong，未刷入；CHG01 是 FW06 基线，禁止直接刷 PNO01。
+另：当前内核 .config 有 DRM_FBDEV_EMULATION=y、DRM_MSM_KMS_FBDEV=y、FRAMEBUFFER_CONSOLE=y、VT_CONSOLE=y；历史启动 cmdline 有 console=ttyGS0 loglevel=8，dmesg 有 “Console: switching to colour frame buffer device 368x115”“fb0: msmdrmfb frame buffer device”。历史关机后背光未灭+左上角闪烁光标缺同轮末期日志、bootmode、PMIC reset reason、VBUS/充电状态和 pstore。
+请审查：CHG02 是否满足“最新同基底仅加资源”、标签/依赖/包结构是否仍有遗漏？缺 animation.txt 走默认回退是否正确？fbcon 作为光标机制解释是否过度？在不出错关机/充电逻辑的前提下，请给出能区分“原内核未关完、进 charger 但服务失败、无首回调、纯绘制失败”的最小只读判据，以及 CHG02 上机前还缺什么。
+
+2）#07 电源键偶发无法唤醒离线审计
+事实：pm8941_pwrkey 已注册/启用，/dev/input/event0，sysfs 指向 PON pwrkey，dumpsys 列出 wakeup0/event_count；异常/恢复快照中 pm8941_pwrkey irq 计数为 0，同期 Type-C IRQ 有计数，但缺“故障窗内确实进行一次物理短按”的同步记录；同窗有 activityTimeoutWM=10000、软件注入的 SLEEP/WAKEUP（deviceId=-1）等，不能排除超时或软件唤醒混淆。驱动 pm8941-pwrkey.c：pwrkey_data.wakeup_source_default=true，probe 注册 KEY_POWER 输入并 devm_request_threaded_irq(... IRQF_ONESHOT ...)，最后 device_init_wakeup(true)；suspend/resume 按 device_may_wakeup 调 enable_irq_wake/disable_irq_wake；pm8941_pwrkey_irq 先检查软件 debounce 窗口（ktime_before 则忽略），再读 PON_RT_STS，regmap_read 失败时直接 return IRQ_HANDLED 且无日志（源码可观测缺口，当前日志未见读失败）；输入事件上报前有模拟 press 逻辑。另看到 InputReader 读取 pwrkey/wakeup0/event_count 的 avc denied getattr（permissive=1）。
+请审查：是否同意当前不能与 #06 并案、也不应做猜测性 PMIC/输入修改？驱动中是否存在被忽略的真实缺陷（特别是 threaded IRQ/IRQF_ONESHOT、软件 debounce、regmap 读失败静默、wakeup 配置、PON 状态位）？最小现场短按一次应同步采哪些点、通过/失败判据是什么？AVC 应只归为观测权限还是可能影响唤醒行为？
+
+3）#36 DP 训练失败回滚隔离补丁
+事实：现场带坞+HDMI 出现 DP link training ret=-110、DSI 重建花屏，后续出现在 dwc3 ep0out 失败与 QMP 重复关钟（#04 QMP01 已单独处理 QMP 所有权，当前设备 boot_a 为 QMP01）。隔离补丁 dp-ctrl-retrain-rollback.patch 仅改 drivers/gpu/drm/msm/dp/dp_ctrl.c 三个 hunk：a) enable_mainlink_clocks 检查 phy_configure/phy_power_on 返回值，失败立即返回；b) on_link 检查 core_clk_enable 返回值；c) on_stream 检查 link_retrain 返回值，失败时清训练 pattern、按状态关 pixel clock、dev_pm_opp_set_rate(...,0)、调用 deinitialize_mainlink 撤销 mainlink/link clock/PHY，直接返回错误且不写 SEND_VIDEO。基线源 SHA256 2f968ae2…，补丁 SHA256 1e3f7f73…；隔离 overlay patch fuzz=0，clang -Werror 编译 dp_ctrl.o 成功，候选对象 dd721f08…；原树未变。deinitialize_mainlink 内部 phy_power_off/phy_exit/phy_init 的返回值及 dp_display.c host_phy_init 失败回退尚未改。
+请审查：三个 hunk 的错误传播与回滚顺序是否正确、是否有状态泄漏/重复关钟/锁/时钟/OPP 计数风险？是否应在同一补丁还是另立单变量？上机前还需哪些静态/运行时检查（不请求立即上机）？
+
+4）#03 DWC3 ep0out -110 隔离诊断补丁
+事实：现场时序为 soft_connect 注册 IRQ 后约 57ms 报 failed to enable ep0out，之后 3.5s 出现 wait for SETUP phase timed out、failed to set STALL on ep0out、ep0 out start transfer failed -110、request not queued to ep0out，随后 HAL 重绑 UDC 重复；无 DWC3 controller soft reset failed、无 No resource/UNKNOWN cmd status。旧 03 补丁已让 soft_connect 检查 __dwc3_gadget_start 返回值并在失败时不再 run_stop(true)。本轮新增隔离补丁 dwc3-ep0-diagnostic.patch（基线 gadget.c 1da25dd7…，补丁 daad6542…）在旧修复上增加日志/返回值：set_ep_config 与 set_xfer_resource 失败分别打印子步骤和 ret；start_config 失败打印 ret；ep0out/ep0in enable 失败打印 ret。隔离 overlay fuzz=0，clang -Werror 编译 gadget.o 成功，候选对象 23f847ef…；原树未变。core.c __dwc3_set_mode DEVICE 分支的 soft_reset 返回值仍未检查（本次现场无 soft reset failed 日志）；qmp_combo_usb_set_mode 只记录 phy_mode、不重新 power cycle（观察点）。
+请审查：补丁是否纯诊断且不会改变行为？__dwc3_gadget_ep_enable 失败后的清理/旧补丁逻辑是否有遗漏？下一步现场该采哪些 DWC3/PHY/角色状态、如何区分 SETEPCONFIG 超时、SETTRANSFRESOURCE 超时与 header/PHY 时钟问题？core.c 的未检查返回值是否应单列候选？
+
+5）#10 SMB1396 禁用时跳过寄存器写入隔离增量补丁
+事实：设备板级 enable=0，电荷泵当前禁用；MM8013 原始电流符号与 Android 充入为正相反。既有 PPS-Feedback01.patch（48ddfbcc…）已做电流符号、VBUS/TCPM/故障/限流等保护；本轮增量 pps-skip-hw-when-disabled.patch（b90663a4…）基于 PPS-Feedback01/new.c 修改：结构体增加 bool hw_initialized；probe 仅 enable=true 时调用 smb_hw_init 并置 true；smb_poll_work 在 enable=true 且 !hw_initialized 时惰性初始化，失败记日志并保持未初始化；remove/shutdown 仅在 hw_initialized=true 时执行带重试的停泵确认。隔离 overlay clang -Werror 编译模块成功（候选 ko fd4caaf6…），主机夹具测试 21 项通过（含禁用不写、启用惰性一次、再禁用不调用）；原树未变，未刷入。实机仍缺电芯规格、MM8013 滤波窗口、独立 IBUS/瞬时电压与硬件保护动作时延，禁止启泵实充。
+请重点审查：enable 从 sysfs 动态切换与 poll_work 并发时 hw_initialized 的竞态、smb_hw_init 部分失败后的清理/停泵确认/再次初始化、probe 与 remove/shutdown 顺序、enable=false 时完全跳过寄存器读写是否满足安全不变量；是否会导致本应执行的故障停泵被跳过？是否需要把“从未初始化过”和“初始化失败”区分？在 enable 永远 0 与未来受控启用两种路径下，最小安全修复建议是什么？是否同意继续保持泵禁用。
+
+6）#01 LPM02 隔离启动候选
+事实：历史大文件停传发生于早期 SS03+UG01，停传时板端接收队列有回填但中断停在 3981，亮屏正向 USB2.0 1GiB 双向通过；现有证据不能证明根因是 USB2 LPM。基于当前已验证 boot_qmp01.img（31,657,984 B，SHA256 3a376b41…）重打 boot-lpm02.img，仅在 DTB /soc@0/usb@a6f8800/usb@a600000 节点增加布尔属性 snps,usb2-gadget-lpm-disable;。规范化 DTS diff +1/-0；空重打 empty.boot 与基线一致；解包核验 args/kernel/ramdisk 相同、DTB 仅此属性变化；候选大小 31,657,984 B，SHA256 75fe5ffe…，未启动/未刷入。LPM01 基于旧 SS03 不再使用。
+请审查：该 DT 属性在 ACK 6.18.65 DWC3/UDC 路径中的确切作用范围和风险（是否只影响 gadget USB2 LPM、是否影响主机/充电/唤醒/功耗）？这是不是可证伪的单变量对照？若上机对照，最小通过/失败指标和回退/停止条件是什么？是否应在拿到 #03 现场诊断前暂缓？
+
+7）其他离线审计结论（请简要判断是否有过度推断或遗漏）
+a) #43：当前 .config PSTORE=y/RAM=y/CONSOLE=y/COMPRESS=y，PSTORE_PMSG/PSTORE_BLK 未开；DT ramoops 1MiB console-size=0x80000 record-size=0x10000，max-reason=2；RP01 max-reason=4 受控重启后 /sys/fs/pstore 仍为空并已回退；无批准专用块设备，不能借用未知分区/改 DT 写未知地址。结论：当前无免改合法跨重启持久后端，下一步只在安全/专项授权下主机侧实时转发+重启后只读现场；未来 pstore/blk 需专项评审。是否遗漏任何不写分区/不改配置的合法持久日志通道？
+b) #APEX：apexd.rc 的 apexd-bootstrap 配置 reboot_on_failure reboot,bootloader,bootstrap-apexd-failed；OnBootstrap 至少有三类非零返回（AddPreinstalledData、WaitForDataBlockDevice、ActivateApexPackages），bootreason 字符串不含子原因，缺失败启动日志，不能定因也不能直接等同首次复位源。是否同意当前只能补实时留证、不改系统/APEX/init？
+c) #HALL：当前产品无 /vendor/bin/tb371fc-hall-lid 和旧 /data/misc 服务；SLPI/SSC 闭源 sensors.qti/sensors.ssc 暴露 bu52053nvx qti.sensor.hall_effect(type 33171002)，GPIO 为 SLPI egpio，AP 侧不能直接 claim；IL 旧 /data/misc 二进制在 A17 带坞休眠会触发花屏，禁止使用。未来可选产品化源码构建轻量 vendor 传感器→uinput SW_LID 桥（订阅 sensors HAL 后注入标准 EV_SW/SW_LID，交给 Android LidBehavior），但需等 #04/#36 安全条件，先无坞验证极性/抖动/键盘/41 传感器。是否同意这是当前约束下的合理原生方向，还是应更优先改 SLPI/SSC 或其它层？
+d) #05/#02/#06：历史异常重启/拔坞 Hub/USB 供电离线证据均缺同轮决定性日志（PMIC 原始寄存器/IRQ trace、VBUS/净电流、同步动作时序）；不猜测性改码、不写 PMIC、不自动复现。是否同意暂缓到现场安全条件？
+
+请只做离线复核，直接给出结论和必要修改建议；不要输出任何刷机命令或要求操作设备。

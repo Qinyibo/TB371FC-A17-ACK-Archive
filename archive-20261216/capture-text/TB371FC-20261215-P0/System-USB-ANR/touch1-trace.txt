@@ -1,0 +1,32 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 20/20   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+      link-cycle-3388    [006] d..3.    47.449312: wakeup_source_deactivate: a600000.usb state=0x4c70000
+    irq/182-dwc3-3390    [000] D..3.    47.669375: wakeup_source_activate: a600000.usb state=0x4c70001
+          <idle>-0       [007] d.h4.    49.821666: wakeup_source_activate: [timerfd] state=0x4c70002
+    AlarmManager-877     [002] d..1.    49.822140: wakeup_source_activate: eventpoll state=0x4c70003
+    AlarmManager-877     [002] d..1.    49.822151: wakeup_source_deactivate: [timerfd] state=0x4c80002
+    AlarmManager-877     [002] d..1.    49.822160: wakeup_source_activate: [timerfd] state=0x4c80003
+    AlarmManager-877     [002] d..2.    49.822163: wakeup_source_deactivate: eventpoll state=0x4c90002
+    AlarmManager-877     [002] d..1.    49.822453: wakeup_source_activate: eventpoll state=0x4c90003
+    AlarmManager-877     [002] d..1.    49.822457: wakeup_source_deactivate: [timerfd] state=0x4ca0002
+    AlarmManager-877     [002] d..2.    49.822461: wakeup_source_deactivate: eventpoll state=0x4cb0001
+     kworker/0:4-316     [000] d..3.    50.205548: wakeup_source_activate: pm8150b-usb-observed state=0x4cb0002
+     kworker/0:4-316     [000] d..3.    50.205876: wakeup_source_activate: NETLINK state=0x4cb0003
+ android.hardwar-548     [001] d..1.    50.206245: wakeup_source_activate: eventpoll state=0x4cb0004
+ android.hardwar-548     [001] d..1.    50.206253: wakeup_source_deactivate: NETLINK state=0x4cc0003
+ android.hardwar-548     [001] d..1.    50.206259: wakeup_source_activate: NETLINK state=0x4cc0004
+ android.hardwar-548     [001] d..2.    50.206262: wakeup_source_deactivate: eventpoll state=0x4cd0003
+     kworker/0:4-316     [000] d..3.    50.207327: wakeup_source_deactivate: pm8150b-usb-observed state=0x4ce0002
+ android.hardwar-548     [000] d..1.    50.244073: wakeup_source_activate: eventpoll state=0x4ce0003
+ android.hardwar-548     [000] d..1.    50.244077: wakeup_source_deactivate: NETLINK state=0x4cf0002
+ android.hardwar-548     [000] d..2.    50.244081: wakeup_source_deactivate: eventpoll state=0x4d00001

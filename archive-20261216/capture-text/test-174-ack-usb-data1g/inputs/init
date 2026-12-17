@@ -1,0 +1,397 @@
+#!/bin/busybox sh
+
+bb=/bin/busybox
+autoreturn=/bin/tb371fc-autoreturn
+if [ -r "$autoreturn" ]; then
+    . "$autoreturn"
+fi
+
+log()
+{
+    printf '<6>TB371FC-LINUX618-DIAG: %s\n' "$*" > /dev/kmsg
+}
+
+stop()
+{
+    log "$*"
+    while :; do
+        "$bb" sleep 60
+    done
+}
+
+write_attribute()
+{
+    printf '%s\n' "$2" > "$1" || stop "could not set $1"
+}
+
+log 'entered initramfs'
+"$bb" mount -t proc proc /proc || stop 'could not mount proc'
+"$bb" mount -t sysfs sysfs /sys || stop 'could not mount sysfs'
+
+"$bb" mkdir -p /sys/fs/pstore
+if "$bb" mount -t pstore pstore /sys/fs/pstore; then
+    pstore_status=mounted
+else
+    pstore_status=unavailable
+fi
+abort_transfer()
+{
+    log "$*"
+    /bin/tb371fc-reboot
+    "$bb" reboot -f
+}
+
+if ! "$bb" grep -qw 'tb371fc.pon-bootloader=1' /proc/cmdline ||
+    [ ! -r /sys/firmware/devicetree/base/soc@0/spmi@c440000/pmic@0/pon@800/mode-bootloader ]; then
+    stop 'missing the measured PON return path'
+fi
+
+"$bb" mount -t configfs configfs /sys/kernel/config || stop 'could not mount configfs'
+
+remaining=30
+udc=
+while [ "$remaining" -gt 0 ]; do
+    for entry in /sys/class/udc/a600000.*; do
+        [ -e "$entry" ] || continue
+        [ -z "$udc" ] || stop 'found more than one primary UDC'
+        udc=$entry
+    done
+    [ -z "$udc" ] || break
+    "$bb" sleep 1
+    remaining=$((remaining - 1))
+done
+[ -n "$udc" ] || stop 'primary UDC did not register within 30 seconds'
+
+gadget=/sys/kernel/config/usb_gadget/tb371fc-diag
+config=$gadget/configs/c.1
+acm_function=$gadget/functions/acm.usb0
+"$bb" mkdir -p "$gadget/strings/0x409" "$config/strings/0x409" "$acm_function" ||
+    stop 'could not create CDC ACM gadget'
+write_attribute "$gadget/idVendor" 0x1d6b
+write_attribute "$gadget/idProduct" 0x0104
+write_attribute "$gadget/bDeviceClass" 0xef
+write_attribute "$gadget/bDeviceSubClass" 0x02
+write_attribute "$gadget/bDeviceProtocol" 0x01
+write_attribute "$gadget/strings/0x409/manufacturer" 'TB371FC Kernel Evolution'
+write_attribute "$gadget/strings/0x409/product" 'TB371FC LINUX618 diagnostics'
+write_attribute "$gadget/strings/0x409/serialnumber" 'TB371FC-LINUX618-DIAG'
+write_attribute "$config/strings/0x409/configuration" 'Diagnostics'
+"$bb" ln -s "$acm_function" "$config/acm.usb0" || stop 'could not link CDC ACM function'
+ncm_function=$gadget/functions/ncm.usb0
+"$bb" mkdir "$ncm_function" || abort_transfer 'could not create the NCM function'
+write_attribute "$gadget/bDeviceClass" 0xef
+write_attribute "$gadget/bDeviceSubClass" 0x02
+write_attribute "$gadget/bDeviceProtocol" 0x01
+write_attribute "$gadget/idProduct" 0x0105
+write_attribute "$ncm_function/dev_addr" <MAC>
+write_attribute "$ncm_function/host_addr" <MAC>
+"$bb" ln -s "$ncm_function" "$config/ncm.usb0" || abort_transfer 'could not link NCM'
+write_attribute "$gadget/UDC" "${udc##*/}"
+if [ -x /bin/los23-diag-beacon.sh ]; then
+    TB371FC_DIAG_STATE=/tmp TB371FC_DIAG_FALLBACK=/tmp/tb371fc-diag-beacon.log \
+        /bin/los23-diag-beacon.sh >/dev/null 2>&1 &
+    printf '<3>TB371FC_DIAG_BEACON_STARTED pid=%s\n' "$!" > /dev/kmsg
+else
+    printf '<3>TB371FC_DIAG_BEACON_MISSING\n' > /dev/kmsg
+fi
+log "CDC ACM bound to ${udc##*/}"
+
+create_serial_node()
+{
+    [ -c /dev/ttyGS0 ] && return 0
+    read -r device_number < /sys/class/tty/ttyGS0/dev || return 1
+    case "$device_number" in *:*) ;; *) return 1 ;; esac
+    major=${device_number%:*}
+    minor=${device_number#*:}
+    case "$major" in ''|*[!0-9]*) return 1 ;; esac
+    case "$minor" in ''|*[!0-9]*) return 1 ;; esac
+    "$bb" mknod -m 0600 /dev/ttyGS0 c "$major" "$minor"
+}
+
+while :; do
+    if read -r state < "$udc/state" && [ "$state" = configured ] && create_serial_node; then
+        break
+    fi
+    "$bb" sleep 1
+done
+
+"$bb" stty -F /dev/ttyGS0 raw -echo -ixon -ixoff || stop 'CDC raw mode failed'
+
+printf 'TB371FC_PSTORE_BEGIN status=%s\n' "$pstore_status" > /dev/ttyGS0
+printf 'TB371FC_PSTORE_DRIVER_LOG_BEGIN\n' > /dev/ttyGS0
+"$bb" dmesg | "$bb" grep -iE 'ramoops|pstore|persistent RAM' > /dev/ttyGS0 || :
+printf 'TB371FC_PSTORE_DRIVER_LOG_END\n' > /dev/ttyGS0
+if [ "$pstore_status" = mounted ]; then
+    for record in /sys/fs/pstore/*; do
+        [ -f "$record" ] || continue
+        printf 'TB371FC_PSTORE_RECORD=%s\n' "${record##*/}" > /dev/ttyGS0
+        "$bb" wc -c < "$record" | "$bb" tr -d '\n' | "$bb" sed 's/^/TB371FC_PSTORE_BYTES=/' > /dev/ttyGS0
+        printf '\n' > /dev/ttyGS0
+        "$bb" cat "$record" > /dev/ttyGS0
+    done
+fi
+printf 'TB371FC_PSTORE_END\n' > /dev/ttyGS0
+/bin/tb371fc-android-guard relay &
+relay_pid=$!
+remaining=10
+while [ ! -e /dev/tb371fc-relay-ready ] && [ "$remaining" -gt 0 ]; do
+    "$bb" sleep 1
+    remaining=$((remaining - 1))
+done
+[ -e /dev/tb371fc-relay-ready ] || stop 'CDC relay did not start'
+tb371fc_cpufreq_probe() {
+    read -r cpus < /sys/devices/system/cpu/online || cpus=unavailable
+    printf '<6>TB371FC_NATIVE_CPUFREQ %s online=%s\n' "$1" "$cpus" > /dev/kmsg
+    for policy in 0 4 7; do
+        directory=/sys/devices/system/cpu/cpufreq/policy$policy
+        if [ -r "$directory/scaling_driver" ]; then
+            read -r driver < "$directory/scaling_driver" || driver=unavailable
+            read -r related < "$directory/related_cpus" || related=unavailable
+            printf '<6>TB371FC_NATIVE_CPUFREQ %s policy%s driver=%s related=%s\n'                 "$1" "$policy" "$driver" "$related" > /dev/kmsg
+        else
+            printf '<6>TB371FC_NATIVE_CPUFREQ %s policy%s unavailable\n' "$1" "$policy" > /dev/kmsg
+        fi
+    done
+    "$bb" dmesg | "$bb" grep -iE 'cpufreq|osm-l3|epss-l3|icc paths' |
+    while IFS= read -r line; do
+        printf '<6>TB371FC_NATIVE_CPUFREQ %s %s\n' "$1" "$line" > /dev/kmsg
+    done
+}
+tb371fc_cpufreq_probe before-transfer
+remaining=20
+while [ ! -r /sys/class/block/sdf/dev ] && [ "$remaining" -gt 0 ]; do
+    "$bb" sleep 1
+    remaining=$((remaining - 1))
+done
+/bin/tb371fc-android-guard prepare > /dev/kmsg 2>&1 || stop 'test storage is not read-only'
+sd_report()
+{
+    printf '<6>TB371FC_NATIVE_SD %s\n' "$*" > /dev/kmsg
+}
+
+nbd_net()
+{
+    "$bb" nsenter -t "$nbd_ns_pid" -n "$@"
+}
+
+start_nbd_network()
+{
+    local parent_ns child_ns attempt
+    read -r ncm_iface < "$ncm_function/ifname" || abort_transfer 'NCM interface is unavailable'
+    parent_ns=$("$bb" readlink /proc/self/ns/net) || abort_transfer 'Cannot identify the Android network namespace'
+    "$bb" unshare -n "$bb" sleep 86400 &
+    nbd_ns_pid=$!
+    for attempt in 1 2 3 4 5; do
+        child_ns=$("$bb" readlink "/proc/$nbd_ns_pid/ns/net") || abort_transfer 'NCM network namespace did not start'
+        [ "$child_ns" != "$parent_ns" ] && break
+        "$bb" sleep 1
+    done
+    [ "$child_ns" != "$parent_ns" ] || abort_transfer 'NCM network namespace was not isolated'
+    "$bb" ip link set dev "$ncm_iface" netns "$nbd_ns_pid" ||
+        abort_transfer 'Could not move the NCM interface into its network namespace'
+    nbd_net "$bb" ip addr add <LAN-IP>/30 dev "$ncm_iface" ||
+        abort_transfer 'NCM address configuration failed'
+    nbd_net "$bb" ip link set dev "$ncm_iface" up ||
+        abort_transfer 'NCM interface could not be enabled'
+    log "NCM interface $ncm_iface ready in dedicated network namespace"
+}
+
+attach_nbd()
+{
+    local index=$1 port=$2 size=$3 digest=$4
+    local major minor node attempt sectors readonly sample
+    node=/dev/nbd$index
+    IFS=: read -r major minor < "/sys/class/block/nbd$index/dev" ||
+        abort_transfer "missing nbd$index"
+    "$bb" mknod -m 0600 "$node" b "$major" "$minor" ||
+        abort_transfer "cannot create nbd$index"
+    nbd_net /bin/tb371fc-nbd-attach "$node" "$port" "$size" 2>/dev/kmsg &
+    local attach_pid=$!
+    for attempt in 1 2 3 4 5 6 7 8 9 10; do
+        read -r sectors < "/sys/class/block/nbd$index/size" || sectors=0
+        [ "$sectors" = "$((size / 512))" ] && break
+        kill -0 "$attach_pid" || abort_transfer "nbd$index client exited"
+        "$bb" sleep 1
+    done
+    [ "$sectors" = "$((size / 512))" ] || abort_transfer "nbd$index not ready"
+    read -r readonly < "/sys/class/block/nbd$index/ro"
+    [ "$readonly" = 1 ] || abort_transfer "nbd$index is writable"
+    sample=$( (set -o pipefail; "$bb" dd if="$node" bs=4096 count=1 2>/dev/kmsg |
+        "$bb" sha256sum)) || abort_transfer "nbd$index sample read failed"
+    [ "${sample%% *}" = "$digest" ] || abort_transfer "nbd$index sample hash mismatch"
+    log "NBD read-only sample OK nbd$index bytes=$size"
+}
+
+# Sourced by the USB-only initramfs after the physical storage guard.
+usb_memory()
+{
+    read -r uptime _ < /proc/uptime || uptime=unknown
+    available=$("$bb" awk '$1 == "MemAvailable:" {print $2}' /proc/meminfo)
+    free=$("$bb" df -kP /tb371fc-images | "$bb" awk 'NR == 2 {print $4}')
+    log "USB RAM phase=$1 uptime=$uptime available_kib=$available tmpfs_free_kib=$free"
+}
+
+stage_usb_image()
+{
+    local index=$1 port=$2 bytes=$3 sample=$4 digest=$5 file=$6
+    attach_nbd "$index" "$port" "$bytes" "$sample"
+    usb_memory "before-$file"
+    "$bb" timeout -s KILL 150 "$bb" dd if="/dev/nbd$index" \
+        of="/tb371fc-images/$file" bs=1048576 2>/dev/kmsg ||
+        abort_transfer "USB RAM copy failed for $file"
+    /bin/tb371fc-nbd-attach --disconnect "/dev/nbd$index" 2>/dev/kmsg ||
+        abort_transfer "USB NBD disconnect failed for $file"
+    printf '%s  %s\n' "$digest" "/tb371fc-images/$file" |
+        "$bb" sha256sum -c - > /dev/kmsg 2>&1 ||
+        abort_transfer "USB RAM hash mismatch for $file"
+    usb_memory "verified-$file"
+}
+
+expand_usb_data()
+{
+    local gzip_bytes=$1 raw_bytes=$2 digest=$3
+    local seed=/tb371fc-images/data.gz.nbd image=/tb371fc-images/data.raw
+    "$bb" truncate -s "$gzip_bytes" "$seed" || abort_transfer 'Cannot strip NBD padding'
+    (
+        set -o pipefail
+        "$bb" gunzip -c "$seed" | /bin/tb371fc-sparse "$image"
+    ) || abort_transfer 'Cannot expand the USB data seed'
+    "$bb" rm "$seed" || abort_transfer 'Cannot release the USB data seed'
+    [ "$("$bb" stat -c %s "$image")" = "$raw_bytes" ] ||
+        abort_transfer 'Unexpected uncompressed data size'
+    printf '%s  %s\n' "$digest" "$image" | "$bb" sha256sum -c - > /dev/kmsg 2>&1 ||
+        abort_transfer 'Expanded USB data SHA-256 mismatch'
+    usb_memory data-ready
+}
+
+"$bb" mount -t tmpfs -o size=4600m,mode=0700 tmpfs /tb371fc-images ||
+    abort_transfer 'USB data RAM mount failed'
+"$bb" insmod /bin/nbd.ko nbds_max=3 max_part=0 2>/dev/kmsg ||
+    abort_transfer 'Could not load the matching read-only NBD driver'
+start_nbd_network
+stage_usb_image 0 3717 1617625088 aa939b439ac5784a9ce15f607a6aa5b3cfb0e5f3b50e172653e642c58809d57e 95c67d3bc20dfccf430e9f8dd869547a56966e1a35bdc19fdc3c60d38498fc21 system.raw
+stage_usb_image 1 3718 537075712 9a3d0411eaf88bbd8841f5319a2ec0262d43857a5f58157945714825d8c44809 84e3f26efc3ea894cff9e0fc2233ccc85fb1e284aa4d29bb70b617120d7ba021 vendor.raw
+stage_usb_image 2 3719 153329664 70cc204f745edf3510d5e6162ab2b15443fc43971bccc7c7dfaf7d2de755d29e d0649df16a842b37fce53408008958a6984254ee946598f0731dae58ac3be7f9 data.gz.nbd
+expand_usb_data 153326158 1073741824 f2c4190489278cb6305b58eda942108d2e1298e307ab991e8d5b79210e3793c1
+
+"$bb" losetup -r /dev/loop0 /tb371fc-images/system.raw ||
+    abort_transfer 'USB RAM system loop failed'
+"$bb" losetup -r /dev/loop1 /tb371fc-images/vendor.raw ||
+    abort_transfer 'USB RAM vendor loop failed'
+for loop in loop0 loop1; do
+    read -r ro < "/sys/class/block/$loop/ro" &&
+        [ "$ro" = 1 ] || abort_transfer "USB RAM loop is writable: $loop"
+done
+# Sourced into the diagnostic init after all three RAM images are verified.
+log 'finished NCM transfer, switching to CDC ACM'
+kill "$relay_pid" || abort_transfer 'could not stop the NCM-era log relay'
+wait "$relay_pid" 2>/dev/null || :
+"$bb" rm -f /dev/tb371fc-relay-ready || abort_transfer 'could not clear the relay marker'
+
+printf '\n' > "$gadget/UDC" || abort_transfer 'USB gadget did not unbind'
+"$bb" rm "$config/ncm.usb0" || abort_transfer 'could not unlink NCM'
+"$bb" rmdir "$ncm_function" || abort_transfer 'could not remove NCM'
+write_attribute "$gadget/idProduct" 0x0104
+write_attribute "$gadget/bDeviceClass" 0xef
+write_attribute "$gadget/bDeviceSubClass" 0x02
+write_attribute "$gadget/bDeviceProtocol" 0x01
+write_attribute "$gadget/UDC" "${udc##*/}"
+
+remaining=30
+while [ "$remaining" -gt 0 ]; do
+    if read -r state < "$udc/state" && [ "$state" = configured ] && create_serial_node; then
+        break
+    fi
+    "$bb" sleep 1
+    remaining=$((remaining - 1))
+done
+[ "$remaining" -gt 0 ] || abort_transfer 'CDC-only gadget did not re-enumerate'
+"$bb" stty -F /dev/ttyGS0 raw -echo -ixon -ixoff || abort_transfer 'CDC-only raw mode failed'
+/bin/tb371fc-android-guard relay &
+remaining=10
+while [ ! -e /dev/tb371fc-relay-ready ] && [ "$remaining" -gt 0 ]; do
+    "$bb" sleep 1
+    remaining=$((remaining - 1))
+done
+[ -e /dev/tb371fc-relay-ready ] || abort_transfer 'CDC-only log relay did not start'
+printf '<6>TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated\n' > /dev/kmsg
+"$bb" kill "$nbd_ns_pid" 2>/dev/null || :
+"$bb" losetup /dev/loop2 /tb371fc-images/data.raw || abort_transfer 'RAM data loop failed'
+# Expose a disposable /misc only during this debug boot.
+misc_abort()
+{
+    printf 'TB371FC_NATIVE_SD volatile misc failed: %s\n' "$*" > /dev/ttyGS0
+    "$bb" sleep 1
+    abort_transfer "$*"
+}
+IFS=: read -r misc_major misc_minor < /sys/class/block/loop3/dev ||
+    misc_abort 'missing loop3 device number'
+[ "$misc_major" = 7 ] || misc_abort 'loop3 is not in the loop major'
+"$bb" mknod -m 0600 /dev/loop3 b "$misc_major" "$misc_minor" ||
+    misc_abort 'could not create loop3 node'
+# Stage 2 has a minimal /dev. Create a zero source for this one operation.
+"$bb" mknod -m 0600 /dev/tb371fc-zero c 1 5 ||
+    misc_abort 'could not create a private zero device'
+misc_image=/tb371fc-images/misc.raw
+"$bb" dd if=/dev/tb371fc-zero of="$misc_image" bs=65536 count=1 2>/dev/kmsg ||
+    misc_abort 'RAM misc image allocation failed'
+"$bb" rm /dev/tb371fc-zero
+"$bb" losetup /dev/loop3 "$misc_image" 2>/dev/kmsg ||
+    misc_abort 'RAM misc attachment failed'
+read -r misc_backing < /sys/class/block/loop3/loop/backing_file ||
+    misc_abort 'could not verify RAM misc backing file'
+[ "$misc_backing" = "$misc_image" ] || misc_abort "unexpected loop3 backing: $misc_backing"
+sd_report 'Boot Control /misc is loop3 backed by disposable RAM'
+"$bb" umount -l /tb371fc-images || abort_transfer 'RAM data detach failed'
+sd_report 'system/vendor/data staged in RAM over USB'
+# Keep firmware requests in the initramfs namespace until QCA6390 probes.
+wlan_loaded=1
+while read -r wlan_module; do
+    if ! "$bb" insmod "/bin/tb371fc-wlan/$wlan_module" 2>/dev/kmsg; then
+        sd_report "WARN: QCA6390 module failed: $wlan_module"
+        wlan_loaded=0
+        break
+    fi
+done < /bin/tb371fc-wlan/modules.load
+if [ "$wlan_loaded" = 1 ]; then
+    wlan_remaining=12
+    while [ ! -d /sys/class/ieee80211/phy0 ] && [ "$wlan_remaining" -gt 0 ]; do
+        "$bb" sleep 1
+        wlan_remaining=$((wlan_remaining - 1))
+    done
+    if [ -d /sys/class/ieee80211/phy0 ]; then
+        sd_report 'QCA6390 mac80211 phy0 ready before Android handoff'
+    else
+        sd_report 'WARN: QCA6390 phy0 absent at Android handoff'
+    fi
+fi
+# Graphics bring-up before Android starts its allocator and Composer.
+"$bb" insmod /bin/tb371fc-ktz8866.ko 2>/dev/kmsg ||
+    abort_transfer 'could not load the matching Tianma backlight module'
+"$bb" insmod /bin/panel-novatek-nt36523.ko 2>/dev/kmsg ||
+    abort_transfer 'could not load the matching Tianma panel module'
+"$bb" insmod /bin/nt36523_ts.ko 2>/dev/kmsg ||
+    sd_report 'WARN: could not load Tianma touch module'
+remaining=12
+while [ "$remaining" -gt 0 ]; do
+    for connector in /sys/class/drm/card*-DSI-*; do
+        [ -r "$connector/status" ] || continue
+        read -r state < "$connector/status" || continue
+        [ "$state" = connected ] || continue
+        read -r mode < "$connector/modes" || continue
+        sd_report "Android DRM before first stage connector=${connector##*/} mode=$mode"
+        break 2
+    done
+    "$bb" sleep 1
+    remaining=$((remaining - 1))
+done
+[ "$remaining" -gt 0 ] || sd_report 'Android DRM connector still unavailable before first stage'
+if "$bb" insmod /bin/mm8013.ko 2>/dev/kmsg; then
+    sd_report 'MM8013 fuel-gauge module inserted'
+else
+    sd_report 'WARN: MM8013 fuel-gauge module load failed'
+fi
+printf '<6>TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=%s\n' "$$" > /dev/kmsg
+write_attribute "$acm_function/console" 1
+printf '<6>TB371FC_NATIVE_WATCHDOG_KERNEL\n' > /dev/kmsg
+exec /bin/tb371fc-android-guard handoff 2>/dev/kmsg

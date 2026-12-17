@@ -1,0 +1,56 @@
+2026-12-13T23:05:41.701662 0f279c75-e3e1-4181-8c1a-39e539b693f1
+state 1
+stopped
+true
+768m
+zygote64
+_a
+1
+user User #0: state=RUNNING_UNLOCKED
+screen 02-12 17:26:38.409   734   734 I boot_progress_system_run: 10112
+12-09 21:59:25.341   734   775 I boot_progress_enable_screen: 12515
+pid 734
+audio 00-00: MultiMedia1 (*) :  : playback 1
+00-02: MultiMedia2 (*) :  : capture 1
+services running
+running
+running
+running
+dsp slpi running
+adsp running
+firmware [    0.101440] pstore: Registered ramoops as persistent store backend
+[    0.101445] ramoops: using 0x100000@0x9e400000, ecc: 0
+[    5.213414] remoteproc remoteproc0: slpi is available
+[    5.215436] remoteproc remoteproc0: powering up slpi
+[    5.215462] remoteproc remoteproc0: Booting fw image qcom/sm8250/slpi.mdt, size 8380
+[    5.221392] remoteproc remoteproc1: adsp is available
+[    5.225269] remoteproc remoteproc1: powering up adsp
+[    5.225293] remoteproc remoteproc1: Booting fw image qcom/sm8250/adsp.mdt, size 8220
+[    5.435752] remoteproc remoteproc0: remote processor slpi is now up
+[    5.475290] remoteproc remoteproc1: remote processor adsp is now up
+[    5.816472] tfa98xx 15-0034: TB371FC_SEQ: QS_INDEX_OK idx=0
+[    5.817708] tfa98xx 15-0035: TB371FC_SEQ: QS_INDEX_OK idx=3
+[    5.818793] tfa98xx 15-0036: TB371FC_SEQ: QS_INDEX_OK idx=2
+[    5.819889] tfa98xx 15-0037: TB371FC_SEQ: QS_INDEX_OK idx=1
+[    5.891572] TB371FC_QS_CARD: registered TB371FCFirstTFA links=5 codecs=4 qs_group=1 android_media=1
+errors 
+sensors Total 41 h/w sensors, 41 running 0 disabled clients:
+bt State:         ON
+Bluetooth crashed 0 times
+wifi Wifi is enabled
+Wifi is connected
+Supplicant state: COMPLETED
+ping 3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 12.400/19.376/23.526/4.962 ms
+mounts /dev/block/sde4 on /vendor/firmware_mnt type vfat (ro,context=u:object_r:vendor_tb_modem_fw:s0,relatime,uid=1000,gid=1000,fmask=0337,
+old 
+modules tb371fc_firstcard_listen
+qcom_q6v5_pas
+qcom_pd_mapper
+end 0f279c75-e3e1-4181-8c1a-39e539b693f1
+23.85 121.96
+734
+battery 48
+3778000
+1680000
+{'state': True, 'user': True, 'pid': True, 'audio': True, 'services': True, 'dsp': True, 'errors': True, 'amp': True, 'sensors': True, 'bt': True, 'wifi': True, 'ping': True, 'mounts': True, 'old': True, 'modules': True}

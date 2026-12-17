@@ -1,0 +1,12 @@
+load order: boot 100 vendor rc 12 optional ['hi1339_raw.ko', 'tb371fc_gt9772.ko']
+MATCH initial
+REJECT camera invisible unexpected module trigger
+REJECT FUSE late unexpected module trigger
+REJECT conditional boot unexpected module trigger
+REJECT audio too early unexpected module trigger
+REJECT service context unexpected module trigger
+REJECT stale image differs from board source
+REJECT extra RC unexpected module trigger
+REJECT missing path missing module path
+REJECT wrong directory invalid module path
+REJECT missing driver vendor rc coverage

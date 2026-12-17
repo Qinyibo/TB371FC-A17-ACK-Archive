@@ -1,0 +1,15 @@
+service tb371fc_boot_media /system/bin/sh /vendor/etc/tb371fc-boot-media/start.sh
+    class late_start
+    user root
+    group root camera audio
+    seclabel u:r:su:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start tb371fc_boot_media
+on early-init
+    setprop media.settings.xml /vendor/etc/media_profiles.xml
+    setprop debug.stagefright.c2inputsurface -1
+    setprop debug.stagefright.c2-poolmask 851968
+    insmod /vendor/etc/tb371fc-boot-media/fuse.ko

@@ -1,0 +1,131 @@
+{
+  "tag": "smooth03_cpuset_fix",
+  "mode": "sysui",
+  "serial": "TB371FC-UNIT-A",
+  "timestamp_utc": "2026-12-14T17:03:36.018785+00:00",
+  "signal_server": "SurfaceFlinger missed frame count (Total/HWC/GPU)",
+  "context_pre": {
+    "vendor.hwc.drm.enable_color_pipeline": "",
+    "debug.hwui.renderer": "",
+    "gpu_polling_interval": "50",
+    "top_app_latency_sensitive": "0"
+  },
+  "context_post": {
+    "vendor.hwc.drm.enable_color_pipeline": "",
+    "debug.hwui.renderer": "",
+    "gpu_polling_interval": "50",
+    "top_app_latency_sensitive": "0"
+  },
+  "pre_sf_missed": {
+    "total": 1022,
+    "hwc": 0,
+    "gpu": 1022
+  },
+  "post_sf_missed": {
+    "total": 1886,
+    "hwc": 0,
+    "gpu": 1886
+  },
+  "sf_missed_delta": {
+    "total": 864,
+    "hwc": 0,
+    "gpu": 864
+  },
+  "composition": {
+    "usesDeviceComposition_mid_swipe": false,
+    "usesClientComposition_mid_swipe": true,
+    "usesDeviceComposition_post": false,
+    "usesClientComposition_post": true,
+    "vsyncRate": 144.0
+  },
+  "gfxinfo": {
+    "total_frames": 621,
+    "janky_frames": 269,
+    "janky_pct": 43.32,
+    "p50_ms": 28.0,
+    "p90_ms": 36.0,
+    "p95_ms": 40.0,
+    "p99_ms": 46.0
+  },
+  "swipe_freq_summary": {
+    "cpu0": {
+      "min": 1171200,
+      "median": 1804800,
+      "max": 1804800,
+      "samples": [
+        1804800,
+        1804800,
+        1804800,
+        1171200
+      ]
+    },
+    "cpu4": {
+      "min": 1766400,
+      "median": 2236800,
+      "max": 2419200,
+      "samples": [
+        2419200,
+        2054400,
+        2419200,
+        1766400
+      ]
+    },
+    "cpu7": {
+      "min": 2841600,
+      "median": 2841600,
+      "max": 2841600,
+      "samples": [
+        2841600,
+        2841600,
+        2841600,
+        2841600
+      ]
+    },
+    "gpu": {
+      "min": 670000000,
+      "median": 670000000,
+      "max": 670000000,
+      "samples": [
+        670000000,
+        670000000,
+        670000000,
+        670000000
+      ]
+    }
+  },
+  "idle_freq_10s": {
+    "cpu0": 691200,
+    "cpu4": 1958400,
+    "cpu7": 1516800,
+    "gpu": 305000000
+  },
+  "mm8013_pre": {
+    "capacity": 29,
+    "voltage_now": 3819000,
+    "current_now": -359000,
+    "status": "Charging"
+  },
+  "mm8013_idle": {
+    "capacity": 29,
+    "voltage_now": 3813000,
+    "current_now": -341000,
+    "status": "Charging"
+  },
+  "screen_wakefulness_after": "Asleep",
+  "screen_off_verified": true,
+  "swipe_params": {
+    "rounds": 8,
+    "duration_ms": 180,
+    "pause_s": 0.25,
+    "mid_swipe_offset_s": 0.06,
+    "sample_rounds": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "composition_round": 3,
+    "down": "input swipe 900 40 900 1200 180",
+    "up": "input swipe 900 1200 900 40 180"
+  }
+}

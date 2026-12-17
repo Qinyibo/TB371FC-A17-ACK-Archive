@@ -1,0 +1,35 @@
+﻿=== DUMPSYS SENSORSERVICE ===
+No Sensors on the device
+devInitCheck : 0
+=== SENSORS-HAL LOGCAT ===
+=== TFA98XX DMESG ===
+[   44.917212] TFA98XX driver version v6.7.14
+[   44.921190] TFA9894 detected
+[   44.921223] tfa98xx_i2c_probe Probe completed successfully!
+[   44.924036] TFA9894 detected
+[   44.924107] tfa98xx_i2c_probe Probe completed successfully!
+[   44.926091] TFA9894 detected
+[   44.926127] tfa98xx_i2c_probe Probe completed successfully!
+[   44.930172] TFA9894 detected
+[   44.930226] tfa98xx_i2c_probe Probe completed successfully!
+[   44.978234] tfa98xx 15-0034: TB371FC_SEQ: QS_INDEX_OK idx=0
+[   44.980065] tfa98xx 15-0035: TB371FC_SEQ: QS_INDEX_OK idx=3
+[   44.981920] tfa98xx 15-0036: TB371FC_SEQ: QS_INDEX_OK idx=2
+[   44.983490] tfa98xx 15-0037: TB371FC_SEQ: QS_INDEX_OK idx=1
+[   45.022641] TB371FC_QS_CARD: registered TB371FCFirstTFA codecs=4 qs_group=1 android_media=1
+=== UINPUT / HALL LOGCAT ===
+01-08 20:56:09.437     0     0 I input   : TB371FC Hall Lid Switch as /devices/virtual/input/input8
+01-08 20:57:25.585  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: sensorservice
+01-08 20:57:25.586  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: virtualdevice_native
+01-08 20:57:27.587  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: sensorservice
+01-08 20:57:27.587  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: virtualdevice_native
+01-08 20:57:29.589  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: sensorservice
+01-08 20:57:29.589  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: virtualdevice_native
+01-08 20:57:31.590  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: sensorservice
+01-08 20:57:31.591  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: virtualdevice_native
+01-08 20:57:33.592  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: sensorservice
+01-08 20:57:33.592  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: virtualdevice_native
+01-08 20:57:35.594  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: sensorservice
+01-08 20:57:35.594  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: virtualdevice_native
+01-08 20:57:37.596  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: sensorservice
+01-08 20:57:37.596  3615  3615 W tb371fc-hall-lid: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: virtualdevice_native

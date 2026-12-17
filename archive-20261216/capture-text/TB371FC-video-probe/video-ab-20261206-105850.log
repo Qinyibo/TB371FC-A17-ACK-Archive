@@ -1,0 +1,112 @@
+MODE=profiles
+CAMERA=0 CODEC_SIZES=[1920x1440, 1920x1080, 1600x1200, 1440x1080, 1280x960, 1280x720, 960x720, 640x480, 320x240]
+PROFILE 4 missing
+PROFILE 5 missing
+PROFILE 6 missing
+ENCODER c2.android.avc.encoder surface=true software=true
+ENCODER OMX.google.h264.encoder surface=true software=true
+ENCODER c2.qti.avc.encoder surface=true software=false
+PROBE_END
+--------- beginning of main
+12-05 15:58:56.380 16333 16333 I tb371fc_camera: Camera 0 (s5k4h7): /dev/v4l-subdev24 -> /dev/v4l-subdev0 -> /dev/v4l-subdev6 -> /dev/v4l-subdev10 -> /dev/video0 (lens=none)
+12-05 15:58:56.380 16333 16333 I tb371fc_camera: elish618 mainline Camera HAL3 initialized (cam0_ready=1 cam1_ready=0)
+12-05 15:59:01.067 16427 16455 I TB371FC_VIDPROBE: CAMERA=0 CODEC_SIZES=[1920x1440, 1920x1080, 1600x1200, 1440x1080, 1280x960, 1280x720, 960x720, 640x480, 320x240]
+12-05 15:59:01.070 16427 16455 I TB371FC_VIDPROBE: PROFILE 4 missing
+12-05 15:59:01.070 16427 16455 I TB371FC_VIDPROBE: PROFILE 5 missing
+12-05 15:59:01.071 16427 16455 I TB371FC_VIDPROBE: PROFILE 6 missing
+12-05 15:59:01.221 16427 16455 I TB371FC_VIDPROBE: ENCODER c2.android.avc.encoder surface=true software=true
+12-05 15:59:01.221 16427 16455 I TB371FC_VIDPROBE: ENCODER OMX.google.h264.encoder surface=true software=true
+12-05 15:59:01.222 16427 16455 I TB371FC_VIDPROBE: ENCODER c2.qti.avc.encoder surface=true software=false
+12-05 15:59:01.222 16427 16455 I TB371FC_VIDPROBE: PROBE_END
+MODE=normal
+CAMERA=0 CODEC_SIZES=[1920x1440, 1920x1080, 1600x1200, 1440x1080, 1280x960, 1280x720, 960x720, 640x480, 320x240]
+PROFILE 4 missing
+PROFILE 5 missing
+PROFILE 6 missing
+ENCODER c2.android.avc.encoder surface=true software=true
+ENCODER OMX.google.h264.encoder surface=true software=true
+ENCODER c2.qti.avc.encoder surface=true software=false
+TRY default chosen=c2.android.avc.encoder
+CODEC_CONFIGURED default
+INPUT_SURFACE default
+FIRST_CAPTURE_FAILURE reason=0
+ENCODE_FAIL default n=0 bytes=0 camera=0 errors=213
+TRY c2.android.avc.encoder chosen=c2.android.avc.encoder
+CODEC_CONFIGURED c2.android.avc.encoder
+INPUT_SURFACE c2.android.avc.encoder
+FIRST_CAPTURE_FAILURE reason=0
+ENCODE_FAIL c2.android.avc.encoder n=0 bytes=0 camera=0 errors=217
+PROBE_END
+--------- beginning of main
+12-05 15:59:01.221 16427 16455 I TB371FC_VIDPROBE: ENCODER c2.android.avc.encoder surface=true software=true
+12-05 15:59:01.221 16427 16455 I TB371FC_VIDPROBE: ENCODER OMX.google.h264.encoder surface=true software=true
+12-05 15:59:01.222 16427 16455 I TB371FC_VIDPROBE: ENCODER c2.qti.avc.encoder surface=true software=false
+12-05 15:59:01.222 16427 16455 I TB371FC_VIDPROBE: PROBE_END
+12-05 15:59:02.450 16523 16549 I TB371FC_VIDPROBE: CAMERA=0 CODEC_SIZES=[1920x1440, 1920x1080, 1600x1200, 1440x1080, 1280x960, 1280x720, 960x720, 640x480, 320x240]
+12-05 15:59:02.452 16523 16549 I TB371FC_VIDPROBE: PROFILE 4 missing
+12-05 15:59:02.453 16523 16549 I TB371FC_VIDPROBE: PROFILE 5 missing
+12-05 15:59:02.454 16523 16549 I TB371FC_VIDPROBE: PROFILE 6 missing
+12-05 15:59:02.595 16523 16549 I TB371FC_VIDPROBE: ENCODER c2.android.avc.encoder surface=true software=true
+12-05 15:59:02.596 16523 16549 I TB371FC_VIDPROBE: ENCODER OMX.google.h264.encoder surface=true software=true
+12-05 15:59:02.597 16523 16549 I TB371FC_VIDPROBE: ENCODER c2.qti.avc.encoder surface=true software=false
+12-05 15:59:02.633 16523 16549 I TB371FC_VIDPROBE: TRY default chosen=c2.android.avc.encoder
+12-05 15:59:02.648 16523 16549 I TB371FC_VIDPROBE: CODEC_CONFIGURED default
+12-05 15:59:02.654 16523 16549 I TB371FC_VIDPROBE: INPUT_SURFACE default
+12-05 15:59:02.674 16333 16333 I tb371fc_camera: Opened camera 0 (s5k4h7)
+12-05 15:59:02.707 16333 16567 I tb371fc_camera: TB371FC_VIDEO_CFG fmt=0x22 640x480 flags=0x10033 encoder_rgb=0
+12-05 15:59:02.716 16523 16548 I TB371FC_VIDPROBE: FIRST_CAPTURE_FAILURE reason=0
+12-05 15:59:02.814 16523 16549 I TB371FC_VIDPROBE: ENCODE_FAIL default n=0 bytes=0 camera=0 errors=213
+12-05 15:59:02.820 16333 16567 I tb371fc_camera: Closed camera 0
+12-05 15:59:03.341 16523 16549 I TB371FC_VIDPROBE: TRY c2.android.avc.encoder chosen=c2.android.avc.encoder
+12-05 15:59:03.345 16523 16549 I TB371FC_VIDPROBE: CODEC_CONFIGURED c2.android.avc.encoder
+12-05 15:59:03.349 16523 16549 I TB371FC_VIDPROBE: INPUT_SURFACE c2.android.avc.encoder
+12-05 15:59:03.358 16333 16567 I tb371fc_camera: Opened camera 0 (s5k4h7)
+12-05 15:59:03.372 16333 16334 I tb371fc_camera: TB371FC_VIDEO_CFG fmt=0x22 640x480 flags=0x10033 encoder_rgb=0
+12-05 15:59:03.378 16523 16548 I TB371FC_VIDPROBE: FIRST_CAPTURE_FAILURE reason=0
+12-05 15:59:03.477 16523 16549 I TB371FC_VIDPROBE: ENCODE_FAIL c2.android.avc.encoder n=0 bytes=0 camera=0 errors=217
+12-05 15:59:03.483 16333 16334 I tb371fc_camera: Closed camera 0
+12-05 15:59:03.988 16523 16549 I TB371FC_VIDPROBE: PROBE_END
+MODE=rgb
+CAMERA=0 CODEC_SIZES=[1920x1440, 1920x1080, 1600x1200, 1440x1080, 1280x960, 1280x720, 960x720, 640x480, 320x240]
+PROFILE 4 missing
+PROFILE 5 missing
+PROFILE 6 missing
+ENCODER c2.android.avc.encoder surface=true software=true
+ENCODER OMX.google.h264.encoder surface=true software=true
+ENCODER c2.qti.avc.encoder surface=true software=false
+TRY default chosen=c2.android.avc.encoder
+CODEC_CONFIGURED default
+INPUT_SURFACE default
+FIRST_CAPTURE_FAILURE reason=0
+ENCODE_FAIL default n=0 bytes=0 camera=0 errors=188
+TRY c2.android.avc.encoder chosen=c2.android.avc.encoder
+CODEC_CONFIGURED c2.android.avc.encoder
+INPUT_SURFACE c2.android.avc.encoder
+FIRST_CAPTURE_FAILURE reason=0
+ENCODE_FAIL c2.android.avc.encoder n=0 bytes=0 camera=0 errors=241
+PROBE_END
+--------- beginning of main
+12-05 15:59:05.861 16690 16713 I TB371FC_VIDPROBE: CAMERA=0 CODEC_SIZES=[1920x1440, 1920x1080, 1600x1200, 1440x1080, 1280x960, 1280x720, 960x720, 640x480, 320x240]
+12-05 15:59:05.863 16690 16713 I TB371FC_VIDPROBE: PROFILE 4 missing
+12-05 15:59:05.864 16690 16713 I TB371FC_VIDPROBE: PROFILE 5 missing
+12-05 15:59:05.864 16690 16713 I TB371FC_VIDPROBE: PROFILE 6 missing
+12-05 15:59:06.002 16690 16713 I TB371FC_VIDPROBE: ENCODER c2.android.avc.encoder surface=true software=true
+12-05 15:59:06.002 16690 16713 I TB371FC_VIDPROBE: ENCODER OMX.google.h264.encoder surface=true software=true
+12-05 15:59:06.003 16690 16713 I TB371FC_VIDPROBE: ENCODER c2.qti.avc.encoder surface=true software=false
+12-05 15:59:06.039 16690 16713 I TB371FC_VIDPROBE: TRY default chosen=c2.android.avc.encoder
+12-05 15:59:06.050 16690 16713 I TB371FC_VIDPROBE: CODEC_CONFIGURED default
+12-05 15:59:06.058 16690 16713 I TB371FC_VIDPROBE: INPUT_SURFACE default
+12-05 15:59:06.086 16333 16334 I tb371fc_camera: Opened camera 0 (s5k4h7)
+12-05 15:59:06.119 16333 16333 I tb371fc_camera: TB371FC_VIDEO_CFG fmt=0x22 640x480 flags=0x10033 encoder_rgb=1
+12-05 15:59:06.128 16690 16712 I TB371FC_VIDPROBE: FIRST_CAPTURE_FAILURE reason=0
+12-05 15:59:06.226 16690 16713 I TB371FC_VIDPROBE: ENCODE_FAIL default n=0 bytes=0 camera=0 errors=188
+12-05 15:59:06.231 16333 16333 I tb371fc_camera: Closed camera 0
+12-05 15:59:06.754 16690 16713 I TB371FC_VIDPROBE: TRY c2.android.avc.encoder chosen=c2.android.avc.encoder
+12-05 15:59:06.758 16690 16713 I TB371FC_VIDPROBE: CODEC_CONFIGURED c2.android.avc.encoder
+12-05 15:59:06.763 16690 16713 I TB371FC_VIDPROBE: INPUT_SURFACE c2.android.avc.encoder
+12-05 15:59:06.771 16333 16333 I tb371fc_camera: Opened camera 0 (s5k4h7)
+12-05 15:59:06.780 16333 16568 I tb371fc_camera: TB371FC_VIDEO_CFG fmt=0x22 640x480 flags=0x10033 encoder_rgb=1
+12-05 15:59:06.786 16690 16712 I TB371FC_VIDPROBE: FIRST_CAPTURE_FAILURE reason=0
+12-05 15:59:06.884 16690 16713 I TB371FC_VIDPROBE: ENCODE_FAIL c2.android.avc.encoder n=0 bytes=0 camera=0 errors=241
+12-05 15:59:06.896 16333 16568 I tb371fc_camera: Closed camera 0
+12-05 15:59:07.400 16690 16713 I TB371FC_VIDPROBE: PROBE_END

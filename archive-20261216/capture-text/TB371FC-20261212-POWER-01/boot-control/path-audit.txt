@@ -1,0 +1,136 @@
+  400948: 78636843     	ldrh	w3, [x2, x3]
+  40094c: 375fffa3     	tbnz	w3, #0xb, 0x400940 <main+0x1c0>
+  400950: 35fffc80     	cbnz	w0, 0x4008e0 <main+0x160>
+  400954: aa1603e1     	mov	x1, x22
+  400958: aa1403e0     	mov	x0, x20
+  40095c: 94000115     	bl	0x400db0 <make_block_node>
+  400960: 35000460     	cbnz	w0, 0x4009ec <main+0x26c>
+  400964: 52a00101     	mov	w1, #0x80000            // =524288
+  400968: aa1603e0     	mov	x0, x22
+  40096c: 9400727d     	bl	0x41d360 <open64>
+  400970: 2a0003f5     	mov	w21, w0
+  400974: aa1603e0     	mov	x0, x22
+  400978: 9400735e     	bl	0x41d6f0 <unlink>
+  40097c: 37f80395     	tbnz	w21, #0x1f, 0x4009ec <main+0x26c>
+  400980: 340001fb     	cbz	w27, 0x4009bc <main+0x23c>
+  400984: aa1c03e1     	mov	x1, x28
+  400988: aa1403e0     	mov	x0, x20
+  40098c: 9400603d     	bl	0x418a80 <strcmp>
+  400990: 340003a0     	cbz	w0, 0x400a04 <main+0x284>
+  400994: 90000361     	adrp	x1, 0x46c000 <_Unwind_Find_FDE+0x430>
+  400998: aa1403e0     	mov	x0, x20
+  40099c: 913dc021     	add	x1, x1, #0xf70
+  4009a0: 94006038     	bl	0x418a80 <strcmp>
+  4009a4: 34000300     	cbz	w0, 0x400a04 <main+0x284>
+  4009a8: 90000361     	adrp	x1, 0x46c000 <_Unwind_Find_FDE+0x430>
+  4009ac: aa1403e0     	mov	x0, x20
+  4009b0: 913ee021     	add	x1, x1, #0xfb8
+  4009b4: 94006033     	bl	0x418a80 <strcmp>
+  4009b8: 34000260     	cbz	w0, 0x400a04 <main+0x284>
+  4009bc: 52800023     	mov	w3, #0x1                // =1
+  4009c0: 910053e2     	add	x2, sp, #0x14
+  4009c4: 2a1503e0     	mov	w0, w21
+  4009c8: d2824ba1     	mov	x1, #0x125d             // =4701
+  4009cc: f90003e2     	str	x2, [sp]
+  4009d0: b90017e3     	str	w3, [sp, #0x14]
+  4009d4: 9400768b     	bl	0x41e400 <ioctl>
+  4009d8: f94003e2     	ldr	x2, [sp]
+  4009dc: 2a0003fa     	mov	w26, w0
+  4009e0: 340001a0     	cbz	w0, 0x400a14 <main+0x294>
+  4009e4: 2a1503e0     	mov	w0, w21
+  4009e8: 9400717e     	bl	0x41cfe0 <close>
+  4009ec: aa1703e0     	mov	x0, x23
+  4009f0: 94006da0     	bl	0x41c070 <closedir>
+  4009f4: a94563f7     	ldp	x23, x24, [sp, #0x50]
+  4009f8: a9466bf9     	ldp	x25, x26, [sp, #0x60]
+  4009fc: a94773fb     	ldp	x27, x28, [sp, #0x70]
+  400a00: 14000050     	b	0x400b40 <main+0x3c0>
+  400a04: 52800020     	mov	w0, #0x1                // =1
+  400a08: 910053e2     	add	x2, sp, #0x14
+  400a0c: 2a0003fa     	mov	w26, w0
+  400a10: b90017e0     	str	w0, [sp, #0x14]
+  400a14: d2824bc1     	mov	x1, #0x125e             // =4702
+  400a18: 2a1503e0     	mov	w0, w21
+  400a1c: 94007679     	bl	0x41e400 <ioctl>
+  400a20: 2a0003e1     	mov	w1, w0
+  400a24: 2a1503e0     	mov	w0, w21
+  400a28: 2a0103f5     	mov	w21, w1
+  400a2c: 9400716d     	bl	0x41cfe0 <close>
+  400a30: 35fffdf5     	cbnz	w21, 0x4009ec <main+0x26c>
+  400a34: b94017e0     	ldr	w0, [sp, #0x14]
+  400a38: 7100001f     	cmp	w0, #0x0
+  400a3c: 1a9f07e0     	cset	w0, ne
+total 6620
+-rw-r--r--  1 root root   17970 Dec  9 14:06 Android.bp
+-rw-r--r--  1 root root     455 Dec  9 14:06 OWNERS
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 accessibility
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 aiseal
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 allowlist
+drwxr-xr-x  2 root root    4096 Dec  9 14:06 api
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 appfunctions
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 appinteraction
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 appprediction
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 appwidget
+-rw-r--r--  1 root root  970607 Dec  9 14:06 art-profile
+-rw-r--r--  1 root root   80633 Dec  9 14:06 art-profile-boot
+-rw-r--r--  1 root root    1455 Dec  9 14:06 art-profile-extra
+-rw-r--r--  1 root root 2848577 Dec  9 14:06 art-wear-profile
+-rw-r--r--  1 root root 2590183 Dec  9 14:06 art-wear-profile-26q4
+drwxr-xr-x  2 root root    4096 Dec  9 14:06 audio
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 autofill
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 backup
+drwxr-xr-x  2 root root    4096 Dec  9 14:06 cloudsearch
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 companion
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 contentcapture
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 contentrestriction
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 contentsuggestions
+drwxr-xr-x  4 root root    4096 Dec  9 14:06 contextualsearch
+drwxr-xr-x  6 root root    4096 Dec  9 14:06 core
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 coverage
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 credentials
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 devicepolicy
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 fakes
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 files
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 foldables
+drwxr-xr-x  2 root root    4096 Dec  9 14:06 imagedecoder
+drwxr-xr-x  4 root root    4096 Dec  9 14:06 incremental
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 java
+-rw-r--r--  1 root root    3511 Dec  9 14:06 lint-baseline.xml
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 lskfreset
+-rw-r--r--  1 root root     223 Dec  9 14:06 manifest_services_android.frameworks.devicestate.xml
+-rw-r--r--  1 root root     226 Dec  9 14:06 manifest_services_android.frameworks.location.xml
+-rw-r--r--  1 root root     224 Dec  9 14:06 manifest_services_android.frameworks.vibrator.xml
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 midi
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 musicrecognition
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 net
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 people
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 permission
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 print
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 profcollect
+-rw-r--r--  1 root root    8881 Dec  9 14:06 proguard.flags
+-rw-r--r--  1 root root     495 Dec  9 14:06 proguard_permission.flags
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 restrictions
+drwxr-xr-x  5 root root    4096 Dec  9 14:06 robotests
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 searchui
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 selectiontoolbar
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 serial
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 signalcollector
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 smartspace
+drwxr-xr-x  2 root root    4096 Dec  9 14:06 startop
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 supervision
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 systemcaptions
+drwxr-xr-x  4 root root    4096 Dec  9 14:06 telecom
+drwxr-xr-x 48 root root    4096 Dec  9 14:06 tests
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 texttospeech
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 translation
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 usage
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 usb
+drwxr-xr-x  4 root root    4096 Dec  9 14:06 voiceinteraction
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 wallpapereffectsgeneration
+drwxr-xr-x  3 root root    4096 Dec  9 14:06 wifi
+74:    wait /dev/block/platform/soc@0/1d84000.ufshc
+75:    symlink /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+76:    chown system system /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
+77:    chmod 0660 /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
+89:    mount_all /vendor/etc/fstab.qcom --early
+108:    mount_all /vendor/etc/fstab.qcom --late

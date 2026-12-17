@@ -1,0 +1,2782 @@
+diff --git a/aosp17/device/lenovo/tb371fc/BoardConfig.mk b/aosp17/device/lenovo/tb371fc/BoardConfig.mk
+index 1f17e514eb18ec92a6c0e1a17e9c01668696ad69..b50b028a555e653150fb8edb968f1b28022c8335 100644
+--- a/aosp17/device/lenovo/tb371fc/BoardConfig.mk
++++ b/aosp17/device/lenovo/tb371fc/BoardConfig.mk
+@@ -50,6 +50,8 @@ BOARD_VENDOR_SEPOLICY_DIRS += device/lenovo/tb371fc/sepolicy/vendor
+ 
+ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
+ BOARD_VENDORIMAGE_PARTITION_SIZE := 580661248
++# Use AOSP's reproducible filesystem timestamps for this target.
++USE_FIXED_TIMESTAMP_IMG_FILES := true
+ 
+ # Consume the matching unified kernel outputs. The board rc files own
+ # parameterized loads, so do not generate an automatic boot load list.
+diff --git a/aosp17/device/lenovo/tb371fc/device.mk b/aosp17/device/lenovo/tb371fc/device.mk
+index 6f20e9e88895a6d5c8c03d8d43666ab8705b02f8..cdcbae27a74f169c8af0643f79d735e79d864754 100644
+--- a/aosp17/device/lenovo/tb371fc/device.mk
++++ b/aosp17/device/lenovo/tb371fc/device.mk
+@@ -69,6 +69,9 @@ PRODUCT_COPY_FILES += $(foreach feature,$(tb371fc_features),\
+ # Only immutable data from the verified extraction. ELFs are Soong modules.
+ tb371fc_inputs := $(filter vendor/firmware/% vendor/etc/sensors/%,$(file <device/lenovo/tb371fc/proprietary-files.txt))
+ tb371fc_data := $(patsubst vendor/%,%,$(foreach pin,$(tb371fc_inputs),$(firstword $(subst |, ,$(pin)))))
++# ath11k probes before switch_root. MHI also requests the same QCA6390
++# firmware when resuming from suspend, after the ramdisk is gone.
++tb371fc_data += $(patsubst lib/%,%,$(filter lib/firmware/ath11k/QCA6390/hw2.0/%,$(file <device/lenovo/tb371fc/migration/first-stage/firmware.sha256)))
+ PRODUCT_COPY_FILES += $(foreach item,$(tb371fc_data),\
+     vendor/lenovo/tb371fc/proprietary/$(item):$(TARGET_COPY_OUT_VENDOR)/$(item))
+ 
+diff --git a/aosp17/device/lenovo/tb371fc/sepolicy/file_contexts_test b/aosp17/device/lenovo/tb371fc/sepolicy/file_contexts_test
+index 9cc813c7aab98cf2c164b3feb25cc3f45054480d..a084b65f466b2cc7d92b2009ce72207d890e3d68 100644
+--- a/aosp17/device/lenovo/tb371fc/sepolicy/file_contexts_test
++++ b/aosp17/device/lenovo/tb371fc/sepolicy/file_contexts_test
+@@ -14,6 +14,10 @@
+ /dev/ion ion_device
+ /dev/goodix_fp vendor_tb_goodix_device
+ /vendor/firmware/a650_gmu.bin vendor_firmware_file
++/vendor/firmware/ath11k/QCA6390/hw2.0/amss.bin vendor_tb_ath11k_firmware
++/vendor/firmware/ath11k/QCA6390/hw2.0/board-2.bin vendor_tb_ath11k_firmware
++/vendor/firmware/ath11k/QCA6390/hw2.0/m3.bin vendor_tb_ath11k_firmware
++/vendor/firmware/ath11k/QCA6390/hw2.0/extra.bin vendor_firmware_file
+ /vendor/bt_firmware vendor_firmware_file
+ /vendor/firmware/tfa98xx_QS.cnt vendor_tb_tfa_firmware
+ /vendor/firmware/tfa98xx_YC.cnt vendor_firmware_file
+diff --git a/aosp17/device/lenovo/tb371fc/sepolicy/vendor/file.te b/aosp17/device/lenovo/tb371fc/sepolicy/vendor/file.te
+index bc445bf909057fa731b7e9c3801dafecdcaa52d8..c7353ebea07b2974b49eb70b03a9cabfa26aaa10 100644
+--- a/aosp17/device/lenovo/tb371fc/sepolicy/vendor/file.te
++++ b/aosp17/device/lenovo/tb371fc/sepolicy/vendor/file.te
+@@ -8,6 +8,7 @@ type vendor_tb_sensor_config, file_type, vendor_file_type;
+ type vendor_tb_power_config, file_type, vendor_file_type;
+ type vendor_tb_goodix_device, dev_type;
+ type vendor_firmware_file, file_type, vendor_file_type;
++type vendor_tb_ath11k_firmware, file_type, vendor_file_type;
+ type vendor_tb_tfa_firmware, file_type, vendor_file_type;
+ type vendor_tb_modem_fw, file_type, vendor_file_type, contextmount_type;
+ type vendor_tb_bt_fw, file_type, vendor_file_type, contextmount_type;
+diff --git a/aosp17/device/lenovo/tb371fc/sepolicy/vendor/file_contexts b/aosp17/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
+index f9a6f12d24459e93a07da296e63b410da9f0cb6f..93e1178edfacb0c2cf03d75b001ade46f3e792fb 100644
+--- a/aosp17/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
++++ b/aosp17/device/lenovo/tb371fc/sepolicy/vendor/file_contexts
+@@ -14,6 +14,7 @@
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.thermal-service\.tb371fc u:object_r:hal_thermal_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.usb-service\.tb371fc u:object_r:hal_usb_default_exec:s0
+ /vendor/firmware(/.*)? u:object_r:vendor_firmware_file:s0
++/vendor/firmware/ath11k/QCA6390/hw2\.0/(amss|board-2|m3)\.bin u:object_r:vendor_tb_ath11k_firmware:s0
+ /vendor/bt_firmware u:object_r:vendor_firmware_file:s0
+ /vendor/firmware/tfa98xx_QS\.cnt u:object_r:vendor_tb_tfa_firmware:s0
+ /dev/block/by-name/frp u:object_r:frp_block_device:s0
+diff --git a/aosp17/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te b/aosp17/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te
+index 16bdcdac046e524c92729802ec1b70c236e41e94..9573f2f895364d899129182bc6747cb1de0ab93e 100644
+--- a/aosp17/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te
++++ b/aosp17/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te
+@@ -17,6 +17,9 @@ allowxperm { hal_fingerprint_default hal_sensors_default } ion_device:chr_file i
+ # Built-in firmware under the physical EROFS vendor. The Bluetooth
+ # mountpoint is covered here only until the VFAT filesystem is mounted.
+ r_dir_file(kernel, vendor_firmware_file)
++# Firmware cache and MHI restore read the same three pinned QCA6390 files.
++allow kernel vendor_tb_ath11k_firmware:file { getattr open read };
++allow kernel vendor_tb_ath11k_firmware:system firmware_load;
+ allow init vendor_firmware_file:dir mounton;
+ # The QS amplifier requests this container in vendor_init context.
+ allow vendor_init vendor_tb_tfa_firmware:system firmware_load;
+diff --git a/aosp17/kernel/config-audit/README.md b/aosp17/kernel/config-audit/README.md
+index 54d712bc42dba56aaa3d75884a0d1ac83b4fbab0..20a16d5895153027cd9f12face9a0cb756cb6ce4 100644
+--- a/aosp17/kernel/config-audit/README.md
++++ b/aosp17/kernel/config-audit/README.md
+@@ -1,6 +1,6 @@
+ # TB371FC / ACK 6.18.65 · 配置与模块交付核对
+ 
+-2026-12-13 的参照是 Venus01 内核和 C208 vendor。这里的配置供对照和离线构建，不改变正式 boot 输入。保留现有本地版本后缀，避免混用另一套模块。旧的 0001-sm8250-memory.config.patch 是早期实验，其中组级 UCLAMP 关闭且 buckets 为 5。不要把它叠在下面的候选上。
++2026-12-13 的参照是 Venus01 内核和 C208 vendor。c208_defconfig 仅用于历史回放，候选配置从 ../unified/tb371fc_defconfig 读取，展开后的哈希与正式构建共用。保留现有本地版本后缀，避免混用另一套模块。旧的 0001-sm8250-memory.config.patch 是早期实验，其中组级 UCLAMP 关闭且 buckets 为 5。不要把它叠在下面的候选上。
+ 
+ ## 复现配置
+ 
+@@ -12,7 +12,7 @@ cd aosp17/kernel/config-audit
+ bash review.sh "$SRC" "$OUT"
+ bash probe.sh "$SRC" "$OUT"
+ (cd /var/tmp/tb371fc-sync-full-build/fw-embedded && sha256sum -c "$OLDPWD/firmware.sha256")
+-make -C "$SRC" O="$OUT/merged" ARCH=arm64 LLVM=1 -j4 KCFLAGS=-Werror Image.gz modules
++make -C "$SRC" O="$OUT/merged" ARCH=arm64 LLVM=1 -j12 KCFLAGS=-Werror Image.gz modules
+ python3 -B ../cpustats/check-vmlinux-btf.py "$OUT/merged/vmlinux"
+ ```
+ 
+@@ -35,8 +35,8 @@ bash gate.sh "$KOUT" "$BOOT_MODS" "$VENDOR_MODS" "$CAPTURE/live-buildids.tsv" "$
+ 
+ ```sh
+ python3 -B modules.py "$KOUT" "$OUT/merged" "$BOOT_MODS" "$VENDOR_MODS" "$CAPTURE/live-buildids.tsv" "$COMPARE"
+-python3 -B regression.py "$KOUT/.config" "$COMPARE/modules.tsv"
++python3 -B regression.py "$OUT/merged/.config" "$M3_CHECK/modules.tsv"
+ python3 -B check.py "$OUT/merged/.config" "$COMPARE/modules.tsv" "$COMPARE/m3.tsv" --abi trial --require-m3
+ ```
+ 
+-regression.py 是 C208 已知缺陷的回归测试。修复缺陷后更新该用例。当前原包 119 个文件的 6717 条已有版本记录均匹配，但 cfg80211.ko 对 inet_csk_get_port 的强引用缺版本行，严格检查应拒绝。M3 合并候选还会使原包 119 个文件全部不兼容。不得关闭 MODVERSIONS 或强制加载。只有按同一配置重建全部板级模块、清点包内重名项并验证源码、依赖、版本与硬件后才能切换基线。
++M3_CHECK 是用新内核、同批模块和 --require-m3 生成的 gate.sh 输出。regression.py 从真实通过的模块清单出发，单独构造缺失 Wi-Fi 模块、缺少 inet_csk_get_port 版本、重复模块、错误 ABI 和配置缺项等反例。COMPARE 只用于跨代比较，最后一条 check.py 命令在旧模块和新 ABI 不兼容时必须返回非零。不得关闭 MODVERSIONS 或强制加载。
+diff --git a/aosp17/kernel/config-audit/board.rules b/aosp17/kernel/config-audit/board.rules
+index e992ecdb74180e8adbfc994daa87127aa58d83e2..9fccbb7139d04710e23ac0a94921c9af2ab9a478 100644
+--- a/aosp17/kernel/config-audit/board.rules
++++ b/aosp17/kernel/config-audit/board.rules
+@@ -23,14 +23,16 @@ keep media MEDIA_CONTROLLER VIDEO_DEV=m VIDEO_QCOM_CAMSS=m VIDEO_QCOM_VENUS=m VI
+ keep security SECURITY SECURITY_SELINUX SECCOMP SECCOMP_FILTER AUDIT STRICT_KERNEL_RWX STACKPROTECTOR_STRONG BPF_UNPRIV_DEFAULT_OFF MODULE_FORCE_LOAD=n
+ keep diagnostics PSTORE PSTORE_RAM PSTORE_CONSOLE
+ m3 sleep PM_WAKELOCKS PM_WAKELOCKS_LIMIT=0 PM_WAKELOCKS_GC=n
++m3 stats KPROBES KPROBE_EVENTS FUSE_BPF
++m3 external EXFAT_FS NLS_UTF8
++m3 bluetooth UHID
+ m3 cpu UCLAMP_TASK UCLAMP_TASK_GROUP UCLAMP_BUCKETS_COUNT=20
+ m3 memory LRU_GEN LRU_GEN_ENABLED LRU_GEN_WALKS_MMU ZRAM_BACKEND_LZ4 ZRAM_BACKEND_ZSTD TRANSPARENT_HUGEPAGE_MADVISE TRANSPARENT_HUGEPAGE_ALWAYS=n
+ review sleep PM_USERSPACE_AUTOSLEEP HIBERNATION=n PM_DEBUG
+-review bluetooth UHID BT_LE BT_RFCOMM
++review bluetooth BT_LE BT_RFCOMM
+ review usb ANDROID_USB_CONFIGFS_UEVENT ANDROID_USB_CONFIGFS_F_ACC USB_UAS
+-review external EXFAT_FS NLS_UTF8
+ review diagnostics ANON_VMA_NAME PSTORE_PMSG SCHEDSTATS TASK_DELAY_ACCT CPU_FREQ_TIMES
+-review cpu NUMA=n NR_CPUS=32 CFS_BANDWIDTH
++review cpu NUMA=n NR_CPUS=8 CFS_BANDWIDTH
+ review groups BLK_DEV_THROTTLING BLK_CGROUP_IOPRIO
+ review memory ZRAM_WRITEBACK ZRAM_MULTI_COMP
+ review power THERMAL_NETLINK
+diff --git a/aosp17/kernel/config-audit/check.py b/aosp17/kernel/config-audit/check.py
+index 0f2089095b084fc12129b5b01f515d2dea134f9d..138c7f2296086c4e9ba3814e1067815a82e6600a 100644
+--- a/aosp17/kernel/config-audit/check.py
++++ b/aosp17/kernel/config-audit/check.py
+@@ -47,6 +47,10 @@ def main():
+                 print("UNVERSIONED", row["filename"], row["unversioned"])
+                 failures += 1
+             if row[args.abi+"_errors"]:
++                print("ABI", row["filename"], row[args.abi+"_errors"])
++                failures += 1
++            if len(modules[row["name"]]) > 1:
++                print("DUPLICATE", row["name"], modules[row["name"]])
+                 failures += 1
+     if not modules:
+         raise ValueError("empty module manifest")
+diff --git a/aosp17/kernel/config-audit/gate.sh b/aosp17/kernel/config-audit/gate.sh
+index 90dbf2da7e49ec59ab25d9467d0780486d2820e8..3eaa3ce3992d706c93e797b3356df9697f75870a 100644
+--- a/aosp17/kernel/config-audit/gate.sh
++++ b/aosp17/kernel/config-audit/gate.sh
+@@ -12,3 +12,21 @@ out=$(realpath -m "$5")
+ python3 -B "$here/modules.py" "$obj" "$obj" "$2" "$3" "$4" "$out"
+ python3 -B "$here/check.py" "$obj/.config" "$out/modules.tsv" "$out/check.tsv" --abi board "${@:6}"
+ python3 -B "$here/../cpustats/check-vmlinux-btf.py" "$obj/vmlinux"
++if [[ ${6-} == --require-m3 ]]; then
++    # Check the providers consumed by the A17 loader, including the shipped
++    # FUSE module. Its CRC alone does not prove the presence of the sysfs ABI.
++    require_symbols() {
++        local elf=$1 symbol names
++        shift
++        names=$(llvm-nm --defined-only --no-sort --format=just-symbols "$elf")
++        for symbol in "$@"; do
++            if ! grep -Fxq "$symbol" <<<"$names"; then
++                printf 'Missing %s in %s\n' "$symbol" "$elf" >&2
++                return 1
++            fi
++        done
++        printf 'A17 BPF providers in %s: %s\n' "$elf" "$*"
++    }
++    require_symbols "$obj/vmlinux" dma_buf_export register_kprobe perf_kprobe_init fuse_prog_ops fuse_verifier_ops
++    require_symbols "$3/fuse.ko" bpf_prog_type_fuse_attr bpf_prog_type_fuse_show
++fi
+diff --git a/aosp17/kernel/config-audit/regression.py b/aosp17/kernel/config-audit/regression.py
+index 285a73a49e6c1b9e7df8c7e860e79e462d06a52f..d84d7d19affdab0c9164907b9f4cfa9835166a59 100644
+--- a/aosp17/kernel/config-audit/regression.py
++++ b/aosp17/kernel/config-audit/regression.py
+@@ -21,22 +21,33 @@ def main():
+     config, manifest = map(Path, sys.argv[1:])
+     with tempfile.TemporaryDirectory() as scratch:
+         d = Path(scratch)
+-        run(config, manifest, d/"baseline", 1, "UNVERSIONED cfg80211.ko inet_csk_get_port")
+-        run(config, manifest, d/"m3-required", 1, "CONFIG_PM_WAKELOCKS", "--require-m3")
+-        altered = d/"changed.config"
+-        altered.write_text(config.read_text().replace(
+-            "CONFIG_DEBUG_INFO_BTF=y\n", "# CONFIG_DEBUG_INFO_BTF is not set\n"))
+-        run(altered, manifest, d/"no-btf", 1, "CONFIG_DEBUG_INFO_BTF y n")
++        run(config, manifest, d/"baseline", 0, "blocking mismatches: 0", "--require-m3")
++        for symbol in ("DEBUG_INFO_BTF", "PM_WAKELOCKS", "KPROBE_EVENTS", "FUSE_BPF",
++                       "UHID", "EXFAT_FS", "UCLAMP_TASK_GROUP", "LRU_GEN_ENABLED"):
++            key = "CONFIG_" + symbol
++            altered = d/(symbol + ".config")
++            altered.write_text(config.read_text().replace(key+"=y\n", "# "+key+" is not set\n"))
++            run(altered, manifest, d/symbol, 1, key+" y n", "--require-m3")
+         with manifest.open() as fp:
+             rows = list(csv.reader(fp, delimiter="\t"))
+         bad = d/"missing.tsv"
+         with bad.open("w", newline="") as fp:
+             csv.writer(fp, delimiter="\t").writerows(row for row in rows if row[0] != "ath11k_pci")
+         run(config, bad, d/"no-wifi-module", 1, "ath11k_pci packaged")
++        with (d/"duplicate.tsv").open("w", newline="") as fp:
++            csv.writer(fp, delimiter="\t").writerows(rows + [rows[1]])
++        run(config, d/"duplicate.tsv", d/"duplicate", 1, "DUPLICATE")
++        unversioned = [row.copy() for row in rows]
++        wifi = next(row for row in unversioned if row[0] == "cfg80211")
++        wifi[rows[0].index("unversioned")] = "inet_csk_get_port"
++        with (d/"unversioned.tsv").open("w", newline="") as fp:
++            csv.writer(fp, delimiter="\t").writerows(unversioned)
++        run(config, d/"unversioned.tsv", d/"unversioned", 1,
++            "UNVERSIONED cfg80211.ko inet_csk_get_port")
+         rows[1][rows[0].index("board_errors")] = "module_layout"
+         with (d/"abi.tsv").open("w", newline="") as fp:
+             csv.writer(fp, delimiter="\t").writerows(rows)
+-        run(config, d/"abi.tsv", d/"bad-crc", 1, "blocking mismatches: 2")
++        run(config, d/"abi.tsv", d/"bad-crc", 1, "ABI "+rows[1][2]+" module_layout")
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/aosp17/kernel/config-audit/review.sh b/aosp17/kernel/config-audit/review.sh
+index aa1ef124cc6e3fe933f70efcfc41ff5d72891f8e..382d8d36e53b295281bbcc887008ca7f05e71479 100644
+--- a/aosp17/kernel/config-audit/review.sh
++++ b/aosp17/kernel/config-audit/review.sh
+@@ -15,17 +15,12 @@ mkdir replay merged
+ cp "$here/c208_defconfig" replay/.config
+ make -s -C "$src" O="$kc/replay" olddefconfig
+ make -s -C "$src" O="$kc/gki" gki_defconfig
+-cp replay/.config merged/.config
+-"$src/scripts/config" --file merged/.config \
+-    -e PM_WAKELOCKS --set-val PM_WAKELOCKS_LIMIT 0 -d PM_WAKELOCKS_GC \
+-    -e UCLAMP_TASK --set-val UCLAMP_BUCKETS_COUNT 20 -e UCLAMP_TASK_GROUP \
+-    -e LRU_GEN -e LRU_GEN_ENABLED -e ZRAM_BACKEND_LZ4 -e ZRAM_BACKEND_ZSTD \
+-    -d TRANSPARENT_HUGEPAGE_ALWAYS -e TRANSPARENT_HUGEPAGE_MADVISE
++cp "$here/../unified/tb371fc_defconfig" merged/.config
+ make -s -C "$src" O="$kc/merged" olddefconfig
++(cd merged && sha256sum --strict -c "$here/../unified/config.sha256")
+ sha256sum -c <<'SUM'
+ 4ab9a21a70fbf35e8f88245f5ce5bed6a0f83e83d33c1618481ee682ba588f27  replay/.config
+ 9aa496efb73d1a1cd732468b2632993706c42e34cd6d475d653ade39a2b9b77d  gki/.config
+-12cc6dc50df9c23b3ae06b146bab91f6fbefbb93ffdffce10f74e3c1160fc184  merged/.config
+ SUM
+ "$src/scripts/diffconfig" replay/.config merged/.config > merged.diff
+ confdir="$kc/replay/scripts/kconfig"
+diff --git a/aosp17/kernel/unified/README.md b/aosp17/kernel/unified/README.md
+index 737ef518fa9b6d89cda65bcac00ba0090c36b781..ff0147a59dd040d8166e000b065f75c92fc27c11 100644
+--- a/aosp17/kernel/unified/README.md
++++ b/aosp17/kernel/unified/README.md
+@@ -6,24 +6,37 @@
+ 
+ 运行环境是 Ubuntu 24.04 的 ext4，使用 bash、Python 3.12、GNU make、LLVM r596125、pahole 1.22、kmod、patch、util-linux、gzip。构建端不读取设备。打包端须有独立 mount namespace 和只读挂载 EROFS 的权限。单独设置 AOSP_HOST_BIN，避免把 Android 主机工具夹入 Kbuild 的 PATH。
+ 
+-以下命令在本目录执行，所有输出目录必须是新路径。shell 中的 SRC、BOARD、REF、BASE_BOOT、LIVE_IDS、VENUS_PATCHES 和 AOSP_HOST_BIN 均为绝对路径。不要在原基线目录中编译。
++以下命令在本目录执行，所有输出目录必须是新路径。shell 中的 SRC、BOARD、BASE_BOOT、LIVE_IDS、VENUS_PATCHES 和 AOSP_HOST_BIN 均为绝对路径。不要在原基线目录中编译。
+ 
+ ```sh
+ set -euo pipefail
+ export VENUS_PATCHES AOSP_HOST_BIN
+ bash build.sh clean "$SRC" "$BOARD" "$WORK"
+-bash release.sh "$WORK" "$BASE_BOOT" "$REF" "$LIVE_IDS" "$RELEASE"
++bash release.sh "$WORK" "$BASE_BOOT" "$LIVE_IDS" "$RELEASE"
+ (cd "$RELEASE" && sha256sum -c SHA256SUMS)
+ ```
+ 
+-- SRC 为 c22205f6 系列已打板级补丁的 ACK 6.18.65 快照，含 Venus 0012。src.id 针对应用本目录补丁后的私有源码副本。现有内核配置固定了 9 个嵌入固件的查找路径，见 ../config-audit/firmware.sha256 和 c208_defconfig。
++- SRC 为 c22205f6 系列已打板级补丁的 ACK 6.18.65 快照，含 Venus 0012。src.id 针对应用本目录补丁后的私有源码副本。现有内核配置固定了 9 个嵌入固件的查找路径，见 ../config-audit/firmware.sha256 和 tb371fc_defconfig。
+ - BOARD 是按 sources.sha256 排布的 56 份板级源文件和头文件。旧的 Kbuild、.ko 和编译产物不能作为输入。oot/ 声明 15 个模块，oot.sha256 同时固定严格编译修订与 Kbuild。功放没有改变参数、MTP 保护或音量曲线。
+ - VENUS_PATCHES 为 4019707736ea0c38e976afc4776bd7fda6ca2275 的 patches/ack-61865，四份补丁见 venus.sha256。对应实机修复还包括 M1 电量计通知、Type-C 拔线和磁吸键盘上下线。KTZ 按现机的无缓存实现复现，新缓存策略暂不混入。
+-- REF 是 C208 的原始 Module.symvers，主机工具来自 AOSP 17 的 out/host/linux-x86/bin，五个工具的精确版本由 host.sha256 约束。BASE_BOOT 提供 pack-boot.py 锁定的封装、DTB 与 ramdisk。LIVE_IDS 是 config-audit 采集的上一轮已加载模块名和 build ID，仅用于核对覆盖范围。
++- 主机工具来自 AOSP 17 的 out/host/linux-x86/bin，五个工具的精确版本由 host.sha256 约束。BASE_BOOT 提供 pack-boot.py 锁定的封装、DTB 与 ramdisk。LIVE_IDS 是 config-audit 采集的上一轮已加载模块名和 build ID，仅用于核对覆盖范围。
+ - 板级 `ramdisk/etc/ramdisk/build.prop` 由 AOSP `mkbootfs` 写入启动包的 `system/etc/ramdisk/build.prop`。第一阶段 init 在挂载 system 前将它复制到 `/second_stage_resources`，第二阶段在 Zygote 启动前读取。设备首发 API 为 33，内核没有 `/dev/ashmem`，所以在这里统一选择 memfd。检查启动后的 `getprop sys.use_memfd`，还需确认系统服务没有共享内存创建错误。 同一文件包含 8 GiB 板型的 ART 堆参数。RC9 的 system 不提供板级堆配置，需在首个 Zygote 创建虚拟机前加载。用 `getprop dalvik.vm.heapgrowthlimit` 和 `getprop dalvik.vm.heapsize` 分别核对 384m 和 768m。
+-- 同目录复核用 `bash build.sh incremental "$SRC" "$BOARD" "$WORK"`。增量模式读 WORK 内的源码，不自动同步外部改动。新版本要显式审核新补丁和锁定值。对新增或变更驱动检查 code.sha256 的实际差异，禁止为消除报错盲目刷新清单。历史 boot 依赖顺序见 boot.load，vendor.list 是安装清单，加载顺序由现有 rc 决定。
++- 同目录复核用 `bash build.sh incremental "$SRC" "$BOARD" "$WORK"`。增量模式读 WORK 内的源码，不自动同步外部改动。新版本要显式审核新补丁和锁定值。code.sha256 校验实际交付的完整模块，包含重定位表、版本和 Build ID。对有意更改的驱动先比较两份独立输出，禁止为消除报错盲目刷新清单。历史 boot 依赖顺序见 boot.load，vendor.list 是安装清单，加载顺序由现有 rc 决定。
+ - AOSP system、原始 ACK 及板级快照、固件和原始镜像未随本目录分发。这里实现内核和模块同源构建与镜像重组，尚不能从空机器独立生成完整 ROM。
+ 
++## 跨目录复编
++
++- 内核与外置驱动的编译和链接使用 12 个任务。源代码、汇编和兼容 vDSO 的调试路径统一映射到 /tb371fc，保留真实 Build ID。外置模块的内核头文件路径与 Kbuild 的相对写法一致，避免绝对路径通过 ACK 的 FILE_LINE 进入 genksyms。
++- 仅将 pahole 1.22 的 BTF 类型收集设为单任务。并行收集可能改变 BTF 排序和长度，从而影响内核 .text 及 Build ID。留意该版本对 DW_TAG_label 的诊断，另行检查生成的 BTF 函数原型。
++- 在不同深度的两个新目录分别构建后，比较完整的 Image.gz、模块导出表、模块本体和 boot.img。只有前后输入一致且两次产物完全相同才能登记新哈希。
++
++## M3 配置与模块契约
++
++- 正式配置使用本目录 tb371fc_defconfig。olddefconfig 展开后必须与 config.sha256 一致。历史 C208 只参与差异审计。
++- symvers.sha256 固定本批内核和树外模块的完整导出表，包括所有 CRC、提供方、可见性与命名空间。release.sh 同时校验构建记录、驱动代码和实际交付模块的导入。出现差异先定位源码或工具链变更，禁止按失败产物直接刷新锁定值。
++- M3 的 module_layout 与 Boot 20 的交付模块不兼容。Vendor 内的 14 个模块必须与 Boot 内的 100 个模块来自同一 RELEASE。不要将新内核与旧 Vendor 混用。
++- 完成打包前，需手工检查 DTB、应用处理器 ELF、两级固件清单、权限与 VINTF。打包通过不表示实机验收通过。
++
+ ## 与 A17 产品衔接
+ 
+ 按 aosp17/vendor/lenovo/tb371fc/README.md 将本次 RELEASE/modules 下的 vendor 输入交给 Soong。100 个模块在 boot，14 个在 Vendor。由 qcom_pd_mapper.ko 提供服务域映射，Vendor 的 early-init 在它之后加载 qcom_q6v5_pas.ko。ADSP 的 20 份文件与 SLPI 的 22 份文件只在 Vendor 提供，避免固件加载跨越根文件系统切换。声卡由平台驱动随 DAI 就绪重新探测，初次加载需配套刷入这两个分区。用实际挂载的新镜像复核标签、模块身份和 rc 覆盖。
+diff --git a/aosp17/kernel/unified/build.sh b/aosp17/kernel/unified/build.sh
+index b72659660c24b8bce20af71f20785c308a9e950c..ac52b86d123f90ea2e4022f01c33564b55b09415 100644
+--- a/aosp17/kernel/unified/build.sh
++++ b/aosp17/kernel/unified/build.sh
+@@ -29,7 +29,7 @@ case "$1" in
+             --exclude='modules.order' --exclude='.*.d' --exclude='*.o.d' -cf - . | tar -xf - -C src
+         patch --batch --forward --fuzz=0 -d src -p1 < "$here/0001-ack-genksyms-private-hooks.patch"
+         bash "$here/board-series.sh" src "$here/../.." "${VENUS_PATCHES:?set VENUS_PATCHES}"
+-        cp "$cfg/c208_defconfig" out/.config
++        cp "$here/tb371fc_defconfig" out/.config
+         bash "$here/prepare-oot.sh" "$board" "$dest/oot"
+         ;;
+     incremental)
+@@ -45,19 +45,23 @@ python3 "$here/source-id.py" src > source.current
+ diff -u "$here/src.id" source.current
+ (cd oot && sha256sum --strict -c "$here/oot.sha256")
+ make -s -C src O="$dest/out" olddefconfig
+-sha256sum -c <<'SUM'
+-4ab9a21a70fbf35e8f88245f5ce5bed6a0f83e83d33c1618481ee682ba588f27  out/.config
+-SUM
++(cd out && sha256sum --strict -c "$here/config.sha256")
+ fw=$(sed -n 's/^CONFIG_EXTRA_FIRMWARE_DIR="\(.*\)"/\1/p' out/.config)
+ (cd "$fw" && sha256sum --strict -c "$cfg/firmware.sha256")
+-make -C src O="$dest/out" -j12 KCFLAGS=-Werror Image.gz modules 2>&1 | tee build.log
++# Build IDs include DWARF paths. Keep the same virtual root for the kernel,
++# in-tree modules, assembly and external drivers, regardless of checkout path.
++debug_map="-fdebug-prefix-map=$dest/=/tb371fc/"
++# With the pinned pahole 1.22, parallel type collection reorders BTF.
++# Only the BTF pass is serial. Compile and link jobs still use all 12 slots.
++# arm64's compat vDSO uses a separate compiler command and ignores KCFLAGS.
++flags=(-j12 "KAFLAGS=$debug_map" "PAHOLE_FLAGS=--btf_gen_floats -j1"
++       "CC_COMPAT=clang --target=arm-linux-gnueabi $debug_map")
++make -C src O="$dest/out" "${flags[@]}" KCFLAGS="-Werror $debug_map" \
++    Image.gz modules 2>&1 | tee build.log
+ test -s out/arch/arm64/boot/Image.gz
+-# External Kbuild does not map the kernel header path like in-tree Kbuild.
+-# ACK's FILE_LINE in android_kabi.h enters genksyms via asm/tlbbatch.h.
+-# Freeze the C208 header spelling for the lifetime of its vendor modules.
+-c208_headers=/var/tmp/tb371fc-sync-1207-build/src
+-make -C src O="$dest/out" M="$dest/oot" -j12 \
+-    KCFLAGS="-Werror -fmacro-prefix-map=$dest/src/=$c208_headers/" modules 2>&1 | tee oot.log
++# Match in-tree Kbuild's header spelling in ACK FILE_LINE expressions.
++make -C src O="$dest/out" M="$dest/oot" "${flags[@]}" \
++    KCFLAGS="-Werror $debug_map -fmacro-prefix-map=$dest/src/=" modules 2>&1 | tee oot.log
+ python3 -B "$here/../cpustats/check-vmlinux-btf.py" out/vmlinux
+ find out oot -type f -name '*.ko' -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > modules.sha256
+ sha256sum source.current modules.sha256 out/.config out/arch/arm64/boot/Image.gz out/Module.symvers \
+diff --git a/aosp17/kernel/unified/check-vendor.py b/aosp17/kernel/unified/check-vendor.py
+index fe92a333bc622f1967ece37a63c53edb708a6e37..783c2225fe47043698da93b085736a6a7f381ce2 100644
+--- a/aosp17/kernel/unified/check-vendor.py
++++ b/aosp17/kernel/unified/check-vendor.py
+@@ -33,11 +33,18 @@ def check_loads(candidate, gate):
+         accept(file, "boot", boot)
+     vendor = set()
+     for rc in (candidate / "etc/init").rglob("*.rc"):
+-        seen = boot.copy()
++        action = None
+         for line in rc.read_text().splitlines():
+             fields = line.split()
++            if fields[:1] in (["on"], ["service"], ["import"]):
++                action = fields
++                seen = boot.copy()
+             if fields[:1] == ["insmod"] and fields[1].startswith("/vendor/lib/modules/"):
+                 file = Path(fields[1]).name
++                if not action or action[0] != "on" or fields[1] != "/vendor/lib/modules/" + file:
++                    raise ValueError(("invalid module action or path", rc, line))
++                if file == "fuse.ko" and action != ["on", "early-init"]:
++                    raise ValueError(("FUSE must precede fusectl and BpfLoader", rc, action))
+                 accept(file, "vendor", seen)
+                 vendor.add(file)
+     optional = {"hi1339_raw.ko", "tb371fc_gt9772.ko"}
+@@ -47,6 +54,25 @@ def check_loads(candidate, gate):
+ 
+ 
+ def verify(root, release):
++    board = Path(__file__).resolve().parents[2] / "device/lenovo/tb371fc"
++    pins = board / "migration/first-stage/firmware.sha256"
++    wifi = Path("firmware/ath11k/QCA6390/hw2.0")
++    expected_wifi = {wifi / name for name in ("amss.bin", "board-2.bin", "m3.bin")}
++    for line in pins.read_text().splitlines():
++        if not line or line.startswith("#"):
++            continue
++        sha, source = line.split()
++        item = Path(source).relative_to("lib")
++        if item.parent != wifi:
++            continue
++        if item not in expected_wifi or digest(root / item) != sha:
++            raise ValueError(("QCA6390 resume firmware mismatch", item))
++        label = os.getxattr(root / item, "security.selinux", follow_symlinks=False).rstrip(b"\0")
++        if label != b"u:object_r:vendor_tb_ath11k_firmware:s0":
++            raise ValueError(("QCA6390 firmware label mismatch", item, label))
++        expected_wifi.remove(item)
++    if expected_wifi:
++        raise ValueError(("missing QCA6390 firmware pins", expected_wifi))
+     modules = release / "modules/vendor"
+     with (release / "gate/modules.tsv").open() as table:
+         pins = {row["filename"]: row["sha256"] for row in csv.DictReader(table, delimiter="\t")
+diff --git a/aosp17/kernel/unified/code.sha256 b/aosp17/kernel/unified/code.sha256
+index 35f8364ba635e08f5483d471ee118f3b616b3caa..844ed977611b2bafcfb2fec75198fc017f858851 100644
+--- a/aosp17/kernel/unified/code.sha256
++++ b/aosp17/kernel/unified/code.sha256
+@@ -1,114 +1,114 @@
+-b79d8bc7401209a30fa208ab812cac6f83bd378791211198ce7c6dea8b78cf43  boot/apr.ko
+-aee60fa8f181e36a022aea9e0c4ce269910e2192549de73ddabf620c76fdb0b4  boot/ath11k.ko
+-a125e3357ab66b59ccfcfa61161e5b6deeab2944e2f5bf44807f7fb837649152  boot/ath11k_pci.ko
+-a60df3b6dbe0ea3dccde4b30164d8e3f8ca7188e935b9f1992495b9fbe4c6669  boot/aux-hpd-bridge.ko
+-5c2635f0ec33b6b93799ad485a029e0b60784bf539fca7d2ec61598cabb755c2  boot/bluetooth.ko
+-fff564b3cb2702cff289717d968ec4a05c3b0ee379bf6481274c359d7c840a99  boot/btbcm.ko
+-2d55f2bb4bf1ba5d7d9c2435d10285671c185dc56030cd3c812e47d918cae924  boot/btqca.ko
+-9d74a7233e64af4060177e854fd3ce4e9c7d7cdd176088f3e37dbcd623785d49  boot/cfg80211.ko
+-0da763e9c32e2972738d64db1f06797604e661837ff761c1d2da70f77d657b1c  boot/ecc.ko
+-4c9b9ef307270e8f799e31106b3fa4e6418d5c2150ce48b3e838c15edd3fd801  boot/ecdh_generic.ko
+-e0c70b8b46fa7f18e3d5316b02348e5f36757bf971c8557fd824fade9ce426c8  boot/fastrpc.ko
+-cd1ca2cec4436066d697acc5111e9b7f1325dd9053b4b0e7b52d68b771607efe  boot/hci_uart.ko
+-6035a9aa8d0b5d3efa2ce4fa85080633449df71bc984ead5acc6ba588dc09bfe  boot/hid-multitouch.ko
+-752a4f1411b46b78cb2588c3111c14c36f48b9be9b8ef6df6a73f7ab0aa2ae47  boot/i2c-hid-of.ko
+-f4d65d549eaa78313d83767513e9a21443a581abefcd261219e3c7c358b2182c  boot/i2c-hid.ko
+-f0dd86749eaaeeb3887401e583f3c90ba72911af026c465bc82e107fb14d2d7b  boot/icc-bwmon.ko
+-f0e5fb9137149768e6f5f35b956de186cb1d788c38c67f7882f3f0e9a1c81b7f  boot/led-class-flash.ko
+-957f7433369bc920a0088cd5b11b684305796dd185db4b6cf79728ba38e7179c  boot/leds-qcom-flash.ko
+-f31d2933bd330a111094d582f3340a2d4087873c457cbcab9c141c1e513e7854  boot/libarc4.ko
+-c6236accd97c7b75ddd6ec0b0b736533b0dd8af9329a39a2bbdf16ca24432729  boot/mac80211.ko
+-cd9535cf295379b9ef65589bd63c5b59f96a37715c8dc330ee44bf325d32be83  boot/mc.ko
+-150284e0874f3cecd2624e3a13e19de00f7fcc9e053cd205acfb1d49f5ab37f9  boot/mhi.ko
+-efa5882b00f5abc903aec62b0f8a35852d435b6de8a60dc9879ae7dbc867499b  boot/michael_mic.ko
+-b6398c27003c66ade28a8b1d426c72cce633f86351c14a892d1e5ed164cb8d7d  boot/mm8013.ko
+-8f0329ba4e76dc319f576f2fad1b4e808acb06e0f9a12a186dbd0c2029f94112  boot/nt36523_ts.ko
+-8c31bc49e1bdc5bff593dd31c2a4da415370e484223d524f352979b4861a088a  boot/panel-novatek-nt36523.ko
+-e6a9baf72aba271f7030486c22a88804cf9b5de31c48a8aceeb7498530d8153a  boot/pci-pwrctrl-pwrseq.ko
+-d77bface6c12807566c71a27f38347797701dbd75b6472b64fbce372b825d487  boot/pdr_interface.ko
+-851951d2028c07686cd58b742d594f63f4c9331d63b2651b0e85ce901cf3ea6a  boot/pinctrl-lpass-lpi.ko
+-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  boot/pinctrl-sm8250-lpass-lpi.ko
+-93aa56473bf11b4efa837833ab8601c68860cedf5c9d995d8f5e09605b9f1da6  boot/q6adm.ko
+-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  boot/q6afe-clocks.ko
+-9d3228dc94a40a0c521b5ac7d28bdea8ba8664f42aa3eadb9cb2aa8b9d9fa0d8  boot/q6afe-dai.ko
+-ed4fe11c865c4d21eab758f6df781dae661fed602f0683147526e79e68700d4d  boot/q6afe.ko
+-c564cb6cedf2332d3be81216f7b5918ba9cfaeead7c3bdf4a470e0889649bc16  boot/q6asm-dai.ko
+-3b5a226ae5b011e9a669387f1edfa2296122281672e063fc3ff2de518826a024  boot/q6asm.ko
+-af86a41e47a241c6a04711dac767d3de9a457b7eab544afb5c4efdc2920d90d6  boot/q6core.ko
+-4239e5be8dd880f776f59c0dd4a7dfc8c1ba26494a3c845e8169f5789a46c794  boot/q6routing.ko
+-8b3793f2fdfb1c0a75f4cfc790e16db79e9d1eab391f07f7504bc31560002c2a  boot/qcom-spmi-adc5.ko
+-c0b8e581420352e794aaf2025000974c4904a538a8662954ac86c13ccf00189e  boot/qcom-vadc-common.ko
+-62172dc51d282a64a3634f60040b57562e31c408243e5ef1536fdda7fe5d8030  boot/qcom_common.ko
+-cf193730e52d5712fa302fa7c11c7fb2a8187f9bee234e55472bdecb9e1d8d46  boot/qcom_glink_smem.ko
+-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  boot/qcom_pdr_msg.ko
+-545a592c44ed8fbd435973375b00f3f3815c1b2b4ae38517bfb2494014212c1b  boot/qcom_pil_info.ko
+-f57a1f20c27abd7c4ad5a905772a847096d819a3c9281827888e0675f202e0b7  boot/qcom_pmic_tcpm.ko
+-fb4a4467fbd75be410826d77aa33fe2ba6e28bc1003a650dc4dc6d5c5b4a0b92  boot/qcom_q6v5.ko
+-a93b9e39d3ca4715c5a445cf3ae001e32bbeccf8dd8f073854ac287c94bfd27e  boot/qcom_stats.ko
+-19a92e23c612ed6b787943e8c6eb76a003f96d25f0687b04fefe8a47483e6f4c  boot/qcom_sysmon.ko
+-2d4644b6bd93f396cab2d5f3abea0286579d0fa76be8ce1f2c8c88863ee8a4ea  boot/qcom_usb_vbus-regulator.ko
+-85dff69997c866152751a2a222b045ab5b8d5c94890bd0da10d0992389bb82df  boot/qmi_helpers.ko
+-414f91c0b86b906d29bb64d55829a8ffdf96d841ad23765120b4d352276aecda  boot/qrtr-mhi.ko
+-f4d8444416a38dbb6df69a11c21920c6dee0101bb56bf27cc1ca145235f9239c  boot/qrtr-smd.ko
+-927eb65a1a629d16fab2f3368b6878bb851e24427eb2c1cb3ed9e1e93fa42505  boot/qrtr.ko
+-e41a40a2d30b2b806c843fcb8329ec20172a03e535a2783937e5c40ef1da7884  boot/regmap-sdw.ko
+-70c70e38709c26ff7aade88c46a9ab6f13cdb1c49d3b9e4385d62bd3710045c6  boot/rfkill.ko
+-644b920a382160c65e31acc9b32e92a27f45479373ba6b69085423aeae869ac4  boot/rtc-pm8xxx.ko
+-5761775891c0ab32c9cc392b1e5c7655e5a3c6c3a4eaf46df8f4f2d0067fc120  boot/sg.ko
+-df64bf00f5a85e212b0fd54c39fdadc6e91952801f79cd750d255fb058977475  boot/slimbus.ko
+-e78d38ee92a83ac709ce975e7ac04ef10f74674243696b351bece2472d0db79a  boot/snd-compress.ko
+-bca38cc316ae2b5f61ee0d4bd9a88d8b9ee4887dad0b3c86f53b0377d1cb4cf5  boot/snd-hwdep.ko
+-bdd0927f6c4d5cda17c8539e356d59abcc5fa17ba19cf17e63ddf2aae0ebe2cc  boot/snd-pcm-dmaengine.ko
+-d2a0a1c062d1b222a84a11a78e03d4984460c8e12e7172407db6cd8942777cff  boot/snd-pcm.ko
+-41f281595417f7f145946d49f12f02a2216a89a404352e43dd8d2945e7dee666  boot/snd-q6dsp-common.ko
+-7bc6ba0f83f2856b07621823464038fe044d0c223db4685325f5e3f3d35031eb  boot/snd-rawmidi.ko
+-d390e224799e83f8b995b83dcca66dfa6952e2b11d491188a38265b2bd4c1526  boot/snd-soc-core.ko
+-24b648d07275a3ec31bf76392a92014f18aea35c1216ff801e0b385c0be46f23  boot/snd-soc-lpass-macro-common.ko
+-33de8d549635c4f8092bdb07d03555657fd96ac57c967443d384c3d05cf23dcd  boot/snd-soc-lpass-rx-macro.ko
+-5bfa9d419f325a186c2abb5f6fe326a6d2dc4c62176144b2434afc8965764680  boot/snd-soc-lpass-tx-macro.ko
+-f1ce6f2b555abcbf7f5ec2656359a281c9d5254befae472b6b47a54c7961596e  boot/snd-soc-lpass-va-macro.ko
+-9e8a833da55e17cb7f0abcc4e70cc152460b444ea616b01ea4b27e7064e089c9  boot/snd-soc-qcom-sdw.ko
+-46b90fc6be2d3c6087bd3a5fa0f3c5c1f73754ddc81b0d858263b2f1f4c0aaab  boot/snd-soc-wcd-classh.ko
+-e095e7e65d34c36dfe67759c4d318b3a4cf169dd3da324b5d14ea5921a1b6114  boot/snd-soc-wcd-common.ko
+-11310f95d6581dae3e82269bee000f402030fc02ef84a0b3580f771b74f43538  boot/snd-soc-wcd-mbhc.ko
+-3d55b6204f29cbb76887febf12d8314f4e566c7d5eb4ffbd4066e7f3d0f18e0e  boot/snd-soc-wcd938x-sdw.ko
+-bb0de719a03017ff3a74e3b872d199e86530ef0f2f4dbc10abf7c7cad341d130  boot/snd-soc-wcd938x.ko
+-848517fceb3707e7ca61eccde8d464f8a83e31ae34bedd80a54de3f27cde4c56  boot/snd-timer.ko
+-5692284a0fb0ed999d54162f033f7aa651a46796f6fa614ea8fd70fe10b01d93  boot/snd-usb-audio.ko
+-b7be68f0b7513bc7e5015ac0b17376e5a07d0e796e2b4772fa0c077f1f7332f5  boot/snd-usbmidi-lib.ko
+-90d8dd7898f7b30c19da7b5f58e6413720e8529de9246c02c6f6f5d1109ef6c7  boot/snd.ko
+-c8c3e66418724a0ca3d11e1ccd12e4c07c46a6920d11f21cf444fc9c36e5d604  boot/soundcore.ko
+-4b0d3a32aa8cfe81a28a6f5dc19be698f282cbb3cc99fcbab93bd3b5938f34a9  boot/soundwire-bus.ko
+-3370587f6681f7cdf0f536c9e0a632b9631d1ca6b84cb72efe738a1e6fbf01ff  boot/soundwire-qcom.ko
+-c2cc8e42b069a0d7b1ecf44c4dd641ca97aefc91ac5f37f2908da9fc69f86785  boot/tb371fc-ktz8866.ko
+-ed2d1ca3cfcb24312c01f43603df1ce0fe772864c6792d14060fba4aa24fd36e  boot/tb371fc_charge_report.ko
+-2d03be0502f45be157544a73f8607f9fd1bc13b3f6de31d1dba542a46ac67058  boot/tb371fc_goodix_fp.ko
+-91c62cd19d63b2fc3d852d4b1d657fd30473740086a8175de9906e26588997cf  boot/tb371fc_qseecom_compat.ko
+-5b2a1732d6e1008e184e50a217d81119789c45c4fdd3fbb048ee2e2a7009689b  boot/tb371fc_torch.ko
+-0036f99f02ce17d380a545a66196fe18a4761797b7ba550de52c67645e9c1e54  boot/tcpm.ko
+-8a2c95221cd0faddc8a2b92ea3f69e661c8386a62085501315473705d8592982  boot/typec.ko
+-5bb6b69ab0b3d06c6afc071b71217d6fe3968d0effddd463c240898a22df1d36  boot/v4l2-async.ko
+-41c5f3a96b10e507e9d97c42d06ea6ebba5e8a6b0bc4650ddd50ebf2c85442ad  boot/v4l2-cci.ko
+-7caef67a75f9b76b710fd937e02732614cff45b7128db3edf4f64c4b95a58d24  boot/v4l2-fwnode.ko
+-cfdcfe335a05f7a357d4ec0034c310af3a2d28796cddd984934f856c213be298  boot/v4l2-mem2mem.ko
+-156ec04d90c0bb8554cff6f64f45fa42e53574ae064720fcb1ccc92748559cce  boot/venus-core.ko
+-d99c4374a1769bdedbf9938fa088d39b717cfe349fc8469a69df4a772bc50963  boot/venus-dec.ko
+-60b333b3f4537781e3eb5e9309d06d1efcee3bc435366460c719dd21638df98a  boot/videobuf2-common.ko
+-d904af7a28f8a7ee65c7786ca1debd03be2e1b4cb0df04020729aed38b4471cf  boot/videobuf2-dma-contig.ko
+-8187453f886ea7f57310735a79b10b67e0118d928f5d447122557a838d658243  boot/videobuf2-memops.ko
+-3a24caf5628fdadfc41dbca6a4e61994d72a34925058da6494b8c55fba3d7d45  boot/videobuf2-v4l2.ko
+-f5d83cfbcbe4348a814de198f18cee9ac8a895c1c6d2940f4fb22091b22c6152  boot/videodev.ko
+-9ee69e3c0776ff10e32593b2632d7d43bfe2b52fa8540e5ddc546307d59af6c0  vendor/camcc-sm8250.ko
+-a697a2f9a3c01a12dfeb2909258a8260dbfd7626dcaa462e2ca9a506d1c9e29b  vendor/fuse.ko
+-2fd460a08c7fb8228df7cc3645c7f37b4ab3dedeab368f1021c5f8ad090f8c1c  vendor/hi1339_raw.ko
+-57f0768ef7bdddcadb9e7be2d0f11d1a116ac5b73bb5eb087da72222a03cdcb4  vendor/i2c-qcom-cci.ko
+-e96b28bf8c81ae77bec311895e75637942e0be3fe565bfd0df37a6639a056fb8  vendor/qcom-camss.ko
+-b79407667b510cb58343c0b6d4768d49a4023ca672008c7e1c1900445281fd10  vendor/qcom_pd_mapper.ko
+-18f7f11cd296a3ae5b22a3d3ac4d3a25cb3363c50d0f665633f50cfcce46b925  vendor/qcom_q6v5_pas.ko
+-f84f715e831250042a25aa5a09a5d23a2612ccb755f85971dd664a84aa25a733  vendor/s5k4h7.ko
+-34c7bbf30706c9a713d1235fbdabecffc0f7c3e191896fdccfea93ab8fbcc001  vendor/snd-soc-tfa98xx.ko
+-c7256ea1c2d94d78da32a49353c420c7651fa7bf06265bb560c72d0abde68b31  vendor/tb371fc_ctn730.ko
+-e4f2c77eeb2920b4a1bf5da1e31ca90d11ce8727cfd9c3d353873d6d51683735  vendor/tb371fc_firstcard_listen.ko
+-8fbe2511560fc4f9dd9b7becbed738532ffd2f01b9803bd22918c1b23225593f  vendor/tb371fc_gt9772.ko
+-bc01276a7775eaec3fdd332f4a6a7995104cdb51d01fa8224389418bbcdf8194  vendor/tb371fc_smb1396_pps.ko
+-5b5219d230cc67371c2a531282a7f73181161fafc4a74d180b6d61dfab1e8c79  vendor/videobuf2-dma-sg.ko
++b65a59615022c434513e933d86e6fde461fd0cff074ccd44b9ddefad6ac2055c  boot/apr.ko
++4892106d5b7596eb2df2246aee66f322eef527c352532f00d79b4ed3b627b7e7  boot/ath11k.ko
++097afcbf1b45d48ef5e15429ded6db524a91e44d7399d62b6f2b620c6b3f0ed6  boot/ath11k_pci.ko
++4e496132af6612c3898b2e51e2262dbf7cdebc9581408a883760f5eb0c48c82c  boot/aux-hpd-bridge.ko
++e5b74b56a3ad2b843e09722103aa97a08b6b2ecabdc57317983d62236d6ae9a3  boot/bluetooth.ko
++51c3951196fccf629f27fb3d3ee8a77cf03bd6e4ef990fff139ac6ac90913c7a  boot/btbcm.ko
++395e78654544bd42e7386e40d9a4434815bd860f221f03fbd06b3d9389b1ad51  boot/btqca.ko
++48fc2b095155cd858064243471ecaaa5c75982d0fb1528861497951f8c0a8ac4  boot/cfg80211.ko
++6b842f35306544328d358d18142e01e4a0cfbf31eac467bf86534abdb4b44230  boot/ecc.ko
++a373f9a3a02f7e33bdcfbc37ea2ca3ef049c0c3dde797051eba2a7d957a39a89  boot/ecdh_generic.ko
++ae5bd07b4c2d8863015b413e2409276cad0934fb0576331a7ac079234635ad69  boot/fastrpc.ko
++c6039759d0a38e155037e134120e6bfcc9994e7c1f8c647ab6974a381917e6fd  boot/hci_uart.ko
++bceb675f9c94af772f829886e76d662c4dda50829877d270db65984c5f4bc350  boot/hid-multitouch.ko
++6d23cd47e56a89d917fd4a7eaba4fcd8d28efc6a957cbdcb435baf968d565671  boot/i2c-hid-of.ko
++6ef594e08a73b24d6503e1acd8d263deb9d65f296797dec3a7d2720fdeddc965  boot/i2c-hid.ko
++5f63e6d93906660721c2de30e164a5ffe76a13b307f75af02dc7ee4a6fb3543c  boot/icc-bwmon.ko
++96f7e008cfff62cb460cc64f99b0fbc5e7586c3b15458170a3b0ada1758ad10a  boot/led-class-flash.ko
++7d08ccd604738e1fdd21ce6c2be8164ee3da18e3dc27c8b5c6b1951421d2281d  boot/leds-qcom-flash.ko
++96c182b087130d09776c6e89a0dbf7ddbc9e460a0411155a2c5c756ef1315333  boot/libarc4.ko
++52718cb487a2fea68a2b088aaf653eb72e8ac70354cb5b588d7e2d3f747158ca  boot/mac80211.ko
++cac94e764847045d8925b9fb7c38bd7243d17fcee51c8615d4888ea40e7fe926  boot/mc.ko
++db74215936eda35db43da09097513d21fe770d989c53e3ef943df34adba7735d  boot/mhi.ko
++c1c6dee313d9b2d187909f77377acf28a183dfe3b7c6fa4f81a07b5834d13c08  boot/michael_mic.ko
++0652fcfa40f0ab05feb874ecab7cc297cdc40c2688a1b30ddd5c4b8ec15a196b  boot/mm8013.ko
++583557506ccdb3ad0e30e4db805a5964287ea59d7a26d6b0ff4de90dd13a8fda  boot/nt36523_ts.ko
++86cb6233a1f3f59313bef2d3506ee1bf3d0e72dd3c203c1130e1321d1488a43e  boot/panel-novatek-nt36523.ko
++3de0417212ae89cae3a3dac3a43b3af8755fe70a21f0d9cffefee8a7c4db1675  boot/pci-pwrctrl-pwrseq.ko
++4648314b89743783cb44fda0df9afe80b2a1fd3e46a8192eace6c3d6598886c1  boot/pdr_interface.ko
++a30d8778e94987b2bc470498cb5432b84e58e1ea208cb2928d1d19a200a5c1d6  boot/pinctrl-lpass-lpi.ko
++b9f4ef71ae24b3bdf51745393a475114d18950284263a4f7d92f2a8153512a2d  boot/pinctrl-sm8250-lpass-lpi.ko
++0a40f41fd9df60900fee7a6e5b7dfcce7edbd02c1a0dbfd716cf5a38e6f04ccb  boot/q6adm.ko
++3b64d94eb71ef4c3e1890099211c5463334b8bc630c966d1556e39bbf1206cde  boot/q6afe-clocks.ko
++dffaa51f6614e2cd18aa9ad2a6f8e4d687c1e41574ba08868f3a83172522af87  boot/q6afe-dai.ko
++fe468d3e496d544c10e5ebfb097d2acd617e0e78fda46bf62ec8c4c901d6282a  boot/q6afe.ko
++68fc6c6370b912d7c457601b21722d3702e32bf9087b8494ba998d84a017c839  boot/q6asm-dai.ko
++f904008a391e8be410e0ba70c1c357308599ef541ed7987a1ca61c96d245b0c3  boot/q6asm.ko
++1e5beab0cec2d9aece7b6119f9f79c4c05ea0d35849138f9150d34a233dfd020  boot/q6core.ko
++222b39cb54dd10a8fd131cecaa82c347917e952cef5b0eb031d4c7678fb0859b  boot/q6routing.ko
++404dbf95021df4811bbb72ff8cbe466612a553bf059b7f712c1d9b978ff7467f  boot/qcom-spmi-adc5.ko
++ad3680854ed897e2e84df90775dc4bf07600b8b8c902a1a3a691e2da48455335  boot/qcom-vadc-common.ko
++f54848c5719bb419c920206262a44c23271829e456f98cd7ce07ef4732a4b463  boot/qcom_common.ko
++161ab6e50c0df1fe513895876da4edee1935f4703e3731147f30ca6f165858f5  boot/qcom_glink_smem.ko
++41924ffdf411c48c8569d8b02ee9369edcb35b4958e12ae1b0bffc2e265065e6  boot/qcom_pdr_msg.ko
++305daacc7951fcd847f952828df2751007ba26d782037e9f6ddf1b2e917f25cf  boot/qcom_pil_info.ko
++fc6688affc5531016a1da3724551a3e168bd5133697915ad233a7dbe6846dfa2  boot/qcom_pmic_tcpm.ko
++ce320503def9b4dcdecf12101e6f79d1cb0569f58eb0ae2281c137a145bcc4f7  boot/qcom_q6v5.ko
++efb65afe8301eef729b297e3d7231b0a4a8302a45802b906752233ddab30f92d  boot/qcom_stats.ko
++6e7dc33d11e597e536d088d6ef7876ef55ec2d228fd333768392026c9244024f  boot/qcom_sysmon.ko
++6bed70de827349b014d0cf4bad1ffa83851373239b391e4268aa87f4d8108b6e  boot/qcom_usb_vbus-regulator.ko
++cd763cbe256e2f706d5583d004ce49178c85b1df8b8086b38951a677c61082d3  boot/qmi_helpers.ko
++6570b2549481715633fa950a3efc8eb04f61240fea39e0931f3775e0ece5ed9a  boot/qrtr-mhi.ko
++10f161725858882152b7238accbe9ac4d3f5346419d94adaa78916b4fdfdd79e  boot/qrtr-smd.ko
++e8202ec8d973dbe82b76a6c7612edcbd2aaae04e348fa11df96a4f4328e60964  boot/qrtr.ko
++200c6fc7830d0fa475d0b3b67ea92fe6e888491d101636b4733ba46c855773d5  boot/regmap-sdw.ko
++2bbdd8726e412201fe72ab59cd097de5539c4fe4394cbb4bfe3f94844a920016  boot/rfkill.ko
++7eb34a65130081cb76b2e5e2879564aac19649b8c1bc6a9d7f6c297cc2c377ab  boot/rtc-pm8xxx.ko
++a2a1bbd0e213b5542023939f1c2196c500919f0fbf00a78d2783b84a2ad34956  boot/sg.ko
++4fce4d0acc7204c2a2aab79da074fd85e1a6c77b23fee5cb416a72bd7fcedcd9  boot/slimbus.ko
++e8680bd3284bf49306fe3e5cf3111daff17c93b743a3e62366c6963c30609961  boot/snd-compress.ko
++b2be85538cb3c79a145d52bbf68171f45aec7d6bf1007d9df3bfe2bfeda4b45e  boot/snd-hwdep.ko
++eb42e40fcde92f22a86a8051310735ec287f2e2d35713dcbda50386a2fb7ba73  boot/snd-pcm-dmaengine.ko
++2b978b45bfd3f4cabc97e8ac7367dfdf25aebbdc815b1b4cfcd767af177559fb  boot/snd-pcm.ko
++dab23775dbb0d571691be3685de7505e076ae8c5b929d42d33f036be72b45d7e  boot/snd-q6dsp-common.ko
++8dd0682f5155fb8991a85e3a788a46015f81c46de38bf4ebbcfc03cb7c4818c8  boot/snd-rawmidi.ko
++a46eeb2a2b97396327588e2f4953233c13c0ea8a87da9c36f856bbb6975cc955  boot/snd-soc-core.ko
++ca5bc1d8867e68ca66df4f4ca818fd9c3888cc6f72db71bc5bb255b7aac6c27c  boot/snd-soc-lpass-macro-common.ko
++27129036ec36f7985f2327aa17c5bf48366df796d1ca0312a6cc10db053417fb  boot/snd-soc-lpass-rx-macro.ko
++fa71c853c59c26bbf3fc67a87560befb38c21d73f2b9aa23c818f84ad701b870  boot/snd-soc-lpass-tx-macro.ko
++b84b0e99ec4e079f50e0e86f9c9d1935d0c472773f6855de3aef620c8e971d9f  boot/snd-soc-lpass-va-macro.ko
++6197363ebac01937df5851988a9a22a4c8d564c98f6972e376de0b48812f433e  boot/snd-soc-qcom-sdw.ko
++0383f177820607a77a07795ea67e73a73a1074af12ad3b92b8b2cdcefb21d8f2  boot/snd-soc-wcd-classh.ko
++cdbab3fea92716d524a460158cafae637c2c8943dcc5d421070ce1880bd5fbb7  boot/snd-soc-wcd-common.ko
++d7d312f7699290a3eae76341b884bb5ec51a94e60012a863e188233c5c97ac7b  boot/snd-soc-wcd-mbhc.ko
++9cd3201223c2deedb54d750b04466beb00af63a48d9ae5b6146259ec89311a89  boot/snd-soc-wcd938x-sdw.ko
++554b2a9ffb5fa6c47a7e6944c7cae510c7db16e31d2454b25979cc6e40b1ac3b  boot/snd-soc-wcd938x.ko
++97f2fd3c890a4bf61dc7fd51222f13e7c620cdfaf4c71e189e659da3968ed15e  boot/snd-timer.ko
++4a9516a09ca775f5720a65d535906d216f31a826d545c979076001b626190edf  boot/snd-usb-audio.ko
++5315475d301847363ad7fcdb5dcd010f16214a1a51bd65a318f597dc2ec0affa  boot/snd-usbmidi-lib.ko
++88b6c77236f532810c9a0dbd856e12725a0deebe129f29fa6886ca8882fd438b  boot/snd.ko
++bbfa2bdb018f47f3df99da090b47c9ade0db2809c53f1f53c6db4fa9245667ad  boot/soundcore.ko
++3adecb02f9b58715ebb6aa7bfcc6e0f76caafb9a6718dec1b7a3a7ff3856bbde  boot/soundwire-bus.ko
++e6fc6c6ef9a190b0c104e6fb501b0a125dcad71ffde7878f01770f2331e60e5f  boot/soundwire-qcom.ko
++8943d390c4caf906b1aeb249c3861055372531e2c9f0f1919a128137849e568b  boot/tb371fc-ktz8866.ko
++b5156f8dc214bbc5bcffef57f6bdafc49d11511c6ca54c34219f1e027ef9c39b  boot/tb371fc_charge_report.ko
++2aa6313b515c0621b28a881c4636da3f876efcd85817a2d596c032fb373c93e0  boot/tb371fc_goodix_fp.ko
++417766dc302ff0aa029c6224f89967d13d9d22e3871297e08c6e23a28f74fc44  boot/tb371fc_qseecom_compat.ko
++b96e695c1d79704f35400e04330c2abf1eeac29654d75135d13c7e3b407754c2  boot/tb371fc_torch.ko
++02e90a7c8a79a56914da6cec6f353305c171ff81f925894f70c3db70d57ad966  boot/tcpm.ko
++619ee4e88baef65e1b38722d505c4e13f63ff45311ecefe5c042e67833ffe233  boot/typec.ko
++52217887137c16bfca5488b25c06c79adc4ab8e27e02460743e60af4cbfa0926  boot/v4l2-async.ko
++a476db3bc80eea229684668ae71063393042529364d2a735f8e7c156a10f2cfc  boot/v4l2-cci.ko
++98f0a12fc5a33be1e0f8618f980b09ccb4e50f6baaad263dbc54495e9c8ee8e1  boot/v4l2-fwnode.ko
++1620dc7068a8140a54b7cb9d011dc7603a0a17bd06aaf153b7fd20f5dee976c3  boot/v4l2-mem2mem.ko
++a457a2dfd43903255860f50929a83ce5505a3c1b916e793b3e7c7da23e032fc6  boot/venus-core.ko
++e9427c4f1e5fe24b2aefe1a590b002d2da966e8d47d8f96799f1dede88b23052  boot/venus-dec.ko
++94075aca30b21daded815d93bb48b04fa282e4b65579d29447a3979e0710acf1  boot/videobuf2-common.ko
++a1b7126dae52bac97df597cc3a8919f8f40943b6bec591118daf1fe0276352d1  boot/videobuf2-dma-contig.ko
++832dfb676157996d4e64b029d438ff4d174a461e200905976ec5364105340d55  boot/videobuf2-memops.ko
++b8f1fe18c3f5d3ae4f4ff401155d34df80e46b4a5d0d9ffc76c3b927a10fcdb0  boot/videobuf2-v4l2.ko
++bc1e175a096878c1686e9450736d01b06e9ff39f54a0a83b1ee3efb9be15f9b6  boot/videodev.ko
++cf366da91946bbe98edf09da9c351f01e28f5ebae96591dfcbb0dd1b3c83f683  vendor/camcc-sm8250.ko
++b17570369460a22f93691ee92a3d9e104823101e3c5cbb8e71fc5f712fdcc842  vendor/fuse.ko
++ff22717dbe6f172776851270e432aedfbd5ebf5f9f7999ecac5d24491816e71f  vendor/hi1339_raw.ko
++e125621cd94c5cfad76cd75e078f28a9e11948d178081e29cf94df6d1131667b  vendor/i2c-qcom-cci.ko
++9c1ecf698466f23fee2e33c4660610d949c7c9203aba787bf7a0525dbe364990  vendor/qcom-camss.ko
++400e892d106cabc2b1b998a6eaec19ae030ff2a60be822da2e530d203faf6b3c  vendor/qcom_pd_mapper.ko
++c870baa34d14663726798df72080879e7c8f91a7a0344b55d66b45cb6d1dae79  vendor/qcom_q6v5_pas.ko
++0e7b7530091cf81dbfa0eb2ffe94d65fc9ef587356b72e8b5c5137af00bd0e87  vendor/s5k4h7.ko
++490108bd2ceec3c9d32fc1d554e01171c3f39a395278cbaf463dc69e64891f7f  vendor/snd-soc-tfa98xx.ko
++5bc2a21ea49875449b116ec88c5ec6daec6e7584719f5a566aad48f827d85768  vendor/tb371fc_ctn730.ko
++c577a10e140ef231affcd477cc27478ea0058ffe0c95a0b7ddeae0e8b7780e79  vendor/tb371fc_firstcard_listen.ko
++61435fcddd83d4807c3f71f50a8c2213b00134bce1073cc5fd1bcbfe8e6eb05b  vendor/tb371fc_gt9772.ko
++f4ddc7889c62ef633a3816809a43a0b67dcd43ffff859cca2f56af9a6d9f168c  vendor/tb371fc_smb1396_pps.ko
++2fe21887cde524023735311a176033ca151899180e4bad3227e77095e06c6c12  vendor/videobuf2-dma-sg.ko
+diff --git a/aosp17/kernel/unified/codecheck.py b/aosp17/kernel/unified/codecheck.py
+index 6dec3a706a53e8a4b17c089d540daf8a64817a47..13028588976e1454d0a9c1cf7c67756f5ceae992 100644
+--- a/aosp17/kernel/unified/codecheck.py
++++ b/aosp17/kernel/unified/codecheck.py
+@@ -1,32 +1,28 @@
+ #!/usr/bin/env python3
+ # SPDX-License-Identifier: Apache-2.0
+-"""Catch functional drift that symbol CRCs alone cannot detect."""
++"""Verify all shipped module bytes, including modinfo, relocations and Build IDs."""
+ from pathlib import Path
+ import hashlib
+-import subprocess
+ import sys
+-import tempfile
+ 
+ 
+ def code_inventory(root):
+-    with tempfile.TemporaryDirectory() as tmp:
+-        text = Path(tmp, "text")
+-        rows = []
+-        for path in sorted(root.glob("*/*.ko")):
+-            subprocess.run(["llvm-objcopy", "--dump-section", ".text=" + str(text),
+-                            path, Path(tmp, "scratch.o")], check=True)
+-            sha = hashlib.sha256(text.read_bytes()).hexdigest()
+-            text.unlink()
+-            rows.append(f"{sha}  {path.relative_to(root)}")
++    rows = []
++    for path in sorted(root.rglob("*.ko")):
++        if not path.is_file() or path.resolve() != path:
++            raise ValueError(("non-regular module or symlink", path))
++        with path.open("rb") as stream:
++            sha = hashlib.file_digest(stream, "sha256").hexdigest()
++        rows.append(f"{sha}  {path.relative_to(root)}")
+     return rows
+ 
+ 
+ if __name__ == "__main__":
+     expected = Path(__file__).with_name("code.sha256").read_text().splitlines()
+-    actual = code_inventory(Path(sys.argv[1]))
++    actual = code_inventory(Path(sys.argv[1]).resolve(strict=True))
+     paths = sorted(f"{part}/{name}" for part, manifest in
+                    (("boot", "boot.load"), ("vendor", "vendor.list"))
+                    for name in Path(__file__).with_name(manifest).read_text().splitlines())
+     if [line.split("  ", 1)[1] for line in expected] != paths or expected != actual:
+-        raise ValueError(("review driver machine code changes", sorted(set(expected) ^ set(actual))))
+-    print("driver .text inventory OK", len(actual))
++        raise ValueError(("review full module changes", sorted(set(expected) ^ set(actual))))
++    print("verified complete module inventory", len(actual))
+diff --git a/aosp17/kernel/unified/compare-c208.py b/aosp17/kernel/unified/compare-c208.py
+deleted file mode 100644
+index 023acc512c5e679adea0c1666df589c5e3843e4e..0000000000000000000000000000000000000000
+--- a/aosp17/kernel/unified/compare-c208.py
++++ /dev/null
+@@ -1,54 +0,0 @@
+-#!/usr/bin/env python3
+-# SPDX-License-Identifier: Apache-2.0
+-"""C208 transition only: verify the complete export delta and missing WLAN import."""
+-import hashlib
+-from pathlib import Path
+-import subprocess
+-import sys
+-
+-OLD = "b1b548724988aa24ba4c623432a3f2ce401a474464ed119d94bb656940aec071"
+-REPAIRED = {"cpufreq_frequency_table_verify", "inet_rcv_saddr_equal",
+-            "inet_sk_get_local_port_range", "inet_csk_get_port"}
+-
+-
+-def symbols(path):
+-    rows = {}
+-    for line in path.read_text().splitlines():
+-        crc, symbol, *attributes = line.split("\t")
+-        if symbol in rows:
+-            raise ValueError(f"duplicate export: {symbol}")
+-        rows[symbol] = (int(crc, 16), attributes)
+-    return rows
+-
+-
+-def verify(before, after):
+-    if before.keys() != after.keys():
+-        raise ValueError(("exports changed", before.keys() ^ after.keys()))
+-    delta = set()
+-    for name, (crc, info) in after.items():
+-        old, prev = before[name]
+-        if not crc or prev != info:
+-            raise ValueError((name, "zero CRC or provider/visibility change", prev, info))
+-        if old != crc:
+-            if old or info[0] != "vmlinux":
+-                raise ValueError((name, hex(old), hex(crc)))
+-            delta.add(name)
+-    if delta != REPAIRED:
+-        raise ValueError(("unexpected repair set", delta))
+-    for name in sorted(delta):
+-        print(name, "0 ->", hex(after[name][0]))
+-    print("exports", len(after), "unchanged", len(after)-len(delta))
+-
+-
+-if __name__ == "__main__":
+-    ref, obj = map(Path, sys.argv[1:])
+-    if hashlib.sha256(ref.read_bytes()).hexdigest() != OLD:
+-        raise SystemExit("expected C208 reference Module.symvers")
+-    new = symbols(obj / "Module.symvers")
+-    verify(symbols(ref), new)
+-    wlan = obj / "net/wireless/cfg80211.ko"
+-    rows = subprocess.check_output(["modprobe", "--show-modversions", wlan], text=True)
+-    imports = {name: int(crc, 16) for crc, name in (line.split() for line in rows.splitlines())}
+-    if imports.get("inet_csk_get_port") != new["inet_csk_get_port"][0]:
+-        raise SystemExit("cfg80211: missing/wrong inet_csk_get_port CRC")
+-    print("cfg80211 inet_csk_get_port", hex(imports["inet_csk_get_port"]))
+diff --git a/aosp17/kernel/unified/release.sh b/aosp17/kernel/unified/release.sh
+index 6de0639bf9a69ec6dbdce7e788a20decd61b191f..92da57c4c1a7490916acddcdbfecbe940ddd7b7f 100644
+--- a/aosp17/kernel/unified/release.sh
++++ b/aosp17/kernel/unified/release.sh
+@@ -2,28 +2,30 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # Produce a new offline directory. A partial output without SHA256SUMS is invalid.
+ set -euo pipefail
+-if [[ $# != 5 ]]; then
+-    echo "usage: $0 build_dir boot_input c208_Module.symvers live-buildids.tsv new_release_dir" >&2
++if [[ $# != 4 ]]; then
++    echo "usage: $0 build_dir boot_input live-buildids.tsv new_release_dir" >&2
+     exit 2
+ fi
+ here=$(dirname "$(realpath "$0")")
+ build=$(realpath "$1")
+ boot=$(realpath "$2")
+-reference=$(realpath "$3")
+-ids=$(realpath "$4")
+-dest=$(realpath -m "$5")
++ids=$(realpath "$3")
++dest=$(realpath -m "$4")
+ exec 9>"$build/.build.lock"
+ flock -n 9
++# The input build cannot attest to its own ABI. Check both export tables
++# (including provider, namespace and visibility) against the board release.
++(cd "$build" && sha256sum --strict -c "$here/symvers.sha256")
++(cd "$build/out" && sha256sum --strict -c "$here/config.sha256")
+ (cd "$build" && sha256sum --strict -c build.sha256 && sha256sum --quiet --strict -c modules.sha256)
+ host=$(realpath "${AOSP_HOST_BIN:?set AOSP_HOST_BIN to out/host/linux-x86/bin}")
+ (cd "$host" && sha256sum -c "$here/host.sha256")
+ cmp "$here/src.id" "$build/source.current"
+ mkdir "$dest"
+ cd "$dest"
+-python3 -B "$here/compare-c208.py" "$reference" "$build/out"
+ python3 -B "$here/stage.py" "$build" modules
+ python3 -B "$here/codecheck.py" modules
+-bash "$here/../config-audit/gate.sh" "$build/out" modules/boot modules/vendor "$ids" gate
++bash "$here/../config-audit/gate.sh" "$build/out" modules/boot modules/vendor "$ids" gate --require-m3
+ export PATH="$host:$PATH"
+ mkdir boot
+ (cd boot && python3 -B "$here/pack-boot.py" "$boot" "$build/out/arch/arm64/boot/Image.gz" "$dest/modules/boot")
+diff --git a/aosp17/vendor/lenovo/tb371fc/README.md b/aosp17/vendor/lenovo/tb371fc/README.md
+index 259ee8248227c2b178ef4d45dec841d047981f30..4fbf6fe19d8c028ed001d1c02c5e1f34daea29ea 100644
+--- a/aosp17/vendor/lenovo/tb371fc/README.md
++++ b/aosp17/vendor/lenovo/tb371fc/README.md
+@@ -57,8 +57,11 @@ cp "$u/vendor.list" "$kernel/"
+ python3 -B "$BOARD/tools/extract-inputs.py" "$RAMDISK" "$PHYSICAL_VENDOR" --output "$INPUTS"
+ test ! -e "$board_vendor/proprietary"
+ cp -a "$INPUTS/vendor" "$board_vendor/proprietary"
++cp -a "$INPUTS/ramdisk/lib/firmware/ath11k" "$board_vendor/proprietary/firmware/"
+ ```
+ 
++QCA6390 在第一阶段探测，唤醒时 MHI 仍需从 `/vendor/firmware` 读取固件。两阶段共用 `migration/first-stage/firmware.sha256` 的同一组输入。不要将其他型号的固件混入此目录。
++
+ HEXAGONRPC 为 linux-msm/hexagonrpc 的本地检出，PATCHES 为研究仓库的 patches/sensors。只导出 守护进程、库和头文件，使用 Bionic 的 misc/fastrpc.h。上游旧 Android.bp 所列接口源文件与此版本不符。
+ 
+ ```bash
+@@ -87,11 +90,15 @@ cp "$MESA_A17_EGL/libEGL_mesa.so" "$dest/"
+ 
+ ## 构建与增量验证
+ 
++同一个 OUT_DIR 始终使用传统 Ninja。指定 SOONG_NINJA=ninja 后再运行 lunch 和 m，保留原生安装清理检查。混用 Siso 和 Ninja 可能丢失 .ninja_log 中的命令历史。首次生成完整图的时间与增量编译时间分别统计。
++
++为复现同一批 Vendor，显式指定同一 BUILD_DATETIME、BUILD_USERNAME、BUILD_HOSTNAME 和版本号。BoardConfig.mk 启用 AOSP 的 USE_FIXED_TIMESTAMP_IMG_FILES。该设置仅固定文件系统时间，不替代 build.prop 时间、签名和所有输入版本的一致性检查。
++
+ 先核验已导入的源码。
+ 
+ ```bash
+ (cd "$board_vendor/caf" && sha256sum -c ../caf.sha256)
+-export OUT_DIR=out
++export OUT_DIR=out SOONG_NINJA=ninja
+ source build/envsetup.sh
+ lunch tb371fc trunk_staging userdebug
+ m -j4 android.hardware.boot-service.tb371fc
+diff --git a/aosp17/device/lenovo/tb371fc/rro/TB371FCFramework/res/xml/power_profile.xml b/aosp17/device/lenovo/tb371fc/rro/TB371FCFramework/res/xml/power_profile.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..6da646fc914114c28361653b2dc095de5035e066
+--- /dev/null
++++ b/aosp17/device/lenovo/tb371fc/rro/TB371FCFramework/res/xml/power_profile.xml
+@@ -0,0 +1,108 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++    SPDX-License-Identifier: Apache-2.0
++    TB371FC / spinel. Estimates for Android battery attribution, not power limits.
++    QCA6390, display, audio and CPU coefficients: ZUI_16.0.474_241129_PRC
++    FrameworksResTarget.apk (SHA-256 a55988519fcfdec3deba969112c87827608f3c74253521bf805d580604365625).
++    Design capacity: MM8013 charge_full_design (10000000 uAh) on the test unit.
++    CPU entries follow CpuScalingPolicyReader ordering, including boost steps.
++-->
++<device name="Android">
++    <item name="battery.capacity">10000</item>
++    <item name="screen.on.display0">431.83</item>
++    <item name="screen.full.display0">1506.08</item>
++    <item name="cpu.active">7.6</item>
++    <item name="cpu.idle">34.15</item>
++    <item name="cpu.suspend">0</item>
++    <!-- CPUs 0, 1, 2, 3. Each value in mA, keyed by the frequency step. -->
++    <array name="cpu.scaling_step_power.policy0">
++        <value>3.31</value> <!-- 300000 kHz -->
++        <value>7.64</value> <!-- 403200 kHz -->
++        <value>10.24</value> <!-- 518400 kHz -->
++        <value>10.16</value> <!-- 614400 kHz -->
++        <value>16.54</value> <!-- 691200 kHz -->
++        <value>16.47</value> <!-- 787200 kHz -->
++        <value>20.54</value> <!-- 883200 kHz -->
++        <value>29.33</value> <!-- 979200 kHz -->
++        <value>35.85</value> <!-- 1075200 kHz -->
++        <value>33.54</value> <!-- 1171200 kHz -->
++        <value>45.16</value> <!-- 1248000 kHz -->
++        <value>52.46</value> <!-- 1344000 kHz -->
++        <value>54.56</value> <!-- 1420800 kHz -->
++        <value>62.35</value> <!-- 1516800 kHz -->
++        <value>66.56</value> <!-- 1612800 kHz -->
++        <value>75.15</value> <!-- 1708800 kHz -->
++        <value>91.65</value> <!-- 1804800 kHz -->
++    </array>
++    <!-- CPUs 4, 5, 6. Each value in mA, keyed by the frequency step. -->
++    <array name="cpu.scaling_step_power.policy4">
++        <value>19.64</value> <!-- 710400 kHz -->
++        <value>24.54</value> <!-- 825600 kHz -->
++        <value>36.44</value> <!-- 940800 kHz -->
++        <value>48.16</value> <!-- 1056000 kHz -->
++        <value>54.38</value> <!-- 1171200 kHz -->
++        <value>84.19</value> <!-- 1286400 kHz -->
++        <value>75.55</value> <!-- 1382400 kHz -->
++        <value>84.25</value> <!-- 1478400 kHz -->
++        <value>100.65</value> <!-- 1574400 kHz -->
++        <value>106.85</value> <!-- 1670400 kHz -->
++        <value>118.65</value> <!-- 1766400 kHz -->
++        <value>122.65</value> <!-- 1862400 kHz -->
++        <value>126.78</value> <!-- 1958400 kHz -->
++        <value>148.46</value> <!-- 2054400 kHz -->
++        <value>154.75</value> <!-- 2150400 kHz -->
++        <value>175.33</value> <!-- 2246400 kHz -->
++        <value>192.16</value> <!-- 2342400 kHz -->
++        <value>201.86</value> <!-- 2419200 kHz -->
++    </array>
++    <!-- CPUs 7. Each value in mA, keyed by the frequency step. -->
++    <array name="cpu.scaling_step_power.policy7">
++        <value>62</value> <!-- 844800 kHz -->
++        <value>71</value> <!-- 960000 kHz -->
++        <value>81</value> <!-- 1075200 kHz -->
++        <value>92</value> <!-- 1190400 kHz -->
++        <value>101</value> <!-- 1305600 kHz -->
++        <value>118</value> <!-- 1401600 kHz -->
++        <value>134</value> <!-- 1516800 kHz -->
++        <value>146</value> <!-- 1632000 kHz -->
++        <value>164</value> <!-- 1747200 kHz -->
++        <value>180</value> <!-- 1862400 kHz -->
++        <value>194</value> <!-- 1977600 kHz -->
++        <value>206</value> <!-- 2073600 kHz -->
++        <value>218</value> <!-- 2169600 kHz -->
++        <value>243</value> <!-- 2265600 kHz -->
++        <value>257</value> <!-- 2361600 kHz -->
++        <value>287</value> <!-- 2457600 kHz -->
++        <value>314</value> <!-- 2553600 kHz -->
++        <value>362</value> <!-- 2649600 kHz -->
++        <value>404</value> <!-- 2745600 kHz -->
++        <value>450</value> <!-- 2841600 kHz -->
++    </array>
++    <item name="wifi.on">0.69</item>
++    <item name="wifi.active">230.49</item>
++    <item name="wifi.scan">90.28</item>
++    <item name="wifi.controller.idle">1</item>
++    <item name="wifi.controller.rx">152</item>
++    <item name="wifi.controller.tx">190</item>
++    <item name="wifi.controller.voltage">3700</item>
++    <item name="bluetooth.on">0.58</item>
++    <item name="bluetooth.active">46.18</item>
++    <item name="bluetooth.controller.voltage">3700</item>
++    <item name="audio">20.41</item>
++    <item name="video">57.53</item>
++    <item name="camera.avg">346.15</item>
++    <item name="camera.flashlight">300.95</item>
++    <item name="bluetooth.controller.idle">6</item>
++    <item name="bluetooth.controller.rx">28</item>
++    <item name="bluetooth.controller.tx">36</item>
++    <array name="wifi.batchedscan">
++        <value>0.0001</value>
++        <value>0.001</value>
++        <value>0.01</value>
++        <value>0.1</value>
++        <value>1</value>
++    </array>
++    <array name="memory.bandwidths">
++        <value>17</value>
++    </array>
++</device>
+diff --git a/aosp17/kernel/unified/config.sha256 b/aosp17/kernel/unified/config.sha256
+new file mode 100644
+index 0000000000000000000000000000000000000000..801cabde04940b01c35e2bdd364e9c238dcd5b5f
+--- /dev/null
++++ b/aosp17/kernel/unified/config.sha256
+@@ -0,0 +1 @@
++c214b7dd12acfec39d8174894101cf713d322674349c0e29f1694202cbb5fd05  .config
+diff --git a/aosp17/kernel/unified/symvers.sha256 b/aosp17/kernel/unified/symvers.sha256
+new file mode 100644
+index 0000000000000000000000000000000000000000..73f8fc9bd499b016f4ff6cc7d70e27230212b071
+--- /dev/null
++++ b/aosp17/kernel/unified/symvers.sha256
+@@ -0,0 +1,2 @@
++eaf49bee770a17b356d00e98ffe6dbe364f77ab7a4e3ee049e7f03516b9cf830  out/Module.symvers
++9dba0d2bedae976a8dd55790e0f143406dafebef2a385c106e59e79e58c18872  oot/Module.symvers
+diff --git a/aosp17/kernel/unified/tb371fc_defconfig b/aosp17/kernel/unified/tb371fc_defconfig
+new file mode 100644
+index 0000000000000000000000000000000000000000..d146bd93c0224e6dcdde3573df5c4f0fc6eec6c0
+--- /dev/null
++++ b/aosp17/kernel/unified/tb371fc_defconfig
+@@ -0,0 +1,1841 @@
++# CONFIG_WERROR is not set
++CONFIG_LOCALVERSION="-tb371fc-android16-firststage"
++# CONFIG_LOCALVERSION_AUTO is not set
++CONFIG_SYSVIPC=y
++CONFIG_POSIX_MQUEUE=y
++CONFIG_AUDIT=y
++CONFIG_NO_HZ_IDLE=y
++CONFIG_HIGH_RES_TIMERS=y
++CONFIG_BPF_SYSCALL=y
++CONFIG_BPF_JIT=y
++CONFIG_PREEMPT=y
++CONFIG_IRQ_TIME_ACCOUNTING=y
++CONFIG_BSD_PROCESS_ACCT=y
++CONFIG_BSD_PROCESS_ACCT_V3=y
++CONFIG_TASKSTATS=y
++CONFIG_TASK_XACCT=y
++CONFIG_TASK_IO_ACCOUNTING=y
++CONFIG_PSI=y
++CONFIG_IKCONFIG=y
++CONFIG_IKCONFIG_PROC=y
++CONFIG_UCLAMP_TASK=y
++CONFIG_UCLAMP_BUCKETS_COUNT=20
++CONFIG_NUMA_BALANCING=y
++CONFIG_MEMCG=y
++CONFIG_BLK_CGROUP=y
++CONFIG_UCLAMP_TASK_GROUP=y
++CONFIG_CGROUP_PIDS=y
++CONFIG_CGROUP_FREEZER=y
++CONFIG_CGROUP_HUGETLB=y
++CONFIG_CPUSETS=y
++CONFIG_CPUSETS_V1=y
++CONFIG_CGROUP_DEVICE=y
++CONFIG_CGROUP_CPUACCT=y
++CONFIG_CGROUP_PERF=y
++CONFIG_CGROUP_BPF=y
++CONFIG_USER_NS=y
++CONFIG_SCHED_AUTOGROUP=y
++CONFIG_BLK_DEV_INITRD=y
++CONFIG_KALLSYMS_ALL=y
++CONFIG_PROFILING=y
++CONFIG_KEXEC=y
++CONFIG_KEXEC_FILE=y
++CONFIG_ARCH_ACTIONS=y
++CONFIG_ARCH_AIROHA=y
++CONFIG_ARCH_SUNXI=y
++CONFIG_ARCH_ALPINE=y
++CONFIG_ARCH_APPLE=y
++CONFIG_ARCH_ARTPEC=y
++CONFIG_ARCH_AXIADO=y
++CONFIG_ARCH_BCM=y
++CONFIG_ARCH_BCM2835=y
++CONFIG_ARCH_BCM_IPROC=y
++CONFIG_ARCH_BCMBCA=y
++CONFIG_ARCH_BRCMSTB=y
++CONFIG_ARCH_BERLIN=y
++CONFIG_ARCH_BLAIZE=y
++CONFIG_ARCH_CIX=y
++CONFIG_ARCH_EXYNOS=y
++CONFIG_ARCH_K3=y
++CONFIG_ARCH_LG1K=y
++CONFIG_ARCH_HISI=y
++CONFIG_ARCH_KEEMBAY=y
++CONFIG_ARCH_MEDIATEK=y
++CONFIG_ARCH_MESON=y
++CONFIG_ARCH_SPARX5=y
++CONFIG_ARCH_MVEBU=y
++CONFIG_ARCH_NXP=y
++CONFIG_ARCH_LAYERSCAPE=y
++CONFIG_ARCH_MXC=y
++CONFIG_ARCH_S32=y
++CONFIG_ARCH_MA35=y
++CONFIG_ARCH_NPCM=y
++CONFIG_ARCH_QCOM=y
++CONFIG_ARCH_REALTEK=y
++CONFIG_ARCH_RENESAS=y
++CONFIG_ARCH_ROCKCHIP=y
++CONFIG_ARCH_SEATTLE=y
++CONFIG_ARCH_INTEL_SOCFPGA=y
++CONFIG_ARCH_SOPHGO=y
++CONFIG_ARCH_STM32=y
++CONFIG_ARCH_SYNQUACER=y
++CONFIG_ARCH_TEGRA=y
++CONFIG_ARCH_TESLA_FSD=y
++CONFIG_ARCH_SPRD=y
++CONFIG_ARCH_THUNDER=y
++CONFIG_ARCH_THUNDER2=y
++CONFIG_ARCH_UNIPHIER=y
++CONFIG_ARCH_VEXPRESS=y
++CONFIG_ARCH_VISCONTI=y
++CONFIG_ARCH_XGENE=y
++CONFIG_ARCH_ZYNQMP=y
++CONFIG_ARM64_VA_BITS_48=y
++CONFIG_NUMA=y
++CONFIG_XEN=y
++CONFIG_COMPAT=y
++CONFIG_ARM64_PSEUDO_NMI=y
++# CONFIG_EFI is not set
++CONFIG_HIBERNATION=y
++CONFIG_PM_WAKELOCKS=y
++CONFIG_PM_WAKELOCKS_LIMIT=0
++# CONFIG_PM_WAKELOCKS_GC is not set
++CONFIG_WQ_POWER_EFFICIENT_DEFAULT=y
++CONFIG_ENERGY_MODEL=y
++CONFIG_CPU_IDLE=y
++CONFIG_ARM_PSCI_CPUIDLE=y
++CONFIG_CPU_FREQ=y
++CONFIG_CPU_FREQ_STAT=y
++CONFIG_CPU_FREQ_GOV_POWERSAVE=m
++CONFIG_CPU_FREQ_GOV_USERSPACE=y
++CONFIG_CPU_FREQ_GOV_ONDEMAND=y
++CONFIG_CPU_FREQ_GOV_CONSERVATIVE=m
++CONFIG_CPUFREQ_DT=y
++CONFIG_ARM_ALLWINNER_SUN50I_CPUFREQ_NVMEM=m
++CONFIG_ARM_ARMADA_37XX_CPUFREQ=y
++CONFIG_ARM_SCPI_CPUFREQ=y
++CONFIG_ARM_IMX_CPUFREQ_DT=m
++CONFIG_ARM_MEDIATEK_CPUFREQ=y
++CONFIG_ARM_QCOM_CPUFREQ_NVMEM=y
++CONFIG_ARM_QCOM_CPUFREQ_HW=y
++CONFIG_ARM_RASPBERRYPI_CPUFREQ=m
++CONFIG_ARM_SCMI_CPUFREQ=y
++CONFIG_ARM_TEGRA20_CPUFREQ=y
++CONFIG_ARM_TEGRA186_CPUFREQ=y
++CONFIG_QORIQ_CPUFREQ=y
++CONFIG_VIRTUALIZATION=y
++CONFIG_KVM=y
++CONFIG_KPROBES=y
++CONFIG_MODULES=y
++CONFIG_MODULE_UNLOAD=y
++CONFIG_MODVERSIONS=y
++CONFIG_BLK_INLINE_ENCRYPTION=y
++CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK=y
++# CONFIG_CORE_DUMP_DEFAULT_ELF_HEADERS is not set
++# CONFIG_COMPAT_BRK is not set
++CONFIG_MEMORY_HOTPLUG=y
++CONFIG_MEMORY_HOTREMOVE=y
++CONFIG_KSM=y
++CONFIG_MEMORY_FAILURE=y
++CONFIG_TRANSPARENT_HUGEPAGE=y
++CONFIG_TRANSPARENT_HUGEPAGE_MADVISE=y
++CONFIG_MEMFD_ASHMEM_SHIM=y
++CONFIG_USERFAULTFD=y
++CONFIG_LRU_GEN=y
++CONFIG_LRU_GEN_ENABLED=y
++CONFIG_NET=y
++CONFIG_PACKET=y
++CONFIG_XFRM_USER=y
++CONFIG_XFRM_INTERFACE=y
++CONFIG_NET_KEY=y
++CONFIG_NET_KEY_MIGRATE=y
++CONFIG_IP_MULTICAST=y
++CONFIG_IP_ADVANCED_ROUTER=y
++CONFIG_IP_MULTIPLE_TABLES=y
++CONFIG_IP_PNP=y
++CONFIG_IP_PNP_DHCP=y
++CONFIG_IP_PNP_BOOTP=y
++CONFIG_INET_ESP=y
++CONFIG_INET6_ESP=y
++CONFIG_IPV6_SIT=m
++CONFIG_IPV6_MULTIPLE_TABLES=y
++CONFIG_NETFILTER=y
++CONFIG_BRIDGE_NETFILTER=m
++CONFIG_NF_CONNTRACK=y
++CONFIG_NF_CONNTRACK_EVENTS=y
++CONFIG_NETFILTER_XTABLES_LEGACY=y
++CONFIG_NETFILTER_XT_MARK=y
++CONFIG_NETFILTER_XT_CONNMARK=y
++CONFIG_NETFILTER_XT_TARGET_IDLETIMER=y
++CONFIG_NETFILTER_XT_TARGET_LOG=m
++CONFIG_NETFILTER_XT_TARGET_NFLOG=y
++CONFIG_NETFILTER_XT_TARGET_MASQUERADE=y
++CONFIG_NETFILTER_XT_TARGET_TCPMSS=y
++CONFIG_NETFILTER_XT_MATCH_ADDRTYPE=y
++CONFIG_NETFILTER_XT_MATCH_BPF=y
++CONFIG_NETFILTER_XT_MATCH_COMMENT=y
++CONFIG_NETFILTER_XT_MATCH_CONNTRACK=y
++CONFIG_NETFILTER_XT_MATCH_IPVS=m
++CONFIG_NETFILTER_XT_MATCH_LIMIT=y
++CONFIG_NETFILTER_XT_MATCH_OWNER=y
++CONFIG_NETFILTER_XT_MATCH_POLICY=y
++CONFIG_NETFILTER_XT_MATCH_PKTTYPE=y
++CONFIG_NETFILTER_XT_MATCH_QUOTA=y
++CONFIG_NETFILTER_XT_MATCH_STATE=y
++CONFIG_NETFILTER_XT_MATCH_TCPMSS=y
++CONFIG_NETFILTER_XT_MATCH_U32=y
++CONFIG_IP_VS=m
++CONFIG_IP_NF_IPTABLES_LEGACY=y
++CONFIG_IP_NF_IPTABLES=y
++CONFIG_IP_NF_FILTER=y
++CONFIG_IP_NF_TARGET_REJECT=y
++CONFIG_IP_NF_NAT=y
++CONFIG_IP_NF_MANGLE=y
++CONFIG_IP_NF_RAW=y
++CONFIG_IP6_NF_IPTABLES_LEGACY=y
++CONFIG_IP6_NF_IPTABLES=y
++CONFIG_IP6_NF_FILTER=y
++CONFIG_IP6_NF_TARGET_REJECT=y
++CONFIG_IP6_NF_MANGLE=y
++CONFIG_IP6_NF_RAW=y
++CONFIG_IP6_NF_NAT=y
++CONFIG_BRIDGE=m
++CONFIG_BRIDGE_VLAN_FILTERING=y
++CONFIG_NET_DSA=m
++CONFIG_VLAN_8021Q=m
++CONFIG_VLAN_8021Q_GVRP=y
++CONFIG_VLAN_8021Q_MVRP=y
++CONFIG_NET_SCHED=y
++CONFIG_NET_SCH_CBS=m
++CONFIG_NET_SCH_ETF=m
++CONFIG_NET_SCH_TAPRIO=m
++CONFIG_NET_SCH_MQPRIO=m
++CONFIG_NET_SCH_INGRESS=m
++CONFIG_NET_CLS_BASIC=m
++CONFIG_NET_CLS_FLOWER=m
++CONFIG_NET_CLS_ACT=y
++CONFIG_NET_ACT_GACT=m
++CONFIG_NET_ACT_MIRRED=m
++CONFIG_NET_ACT_GATE=m
++CONFIG_VSOCKETS=y
++# CONFIG_VSOCKETS_DIAG is not set
++# CONFIG_VSOCKETS_LOOPBACK is not set
++CONFIG_HSR=m
++CONFIG_QRTR_TUN=m
++CONFIG_CAN=m
++CONFIG_BT=m
++CONFIG_BT_HIDP=m
++# CONFIG_BT_LE is not set
++CONFIG_BT_LEDS=y
++# CONFIG_BT_DEBUGFS is not set
++CONFIG_BT_HCIBTUSB=m
++CONFIG_BT_HCIBTUSB_MTK=y
++CONFIG_BT_HCIUART=m
++CONFIG_BT_HCIUART_LL=y
++CONFIG_BT_HCIUART_BCM=y
++CONFIG_BT_HCIUART_QCA=y
++CONFIG_BT_HCIUART_MRVL=y
++CONFIG_BT_MRVL=m
++CONFIG_BT_MRVL_SDIO=m
++CONFIG_BT_QCOMSMD=m
++CONFIG_BT_NXPUART=m
++CONFIG_CFG80211=m
++CONFIG_MAC80211=m
++CONFIG_RFKILL=m
++CONFIG_RFKILL_GPIO=m
++CONFIG_NET_9P=y
++CONFIG_NET_9P_VIRTIO=y
++CONFIG_NFC=m
++CONFIG_NFC_NCI=m
++CONFIG_NFC_S3FWRN5_I2C=m
++CONFIG_PCI=y
++CONFIG_PCIEPORTBUS=y
++CONFIG_PCIEAER=y
++CONFIG_PCI_IOV=y
++CONFIG_PCI_PASID=y
++CONFIG_HOTPLUG_PCI=y
++CONFIG_PCI_AARDVARK=y
++CONFIG_PCIE_ALTERA=y
++CONFIG_PCIE_ALTERA_MSI=y
++CONFIG_PCIE_BRCMSTB=m
++CONFIG_PCI_HOST_THUNDER_PEM=y
++CONFIG_PCI_HOST_THUNDER_ECAM=y
++CONFIG_PCI_HOST_GENERIC=y
++CONFIG_PCIE_MEDIATEK_GEN3=m
++CONFIG_PCI_TEGRA=y
++CONFIG_PCIE_RCAR_HOST=y
++CONFIG_PCIE_RCAR_EP=y
++CONFIG_PCIE_ROCKCHIP_HOST=m
++CONFIG_PCI_XGENE=y
++CONFIG_PCI_IMX6_HOST=y
++CONFIG_PCI_LAYERSCAPE=y
++CONFIG_PCI_HISI=y
++CONFIG_PCIE_KIRIN=y
++CONFIG_PCIE_HISI_STB=y
++CONFIG_PCIE_ARMADA_8K=y
++CONFIG_PCIE_TEGRA194_HOST=m
++CONFIG_PCIE_TEGRA194_EP=m
++CONFIG_PCIE_QCOM=y
++CONFIG_PCIE_RCAR_GEN4_HOST=m
++CONFIG_PCIE_RCAR_GEN4_EP=m
++CONFIG_PCIE_ROCKCHIP_DW_HOST=y
++CONFIG_PCIE_VISCONTI_HOST=y
++CONFIG_PCIE_LAYERSCAPE_GEN4=y
++CONFIG_PCI_ENDPOINT=y
++CONFIG_PCI_ENDPOINT_CONFIGFS=y
++CONFIG_PCI_EPF_TEST=m
++CONFIG_DEVTMPFS=y
++CONFIG_DEVTMPFS_MOUNT=y
++CONFIG_EXTRA_FIRMWARE="a650_sqe.fw a650_gmu.bin qcom/sm8250/lenovo/tb371fc/a650_zap.mdt qcom/sm8250/lenovo/tb371fc/a650_zap.b00 qcom/sm8250/lenovo/tb371fc/a650_zap.b01 qcom/sm8250/lenovo/tb371fc/a650_zap.b02 novatek_ts_tm_fw_6.bin qca/htbtfw20.tlv qca/htnv20.bin"
++CONFIG_EXTRA_FIRMWARE_DIR="/var/tmp/tb371fc-sync-full-build/fw-embedded"
++CONFIG_FW_LOADER_USER_HELPER=y
++CONFIG_HISILICON_LPC=y
++CONFIG_TEGRA_ACONNECT=m
++CONFIG_MHI_BUS_PCI_GENERIC=m
++CONFIG_ARM_SCPI_PROTOCOL=y
++CONFIG_ARM_SDE_INTERFACE=y
++CONFIG_RASPBERRYPI_FIRMWARE=y
++CONFIG_INTEL_STRATIX10_SERVICE=y
++CONFIG_INTEL_STRATIX10_RSU=m
++CONFIG_MTK_ADSP_IPC=m
++CONFIG_GOOGLE_FIRMWARE=y
++CONFIG_GOOGLE_CBMEM=m
++CONFIG_GOOGLE_COREBOOT_TABLE=m
++CONFIG_IMX_SCU=y
++CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE=y
++CONFIG_QCOM_QSEECOM=y
++CONFIG_EXYNOS_ACPM_PROTOCOL=m
++CONFIG_TEGRA_BPMP=y
++CONFIG_GNSS=m
++CONFIG_GNSS_MTK_SERIAL=m
++CONFIG_MTD=y
++CONFIG_MTD_BLOCK=y
++CONFIG_MTD_CFI=y
++CONFIG_MTD_CFI_ADV_OPTIONS=y
++CONFIG_MTD_CFI_INTELEXT=y
++CONFIG_MTD_CFI_AMDSTD=y
++CONFIG_MTD_CFI_STAA=y
++CONFIG_MTD_PHYSMAP=y
++CONFIG_MTD_PHYSMAP_OF=y
++CONFIG_MTD_DATAFLASH=y
++CONFIG_MTD_SST25L=y
++CONFIG_MTD_RAW_NAND=y
++CONFIG_MTD_NAND_DENALI_DT=y
++CONFIG_MTD_NAND_MARVELL=y
++CONFIG_MTD_NAND_BRCMNAND=m
++CONFIG_MTD_NAND_FSL_IFC=y
++CONFIG_MTD_NAND_QCOM=y
++CONFIG_MTD_SPI_NAND=m
++CONFIG_MTD_SPI_NOR=y
++CONFIG_MTD_UBI=m
++CONFIG_MTD_HYPERBUS=m
++CONFIG_HBMC_AM654=m
++CONFIG_OF_OVERLAY=y
++CONFIG_ZRAM=y
++CONFIG_ZRAM_BACKEND_LZ4=y
++CONFIG_ZRAM_BACKEND_ZSTD=y
++CONFIG_ZRAM_BACKEND_LZO=y
++CONFIG_BLK_DEV_LOOP=y
++CONFIG_BLK_DEV_NBD=m
++CONFIG_VIRTIO_BLK=y
++CONFIG_BLK_DEV_NVME=m
++CONFIG_QCOM_COINCELL=m
++CONFIG_QCOM_FASTRPC=m
++CONFIG_SRAM=y
++CONFIG_PCI_ENDPOINT_TEST=m
++CONFIG_EEPROM_AT24=m
++CONFIG_EEPROM_AT25=m
++CONFIG_UACCE=m
++CONFIG_MISC_RP1=m
++# CONFIG_SCSI_PROC_FS is not set
++CONFIG_BLK_DEV_SD=y
++CONFIG_SCSI_SAS_ATA=y
++CONFIG_SCSI_HISI_SAS=y
++CONFIG_MEGARAID_SAS=y
++CONFIG_SCSI_MPT3SAS=m
++CONFIG_ATA=y
++CONFIG_SATA_AHCI=y
++CONFIG_SATA_AHCI_PLATFORM=y
++CONFIG_AHCI_BRCM=m
++CONFIG_AHCI_DWC=m
++CONFIG_AHCI_CEVA=y
++CONFIG_AHCI_MVEBU=y
++CONFIG_AHCI_XGENE=y
++CONFIG_AHCI_QORIQ=y
++CONFIG_SATA_SIL24=y
++CONFIG_SATA_RCAR=y
++CONFIG_PATA_OF_PLATFORM=y
++CONFIG_MD=y
++CONFIG_BLK_DEV_MD=m
++CONFIG_BLK_DEV_DM=y
++CONFIG_DM_DEFAULT_KEY=y
++CONFIG_DM_MIRROR=m
++CONFIG_DM_ZERO=m
++CONFIG_DM_VERITY=y
++CONFIG_NETDEVICES=y
++CONFIG_MACVLAN=m
++CONFIG_MACVTAP=m
++CONFIG_TUN=y
++CONFIG_VETH=m
++CONFIG_VIRTIO_NET=y
++CONFIG_MHI_NET=m
++CONFIG_NET_DSA_BCM_SF2=m
++CONFIG_NET_DSA_MSCC_FELIX=m
++CONFIG_ENA_ETHERNET=m
++CONFIG_AMD_XGBE=y
++CONFIG_NET_XGENE=y
++CONFIG_ATL1C=m
++CONFIG_BCMGENET=m
++CONFIG_BNX2X=m
++CONFIG_SYSTEMPORT=m
++CONFIG_MACB=y
++CONFIG_THUNDER_NIC_PF=y
++CONFIG_FEC=y
++CONFIG_FSL_FMAN=y
++CONFIG_FSL_DPAA_ETH=y
++CONFIG_FSL_DPAA2_ETH=y
++CONFIG_FSL_ENETC=y
++CONFIG_FSL_ENETC_VF=y
++CONFIG_FSL_ENETC_QOS=y
++CONFIG_HIX5HD2_GMAC=y
++CONFIG_HNS_DSAF=y
++CONFIG_HNS_ENET=y
++CONFIG_HNS3=y
++CONFIG_HNS3_HCLGE=y
++CONFIG_HNS3_ENET=y
++CONFIG_E1000=y
++CONFIG_E1000E=y
++CONFIG_IGB=y
++CONFIG_IGBVF=y
++CONFIG_MVNETA=y
++CONFIG_MVPP2=y
++CONFIG_SKY2=y
++CONFIG_NET_VENDOR_MEDIATEK=y
++CONFIG_NET_MEDIATEK_STAR_EMAC=m
++CONFIG_MLX4_EN=m
++CONFIG_MLX5_CORE=m
++CONFIG_MLX5_CORE_EN=y
++CONFIG_QCOM_EMAC=m
++CONFIG_RMNET=m
++CONFIG_R8169=m
++CONFIG_SH_ETH=y
++CONFIG_RAVB=y
++CONFIG_RENESAS_ETHER_SWITCH=y
++CONFIG_RTSN=y
++CONFIG_SMC91X=y
++CONFIG_SMSC911X=y
++CONFIG_SNI_AVE=y
++CONFIG_SNI_NETSEC=y
++CONFIG_STMMAC_ETH=m
++CONFIG_DWMAC_MEDIATEK=m
++CONFIG_DWMAC_TEGRA=m
++CONFIG_TI_K3_AM65_CPSW_NUSS=y
++CONFIG_TI_ICSSG_PRUETH=m
++CONFIG_QCOM_IPA=m
++CONFIG_MESON_GXL_PHY=m
++CONFIG_AQUANTIA_PHY=y
++CONFIG_BCM54140_PHY=m
++CONFIG_MARVELL_PHY=m
++CONFIG_MARVELL_10G_PHY=y
++CONFIG_MARVELL_88Q2XXX_PHY=y
++CONFIG_MICREL_PHY=y
++CONFIG_MICROSEMI_PHY=y
++CONFIG_AT803X_PHY=y
++CONFIG_REALTEK_PHY=y
++CONFIG_ROCKCHIP_PHY=y
++CONFIG_DP83867_PHY=y
++CONFIG_DP83869_PHY=m
++CONFIG_DP83TD510_PHY=y
++CONFIG_VITESSE_PHY=y
++CONFIG_CAN_FLEXCAN=m
++CONFIG_CAN_M_CAN=m
++CONFIG_CAN_M_CAN_PLATFORM=m
++CONFIG_CAN_RCAR=m
++CONFIG_CAN_RCAR_CANFD=m
++CONFIG_CAN_MCP251XFD=m
++CONFIG_MDIO_GPIO=y
++CONFIG_MDIO_BUS_MUX_MULTIPLEXER=y
++CONFIG_MDIO_BUS_MUX_MMIOREG=y
++CONFIG_USB_PEGASUS=m
++CONFIG_USB_RTL8150=m
++CONFIG_USB_RTL8152=m
++CONFIG_USB_LAN78XX=m
++CONFIG_USB_USBNET=m
++CONFIG_USB_NET_DM9601=m
++CONFIG_USB_NET_SR9800=m
++CONFIG_USB_NET_SMSC75XX=m
++CONFIG_USB_NET_SMSC95XX=m
++CONFIG_USB_NET_PLUSB=m
++CONFIG_USB_NET_MCS7830=m
++CONFIG_ATH10K=m
++CONFIG_ATH10K_PCI=m
++CONFIG_ATH10K_SDIO=m
++CONFIG_ATH10K_SNOC=m
++CONFIG_WCN36XX=m
++CONFIG_ATH11K=m
++CONFIG_ATH11K_AHB=m
++CONFIG_ATH11K_PCI=m
++CONFIG_ATH12K=m
++CONFIG_BRCMFMAC=m
++CONFIG_IWLWIFI=m
++CONFIG_IWLDVM=m
++CONFIG_IWLMVM=m
++CONFIG_MWIFIEX=m
++CONFIG_MWIFIEX_SDIO=m
++CONFIG_MWIFIEX_PCIE=m
++CONFIG_MWIFIEX_USB=m
++CONFIG_MT7921E=m
++CONFIG_RSI_91X=m
++CONFIG_WL18XX=m
++CONFIG_WLCORE_SDIO=m
++CONFIG_WWAN=m
++CONFIG_MHI_WWAN_CTRL=m
++CONFIG_MHI_WWAN_MBIM=m
++CONFIG_INPUT_EVDEV=y
++CONFIG_KEYBOARD_ADC=m
++CONFIG_KEYBOARD_GPIO=y
++CONFIG_KEYBOARD_GPIO_POLLED=m
++CONFIG_KEYBOARD_SNVS_PWRKEY=m
++CONFIG_KEYBOARD_IMX_SC_KEY=m
++CONFIG_KEYBOARD_CROS_EC=y
++CONFIG_KEYBOARD_MTK_PMIC=m
++CONFIG_MOUSE_ELAN_I2C=m
++CONFIG_INPUT_TOUCHSCREEN=y
++CONFIG_TOUCHSCREEN_ATMEL_MXT=m
++CONFIG_TOUCHSCREEN_GOODIX=m
++CONFIG_TOUCHSCREEN_GOODIX_BERLIN_SPI=m
++CONFIG_TOUCHSCREEN_ELAN=m
++CONFIG_TOUCHSCREEN_EDT_FT5X06=m
++CONFIG_INPUT_MISC=y
++CONFIG_INPUT_BBNSM_PWRKEY=m
++CONFIG_INPUT_PM8941_PWRKEY=y
++CONFIG_INPUT_PM8XXX_VIBRATOR=m
++CONFIG_INPUT_TPS65219_PWRBUTTON=m
++CONFIG_INPUT_UINPUT=y
++CONFIG_INPUT_PWM_BEEPER=m
++CONFIG_INPUT_PWM_VIBRA=m
++CONFIG_INPUT_RK805_PWRKEY=m
++CONFIG_INPUT_DA9063_ONKEY=m
++CONFIG_INPUT_HISI_POWERKEY=y
++# CONFIG_SERIO_SERPORT is not set
++CONFIG_SERIO_AMBAKMI=y
++CONFIG_LEGACY_PTY_COUNT=16
++CONFIG_SERIAL_8250=y
++CONFIG_SERIAL_8250_CONSOLE=y
++CONFIG_SERIAL_8250_NR_UARTS=8
++CONFIG_SERIAL_8250_EXTENDED=y
++CONFIG_SERIAL_8250_SHARE_IRQ=y
++CONFIG_SERIAL_8250_BCM2835AUX=y
++CONFIG_SERIAL_8250_DW=y
++CONFIG_SERIAL_8250_EM=y
++CONFIG_SERIAL_8250_OMAP=y
++CONFIG_SERIAL_8250_MT6577=y
++CONFIG_SERIAL_8250_UNIPHIER=y
++CONFIG_SERIAL_OF_PLATFORM=y
++CONFIG_SERIAL_AMBA_PL011=y
++CONFIG_SERIAL_AMBA_PL011_CONSOLE=y
++CONFIG_SERIAL_MESON=y
++CONFIG_SERIAL_MESON_CONSOLE=y
++CONFIG_SERIAL_SAMSUNG=y
++CONFIG_SERIAL_SAMSUNG_CONSOLE=y
++CONFIG_SERIAL_TEGRA=y
++CONFIG_SERIAL_TEGRA_TCU=y
++CONFIG_SERIAL_IMX=y
++CONFIG_SERIAL_IMX_CONSOLE=y
++CONFIG_SERIAL_SH_SCI=y
++CONFIG_SERIAL_RSCI=y
++CONFIG_SERIAL_MSM=y
++CONFIG_SERIAL_MSM_CONSOLE=y
++CONFIG_SERIAL_QCOM_GENI=y
++CONFIG_SERIAL_QCOM_GENI_CONSOLE=y
++CONFIG_SERIAL_XILINX_PS_UART=y
++CONFIG_SERIAL_XILINX_PS_UART_CONSOLE=y
++CONFIG_SERIAL_FSL_LPUART=y
++CONFIG_SERIAL_FSL_LPUART_CONSOLE=y
++CONFIG_SERIAL_FSL_LINFLEXUART=y
++CONFIG_SERIAL_FSL_LINFLEXUART_CONSOLE=y
++CONFIG_SERIAL_STM32=y
++CONFIG_SERIAL_STM32_CONSOLE=y
++CONFIG_SERIAL_MVEBU_UART=y
++CONFIG_SERIAL_OWL=y
++CONFIG_SERIAL_DEV_BUS=y
++CONFIG_VIRTIO_CONSOLE=y
++CONFIG_IPMI_HANDLER=m
++CONFIG_IPMI_DEVICE_INTERFACE=m
++CONFIG_IPMI_SI=m
++CONFIG_HW_RANDOM=y
++CONFIG_HW_RANDOM_VIRTIO=y
++CONFIG_TCG_TPM=y
++CONFIG_TCG_TIS=m
++CONFIG_TCG_TIS_SPI=m
++CONFIG_TCG_TIS_SPI_CR50=y
++CONFIG_TCG_TIS_I2C_CR50=m
++CONFIG_TCG_TIS_I2C_INFINEON=y
++CONFIG_I2C_CHARDEV=y
++CONFIG_I2C_MUX=y
++CONFIG_I2C_MUX_PCA954x=y
++CONFIG_I2C_MUX_PINCTRL=m
++CONFIG_I2C_BCM2835=m
++CONFIG_I2C_CADENCE=m
++CONFIG_I2C_DESIGNWARE_CORE=y
++CONFIG_I2C_GPIO=m
++CONFIG_I2C_IMX=y
++CONFIG_I2C_IMX_LPI2C=y
++CONFIG_I2C_MESON=y
++CONFIG_I2C_MT65XX=y
++CONFIG_I2C_MV64XXX=y
++CONFIG_I2C_OMAP=y
++CONFIG_I2C_OWL=y
++CONFIG_I2C_PXA=y
++CONFIG_I2C_QCOM_CCI=m
++CONFIG_I2C_QCOM_GENI=y
++CONFIG_I2C_QUP=y
++CONFIG_I2C_RIIC=y
++CONFIG_I2C_RK3X=y
++CONFIG_I2C_RZV2M=m
++CONFIG_I2C_S3C2410=y
++CONFIG_I2C_SH_MOBILE=y
++CONFIG_I2C_TEGRA=y
++CONFIG_I2C_UNIPHIER_F=y
++CONFIG_I2C_RCAR=y
++CONFIG_I2C_CROS_EC_TUNNEL=y
++CONFIG_SPI=y
++CONFIG_SPI_ARMADA_3700=y
++CONFIG_SPI_BCM2835=m
++CONFIG_SPI_BCM2835AUX=m
++CONFIG_SPI_CADENCE_QUADSPI=y
++CONFIG_SPI_DESIGNWARE=m
++CONFIG_SPI_DW_DMA=y
++CONFIG_SPI_DW_MMIO=m
++CONFIG_SPI_FSL_LPSPI=y
++CONFIG_SPI_FSL_QUADSPI=y
++CONFIG_SPI_NXP_FLEXSPI=y
++CONFIG_SPI_IMX=m
++CONFIG_SPI_FSL_DSPI=y
++CONFIG_SPI_MESON_SPICC=m
++CONFIG_SPI_MESON_SPIFC=m
++CONFIG_SPI_MT65XX=y
++CONFIG_SPI_MTK_NOR=m
++CONFIG_SPI_OMAP24XX=m
++CONFIG_SPI_ORION=y
++CONFIG_SPI_PL022=y
++CONFIG_SPI_ROCKCHIP=y
++CONFIG_SPI_ROCKCHIP_SFC=m
++CONFIG_SPI_RPCIF=m
++CONFIG_SPI_RSPI=m
++CONFIG_SPI_RZV2H_RSPI=m
++CONFIG_SPI_RZV2M_CSI=m
++CONFIG_SPI_QCOM_QSPI=m
++CONFIG_SPI_QUP=y
++CONFIG_SPI_QCOM_GENI=y
++CONFIG_SPI_S3C64XX=y
++CONFIG_SPI_SH_MSIOF=m
++CONFIG_SPI_STM32_OSPI=m
++CONFIG_SPI_SUN6I=y
++CONFIG_SPI_TEGRA210_QUAD=m
++CONFIG_SPI_TEGRA114=m
++CONFIG_SPI_SPIDEV=m
++CONFIG_SPMI=y
++CONFIG_SPMI_MTK_PMIF=m
++CONFIG_PINCTRL_DA9062=m
++CONFIG_PINCTRL_MAX77620=y
++CONFIG_PINCTRL_RK805=m
++CONFIG_PINCTRL_SINGLE=y
++CONFIG_PINCTRL_OWL=y
++CONFIG_PINCTRL_S700=y
++CONFIG_PINCTRL_S900=y
++CONFIG_PINCTRL_BRCMSTB=y
++CONFIG_PINCTRL_BCM2712=y
++CONFIG_PINCTRL_IMX91=y
++CONFIG_PINCTRL_MSM=y
++CONFIG_PINCTRL_IPQ5018=y
++CONFIG_PINCTRL_IPQ5332=y
++CONFIG_PINCTRL_IPQ5424=y
++CONFIG_PINCTRL_IPQ8074=y
++CONFIG_PINCTRL_IPQ6018=y
++CONFIG_PINCTRL_IPQ9574=y
++CONFIG_PINCTRL_MSM8916=y
++CONFIG_PINCTRL_MSM8953=y
++CONFIG_PINCTRL_MSM8976=y
++CONFIG_PINCTRL_MSM8994=y
++CONFIG_PINCTRL_MSM8996=y
++CONFIG_PINCTRL_MSM8998=y
++CONFIG_PINCTRL_QCM2290=y
++CONFIG_PINCTRL_QCS404=y
++CONFIG_PINCTRL_QCS615=y
++CONFIG_PINCTRL_QCS8300=y
++CONFIG_PINCTRL_QDU1000=y
++CONFIG_PINCTRL_SA8775P=y
++CONFIG_PINCTRL_SC7180=y
++CONFIG_PINCTRL_SC7280=y
++CONFIG_PINCTRL_SC8180X=y
++CONFIG_PINCTRL_SC8280XP=y
++CONFIG_PINCTRL_SDM660=y
++CONFIG_PINCTRL_SDM670=y
++CONFIG_PINCTRL_SDM845=y
++CONFIG_PINCTRL_SDX75=y
++CONFIG_PINCTRL_SM4450=y
++CONFIG_PINCTRL_SM6115=y
++CONFIG_PINCTRL_SM6125=y
++CONFIG_PINCTRL_SM6350=y
++CONFIG_PINCTRL_SM6375=y
++CONFIG_PINCTRL_SM8150=y
++CONFIG_PINCTRL_SM8250=y
++CONFIG_PINCTRL_SM8350=y
++CONFIG_PINCTRL_SM8450=y
++CONFIG_PINCTRL_SM8550=y
++CONFIG_PINCTRL_SM8650=y
++CONFIG_PINCTRL_SM8750=y
++CONFIG_PINCTRL_X1E80100=y
++CONFIG_PINCTRL_QCOM_SPMI_PMIC=y
++CONFIG_PINCTRL_LPASS_LPI=m
++CONFIG_PINCTRL_SC7280_LPASS_LPI=m
++CONFIG_PINCTRL_SM6115_LPASS_LPI=m
++CONFIG_PINCTRL_SM8250_LPASS_LPI=m
++CONFIG_PINCTRL_SM8450_LPASS_LPI=m
++CONFIG_PINCTRL_SC8280XP_LPASS_LPI=m
++CONFIG_PINCTRL_SM8550_LPASS_LPI=m
++CONFIG_PINCTRL_SM8650_LPASS_LPI=m
++CONFIG_PINCTRL_SOPHGO_SG2000=y
++CONFIG_GPIO_ALTERA=m
++CONFIG_GPIO_DAVINCI=y
++CONFIG_GPIO_DWAPB=y
++CONFIG_GPIO_MB86S7X=y
++CONFIG_GPIO_MPC8XXX=y
++CONFIG_GPIO_MXC=y
++CONFIG_GPIO_PL061=y
++CONFIG_GPIO_RCAR=y
++CONFIG_GPIO_SYSCON=y
++CONFIG_GPIO_UNIPHIER=y
++CONFIG_GPIO_VF610=y
++CONFIG_GPIO_VISCONTI=y
++CONFIG_GPIO_WCD934X=m
++CONFIG_GPIO_XGENE=y
++CONFIG_GPIO_XGENE_SB=y
++CONFIG_GPIO_MAX732X=y
++CONFIG_GPIO_PCA953X=y
++CONFIG_GPIO_PCA953X_IRQ=y
++CONFIG_GPIO_PCF857X=m
++CONFIG_GPIO_TPIC2810=m
++CONFIG_GPIO_ADP5585=m
++CONFIG_GPIO_BD9571MWV=m
++CONFIG_GPIO_MAX77620=y
++CONFIG_GPIO_SL28CPLD=m
++CONFIG_GPIO_AGGREGATOR=m
++CONFIG_POWER_RESET_MSM=y
++CONFIG_POWER_RESET_QCOM_PON=y
++CONFIG_POWER_RESET_TORADEX_EC=m
++CONFIG_POWER_RESET_XGENE=y
++CONFIG_POWER_RESET_SYSCON=y
++CONFIG_POWER_RESET_SYSCON_POWEROFF=y
++CONFIG_SYSCON_REBOOT_MODE=y
++CONFIG_NVMEM_REBOOT_MODE=y
++CONFIG_POWER_SEQUENCING=y
++CONFIG_POWER_SEQUENCING_QCOM_WCN=y
++CONFIG_BATTERY_QCOM_BATTMGR=m
++CONFIG_BATTERY_SBS=m
++CONFIG_BATTERY_BQ27XXX=y
++CONFIG_BATTERY_MAX17042=m
++CONFIG_CHARGER_MT6360=m
++CONFIG_CHARGER_BQ25890=m
++CONFIG_CHARGER_BQ25980=m
++CONFIG_CHARGER_RK817=m
++CONFIG_FUEL_GAUGE_MM8013=m
++CONFIG_SENSORS_ARM_SCMI=y
++CONFIG_SENSORS_ARM_SCPI=y
++CONFIG_SENSORS_GPIO_FAN=m
++CONFIG_SENSORS_JC42=m
++CONFIG_SENSORS_LM75=m
++CONFIG_SENSORS_LM90=m
++CONFIG_SENSORS_PWM_FAN=m
++CONFIG_SENSORS_RASPBERRYPI_HWMON=m
++CONFIG_SENSORS_SL28CPLD=m
++CONFIG_SENSORS_INA2XX=m
++CONFIG_SENSORS_INA3221=m
++CONFIG_SENSORS_TMP102=m
++CONFIG_THERMAL_GOV_POWER_ALLOCATOR=y
++CONFIG_CPU_THERMAL=y
++CONFIG_DEVFREQ_THERMAL=y
++CONFIG_THERMAL_EMULATION=y
++CONFIG_IMX_SC_THERMAL=m
++CONFIG_IMX8MM_THERMAL=m
++CONFIG_K3_THERMAL=m
++CONFIG_QORIQ_THERMAL=m
++CONFIG_SUN8I_THERMAL=y
++CONFIG_ROCKCHIP_THERMAL=m
++CONFIG_ARMADA_THERMAL=y
++CONFIG_MTK_THERMAL=m
++CONFIG_MTK_LVTS_THERMAL=m
++CONFIG_BCM2711_THERMAL=m
++CONFIG_BCM2835_THERMAL=m
++CONFIG_BRCMSTB_THERMAL=m
++CONFIG_EXYNOS_THERMAL=y
++CONFIG_RCAR_THERMAL=y
++CONFIG_RCAR_GEN3_THERMAL=y
++CONFIG_RZG2L_THERMAL=y
++CONFIG_TEGRA_SOCTHERM=m
++CONFIG_TEGRA_BPMP_THERMAL=m
++CONFIG_GENERIC_ADC_THERMAL=m
++CONFIG_QCOM_TSENS=y
++CONFIG_QCOM_SPMI_ADC_TM5=m
++CONFIG_QCOM_SPMI_TEMP_ALARM=m
++CONFIG_QCOM_LMH=m
++CONFIG_UNIPHIER_THERMAL=y
++CONFIG_KHADAS_MCU_FAN_THERMAL=m
++CONFIG_WATCHDOG=y
++CONFIG_WATCHDOG_NOWAYOUT=y
++CONFIG_WATCHDOG_SYSFS=y
++CONFIG_WATCHDOG_PRETIMEOUT_GOV=y
++CONFIG_SL28CPLD_WATCHDOG=m
++CONFIG_ARM_SP805_WATCHDOG=y
++CONFIG_ARM_SBSA_WATCHDOG=y
++CONFIG_S3C2410_WATCHDOG=y
++CONFIG_DW_WATCHDOG=y
++CONFIG_K3_RTI_WATCHDOG=m
++CONFIG_SUNXI_WATCHDOG=m
++CONFIG_NPCM7XX_WATCHDOG=y
++CONFIG_IMX2_WDT=y
++CONFIG_IMX_SC_WDT=m
++CONFIG_IMX7ULP_WDT=m
++CONFIG_QCOM_WDT=y
++CONFIG_MESON_GXBB_WATCHDOG=m
++CONFIG_MESON_WATCHDOG=m
++CONFIG_ARM_SMC_WATCHDOG=y
++CONFIG_RENESAS_WDT=y
++CONFIG_RENESAS_RZG2LWDT=y
++CONFIG_RENESAS_RZV2HWDT=y
++CONFIG_UNIPHIER_WATCHDOG=y
++CONFIG_PM8916_WATCHDOG=m
++CONFIG_BCM2835_WDT=y
++CONFIG_BCM7038_WDT=m
++CONFIG_MFD_ADP5585=m
++CONFIG_MFD_ALTERA_SYSMGR=y
++CONFIG_MFD_BD9571MWV=y
++CONFIG_MFD_AXP20X_I2C=y
++CONFIG_MFD_AXP20X_RSB=y
++CONFIG_MFD_DA9062=m
++CONFIG_MFD_EXYNOS_LPASS=m
++CONFIG_MFD_HI6421_PMIC=y
++CONFIG_MFD_HI655X_PMIC=y
++CONFIG_MFD_MAX77620=y
++CONFIG_MFD_MAX77759=m
++CONFIG_MFD_MT6360=y
++CONFIG_MFD_MT6397=y
++CONFIG_MFD_SPMI_PMIC=y
++CONFIG_MFD_RK8XX_I2C=y
++CONFIG_MFD_RK8XX_SPI=y
++CONFIG_MFD_SEC_ACPM=m
++CONFIG_MFD_SEC_I2C=y
++CONFIG_MFD_SL28CPLD=y
++CONFIG_RZ_MTU3=y
++CONFIG_MFD_TI_AM335X_TSCADC=m
++CONFIG_MFD_TI_LP873X=m
++CONFIG_MFD_TPS65219=y
++CONFIG_MFD_TPS6594_I2C=m
++CONFIG_MFD_ROHM_BD718XX=y
++CONFIG_MFD_STM32_LPTIMER=m
++CONFIG_MFD_STM32_TIMERS=m
++CONFIG_MFD_WCD934X=m
++CONFIG_MFD_KHADAS_MCU=m
++CONFIG_REGULATOR_FIXED_VOLTAGE=y
++CONFIG_REGULATOR_AXP20X=y
++CONFIG_REGULATOR_BD718XX=y
++CONFIG_REGULATOR_BD9571MWV=y
++CONFIG_REGULATOR_CROS_EC=y
++CONFIG_REGULATOR_DA9211=m
++CONFIG_REGULATOR_FAN53555=y
++CONFIG_REGULATOR_GPIO=y
++CONFIG_REGULATOR_HI6421V530=y
++CONFIG_REGULATOR_HI655X=y
++CONFIG_REGULATOR_LP873X=m
++CONFIG_REGULATOR_MAX77620=y
++CONFIG_REGULATOR_MAX8973=y
++CONFIG_REGULATOR_MAX20411=m
++CONFIG_REGULATOR_MP8859=y
++CONFIG_REGULATOR_MT6315=m
++CONFIG_REGULATOR_MT6357=y
++CONFIG_REGULATOR_MT6358=y
++CONFIG_REGULATOR_MT6359=y
++CONFIG_REGULATOR_MT6360=y
++CONFIG_REGULATOR_MT6397=y
++CONFIG_REGULATOR_PCA9450=y
++CONFIG_REGULATOR_PF8X00=y
++CONFIG_REGULATOR_PFUZE100=y
++CONFIG_REGULATOR_PWM=y
++CONFIG_REGULATOR_QCOM_REFGEN=m
++CONFIG_REGULATOR_QCOM_RPMH=y
++CONFIG_REGULATOR_QCOM_SMD_RPM=y
++CONFIG_REGULATOR_QCOM_SPMI=y
++CONFIG_REGULATOR_QCOM_USB_VBUS=m
++CONFIG_REGULATOR_RAA215300=y
++CONFIG_REGULATOR_RK808=y
++CONFIG_REGULATOR_S2MPS11=y
++CONFIG_REGULATOR_TPS65132=m
++CONFIG_REGULATOR_TPS65219=y
++CONFIG_REGULATOR_VCTRL=m
++CONFIG_RC_CORE=m
++CONFIG_RC_DECODERS=y
++CONFIG_RC_DEVICES=y
++CONFIG_IR_GPIO_CIR=m
++CONFIG_IR_MESON=m
++CONFIG_IR_SUNXI=m
++CONFIG_MEDIA_CEC_SUPPORT=y
++CONFIG_CEC_MESON_G12A_AO=m
++CONFIG_MEDIA_SUPPORT=m
++CONFIG_MEDIA_CAMERA_SUPPORT=y
++CONFIG_MEDIA_ANALOG_TV_SUPPORT=y
++CONFIG_MEDIA_DIGITAL_TV_SUPPORT=y
++CONFIG_MEDIA_SDR_SUPPORT=y
++CONFIG_MEDIA_PLATFORM_SUPPORT=y
++# CONFIG_DVB_NET is not set
++CONFIG_MEDIA_USB_SUPPORT=y
++CONFIG_USB_VIDEO_CLASS=m
++CONFIG_V4L_PLATFORM_DRIVERS=y
++CONFIG_SDR_PLATFORM_DRIVERS=y
++CONFIG_V4L_MEM2MEM_DRIVERS=y
++CONFIG_VIDEO_AMPHION_VPU=m
++CONFIG_VIDEO_CADENCE_CSI2RX=m
++CONFIG_VIDEO_WAVE_VPU=m
++CONFIG_VIDEO_E5010_JPEG_ENC=m
++CONFIG_VIDEO_MEDIATEK_JPEG=m
++CONFIG_VIDEO_MEDIATEK_VCODEC=m
++CONFIG_VIDEO_MEDIATEK_MDP3=m
++CONFIG_VIDEO_IMX7_CSI=m
++CONFIG_VIDEO_IMX_MIPI_CSIS=m
++CONFIG_VIDEO_IMX8_ISI=m
++CONFIG_VIDEO_IMX8_ISI_M2M=y
++CONFIG_VIDEO_IMX8_JPEG=m
++CONFIG_VIDEO_QCOM_CAMSS=m
++CONFIG_VIDEO_QCOM_IRIS=m
++CONFIG_VIDEO_QCOM_VENUS=m
++CONFIG_VIDEO_RCAR_CSI2=m
++CONFIG_VIDEO_RCAR_ISP=m
++CONFIG_VIDEO_RCAR_VIN=m
++CONFIG_VIDEO_RZG2L_CSI2=m
++CONFIG_VIDEO_RZG2L_CRU=m
++CONFIG_VIDEO_RENESAS_FCP=m
++CONFIG_VIDEO_RENESAS_FDP1=m
++CONFIG_VIDEO_RENESAS_VSP1=m
++CONFIG_VIDEO_RCAR_DRIF=m
++CONFIG_VIDEO_ROCKCHIP_RGA=m
++CONFIG_VIDEO_SAMSUNG_EXYNOS_GSC=m
++CONFIG_VIDEO_SAMSUNG_S5P_JPEG=m
++CONFIG_VIDEO_SAMSUNG_S5P_MFC=m
++CONFIG_VIDEO_SUN6I_CSI=m
++CONFIG_VIDEO_SYNOPSYS_HDMIRX=m
++CONFIG_VIDEO_SYNOPSYS_HDMIRX_LOAD_DEFAULT_EDID=y
++CONFIG_VIDEO_TI_J721E_CSI2RX=m
++CONFIG_VIDEO_HANTRO=m
++CONFIG_VIDEO_IMX219=m
++CONFIG_VIDEO_IMX412=m
++CONFIG_VIDEO_OV5640=m
++CONFIG_VIDEO_OV5645=m
++CONFIG_DRM=y
++CONFIG_DRM_HDLCD=m
++CONFIG_DRM_MALI_DISPLAY=m
++CONFIG_DRM_KOMEDA=m
++CONFIG_DRM_NOUVEAU=m
++CONFIG_DRM_EXYNOS=m
++CONFIG_DRM_EXYNOS5433_DECON=y
++CONFIG_DRM_EXYNOS7_DECON=y
++CONFIG_DRM_EXYNOS_DSI=y
++# CONFIG_DRM_EXYNOS_DP is not set
++CONFIG_DRM_EXYNOS_HDMI=y
++CONFIG_DRM_EXYNOS_MIC=y
++CONFIG_DRM_ROCKCHIP=m
++CONFIG_ROCKCHIP_VOP2=y
++CONFIG_ROCKCHIP_ANALOGIX_DP=y
++CONFIG_ROCKCHIP_CDN_DP=y
++CONFIG_ROCKCHIP_DW_HDMI=y
++CONFIG_ROCKCHIP_DW_HDMI_QP=y
++CONFIG_ROCKCHIP_DW_MIPI_DSI=y
++CONFIG_ROCKCHIP_INNO_HDMI=y
++CONFIG_ROCKCHIP_LVDS=y
++CONFIG_DRM_RCAR_DU=m
++CONFIG_DRM_RCAR_DW_HDMI=m
++CONFIG_DRM_RZG2L_DU=m
++CONFIG_DRM_SUN4I=m
++CONFIG_DRM_VIRTIO_GPU=y
++CONFIG_DRM_MSM=y
++CONFIG_DRM_TEGRA=m
++CONFIG_DRM_PANEL_BOE_TV101WUM_NL6=m
++CONFIG_DRM_PANEL_LVDS=m
++CONFIG_DRM_PANEL_HIMAX_HX8279=m
++CONFIG_DRM_PANEL_ILITEK_ILI9882T=m
++CONFIG_DRM_PANEL_KHADAS_TS050=m
++CONFIG_DRM_PANEL_MANTIX_MLAF057WE51=m
++CONFIG_DRM_PANEL_NOVATEK_NT36523=m
++CONFIG_DRM_PANEL_NOVATEK_NT36672E=m
++CONFIG_DRM_PANEL_RAYDIUM_RM67191=m
++CONFIG_DRM_PANEL_SAMSUNG_ATNA33XC20=m
++CONFIG_DRM_PANEL_SITRONIX_ST7703=m
++CONFIG_DRM_PANEL_STARTEK_KD070FHFID015=m
++CONFIG_DRM_PANEL_EDP=m
++CONFIG_DRM_PANEL_SIMPLE=m
++CONFIG_DRM_PANEL_TRULY_NT35597_WQXGA=m
++CONFIG_DRM_PANEL_VISIONOX_VTDR6130=m
++CONFIG_DRM_FSL_LDB=m
++CONFIG_DRM_I2C_NXP_TDA998X=m
++CONFIG_DRM_ITE_IT6263=m
++CONFIG_DRM_LONTIUM_LT8912B=m
++CONFIG_DRM_LONTIUM_LT9611=m
++CONFIG_DRM_LONTIUM_LT9611UXC=m
++CONFIG_DRM_ITE_IT66121=m
++CONFIG_DRM_NWL_MIPI_DSI=m
++CONFIG_DRM_PARADE_PS8640=m
++CONFIG_DRM_SII902X=m
++CONFIG_DRM_SIMPLE_BRIDGE=m
++CONFIG_DRM_THINE_THC63LVD1024=m
++CONFIG_DRM_TOSHIBA_TC358767=m
++CONFIG_DRM_TOSHIBA_TC358768=m
++CONFIG_DRM_TI_TFP410=m
++CONFIG_DRM_TI_SN65DSI83=m
++CONFIG_DRM_TI_SN65DSI86=m
++CONFIG_DRM_ANALOGIX_ANX7625=m
++CONFIG_DRM_I2C_ADV7511=m
++CONFIG_DRM_I2C_ADV7511_AUDIO=y
++CONFIG_DRM_CDNS_DSI=m
++CONFIG_DRM_CDNS_MHDP8546=m
++CONFIG_DRM_IMX8MP_DW_HDMI_BRIDGE=m
++CONFIG_DRM_DW_HDMI_AHB_AUDIO=m
++CONFIG_DRM_DW_HDMI_CEC=m
++CONFIG_DRM_IMX_DCSS=m
++CONFIG_DRM_V3D=m
++CONFIG_DRM_VC4=m
++CONFIG_DRM_ETNAVIV=m
++CONFIG_DRM_HISI_HIBMC=m
++CONFIG_DRM_HISI_KIRIN=m
++CONFIG_DRM_MEDIATEK=m
++CONFIG_DRM_MEDIATEK_DP=m
++CONFIG_DRM_MEDIATEK_HDMI=m
++CONFIG_DRM_MXSFB=m
++CONFIG_DRM_IMX_LCDIF=m
++CONFIG_DRM_MESON=m
++CONFIG_DRM_PL111=m
++CONFIG_DRM_LIMA=m
++CONFIG_DRM_PANFROST=m
++CONFIG_DRM_PANTHOR=m
++CONFIG_DRM_TIDSS=m
++CONFIG_DRM_POWERVR=m
++CONFIG_FB=y
++CONFIG_FB_SIMPLE=y
++CONFIG_FB_MODE_HELPERS=y
++CONFIG_BACKLIGHT_CLASS_DEVICE=y
++CONFIG_BACKLIGHT_PWM=m
++CONFIG_BACKLIGHT_LP855X=m
++CONFIG_BACKLIGHT_TB371FC_KTZ8866=m
++CONFIG_LOGO=y
++# CONFIG_LOGO_LINUX_MONO is not set
++# CONFIG_LOGO_LINUX_VGA16 is not set
++CONFIG_SOUND=m
++CONFIG_SND=m
++CONFIG_SND_ALOOP=m
++CONFIG_SND_HDA_TEGRA=m
++CONFIG_SND_HDA_CODEC_HDMI=m
++CONFIG_SND_USB_AUDIO=m
++CONFIG_SND_SOC=m
++CONFIG_SND_BCM2835_SOC_I2S=m
++CONFIG_SND_SOC_FSL_ASRC=m
++CONFIG_SND_SOC_FSL_MICFIL=m
++CONFIG_SND_SOC_FSL_EASRC=m
++CONFIG_SND_IMX_SOC=m
++CONFIG_SND_SOC_IMX_SGTL5000=m
++CONFIG_SND_SOC_FSL_ASOC_CARD=m
++CONFIG_SND_SOC_IMX_AUDMIX=m
++CONFIG_SND_SOC_MT8183=m
++CONFIG_SND_SOC_MT8183_MT6358_TS3A227E_MAX98357A=m
++CONFIG_SND_SOC_MT8183_DA7219_MAX98357A=m
++CONFIG_SND_SOC_MT8188=m
++CONFIG_SND_SOC_MT8188_MT6359=m
++CONFIG_SND_SOC_MT8192=m
++CONFIG_SND_SOC_MT8192_MT6359_RT1015_RT5682=m
++CONFIG_SND_SOC_MT8195=m
++CONFIG_SND_SOC_MT8195_MT6359=m
++CONFIG_SND_SOC_MT8365=m
++CONFIG_SND_SOC_MT8365_MT6357=m
++CONFIG_SND_MESON_AXG_SOUND_CARD=m
++CONFIG_SND_MESON_GX_SOUND_CARD=m
++CONFIG_SND_SOC_QCOM=m
++CONFIG_SND_SOC_APQ8016_SBC=m
++CONFIG_SND_SOC_MSM8996=m
++CONFIG_SND_SOC_SDM845=m
++CONFIG_SND_SOC_SM8250=m
++CONFIG_SND_SOC_SC8280XP=m
++CONFIG_SND_SOC_SC7180=m
++CONFIG_SND_SOC_SC7280=m
++CONFIG_SND_SOC_X1E80100=m
++CONFIG_SND_SOC_RCAR=m
++CONFIG_SND_SOC_MSIOF=m
++CONFIG_SND_SOC_RZ=m
++CONFIG_SND_SOC_ROCKCHIP_I2S_TDM=m
++CONFIG_SND_SOC_ROCKCHIP_SAI=m
++CONFIG_SND_SOC_ROCKCHIP_SPDIF=m
++CONFIG_SND_SOC_ROCKCHIP_RT5645=m
++CONFIG_SND_SOC_RK3399_GRU_SOUND=m
++CONFIG_SND_SOC_SAMSUNG=m
++CONFIG_SND_SUN8I_CODEC=m
++CONFIG_SND_SUN8I_CODEC_ANALOG=m
++CONFIG_SND_SUN50I_CODEC_ANALOG=m
++CONFIG_SND_SUN4I_I2S=m
++CONFIG_SND_SUN4I_SPDIF=m
++CONFIG_SND_SOC_TEGRA=m
++CONFIG_SND_SOC_TEGRA210_AHUB=m
++CONFIG_SND_SOC_TEGRA210_DMIC=m
++CONFIG_SND_SOC_TEGRA210_I2S=m
++CONFIG_SND_SOC_TEGRA210_OPE=m
++CONFIG_SND_SOC_TEGRA186_ASRC=m
++CONFIG_SND_SOC_TEGRA186_DSPK=m
++CONFIG_SND_SOC_TEGRA210_ADMAIF=m
++CONFIG_SND_SOC_TEGRA210_MVC=m
++CONFIG_SND_SOC_TEGRA210_SFC=m
++CONFIG_SND_SOC_TEGRA210_AMX=m
++CONFIG_SND_SOC_TEGRA210_ADX=m
++CONFIG_SND_SOC_TEGRA210_MIXER=m
++CONFIG_SND_SOC_TEGRA_AUDIO_GRAPH_CARD=m
++CONFIG_SND_SOC_J721E_EVM=m
++CONFIG_SND_SOC_SOF_TOPLEVEL=y
++CONFIG_SND_SOC_SOF_OF=m
++CONFIG_SND_SOC_SOF_MTK_TOPLEVEL=y
++CONFIG_SND_SOC_SOF_MT8186=m
++CONFIG_SND_SOC_SOF_MT8195=m
++CONFIG_SND_SOC_AK4613=m
++CONFIG_SND_SOC_AK4619=m
++CONFIG_SND_SOC_DA7213=m
++CONFIG_SND_SOC_ES7134=m
++CONFIG_SND_SOC_ES7241=m
++CONFIG_SND_SOC_ES8316=m
++CONFIG_SND_SOC_ES8328_I2C=m
++CONFIG_SND_SOC_GTM601=m
++CONFIG_SND_SOC_MSM8916_WCD_ANALOG=m
++CONFIG_SND_SOC_MSM8916_WCD_DIGITAL=m
++CONFIG_SND_SOC_RK3308=m
++CONFIG_SND_SOC_RK817=m
++CONFIG_SND_SOC_RT5640=m
++CONFIG_SND_SOC_RT5659=m
++CONFIG_SND_SOC_SIMPLE_AMPLIFIER=m
++CONFIG_SND_SOC_SIMPLE_MUX=m
++CONFIG_SND_SOC_TAS2552=m
++CONFIG_SND_SOC_TAS571X=m
++CONFIG_SND_SOC_TLV320AIC32X4_I2C=m
++CONFIG_SND_SOC_TLV320AIC3X_I2C=m
++CONFIG_SND_SOC_WCD9335=m
++CONFIG_SND_SOC_WCD934X=m
++CONFIG_SND_SOC_WCD939X_SDW=m
++CONFIG_SND_SOC_WM8524=m
++CONFIG_SND_SOC_WM8904=m
++CONFIG_SND_SOC_WM8960=m
++CONFIG_SND_SOC_WM8962=m
++CONFIG_SND_SOC_WM8978=m
++CONFIG_SND_SOC_WSA881X=m
++CONFIG_SND_SOC_WSA883X=m
++CONFIG_SND_SOC_WSA884X=m
++CONFIG_SND_SOC_NAU8822=m
++CONFIG_SND_SOC_LPASS_WSA_MACRO=m
++CONFIG_SND_SOC_LPASS_VA_MACRO=m
++CONFIG_SND_SIMPLE_CARD=m
++CONFIG_SND_AUDIO_GRAPH_CARD=m
++CONFIG_SND_AUDIO_GRAPH_CARD2=m
++CONFIG_UHID=y
++CONFIG_HID_MULTITOUCH=m
++CONFIG_I2C_HID_OF=m
++CONFIG_I2C_HID_OF_ELAN=m
++CONFIG_USB=y
++CONFIG_USB_OTG=y
++CONFIG_USB_XHCI_HCD=y
++CONFIG_USB_XHCI_PCI_RENESAS=m
++CONFIG_USB_XHCI_RZV2M=y
++CONFIG_USB_XHCI_TEGRA=y
++CONFIG_USB_BRCMSTB=m
++CONFIG_USB_EHCI_HCD=y
++CONFIG_USB_EHCI_EXYNOS=y
++CONFIG_USB_EHCI_HCD_PLATFORM=y
++CONFIG_USB_OHCI_HCD=y
++CONFIG_USB_OHCI_EXYNOS=y
++CONFIG_USB_OHCI_HCD_PLATFORM=y
++CONFIG_USB_RENESAS_USBHS_HCD=m
++CONFIG_USB_RENESAS_USBHS=m
++CONFIG_USB_ACM=m
++CONFIG_USB_STORAGE=y
++CONFIG_USB_CDNS_SUPPORT=m
++CONFIG_USB_CDNS3=m
++CONFIG_USB_CDNS3_GADGET=y
++CONFIG_USB_CDNS3_HOST=y
++CONFIG_USB_MTU3=y
++CONFIG_USB_MUSB_HDRC=y
++CONFIG_USB_MUSB_SUNXI=y
++CONFIG_USB_DWC3=y
++CONFIG_USB_DWC2=y
++CONFIG_USB_CHIPIDEA=y
++CONFIG_USB_CHIPIDEA_UDC=y
++CONFIG_USB_CHIPIDEA_HOST=y
++CONFIG_USB_ISP1760=y
++CONFIG_USB_SERIAL=m
++CONFIG_USB_SERIAL_CP210X=m
++CONFIG_USB_SERIAL_FTDI_SIO=m
++CONFIG_USB_SERIAL_OPTION=m
++CONFIG_USB_QCOM_EUD=m
++CONFIG_USB_HSIC_USB3503=y
++CONFIG_USB_ONBOARD_DEV=m
++CONFIG_NOP_USB_XCEIV=y
++CONFIG_USB_MXS_PHY=m
++CONFIG_USB_GADGET=y
++CONFIG_U_SERIAL_CONSOLE=y
++CONFIG_USB_RENESAS_USBHS_UDC=m
++CONFIG_USB_RZV2M_USB3DRD=y
++CONFIG_USB_RENESAS_USB3=m
++CONFIG_USB_TEGRA_XUDC=m
++CONFIG_USB_CONFIGFS=y
++CONFIG_USB_CONFIGFS_SERIAL=y
++CONFIG_USB_CONFIGFS_ACM=y
++CONFIG_USB_CONFIGFS_OBEX=y
++CONFIG_USB_CONFIGFS_NCM=y
++CONFIG_USB_CONFIGFS_ECM=y
++CONFIG_USB_CONFIGFS_ECM_SUBSET=y
++CONFIG_USB_CONFIGFS_RNDIS=y
++CONFIG_USB_CONFIGFS_EEM=y
++CONFIG_USB_CONFIGFS_MASS_STORAGE=y
++CONFIG_USB_CONFIGFS_F_FS=y
++CONFIG_USB_MASS_STORAGE=m
++CONFIG_TYPEC=m
++CONFIG_TYPEC_TCPM=m
++CONFIG_TYPEC_TCPCI=m
++CONFIG_TYPEC_RT1711H=m
++CONFIG_TYPEC_MT6360=m
++CONFIG_TYPEC_TCPCI_MAXIM=m
++CONFIG_TYPEC_FUSB302=m
++CONFIG_TYPEC_QCOM_PMIC=m
++CONFIG_TYPEC_UCSI=m
++CONFIG_UCSI_CCG=m
++CONFIG_UCSI_PMIC_GLINK=m
++CONFIG_TYPEC_TPS6598X=m
++CONFIG_TYPEC_HD3SS3220=m
++CONFIG_TYPEC_MUX_FSA4480=m
++CONFIG_TYPEC_MUX_GPIO_SBU=m
++CONFIG_TYPEC_MUX_IT5205=m
++CONFIG_TYPEC_MUX_NB7VPQ904M=m
++CONFIG_TYPEC_MUX_PS5169=m
++CONFIG_TYPEC_MUX_PS883X=m
++CONFIG_TYPEC_MUX_WCD939X_USBSS=m
++CONFIG_TYPEC_DP_ALTMODE=m
++CONFIG_MMC=y
++CONFIG_MMC_BLOCK_MINORS=32
++CONFIG_MMC_ARMMMCI=y
++CONFIG_MMC_SDHCI=y
++CONFIG_MMC_SDHCI_PLTFM=y
++CONFIG_MMC_SDHCI_OF_ARASAN=y
++CONFIG_MMC_SDHCI_OF_ESDHC=y
++CONFIG_MMC_SDHCI_OF_DWCMSHC=y
++CONFIG_MMC_SDHCI_OF_SPARX5=y
++CONFIG_MMC_SDHCI_CADENCE=y
++CONFIG_MMC_SDHCI_ESDHC_IMX=y
++CONFIG_MMC_SDHCI_TEGRA=y
++CONFIG_MMC_SDHCI_F_SDH30=y
++CONFIG_MMC_MESON_GX=y
++CONFIG_MMC_SDHCI_MSM=m
++CONFIG_MMC_SPI=y
++CONFIG_MMC_SDHI=y
++CONFIG_MMC_UNIPHIER=y
++CONFIG_MMC_DW=y
++CONFIG_MMC_DW_EXYNOS=y
++CONFIG_MMC_DW_HI3798CV200=y
++CONFIG_MMC_DW_K3=y
++CONFIG_MMC_DW_ROCKCHIP=y
++CONFIG_MMC_SUNXI=y
++CONFIG_MMC_BCM2835=y
++CONFIG_MMC_MTK=y
++CONFIG_MMC_SDHCI_XENON=y
++CONFIG_MMC_SDHCI_AM654=y
++CONFIG_MMC_OWL=y
++CONFIG_SCSI_UFSHCD=y
++CONFIG_SCSI_UFS_BSG=y
++CONFIG_SCSI_UFSHCD_PLATFORM=y
++CONFIG_SCSI_UFS_CDNS_PLATFORM=m
++CONFIG_SCSI_UFS_QCOM=y
++CONFIG_SCSI_UFS_HISI=y
++CONFIG_SCSI_UFS_RENESAS=m
++CONFIG_SCSI_UFS_TI_J721E=m
++CONFIG_SCSI_UFS_EXYNOS=y
++CONFIG_SCSI_UFS_ROCKCHIP=y
++CONFIG_NEW_LEDS=y
++CONFIG_LEDS_CLASS=y
++CONFIG_LEDS_CLASS_MULTICOLOR=m
++CONFIG_LEDS_LM3692X=m
++CONFIG_LEDS_PCA9532=m
++CONFIG_LEDS_GPIO=y
++CONFIG_LEDS_PWM=y
++CONFIG_LEDS_SYSCON=y
++CONFIG_LEDS_QCOM_LPG=m
++CONFIG_LEDS_TRIGGER_TIMER=y
++CONFIG_LEDS_TRIGGER_DISK=y
++CONFIG_LEDS_TRIGGER_HEARTBEAT=y
++CONFIG_LEDS_TRIGGER_CPU=y
++CONFIG_LEDS_TRIGGER_DEFAULT_ON=y
++CONFIG_LEDS_TRIGGER_PANIC=y
++CONFIG_EDAC=y
++CONFIG_EDAC_LAYERSCAPE=m
++CONFIG_RTC_CLASS=y
++CONFIG_RTC_DRV_DS1307=m
++CONFIG_RTC_DRV_HYM8563=m
++CONFIG_RTC_DRV_MAX77686=y
++CONFIG_RTC_DRV_RK808=m
++CONFIG_RTC_DRV_ISL1208=m
++CONFIG_RTC_DRV_PCF85363=m
++CONFIG_RTC_DRV_PCF8563=m
++CONFIG_RTC_DRV_M41T80=m
++CONFIG_RTC_DRV_BQ32K=m
++CONFIG_RTC_DRV_RX8581=m
++CONFIG_RTC_DRV_RV3028=m
++CONFIG_RTC_DRV_RV8803=m
++CONFIG_RTC_DRV_S5M=y
++CONFIG_RTC_DRV_DS3232=y
++CONFIG_RTC_DRV_PCF2127=m
++CONFIG_RTC_DRV_PCF85063=m
++CONFIG_RTC_DRV_DA9063=m
++CONFIG_RTC_DRV_CROS_EC=y
++CONFIG_RTC_DRV_FSL_FTM_ALARM=m
++CONFIG_RTC_DRV_S3C=y
++CONFIG_RTC_DRV_PL031=y
++CONFIG_RTC_DRV_SUN6I=y
++CONFIG_RTC_DRV_ARMADA38X=y
++CONFIG_RTC_DRV_PM8XXX=m
++CONFIG_RTC_DRV_TEGRA=y
++CONFIG_RTC_DRV_SNVS=m
++CONFIG_RTC_DRV_BBNSM=m
++CONFIG_RTC_DRV_IMX_SC=m
++CONFIG_RTC_DRV_MT6397=m
++CONFIG_RTC_DRV_XGENE=y
++CONFIG_RTC_DRV_TI_K3=m
++CONFIG_RTC_DRV_RENESAS_RTCA3=m
++CONFIG_RTC_DRV_S32G=m
++CONFIG_DMADEVICES=y
++CONFIG_DMA_BCM2835=y
++CONFIG_DMA_SUN6I=m
++CONFIG_FSL_EDMA=y
++CONFIG_IMX_SDMA=m
++CONFIG_K3_DMA=y
++CONFIG_MV_XOR=y
++CONFIG_MV_XOR_V2=y
++CONFIG_OWL_DMA=y
++CONFIG_PL330_DMA=y
++CONFIG_TEGRA186_GPC_DMA=y
++CONFIG_TEGRA20_APB_DMA=y
++CONFIG_TEGRA210_ADMA=m
++CONFIG_MTK_UART_APDMA=m
++CONFIG_QCOM_BAM_DMA=y
++CONFIG_QCOM_GPI_DMA=y
++CONFIG_QCOM_HIDMA_MGMT=y
++CONFIG_QCOM_HIDMA=y
++CONFIG_DW_EDMA=m
++CONFIG_RCAR_DMAC=y
++CONFIG_RENESAS_USB_DMAC=m
++CONFIG_RZ_DMAC=y
++CONFIG_TI_K3_UDMA=y
++CONFIG_TI_K3_UDMA_GLUE_LAYER=y
++CONFIG_STM32_DMA3=m
++CONFIG_DMABUF_HEAPS=y
++CONFIG_DMABUF_HEAPS_SYSTEM=y
++CONFIG_VFIO=y
++CONFIG_VFIO_PCI=y
++CONFIG_VIRTIO_PCI=y
++CONFIG_VIRTIO_BALLOON=y
++CONFIG_VIRTIO_MMIO=y
++CONFIG_XEN_GNTDEV=y
++CONFIG_XEN_GRANT_DEV_ALLOC=y
++CONFIG_GREYBUS=m
++CONFIG_GREYBUS_BEAGLEPLAY=m
++CONFIG_STAGING=y
++CONFIG_STAGING_MEDIA=y
++CONFIG_VIDEO_MAX96712=m
++CONFIG_VIDEO_MESON_VDEC=m
++CONFIG_SND_BCM2835=m
++CONFIG_CHROME_PLATFORMS=y
++CONFIG_CROS_EC=y
++CONFIG_CROS_EC_I2C=y
++CONFIG_CROS_EC_RPMSG=m
++CONFIG_CROS_EC_SPI=y
++CONFIG_CROS_KBD_LED_BACKLIGHT=m
++CONFIG_CROS_EC_CHARDEV=m
++CONFIG_COMMON_CLK_RK808=y
++CONFIG_COMMON_CLK_SCPI=y
++CONFIG_COMMON_CLK_CS2000_CP=y
++CONFIG_COMMON_CLK_FSL_SAI=y
++CONFIG_COMMON_CLK_S2MPS11=y
++CONFIG_COMMON_CLK_PWM=y
++CONFIG_COMMON_CLK_RS9_PCIE=y
++CONFIG_COMMON_CLK_VC3=y
++CONFIG_COMMON_CLK_VC5=y
++CONFIG_COMMON_CLK_BD718XX=m
++CONFIG_CLK_RASPBERRYPI=y
++CONFIG_CLK_IMX8MM=y
++CONFIG_CLK_IMX8MN=y
++CONFIG_CLK_IMX8MP=y
++CONFIG_CLK_IMX8MQ=y
++CONFIG_CLK_IMX8QXP=y
++CONFIG_CLK_IMX8ULP=y
++CONFIG_CLK_IMX93=y
++CONFIG_TI_SCI_CLK=y
++CONFIG_COMMON_CLK_QCOM=y
++CONFIG_CLK_X1E80100_CAMCC=m
++CONFIG_CLK_X1E80100_DISPCC=m
++CONFIG_CLK_X1E80100_GCC=y
++CONFIG_CLK_X1E80100_GPUCC=m
++CONFIG_CLK_X1E80100_TCSRCC=y
++CONFIG_CLK_X1P42100_GPUCC=m
++CONFIG_CLK_QCM2290_GPUCC=m
++CONFIG_QCOM_A53PLL=y
++CONFIG_QCOM_CLK_APCS_MSM8916=y
++CONFIG_QCOM_CLK_APCC_MSM8996=y
++CONFIG_QCOM_CLK_SMD_RPM=y
++CONFIG_QCOM_CLK_RPMH=y
++CONFIG_IPQ_APSS_6018=y
++CONFIG_IPQ_CMN_PLL=m
++CONFIG_IPQ_GCC_5018=y
++CONFIG_IPQ_GCC_5332=y
++CONFIG_IPQ_GCC_5424=y
++CONFIG_IPQ_GCC_6018=y
++CONFIG_IPQ_GCC_8074=y
++CONFIG_IPQ_GCC_9574=y
++CONFIG_IPQ_NSSCC_9574=m
++CONFIG_MSM_GCC_8916=y
++CONFIG_MSM_MMCC_8994=m
++CONFIG_MSM_GCC_8994=y
++CONFIG_MSM_GCC_8996=y
++CONFIG_MSM_MMCC_8996=m
++CONFIG_MSM_GCC_8998=y
++CONFIG_MSM_MMCC_8998=m
++CONFIG_QCM_GCC_2290=y
++CONFIG_QCM_DISPCC_2290=m
++CONFIG_QCS_DISPCC_615=m
++CONFIG_QCS_CAMCC_615=m
++CONFIG_QCS_GCC_404=y
++CONFIG_SA_CAMCC_8775P=m
++CONFIG_QCS_GCC_8300=y
++CONFIG_QCS_GCC_615=y
++CONFIG_QCS_GPUCC_615=m
++CONFIG_QCS_VIDEOCC_615=m
++CONFIG_SC_CAMCC_7280=m
++CONFIG_SC_CAMCC_8280XP=m
++CONFIG_SA_DISPCC_8775P=m
++CONFIG_SC_DISPCC_7280=m
++CONFIG_SC_DISPCC_8280XP=m
++CONFIG_SA_GCC_8775P=y
++CONFIG_SA_GPUCC_8775P=m
++CONFIG_SC_GCC_7180=y
++CONFIG_SC_GCC_7280=y
++CONFIG_SC_GCC_8180X=y
++CONFIG_SC_GCC_8280XP=y
++CONFIG_SC_GPUCC_7280=m
++CONFIG_SC_GPUCC_8280XP=m
++CONFIG_SC_LPASSCC_8280XP=m
++CONFIG_SC_LPASS_CORECC_7280=m
++CONFIG_SC_VIDEOCC_7280=m
++CONFIG_SDM_CAMCC_845=m
++CONFIG_QDU_GCC_1000=y
++CONFIG_SDM_GPUCC_845=y
++CONFIG_SDM_VIDEOCC_845=y
++CONFIG_SDM_DISPCC_845=y
++CONFIG_SDM_LPASSCC_845=m
++CONFIG_SDX_GCC_75=y
++CONFIG_SM_CAMCC_8250=m
++CONFIG_SM_CAMCC_8550=m
++CONFIG_SM_CAMCC_8650=m
++CONFIG_SM_DISPCC_6115=m
++CONFIG_SM_DISPCC_8250=y
++CONFIG_SM_DISPCC_8450=m
++CONFIG_SM_DISPCC_8550=m
++CONFIG_SM_DISPCC_8750=m
++CONFIG_SM_GCC_4450=y
++CONFIG_SM_GCC_6115=y
++CONFIG_SM_GCC_8350=y
++CONFIG_SM_GCC_8450=y
++CONFIG_SM_GCC_8550=y
++CONFIG_SM_GCC_8650=y
++CONFIG_SM_GCC_8750=y
++CONFIG_SM_GPUCC_6115=m
++CONFIG_SM_GPUCC_8150=y
++CONFIG_SM_GPUCC_8250=y
++CONFIG_SM_GPUCC_8350=m
++CONFIG_SM_GPUCC_8450=m
++CONFIG_SM_GPUCC_8550=m
++CONFIG_SM_GPUCC_8650=m
++CONFIG_SM_TCSRCC_8550=y
++CONFIG_SM_TCSRCC_8650=y
++CONFIG_SM_TCSRCC_8750=m
++CONFIG_SA_VIDEOCC_8775P=m
++CONFIG_SM_VIDEOCC_8250=y
++CONFIG_SM_VIDEOCC_8550=m
++CONFIG_QCOM_HFPLL=y
++CONFIG_CLK_GFM_LPASS_SM8250=m
++CONFIG_SM_VIDEOCC_8450=m
++CONFIG_CLK_RCAR_USB2_CLOCK_SEL=y
++CONFIG_CLK_RENESAS_VBATTB=m
++CONFIG_CLK_SOPHGO_CV1800=y
++CONFIG_HWSPINLOCK=y
++CONFIG_HWSPINLOCK_OMAP=m
++CONFIG_HWSPINLOCK_QCOM=y
++CONFIG_TEGRA186_TIMER=y
++CONFIG_CLKSRC_STM32_LP=y
++CONFIG_RENESAS_OSTM=y
++CONFIG_ARM_MHU=y
++CONFIG_EXYNOS_MBOX=m
++CONFIG_IMX_MBOX=y
++CONFIG_PLATFORM_MHU=y
++CONFIG_OMAP2PLUS_MBOX=m
++CONFIG_BCM2835_MBOX=y
++CONFIG_QCOM_APCS_IPC=y
++CONFIG_TEGRA_HSP_MBOX=y
++CONFIG_MTK_ADSP_MBOX=m
++CONFIG_QCOM_CPUCP_MBOX=m
++CONFIG_QCOM_IPCC=y
++CONFIG_CIX_MBOX=y
++CONFIG_ARM_SMMU=y
++CONFIG_ARM_SMMU_V3=y
++CONFIG_QCOM_IOMMU=y
++CONFIG_ROCKCHIP_IOMMU=y
++CONFIG_TEGRA_IOMMU_SMMU=y
++CONFIG_MTK_IOMMU=y
++CONFIG_REMOTEPROC=y
++CONFIG_IMX_REMOTEPROC=y
++CONFIG_MTK_SCP=m
++CONFIG_QCOM_Q6V5_ADSP=m
++CONFIG_QCOM_Q6V5_MSS=m
++CONFIG_QCOM_Q6V5_PAS=m
++CONFIG_QCOM_SYSMON=m
++CONFIG_QCOM_WCNSS_PIL=m
++CONFIG_TI_K3_DSP_REMOTEPROC=m
++CONFIG_TI_K3_M4_REMOTEPROC=m
++CONFIG_TI_K3_R5_REMOTEPROC=m
++CONFIG_RPMSG_CHAR=m
++CONFIG_RPMSG_CTRL=m
++CONFIG_RPMSG_QCOM_GLINK_RPM=y
++CONFIG_RPMSG_QCOM_GLINK_SMEM=m
++CONFIG_RPMSG_QCOM_SMD=y
++CONFIG_RPMSG_VIRTIO=y
++CONFIG_SOUNDWIRE=m
++CONFIG_SOUNDWIRE_QCOM=m
++CONFIG_FSL_DPAA=y
++CONFIG_FSL_MC_DPIO=y
++CONFIG_FSL_RCPM=y
++CONFIG_MTK_CMDQ=m
++CONFIG_MTK_DEVAPC=m
++CONFIG_MTK_PMIC_WRAP=y
++CONFIG_MTK_SVS=m
++CONFIG_QCOM_AOSS_QMP=y
++CONFIG_QCOM_COMMAND_DB=y
++CONFIG_QCOM_GENI_SE=y
++CONFIG_QCOM_LLCC=y
++CONFIG_QCOM_OCMEM=y
++CONFIG_QCOM_PMIC_GLINK=m
++CONFIG_QCOM_RMTFS_MEM=m
++CONFIG_QCOM_RPMH=y
++CONFIG_QCOM_SMEM=y
++CONFIG_QCOM_SMD_RPM=y
++CONFIG_QCOM_SMP2P=y
++CONFIG_QCOM_SMSM=y
++CONFIG_QCOM_SOCINFO=m
++CONFIG_QCOM_SPM=m
++CONFIG_QCOM_STATS=m
++CONFIG_QCOM_WCNSS_CTRL=m
++CONFIG_QCOM_APR=m
++CONFIG_QCOM_ICC_BWMON=m
++CONFIG_QCOM_PBS=m
++CONFIG_ROCKCHIP_IODOMAIN=y
++CONFIG_ARCH_TEGRA_132_SOC=y
++CONFIG_ARCH_TEGRA_210_SOC=y
++CONFIG_ARCH_TEGRA_186_SOC=y
++CONFIG_ARCH_TEGRA_194_SOC=y
++CONFIG_ARCH_TEGRA_234_SOC=y
++CONFIG_ARCH_TEGRA_241_SOC=y
++CONFIG_ARCH_TEGRA_264_SOC=y
++CONFIG_TI_PRUSS=m
++CONFIG_OWL_PM_DOMAINS=y
++CONFIG_RASPBERRYPI_POWER=y
++CONFIG_IMX_SCU_PD=y
++CONFIG_QCOM_CPR=y
++CONFIG_QCOM_RPMHPD=y
++CONFIG_QCOM_RPMPD=y
++CONFIG_TI_SCI_PM_DOMAINS=y
++CONFIG_ARM_IMX_BUS_DEVFREQ=y
++CONFIG_ARM_IMX8M_DDRC_DEVFREQ=m
++CONFIG_ARM_MEDIATEK_CCI_DEVFREQ=m
++CONFIG_PM_DEVFREQ_EVENT=y
++CONFIG_DEVFREQ_EVENT_ROCKCHIP_DFI=m
++CONFIG_EXTCON_PTN5150=m
++CONFIG_EXTCON_USB_GPIO=y
++CONFIG_EXTCON_USBC_CROS_EC=y
++CONFIG_FSL_IFC=y
++CONFIG_RENESAS_RPCIF=m
++CONFIG_STM32_OMM=m
++CONFIG_IIO=y
++CONFIG_EXYNOS_ADC=y
++CONFIG_IMX8QXP_ADC=m
++CONFIG_IMX93_ADC=m
++CONFIG_MAX9611=m
++CONFIG_MEDIATEK_MT6359_AUXADC=m
++CONFIG_MEDIATEK_MT6577_AUXADC=m
++CONFIG_QCOM_SPMI_VADC=m
++CONFIG_QCOM_SPMI_ADC5=m
++CONFIG_ROCKCHIP_SARADC=m
++CONFIG_RZG2L_ADC=m
++CONFIG_SOPHGO_CV1800B_ADC=m
++CONFIG_TI_ADS1015=m
++CONFIG_TI_AM335X_ADC=m
++CONFIG_IIO_CROS_EC_SENSORS_CORE=m
++CONFIG_IIO_CROS_EC_SENSORS=m
++CONFIG_IIO_ST_LSM6DSX=m
++CONFIG_IIO_CROS_EC_LIGHT_PROX=m
++CONFIG_SENSORS_ISL29018=m
++CONFIG_VCNL4000=m
++CONFIG_IIO_ST_MAGN_3AXIS=m
++CONFIG_IIO_STM32_TIMER_TRIGGER=m
++CONFIG_IIO_CROS_EC_BARO=m
++CONFIG_MPL3115=m
++CONFIG_PWM=y
++CONFIG_PWM_ADP5585=m
++CONFIG_PWM_BCM2835=m
++CONFIG_PWM_BRCMSTB=m
++CONFIG_PWM_CROS_EC=m
++CONFIG_PWM_IMX27=m
++CONFIG_PWM_MEDIATEK=m
++CONFIG_PWM_MESON=m
++CONFIG_PWM_MTK_DISP=m
++CONFIG_PWM_RENESAS_RCAR=m
++CONFIG_PWM_RENESAS_RZG2L_GPT=m
++CONFIG_PWM_RENESAS_RZ_MTU3=m
++CONFIG_PWM_RENESAS_TPU=m
++CONFIG_PWM_ROCKCHIP=y
++CONFIG_PWM_SAMSUNG=y
++CONFIG_PWM_SL28CPLD=m
++CONFIG_PWM_STM32=m
++CONFIG_PWM_SUN4I=m
++CONFIG_PWM_TEGRA=m
++CONFIG_PWM_TIECAP=m
++CONFIG_PWM_TIEHRPWM=m
++CONFIG_PWM_VISCONTI=m
++CONFIG_SL28CPLD_INTC=y
++CONFIG_QCOM_PDC=y
++CONFIG_QCOM_MPM=y
++CONFIG_TI_SCI_INTR_IRQCHIP=y
++CONFIG_TI_SCI_INTA_IRQCHIP=y
++CONFIG_RESET_GPIO=m
++CONFIG_RESET_IMX7=y
++CONFIG_RESET_QCOM_AOSS=y
++CONFIG_RESET_QCOM_PDC=m
++CONFIG_RESET_RZG2L_USBPHY_CTRL=y
++CONFIG_RESET_RZV2H_USB2PHY=m
++CONFIG_RESET_TI_SCI=y
++CONFIG_PHY_SNPS_EUSB2=m
++CONFIG_PHY_XGENE=y
++CONFIG_PHY_CAN_TRANSCEIVER=m
++CONFIG_PHY_NXP_PTN3222=m
++CONFIG_PHY_SUN4I_USB=y
++CONFIG_PHY_CADENCE_TORRENT=m
++CONFIG_PHY_CADENCE_DPHY=m
++CONFIG_PHY_CADENCE_DPHY_RX=m
++CONFIG_PHY_CADENCE_SIERRA=m
++CONFIG_PHY_CADENCE_SALVO=m
++CONFIG_PHY_MIXEL_MIPI_DPHY=m
++CONFIG_PHY_FSL_IMX8M_PCIE=y
++CONFIG_PHY_HI6220_USB=y
++CONFIG_PHY_HISTB_COMBPHY=y
++CONFIG_PHY_HISI_INNO_USB2=y
++CONFIG_PHY_MVEBU_CP110_COMPHY=y
++CONFIG_PHY_MTK_PCIE=m
++CONFIG_PHY_MTK_TPHY=y
++CONFIG_PHY_MTK_HDMI=m
++CONFIG_PHY_MTK_MIPI_DSI=m
++CONFIG_PHY_MTK_DP=m
++CONFIG_PHY_QCOM_EDP=m
++CONFIG_PHY_QCOM_PCIE2=m
++CONFIG_PHY_QCOM_QMP=y
++CONFIG_PHY_QCOM_QMP_PCIE_8996=m
++CONFIG_PHY_QCOM_QMP_USB=m
++CONFIG_PHY_QCOM_QUSB2=m
++CONFIG_PHY_QCOM_EUSB2_REPEATER=m
++CONFIG_PHY_QCOM_M31_USB=m
++CONFIG_PHY_QCOM_USB_HS=m
++CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2=y
++CONFIG_PHY_QCOM_USB_HS_28NM=m
++CONFIG_PHY_QCOM_USB_SS=m
++CONFIG_PHY_QCOM_SGMII_ETH=m
++CONFIG_PHY_R8A779F0_ETHERNET_SERDES=y
++CONFIG_PHY_RCAR_GEN3_PCIE=y
++CONFIG_PHY_RCAR_GEN3_USB2=y
++CONFIG_PHY_RCAR_GEN3_USB3=m
++CONFIG_PHY_ROCKCHIP_EMMC=y
++CONFIG_PHY_ROCKCHIP_INNO_HDMI=m
++CONFIG_PHY_ROCKCHIP_INNO_USB2=y
++CONFIG_PHY_ROCKCHIP_INNO_DSIDPHY=m
++CONFIG_PHY_ROCKCHIP_NANENG_COMBO_PHY=m
++CONFIG_PHY_ROCKCHIP_PCIE=m
++CONFIG_PHY_ROCKCHIP_SAMSUNG_HDPTX=m
++CONFIG_PHY_ROCKCHIP_SNPS_PCIE3=y
++CONFIG_PHY_ROCKCHIP_TYPEC=y
++CONFIG_PHY_ROCKCHIP_USBDP=m
++CONFIG_PHY_SAMSUNG_UFS=y
++CONFIG_PHY_UNIPHIER_USB2=y
++CONFIG_PHY_UNIPHIER_USB3=y
++CONFIG_PHY_TEGRA_XUSB=y
++CONFIG_PHY_AM654_SERDES=m
++CONFIG_PHY_J721E_WIZ=m
++CONFIG_OMAP_USB2=m
++CONFIG_ARM_CCI_PMU=m
++CONFIG_ARM_CCN=m
++CONFIG_ARM_CMN=m
++CONFIG_ARM_SMMU_V3_PMU=m
++CONFIG_ARM_DSU_PMU=m
++CONFIG_FSL_IMX8_DDR_PMU=m
++CONFIG_ARM_SPE_PMU=m
++CONFIG_ARM_CORESIGHT_PMU_ARCH_SYSTEM_PMU=m
++CONFIG_NVIDIA_CORESIGHT_PMU_ARCH_SYSTEM_PMU=m
++CONFIG_MESON_DDR_PMU=m
++CONFIG_ANDROID_BINDER_IPC=y
++CONFIG_ANDROID_BINDERFS=y
++CONFIG_NVMEM_LAYOUT_SL28_VPD=m
++CONFIG_NVMEM_IMX_OCOTP=y
++CONFIG_NVMEM_IMX_OCOTP_ELE=m
++CONFIG_NVMEM_IMX_OCOTP_SCU=y
++CONFIG_NVMEM_LAYERSCAPE_SFP=m
++CONFIG_NVMEM_MESON_EFUSE=m
++CONFIG_NVMEM_MTK_EFUSE=y
++CONFIG_NVMEM_QCOM_QFPROM=y
++CONFIG_NVMEM_QCOM_SEC_QFPROM=m
++CONFIG_NVMEM_RMEM=m
++CONFIG_NVMEM_ROCKCHIP_EFUSE=y
++CONFIG_NVMEM_ROCKCHIP_OTP=y
++CONFIG_NVMEM_SNVS_LPGPR=y
++CONFIG_NVMEM_SPMI_SDAM=m
++CONFIG_NVMEM_SUNXI_SID=y
++CONFIG_NVMEM_UNIPHIER_EFUSE=y
++CONFIG_FPGA=y
++CONFIG_FPGA_MGR_ALTERA_CVP=m
++CONFIG_FPGA_MGR_STRATIX10_SOC=m
++CONFIG_FPGA_BRIDGE=m
++CONFIG_ALTERA_FREEZE_BRIDGE=m
++CONFIG_FPGA_REGION=m
++CONFIG_OF_FPGA_REGION=m
++CONFIG_TEE=y
++CONFIG_OPTEE=y
++CONFIG_MUX_GPIO=m
++CONFIG_MUX_MMIO=y
++CONFIG_SLIM_QCOM_NGD_CTRL=m
++CONFIG_INTERCONNECT_IMX=y
++CONFIG_INTERCONNECT_IMX8MM=m
++CONFIG_INTERCONNECT_IMX8MN=m
++CONFIG_INTERCONNECT_IMX8MQ=m
++CONFIG_INTERCONNECT_IMX8MP=y
++CONFIG_INTERCONNECT_QCOM=y
++CONFIG_INTERCONNECT_QCOM_MSM8916=m
++CONFIG_INTERCONNECT_QCOM_MSM8996=y
++CONFIG_INTERCONNECT_QCOM_OSM_L3=y
++CONFIG_INTERCONNECT_QCOM_QCM2290=y
++CONFIG_INTERCONNECT_QCOM_QCS404=m
++CONFIG_INTERCONNECT_QCOM_QCS615=y
++CONFIG_INTERCONNECT_QCOM_QCS8300=y
++CONFIG_INTERCONNECT_QCOM_QDU1000=y
++CONFIG_INTERCONNECT_QCOM_SA8775P=y
++CONFIG_INTERCONNECT_QCOM_SC7180=y
++CONFIG_INTERCONNECT_QCOM_SC7280=y
++CONFIG_INTERCONNECT_QCOM_SC8180X=y
++CONFIG_INTERCONNECT_QCOM_SC8280XP=y
++CONFIG_INTERCONNECT_QCOM_SDM845=y
++CONFIG_INTERCONNECT_QCOM_SDX75=y
++CONFIG_INTERCONNECT_QCOM_SM6115=y
++CONFIG_INTERCONNECT_QCOM_SM8150=y
++CONFIG_INTERCONNECT_QCOM_SM8250=y
++CONFIG_INTERCONNECT_QCOM_SM8350=y
++CONFIG_INTERCONNECT_QCOM_SM8450=y
++CONFIG_INTERCONNECT_QCOM_SM8550=y
++CONFIG_INTERCONNECT_QCOM_SM8650=y
++CONFIG_INTERCONNECT_QCOM_SM8750=y
++CONFIG_INTERCONNECT_QCOM_X1E80100=y
++CONFIG_COUNTER=m
++CONFIG_RZ_MTU3_CNT=m
++CONFIG_STM32_TIMER_CNT=m
++CONFIG_TI_EQEP=m
++CONFIG_HTE=y
++CONFIG_HTE_TEGRA194=y
++CONFIG_HTE_TEGRA194_TEST=m
++CONFIG_EXT4_FS=y
++CONFIG_EXT4_FS_POSIX_ACL=y
++CONFIG_EXT4_FS_SECURITY=y
++CONFIG_BTRFS_FS=m
++CONFIG_BTRFS_FS_POSIX_ACL=y
++CONFIG_F2FS_FS=y
++CONFIG_F2FS_FS_SECURITY=y
++CONFIG_F2FS_UNFAIR_RWSEM=y
++CONFIG_FS_ENCRYPTION=y
++CONFIG_FS_ENCRYPTION_INLINE_CRYPT=y
++CONFIG_FS_VERITY=y
++CONFIG_FANOTIFY=y
++CONFIG_FANOTIFY_ACCESS_PERMISSIONS=y
++CONFIG_QUOTA=y
++CONFIG_QFMT_V2=y
++CONFIG_AUTOFS_FS=y
++CONFIG_FUSE_FS=m
++CONFIG_CUSE=m
++CONFIG_FUSE_BPF=y
++CONFIG_OVERLAY_FS=m
++CONFIG_VFAT_FS=y
++CONFIG_EXFAT_FS=y
++CONFIG_TMPFS_POSIX_ACL=y
++CONFIG_HUGETLBFS=y
++CONFIG_UBIFS_FS=m
++CONFIG_SQUASHFS=y
++CONFIG_PSTORE=y
++CONFIG_PSTORE_CONSOLE=y
++CONFIG_PSTORE_RAM=y
++CONFIG_EROFS_FS=y
++CONFIG_NFS_FS=y
++CONFIG_NFS_V4=y
++CONFIG_NFS_V4_1=y
++CONFIG_NFS_V4_2=y
++CONFIG_ROOT_NFS=y
++CONFIG_9P_FS=y
++CONFIG_NLS_CODEPAGE_437=y
++CONFIG_NLS_ISO8859_1=y
++CONFIG_NLS_UTF8=y
++CONFIG_SECURITY=y
++CONFIG_SECURITY_NETWORK=y
++CONFIG_SECURITY_SELINUX=y
++CONFIG_DEFAULT_SECURITY_DAC=y
++CONFIG_CRYPTO_USER=y
++CONFIG_CRYPTO_BENCHMARK=m
++CONFIG_CRYPTO_DH=m
++CONFIG_CRYPTO_CHACHA20=m
++CONFIG_CRYPTO_ANSI_CPRNG=y
++CONFIG_CRYPTO_USER_API_RNG=m
++CONFIG_CRYPTO_GHASH_ARM64_CE=y
++CONFIG_CRYPTO_SHA3_ARM64=m
++CONFIG_CRYPTO_SM3_ARM64_CE=m
++CONFIG_CRYPTO_AES_ARM64_BS=m
++CONFIG_CRYPTO_AES_ARM64_CE_CCM=y
++CONFIG_CRYPTO_DEV_SUN8I_CE=m
++CONFIG_CRYPTO_DEV_FSL_CAAM=m
++CONFIG_CRYPTO_DEV_FSL_DPAA2_CAAM=m
++CONFIG_CRYPTO_DEV_QCE=m
++CONFIG_CRYPTO_DEV_QCOM_RNG=m
++CONFIG_CRYPTO_DEV_TEGRA=m
++CONFIG_CRYPTO_DEV_CCREE=m
++CONFIG_CRYPTO_DEV_SA2UL=m
++CONFIG_DMA_RESTRICTED_POOL=y
++CONFIG_CMA_SIZE_MBYTES=32
++CONFIG_PRINTK_TIME=y
++CONFIG_DEBUG_KERNEL=y
++CONFIG_DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT=y
++CONFIG_DEBUG_INFO_BTF=y
++# CONFIG_DEBUG_INFO_BTF_MODULES is not set
++CONFIG_MAGIC_SYSRQ=y
++CONFIG_DEBUG_FS=y
++CONFIG_SOFTLOCKUP_DETECTOR_INTR_STORM=y
++CONFIG_HARDLOCKUP_DETECTOR=y
++CONFIG_CSD_LOCK_WAIT_DEBUG=y
++CONFIG_RCU_CPU_STALL_TIMEOUT=5
++CONFIG_CORESIGHT=m
++CONFIG_CORESIGHT_LINK_AND_SINK_TMC=m
++CONFIG_CORESIGHT_CATU=m
++CONFIG_CORESIGHT_SINK_TPIU=m
++CONFIG_CORESIGHT_SINK_ETBV10=m
++CONFIG_CORESIGHT_STM=m
++CONFIG_CORESIGHT_CPU_DEBUG=m
++CONFIG_CORESIGHT_CTI=m
++CONFIG_MEMTEST=y

@@ -1,0 +1,10 @@
+{
+  "rev": 97,
+  "time": "2026-12-16T16:34:51+08:00",
+  "id": "03",
+  "action": "note",
+  "status": "active",
+  "result": "按 Gemini 意见静态核对 #03：dwc3_gadget_start 请求 threaded IRQ；pullup/soft_connect 失败时 UDC core gadget_bind_driver err_connect_control 会 synchronize_irq 并 usb_gadget_udc_stop_locked->dwc3_gadget_stop->free_irq，因此旧 soft_connect 早返回无 IRQ 泄漏/重复注册；__dwc3_gadget_start ep0in 失败 err1 逆序 disable eps0 清理标签保留，本诊断补丁未破坏；core.c soft_reset 返回值另立候选；候选无需修改",
+  "next": "诊断补丁可保留为现场优先候选；待用户现场安全条件/专项授权才上机采 set_ep_config/set_xfer_resource 失败步与寄存器；core.c 单独候选",
+  "git": null
+}

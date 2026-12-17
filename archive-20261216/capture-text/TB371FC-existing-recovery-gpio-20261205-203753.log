@@ -1,0 +1,126 @@
+**********************
+PowerShell transcript start
+Start time: 20261205203753
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command [Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'; $PSNativeCommandUseErrorActionPreference=$false
+$a='E:\android-sdk\platform-tools\adb.exe'
+$s='TB371FC-LINUX618-DIAG';$hw='TB371FC-UNIT-A'
+$good='abd30bdfc5e11df2f872e1807448e590fa388b9bc1936c82f59a7a734a8e4241'
+$rec='2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7'
+$log=Join-Path 'D:\capture' ('TB371FC-existing-recovery-gpio-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log')
+Start-Transcript -LiteralPath $log|Out-Null
+try {
+ $id=(& $a -s $s shell getprop ro.boot.serialno|Out-String).Trim()
+ $slot=(& $a -s $s shell getprop ro.boot.slot_suffix|Out-String).Trim()
+ if($id -ne $hw -or $slot -ne '_a'){throw 'Device guard no restart'}
+ $h=(& $a -s $s shell 'sha256sum /dev/block/by-name/boot_a /dev/block/by-name/recovery_a'|Out-String)
+ if($h -notmatch $good -or $h -notmatch $rec){throw 'Partition guard no restart'}
+ $power=(& $a -s $s shell 'dumpsys battery'|Out-String)
+ $m=[regex]::Match($power,'(?m)^\s*level:\s*(\d+)\s*$')
+ if(!$m.Success -or [int]$m.Groups[1].Value -lt 20){throw 'Battery guard no restart'}
+ if(!(Invoke-WebRequest -Uri 'http://127.0.0.1:8767/' -TimeoutSec 3).Content.Contains('TB371FC')){throw 'Loop server not available; no restart'}
+ & $a -s $s reboot recovery
+ if($LASTEXITCODE){throw 'Recovery restart request failed'}
+ Start-Sleep -Seconds 12
+ $rr=$null
+ for($i=0;$i -lt 60;$i++){
+  foreach($line in (& $a devices)){
+   if($line -match '^(\S+)\s+(recovery|device)\s*$'){
+    $id2=$Matches[1]
+    $info=(& $a -s $id2 shell 'getprop ro.boot.serialno; uname -r'|Out-String).Trim()
+    if(($info -match "(?m)^$hw\s*$" -or $id2 -eq $hw) -and $info -match '(?m)^4\.19\.'){ $rr=$id2; $info; break}
+   }
+  }
+  if($rr){break}
+  Start-Sleep -Seconds 1
+ }
+ if(!$rr){throw 'Expected existing 4.19 recovery ADB shell not reachable; no partitions changed'}
+ $read=@'
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Read-only evidence collection on an already-running stock TB371FC 4.19.
+# No GPIO export, request, pinctrl setting, register write, or reboot.
+set -eu
+
+gpio=1171
+v=$(uname -r)
+printf 'kernel=%s\n' "$v"
+case $v in
+  4.19.*) ;;
+  *) printf '%s\n' 'Not a 4.19 kernel; do not use this output as stock mapping.' >&2; exit 2 ;;
+esac
+
+seen=0
+found=0
+for p in /sys/class/gpio/gpiochip*; do
+  [ -r "$p/label" ] && [ -r "$p/base" ] && [ -r "$p/ngpio" ] || continue
+  label=$(cat "$p/label")
+  base=$(cat "$p/base")
+  width=$(cat "$p/ngpio")
+  case "$base" in ''|*[!0-9]*) continue ;; esac
+  case "$width" in ''|*[!0-9]*) continue ;; esac
+  [ "$width" -gt 0 ] || continue
+  seen=$((seen + 1))
+  printf 'GPIOCHIP label=%s base=%s count=%s\n' "$label" "$base" "$width"
+  if [ "$gpio" -ge "$base" ] && [ "$gpio" -lt "$((base + width))" ]; then
+    found=$((found + 1))
+    printf 'GPIO_MAP global=%s chip=%s offset=%s\n' "$gpio" "$label" "$((gpio - base))"
+  fi
+done
+
+printf '%s\n' 'TFA logs (a container name alone does not prove a successful speaker-ID read):'
+dmesg 2>/dev/null | grep -Ei 'tfa98.*(1171|spk.?id|speaker.?id|tfa98xx_(QS|YC)[.]cnt|fallback)|speaker.?id.*tfa' | tail -30 || true
+if [ "$seen" -eq 0 ]; then
+  printf '%s\n' 'No GPIO chip metadata available. Do not export GPIOs to collect it.' >&2
+  exit 3
+fi
+if [ "$found" -ne 1 ]; then
+  printf '%s\n' 'GPIO 1171 did not resolve uniquely; do not infer the selected container.' >&2
+  exit 4
+fi
+'@
+ $data=(& $a -s $rr shell $read|Out-String)
+ $data
+ & $a -s $rr shell 'for f in /sys/class/gpio/gpiochip*/label; do echo "$f: $(cat "$f")"; done; ls -l /dev/gpiochip* 2>/dev/null; dmesg | grep -Ei "gpiochip|pinctrl.*f000000|tfa9894|tfa98xx|tfa98.*spk" | tail -35'
+ & $a -s $rr reboot
+ if($LASTEXITCODE){throw 'No normal reboot acknowledgement'}
+ $ok=$false
+ for($i=0;$i -lt 85;$i++){
+  if(((& $a devices) -match "^$s\s+device\s*$") -and ((& $a -s $s shell getprop sys.boot_completed|Out-String).Trim() -eq '1')){$ok=$true;break}
+  Start-Sleep -Seconds 2
+ }
+ if(!$ok){throw 'Normal boot not yet verified'}
+ $hash=(& $a -s $s shell 'sha256sum /dev/block/by-name/boot_a'|Out-String)
+ $hash;if($hash -notmatch $good){throw 'Normal boot readback changed or missing'}
+ & $a -s $s reverse 'tcp:8767' 'tcp:8767'
+ & $a -s $s shell input keyevent KEYCODE_WAKEUP
+ & $a -s $s shell am start -W -a android.intent.action.VIEW -d 'http://127.0.0.1:8767/' -n org.lineageos.jelly/.MainActivity
+ $loop=$false
+ for($i=0;$i -lt 7;$i++){
+  $raw=(& $a -s $s shell 'uiautomator dump /data/local/tmp/tb371fc-loop-ui.xml >/dev/null && cat /data/local/tmp/tb371fc-loop-ui.xml'|Out-String).Trim()
+  if($raw.StartsWith('<?xml')){
+   [xml]$ui=$raw;$z=$ui.SelectNodes('//node')
+   if($z|Where-Object {$_.text -eq '低音量循环播放中' -or $_.text -eq '停止循环'}){$loop=$true;break}
+   $btn=$z|Where-Object {$_.text -eq '开始循环播放' -and $_.package -eq 'org.lineageos.jelly'}|Select-Object -First 1
+   if($btn -and $btn.bounds -match '\[(\d+),(\d+)\]\[(\d+),(\d+)\]'){& $a -s $s shell input tap ([int](([int]$Matches[1]+[int]$Matches[3])/2)) ([int](([int]$Matches[2]+[int]$Matches[4])/2))}
+  }
+  Start-Sleep -Seconds 2
+ }
+ if(!$loop){throw 'S32 image booted but loop not confirmed'}
+ 'LOOP_CONFIRMED'
+ & $a -s $s shell 'cat /sys/module/tb371fc_tdm_diag/parameters/test_be_s32; cat /proc/asound/card0/pcm0p/sub0/status; sleep 2; cat /proc/asound/card0/pcm0p/sub0/status'
+} finally {Stop-Transcript|Out-Null; $log}
+Process ID: 23224
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************

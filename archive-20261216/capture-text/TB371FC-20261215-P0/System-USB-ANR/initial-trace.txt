@@ -1,0 +1,274 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 262/262   #P:8
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+      link-cycle-5923    [000] d..3.  1909.457334: wakeup_source_deactivate: a600000.usb state=0x237d0000
+    binder:373_1-1613    [003] .....  1909.460227: suspend_resume: suspend_enter[1] begin
+    binder:373_1-1613    [003] .....  1909.460230: suspend_resume: sync_filesystems[0] begin
+    binder:373_1-1613    [003] .....  1909.466213: suspend_resume: sync_filesystems[0] end
+    binder:373_1-1613    [003] .....  1909.470134: suspend_resume: freeze_processes[0] begin
+          <idle>-0       [002] d..2.  1909.472252: sched_switch: prev_comm=swapper/2 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=hexagonrpcd next_pid=3192 next_prio=120
+     hexagonrpcd-3192    [002] .....  1909.472262: sys_exit: NR 29 = -512
+     hexagonrpcd-3192    [002] d..2.  1909.472274: sched_switch: prev_comm=hexagonrpcd prev_pid=3192 prev_prio=120 prev_state=D ==> next_comm=swapper/2 next_pid=0 next_prio=120
+    binder:373_1-1613    [003] .....  1909.476417: suspend_resume: freeze_processes[0] end
+    binder:373_1-1613    [003] .....  1909.476418: suspend_resume: suspend_enter[1] end
+    binder:373_1-1613    [003] .....  1909.476527: suspend_resume: dpm_prepare[2] begin
+    binder:373_1-1613    [003] .....  1909.478868: suspend_resume: dpm_prepare[2] end
+    binder:373_1-1613    [003] .....  1909.478870: suspend_resume: dpm_suspend[2] begin
+    binder:373_1-1613    [000] .....  1909.581474: suspend_resume: dpm_suspend[2] end
+    binder:373_1-1613    [000] .....  1909.581477: suspend_resume: dpm_suspend_late[2] begin
+    binder:373_1-1613    [000] .....  1909.777070: suspend_resume: dpm_suspend_late[2] end
+    binder:373_1-1613    [000] .....  1909.777597: suspend_resume: dpm_suspend_noirq[2] begin
+    binder:373_1-1613    [000] .....  1909.806795: suspend_resume: dpm_suspend_noirq[2] end
+    binder:373_1-1613    [000] .....  1909.806798: suspend_resume: machine_suspend[1] begin
+          <idle>-0       [005] d..2.  1909.807512: suspend_resume: timekeeping_freeze[5] begin
+          <idle>-0       [000] dN.2.  1918.123251: suspend_resume: timekeeping_freeze[0] end
+     kworker/0:1-4342    [000] d..3.  1918.123457: wakeup_source_activate: [timerfd] state=0x237d0001
+    binder:373_1-1613    [000] .....  1918.123511: suspend_resume: machine_suspend[1] end
+    binder:373_1-1613    [000] .....  1918.123567: suspend_resume: dpm_resume_noirq[16] begin
+    binder:373_1-1613    [000] .....  1918.151706: suspend_resume: dpm_resume_noirq[16] end
+    binder:373_1-1613    [000] dNs2.  1918.152406: wakeup_source_activate: c440000.spmi:pmic@0:rtc@6000 state=0x237d0002
+     kworker/0:1-4342    [000] d..2.  1918.152758: wakeup_source_deactivate: c440000.spmi:pmic@0:rtc@6000 state=0x237e0001
+    binder:373_1-1613    [000] .....  1918.152850: suspend_resume: dpm_resume_early[16] begin
+    binder:373_1-1613    [000] .....  1918.702549: suspend_resume: dpm_resume_early[16] end
+    binder:373_1-1613    [000] .....  1918.702553: suspend_resume: dpm_resume[16] begin
+    binder:373_1-1613    [000] .....  1919.664288: suspend_resume: dpm_resume[16] end
+    binder:373_1-1613    [000] .....  1919.664294: suspend_resume: dpm_complete[16] begin
+    binder:373_1-1613    [000] .....  1919.680567: suspend_resume: dpm_complete[16] end
+    binder:373_1-1613    [000] .....  1919.680571: suspend_resume: console_resume_all[1] begin
+    binder:373_1-1613    [001] .....  1919.684031: suspend_resume: console_resume_all[1] end
+    binder:373_1-1613    [001] .....  1919.684035: suspend_resume: thaw_processes[0] begin
+           <...>-1368    [007] d..2.  1919.687219: sched_switch: prev_comm=AdbDebuggingMan prev_pid=1368 prev_prio=120 prev_state=S ==> next_comm=hexagonrpcd next_pid=3192 next_prio=120
+     hexagonrpcd-3192    [007] .....  1919.687227: sys_enter: NR 29 (3, c0105203, ffffde6aa380, ffffde6aa3c0, ffffde6aa1e4, b400fa26c580d400)
+     hexagonrpcd-3192    [007] d....  1919.687249: invoke: (fastrpc_internal_invoke+0x0/0xe44 [fastrpc]) kernel=0 handle=3 sc=0x4020200
+     hexagonrpcd-3192    [007] d....  1919.687331: send: (rpmsg_send+0x0/0x40)
+     hexagonrpcd-3192    [007] d..2.  1919.687352: sched_switch: prev_comm=hexagonrpcd prev_pid=3192 prev_prio=120 prev_state=S ==> next_comm=emulated;0 next_pid=3392 next_prio=120
+    AlarmManager-871     [003] d..1.  1919.688026: wakeup_source_activate: eventpoll state=0x237e0002
+    AlarmManager-871     [003] d..1.  1919.688031: wakeup_source_deactivate: [timerfd] state=0x237f0001
+    AlarmManager-871     [003] d..1.  1919.688035: wakeup_source_activate: [timerfd] state=0x237f0002
+    AlarmManager-871     [003] d..2.  1919.688036: wakeup_source_deactivate: eventpoll state=0x23800001
+    AlarmManager-871     [003] d..1.  1919.688189: wakeup_source_activate: eventpoll state=0x23800002
+    AlarmManager-871     [003] d..1.  1919.688191: wakeup_source_deactivate: [timerfd] state=0x23810001
+    AlarmManager-871     [003] d..2.  1919.688192: wakeup_source_deactivate: eventpoll state=0x23820000
+    binder:373_1-1613    [001] .....  1919.688954: suspend_resume: thaw_processes[0] end
+    binder:373_1-378     [004] d..1.  1919.706129: wakeup_source_activate: userspace-abort state=0x23820001
+    binder:373_1-378     [004] d..1.  1919.706145: wakeup_source_deactivate: userspace-abort state=0x23830000
+ irq/18-smp2p-sl-139     [007] d..2.  1919.744752: wakeup_source_activate: 5c00000.remoteproc state=0x23830001
+  kworker/u32:11-5930    [005] d..3.  1919.745472: wakeup_source_activate: NETLINK state=0x23830002
+ android.hardwar-564     [004] d..1.  1919.745878: wakeup_source_activate: eventpoll state=0x23830003
+ android.hardwar-564     [004] d..1.  1919.745881: wakeup_source_deactivate: NETLINK state=0x23840002
+ android.hardwar-564     [004] d..1.  1919.745884: wakeup_source_activate: NETLINK state=0x23840003
+ android.hardwar-564     [004] d..2.  1919.745886: wakeup_source_deactivate: eventpoll state=0x23850002
+ android.hardwar-564     [004] d..1.  1919.745950: wakeup_source_activate: eventpoll state=0x23850003
+ android.hardwar-564     [004] d..1.  1919.745952: wakeup_source_deactivate: NETLINK state=0x23860002
+ android.hardwar-564     [004] d..2.  1919.745953: wakeup_source_deactivate: eventpoll state=0x23870001
+  kworker/u32:11-5930    [005] d..3.  1919.746191: wakeup_source_activate: NETLINK state=0x23870002
+    binder:373_1-378     [000] d..1.  1919.746197: wakeup_source_activate: userspace-abort state=0x23870003
+    binder:373_1-378     [000] d..1.  1919.746209: wakeup_source_deactivate: userspace-abort state=0x23880002
+          <idle>-0       [006] d..2.  1919.746288: sched_switch: prev_comm=swapper/6 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=hexagonrpcd next_pid=3192 next_prio=120
+ android.hardwar-564     [004] d..1.  1919.746318: wakeup_source_activate: eventpoll state=0x23880003
+ android.hardwar-564     [004] d..1.  1919.746320: wakeup_source_deactivate: NETLINK state=0x23890002
+ android.hardwar-564     [004] d..1.  1919.746322: wakeup_source_activate: NETLINK state=0x23890003
+ android.hardwar-564     [004] d..2.  1919.746323: wakeup_source_deactivate: eventpoll state=0x238a0002
+ android.hardwar-564     [004] d..1.  1919.746344: wakeup_source_activate: eventpoll state=0x238a0003
+ android.hardwar-564     [004] d..1.  1919.746346: wakeup_source_deactivate: NETLINK state=0x238b0002
+ android.hardwar-564     [004] d..2.  1919.746347: wakeup_source_deactivate: eventpoll state=0x238c0001
+     hexagonrpcd-3192    [006] .....  1919.746379: sys_exit: NR 29 = -32
+     hexagonrpcd-3192    [006] d....  1919.746446: invoke: (fastrpc_internal_invoke+0x0/0xe44 [fastrpc]) kernel=1 handle=1 sc=0x1010000
+ android.hardwar-5220    [001] d..1.  1919.746508: wakeup_source_activate: SensorsHAL_WAKEUP state=0x238c0002
+     hexagonrpcd-3192    [006] d..2.  1919.747721: sched_switch: prev_comm=hexagonrpcd prev_pid=3192 prev_prio=120 prev_state=R+ ==> next_comm=ueventd next_pid=232 next_prio=120
+  kworker/u32:11-5930    [005] d..3.  1919.747964: wakeup_source_activate: NETLINK state=0x238c0003
+ android.hardwar-564     [004] d..1.  1919.748120: wakeup_source_activate: eventpoll state=0x238c0004
+         ueventd-232     [006] d..3.  1919.748196: wakeup_source_activate: inotify state=0x238c0005
+     InputReader-879     [007] d..1.  1919.748217: wakeup_source_activate: eventpoll state=0x238c0006
+     InputReader-879     [007] d..1.  1919.748219: wakeup_source_deactivate: inotify state=0x238d0005
+     InputReader-879     [007] d..1.  1919.748221: wakeup_source_activate: inotify state=0x238d0006
+     InputReader-879     [007] d..2.  1919.748223: wakeup_source_deactivate: eventpoll state=0x238e0005
+     InputReader-879     [007] d..1.  1919.748257: wakeup_source_activate: eventpoll state=0x238e0006
+     InputReader-879     [007] d..1.  1919.748258: wakeup_source_deactivate: inotify state=0x238f0005
+     InputReader-879     [007] d..2.  1919.748260: wakeup_source_deactivate: eventpoll state=0x23900004
+         ueventd-232     [006] d..2.  1919.748261: sched_switch: prev_comm=ueventd prev_pid=232 prev_prio=120 prev_state=S ==> next_comm=hexagonrpcd next_pid=3192 next_prio=120
+     hexagonrpcd-3192    [006] d..2.  1919.748413: sched_switch: prev_comm=hexagonrpcd prev_pid=3192 prev_prio=120 prev_state=R+ ==> next_comm=statsd.writer next_pid=559 next_prio=120
+ android.hardwar-564     [004] d..1.  1919.748487: wakeup_source_deactivate: NETLINK state=0x23910003
+ android.hardwar-564     [004] d..1.  1919.748489: wakeup_source_activate: NETLINK state=0x23910004
+ android.hardwar-564     [004] d..2.  1919.748490: wakeup_source_deactivate: eventpoll state=0x23920003
+   statsd.reader-561     [006] d..2.  1919.748492: sched_switch: prev_comm=statsd.reader prev_pid=561 prev_prio=120 prev_state=S ==> next_comm=hexagonrpcd next_pid=3192 next_prio=120
+     hexagonrpcd-3192    [006] d..2.  1919.748518: sched_switch: prev_comm=hexagonrpcd prev_pid=3192 prev_prio=120 prev_state=Z ==> next_comm=kworker/6:0 next_pid=4438 next_prio=120
+ android.hardwar-564     [000] d..1.  1919.772121: wakeup_source_activate: eventpoll state=0x23920004
+ android.hardwar-564     [000] d..1.  1919.772128: wakeup_source_deactivate: NETLINK state=0x23930003
+ android.hardwar-564     [000] d..1.  1919.772131: wakeup_source_activate: NETLINK state=0x23930004
+ android.hardwar-564     [000] d..2.  1919.772133: wakeup_source_deactivate: eventpoll state=0x23940003
+ android.hardwar-564     [000] d..1.  1919.772157: wakeup_source_activate: eventpoll state=0x23940004
+ android.hardwar-564     [000] d..1.  1919.772159: wakeup_source_deactivate: NETLINK state=0x23950003
+ android.hardwar-564     [000] d..2.  1919.772160: wakeup_source_deactivate: eventpoll state=0x23960002
+  kworker/u32:11-5930    [007] d..3.  1919.890365: wakeup_source_activate: NETLINK state=0x23960003
+ android.hardwar-564     [003] d..1.  1919.890612: wakeup_source_activate: eventpoll state=0x23960004
+ android.hardwar-564     [003] d..1.  1919.890622: wakeup_source_deactivate: NETLINK state=0x23970003
+ android.hardwar-564     [003] d..1.  1919.890628: wakeup_source_activate: NETLINK state=0x23970004
+ android.hardwar-564     [003] d..2.  1919.890632: wakeup_source_deactivate: eventpoll state=0x23980003
+ android.hardwar-564     [003] d..1.  1919.890677: wakeup_source_activate: eventpoll state=0x23980004
+ android.hardwar-564     [003] d..1.  1919.890680: wakeup_source_deactivate: NETLINK state=0x23990003
+ android.hardwar-564     [003] d..2.  1919.890684: wakeup_source_deactivate: eventpoll state=0x239a0002
+     kworker/0:1-4342    [000] d..3.  1919.890980: wakeup_source_activate: NETLINK state=0x239a0003
+  kworker/u32:11-5930    [007] d..2.  1919.891303: wakeup_source_deactivate: 5c00000.remoteproc state=0x239b0002
+ android.hardwar-564     [003] d..1.  1919.891438: wakeup_source_activate: eventpoll state=0x239b0003
+ android.hardwar-564     [003] d..1.  1919.891442: wakeup_source_deactivate: NETLINK state=0x239c0002
+ android.hardwar-564     [003] d..1.  1919.891446: wakeup_source_activate: NETLINK state=0x239c0003
+ android.hardwar-564     [003] d..2.  1919.891449: wakeup_source_deactivate: eventpoll state=0x239d0002
+ android.hardwar-564     [003] d..1.  1919.891490: wakeup_source_activate: eventpoll state=0x239d0003
+ android.hardwar-564     [003] d..1.  1919.891493: wakeup_source_deactivate: NETLINK state=0x239e0002
+ android.hardwar-564     [003] d..2.  1919.891497: wakeup_source_deactivate: eventpoll state=0x239f0001
+     kworker/0:1-4342    [000] d..3.  1919.892561: wakeup_source_activate: NETLINK state=0x239f0002
+ android.hardwar-564     [003] d..1.  1919.892607: wakeup_source_activate: eventpoll state=0x239f0003
+ android.hardwar-564     [003] d..1.  1919.892609: wakeup_source_deactivate: NETLINK state=0x23a00002
+ android.hardwar-564     [003] d..1.  1919.892612: wakeup_source_activate: NETLINK state=0x23a00003
+ android.hardwar-564     [003] d..2.  1919.892613: wakeup_source_deactivate: eventpoll state=0x23a10002
+ android.hardwar-564     [003] d..1.  1919.892630: wakeup_source_activate: eventpoll state=0x23a10003
+ android.hardwar-564     [003] d..1.  1919.892632: wakeup_source_deactivate: NETLINK state=0x23a20002
+ android.hardwar-564     [003] d..2.  1919.892634: wakeup_source_deactivate: eventpoll state=0x23a30001
+     kworker/0:1-4342    [000] d..3.  1919.898347: wakeup_source_activate: NETLINK state=0x23a30002
+ android.hardwar-564     [003] d..1.  1919.898374: wakeup_source_activate: eventpoll state=0x23a30003
+ android.hardwar-564     [003] d..1.  1919.898377: wakeup_source_deactivate: NETLINK state=0x23a40002
+ android.hardwar-564     [003] d..1.  1919.898380: wakeup_source_activate: NETLINK state=0x23a40003
+ android.hardwar-564     [003] d..2.  1919.898382: wakeup_source_deactivate: eventpoll state=0x23a50002
+ android.hardwar-564     [003] d..1.  1919.898401: wakeup_source_activate: eventpoll state=0x23a50003
+ android.hardwar-564     [003] d..1.  1919.898403: wakeup_source_deactivate: NETLINK state=0x23a60002
+ android.hardwar-564     [003] d..2.  1919.898406: wakeup_source_deactivate: eventpoll state=0x23a70001
+     kworker/0:1-4342    [000] d..3.  1919.899809: wakeup_source_activate: NETLINK state=0x23a70002
+         ueventd-232     [003] d..3.  1919.900199: wakeup_source_activate: inotify state=0x23a70003
+     InputReader-879     [007] d..1.  1919.900228: wakeup_source_activate: eventpoll state=0x23a70004
+     InputReader-879     [007] d..1.  1919.900231: wakeup_source_deactivate: inotify state=0x23a80003
+     InputReader-879     [007] d..1.  1919.900234: wakeup_source_activate: inotify state=0x23a80004
+     InputReader-879     [007] d..2.  1919.900236: wakeup_source_deactivate: eventpoll state=0x23a90003
+     InputReader-879     [007] d..1.  1919.900317: wakeup_source_activate: eventpoll state=0x23a90004
+     InputReader-879     [007] d..1.  1919.900321: wakeup_source_deactivate: inotify state=0x23aa0003
+     InputReader-879     [007] d..2.  1919.900324: wakeup_source_deactivate: eventpoll state=0x23ab0002
+ android.hardwar-564     [003] d..1.  1919.901132: wakeup_source_activate: eventpoll state=0x23ab0003
+ android.hardwar-564     [003] d..1.  1919.901134: wakeup_source_deactivate: NETLINK state=0x23ac0002
+ android.hardwar-564     [003] d..1.  1919.901137: wakeup_source_activate: NETLINK state=0x23ac0003
+ android.hardwar-564     [003] d..2.  1919.901139: wakeup_source_deactivate: eventpoll state=0x23ad0002
+ android.hardwar-564     [003] d..1.  1919.901159: wakeup_source_activate: eventpoll state=0x23ad0003
+ android.hardwar-564     [003] d..1.  1919.901161: wakeup_source_deactivate: NETLINK state=0x23ae0002
+ android.hardwar-564     [003] d..2.  1919.901163: wakeup_source_deactivate: eventpoll state=0x23af0001
+     kworker/0:1-4342    [000] d..3.  1919.902635: wakeup_source_activate: NETLINK state=0x23af0002
+ android.hardwar-564     [003] d..1.  1919.902659: wakeup_source_activate: eventpoll state=0x23af0003
+ android.hardwar-564     [003] d..1.  1919.902661: wakeup_source_deactivate: NETLINK state=0x23b00002
+ android.hardwar-564     [003] d..1.  1919.902664: wakeup_source_activate: NETLINK state=0x23b00003
+ android.hardwar-564     [003] d..2.  1919.902666: wakeup_source_deactivate: eventpoll state=0x23b10002
+ android.hardwar-564     [003] d..1.  1919.902683: wakeup_source_activate: eventpoll state=0x23b10003
+ android.hardwar-564     [003] d..1.  1919.902685: wakeup_source_deactivate: NETLINK state=0x23b20002
+ android.hardwar-564     [003] d..2.  1919.902687: wakeup_source_deactivate: eventpoll state=0x23b30001
+     kworker/0:1-4342    [000] d..3.  1919.903356: wakeup_source_activate: NETLINK state=0x23b30002
+ android.hardwar-564     [003] d..1.  1919.903382: wakeup_source_activate: eventpoll state=0x23b30003
+ android.hardwar-564     [003] d..1.  1919.903386: wakeup_source_deactivate: NETLINK state=0x23b40002
+ android.hardwar-564     [003] d..1.  1919.903389: wakeup_source_activate: NETLINK state=0x23b40003
+ android.hardwar-564     [003] d..2.  1919.903392: wakeup_source_deactivate: eventpoll state=0x23b50002
+ android.hardwar-564     [003] d..1.  1919.903412: wakeup_source_activate: eventpoll state=0x23b50003
+ android.hardwar-564     [003] d..1.  1919.903415: wakeup_source_deactivate: NETLINK state=0x23b60002
+ android.hardwar-564     [003] d..2.  1919.903417: wakeup_source_deactivate: eventpoll state=0x23b70001
+     kworker/0:1-4342    [000] d..3.  1919.905065: wakeup_source_activate: NETLINK state=0x23b70002
+ android.hardwar-564     [003] d..1.  1919.905088: wakeup_source_activate: eventpoll state=0x23b70003
+ android.hardwar-564     [003] d..1.  1919.905091: wakeup_source_deactivate: NETLINK state=0x23b80002
+ android.hardwar-564     [003] d..1.  1919.905093: wakeup_source_activate: NETLINK state=0x23b80003
+ android.hardwar-564     [003] d..2.  1919.905095: wakeup_source_deactivate: eventpoll state=0x23b90002
+ android.hardwar-564     [003] d..1.  1919.905115: wakeup_source_activate: eventpoll state=0x23b90003
+ android.hardwar-564     [003] d..1.  1919.905116: wakeup_source_deactivate: NETLINK state=0x23ba0002
+ android.hardwar-564     [003] d..2.  1919.905119: wakeup_source_deactivate: eventpoll state=0x23bb0001
+     kworker/0:1-4342    [000] d..3.  1919.905811: wakeup_source_activate: NETLINK state=0x23bb0002
+ android.hardwar-564     [003] d..1.  1919.906368: wakeup_source_activate: eventpoll state=0x23bb0003
+ android.hardwar-564     [003] d..1.  1919.906370: wakeup_source_deactivate: NETLINK state=0x23bc0002
+ android.hardwar-564     [003] d..1.  1919.906373: wakeup_source_activate: NETLINK state=0x23bc0003
+ android.hardwar-564     [003] d..2.  1919.906374: wakeup_source_deactivate: eventpoll state=0x23bd0002
+ android.hardwar-564     [003] d..1.  1919.906393: wakeup_source_activate: eventpoll state=0x23bd0003
+ android.hardwar-564     [003] d..1.  1919.906394: wakeup_source_deactivate: NETLINK state=0x23be0002
+ android.hardwar-564     [003] d..2.  1919.906397: wakeup_source_deactivate: eventpoll state=0x23bf0001
+     kworker/0:1-4342    [000] d..3.  1919.907309: wakeup_source_activate: NETLINK state=0x23bf0002
+ android.hardwar-564     [003] d..1.  1919.907334: wakeup_source_activate: eventpoll state=0x23bf0003
+ android.hardwar-564     [003] d..1.  1919.907336: wakeup_source_deactivate: NETLINK state=0x23c00002
+ android.hardwar-564     [003] d..1.  1919.907339: wakeup_source_activate: NETLINK state=0x23c00003
+ android.hardwar-564     [003] d..2.  1919.907341: wakeup_source_deactivate: eventpoll state=0x23c10002
+ android.hardwar-564     [003] d..1.  1919.907359: wakeup_source_activate: eventpoll state=0x23c10003
+ android.hardwar-564     [003] d..1.  1919.907361: wakeup_source_deactivate: NETLINK state=0x23c20002
+ android.hardwar-564     [003] d..2.  1919.907364: wakeup_source_deactivate: eventpoll state=0x23c30001
+     kworker/0:1-4342    [000] d..3.  1919.907612: wakeup_source_activate: NETLINK state=0x23c30002
+ android.hardwar-564     [003] d..1.  1919.907646: wakeup_source_activate: eventpoll state=0x23c30003
+ android.hardwar-564     [003] d..1.  1919.907649: wakeup_source_deactivate: NETLINK state=0x23c40002
+ android.hardwar-564     [003] d..1.  1919.907652: wakeup_source_activate: NETLINK state=0x23c40003
+ android.hardwar-564     [003] d..2.  1919.907654: wakeup_source_deactivate: eventpoll state=0x23c50002
+ android.hardwar-564     [003] d..1.  1919.907756: wakeup_source_activate: eventpoll state=0x23c50003
+ android.hardwar-564     [003] d..1.  1919.907759: wakeup_source_deactivate: NETLINK state=0x23c60002
+ android.hardwar-564     [003] d..2.  1919.907761: wakeup_source_deactivate: eventpoll state=0x23c70001
+     kworker/0:1-4342    [000] d..3.  1919.907950: wakeup_source_activate: NETLINK state=0x23c70002
+ android.hardwar-564     [003] d..1.  1919.908831: wakeup_source_activate: eventpoll state=0x23c70003
+ android.hardwar-564     [003] d..1.  1919.908833: wakeup_source_deactivate: NETLINK state=0x23c80002
+ android.hardwar-564     [003] d..1.  1919.908836: wakeup_source_activate: NETLINK state=0x23c80003
+ android.hardwar-564     [003] d..2.  1919.908838: wakeup_source_deactivate: eventpoll state=0x23c90002
+ android.hardwar-564     [003] d..1.  1919.908856: wakeup_source_activate: eventpoll state=0x23c90003
+ android.hardwar-564     [003] d..1.  1919.908859: wakeup_source_deactivate: NETLINK state=0x23ca0002
+ android.hardwar-564     [003] d..2.  1919.908861: wakeup_source_deactivate: eventpoll state=0x23cb0001
+    irq/182-dwc3-5970    [000] D..3.  1919.928605: wakeup_source_activate: a600000.usb state=0x23cb0002
+          <idle>-0       [000] d.h4.  1921.713019: wakeup_source_activate: [timerfd] state=0x23cb0003
+    AlarmManager-871     [003] d..1.  1921.713174: wakeup_source_activate: eventpoll state=0x23cb0004
+    AlarmManager-871     [003] d..1.  1921.713181: wakeup_source_deactivate: [timerfd] state=0x23cc0003
+    AlarmManager-871     [003] d..1.  1921.713185: wakeup_source_activate: [timerfd] state=0x23cc0004
+    AlarmManager-871     [003] d..2.  1921.713187: wakeup_source_deactivate: eventpoll state=0x23cd0003
+    AlarmManager-871     [003] d..1.  1921.718556: wakeup_source_activate: eventpoll state=0x23cd0004
+    AlarmManager-871     [003] d..1.  1921.718561: wakeup_source_deactivate: [timerfd] state=0x23ce0003
+    AlarmManager-871     [003] d..2.  1921.718570: wakeup_source_deactivate: eventpoll state=0x23cf0002
+ atchdog.monitor-792     [002] d..3.  1923.352527: wakeup_source_activate:  state=0x23cf0003
+     InputReader-879     [007] d..1.  1923.353280: wakeup_source_activate: eventpoll state=0x23cf0004
+     InputReader-879     [007] d..1.  1923.353284: wakeup_source_deactivate:  state=0x23d00003
+     InputReader-879     [007] d..1.  1923.353286: wakeup_source_activate:  state=0x23d00004
+     InputReader-879     [007] d..2.  1923.353287: wakeup_source_deactivate: eventpoll state=0x23d10003
+     InputReader-879     [007] d..1.  1923.353343: wakeup_source_activate: eventpoll state=0x23d10004
+     InputReader-879     [007] d..1.  1923.353345: wakeup_source_deactivate:  state=0x23d20003
+     InputReader-879     [007] d..2.  1923.353346: wakeup_source_deactivate: eventpoll state=0x23d30002
+          <idle>-0       [003] d.h4.  1923.724023: wakeup_source_activate: [timerfd] state=0x23d30003
+    AlarmManager-871     [003] d..1.  1923.724092: wakeup_source_activate: eventpoll state=0x23d30004
+    AlarmManager-871     [003] d..1.  1923.724096: wakeup_source_deactivate: [timerfd] state=0x23d40003
+    AlarmManager-871     [003] d..1.  1923.724099: wakeup_source_activate: [timerfd] state=0x23d40004
+    AlarmManager-871     [003] d..2.  1923.724101: wakeup_source_deactivate: eventpoll state=0x23d50003
+    AlarmManager-871     [003] d..1.  1923.725392: wakeup_source_activate: eventpoll state=0x23d50004
+    AlarmManager-871     [003] d..1.  1923.725396: wakeup_source_deactivate: [timerfd] state=0x23d60003
+    AlarmManager-871     [003] d..2.  1923.725400: wakeup_source_deactivate: eventpoll state=0x23d70002
+          <idle>-0       [001] d.h4.  1924.618028: wakeup_source_activate: [timerfd] state=0x23d70003
+    AlarmManager-871     [003] d..1.  1924.618270: wakeup_source_activate: eventpoll state=0x23d70004
+    AlarmManager-871     [003] d..1.  1924.618280: wakeup_source_deactivate: [timerfd] state=0x23d80003
+    AlarmManager-871     [003] d..1.  1924.618288: wakeup_source_activate: [timerfd] state=0x23d80004
+    AlarmManager-871     [003] d..2.  1924.618292: wakeup_source_deactivate: eventpoll state=0x23d90003
+    AlarmManager-871     [003] d..1.  1924.618557: wakeup_source_activate: eventpoll state=0x23d90004
+    AlarmManager-871     [003] d..1.  1924.618561: wakeup_source_deactivate: [timerfd] state=0x23da0003
+    AlarmManager-871     [003] d..2.  1924.618564: wakeup_source_deactivate: eventpoll state=0x23db0002
+          <idle>-0       [003] d.h4.  1925.728170: wakeup_source_activate: [timerfd] state=0x23db0003
+    AlarmManager-871     [003] d..1.  1925.728259: wakeup_source_activate: eventpoll state=0x23db0004
+    AlarmManager-871     [003] d..1.  1925.728268: wakeup_source_deactivate: [timerfd] state=0x23dc0003
+    AlarmManager-871     [003] d..1.  1925.728276: wakeup_source_activate: [timerfd] state=0x23dc0004
+    AlarmManager-871     [003] d..2.  1925.728279: wakeup_source_deactivate: eventpoll state=0x23dd0003
+    AlarmManager-871     [003] d..1.  1925.732163: wakeup_source_activate: eventpoll state=0x23dd0004
+    AlarmManager-871     [003] d..1.  1925.732168: wakeup_source_deactivate: [timerfd] state=0x23de0003
+    AlarmManager-871     [003] d..2.  1925.732172: wakeup_source_deactivate: eventpoll state=0x23df0002
+          <idle>-0       [001] d.h4.  1927.735204: wakeup_source_activate: [timerfd] state=0x23df0003
+    AlarmManager-871     [003] d..1.  1927.735353: wakeup_source_activate: eventpoll state=0x23df0004
+    AlarmManager-871     [003] d..1.  1927.735358: wakeup_source_deactivate: [timerfd] state=0x23e00003
+    AlarmManager-871     [003] d..1.  1927.735362: wakeup_source_activate: [timerfd] state=0x23e00004
+    AlarmManager-871     [003] d..2.  1927.735363: wakeup_source_deactivate: eventpoll state=0x23e10003
+    AlarmManager-871     [003] d..1.  1927.736881: wakeup_source_activate: eventpoll state=0x23e10004
+    AlarmManager-871     [003] d..1.  1927.736886: wakeup_source_deactivate: [timerfd] state=0x23e20003
+    AlarmManager-871     [003] d..2.  1927.736889: wakeup_source_deactivate: eventpoll state=0x23e30002
+         see_232-5219    [000] d..1.  1927.970979: wakeup_source_deactivate: SensorsHAL_WAKEUP state=0x23e40001
+          <idle>-0       [001] d.h4.  1929.739178: wakeup_source_activate: [timerfd] state=0x23e40002
+    AlarmManager-871     [003] d..1.  1929.739421: wakeup_source_activate: eventpoll state=0x23e40003
+    AlarmManager-871     [003] d..1.  1929.739429: wakeup_source_deactivate: [timerfd] state=0x23e50002
+    AlarmManager-871     [003] d..1.  1929.739436: wakeup_source_activate: [timerfd] state=0x23e50003
+    AlarmManager-871     [003] d..2.  1929.739439: wakeup_source_deactivate: eventpoll state=0x23e60002
+    AlarmManager-871     [003] d..1.  1929.741435: wakeup_source_activate: eventpoll state=0x23e60003
+    AlarmManager-871     [003] d..1.  1929.741440: wakeup_source_deactivate: [timerfd] state=0x23e70002
+    AlarmManager-871     [003] d..2.  1929.741444: wakeup_source_deactivate: eventpoll state=0x23e80001

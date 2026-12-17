@@ -1,0 +1,17 @@
+patching file fastrpc.c
+Android (15682573, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad)
+InstalledDir: /mnt/aosp17/aosp17-qpr2-work/prebuilts/clang/host/linux-x86/clang-r596125/bin
+make: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+make[1]: Entering directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/out'
+  GEN     Makefile
+  DESCEND bpf/resolve_btfids
+  INSTALL libsubcmd_headers
+  CALL    /mnt/aosp17/tb371fc-p0-clock-1215/clock/src/scripts/checksyscalls.sh
+  CC [M]  drivers/misc/fastrpc.o
+  MODPOST Module.symvers
+  CC [M]  drivers/misc/fastrpc.mod.o
+  LD [M]  drivers/misc/fastrpc.ko
+make[1]: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/out'
+make: Leaving directory '/mnt/aosp17/tb371fc-p0-clock-1215/clock/src'
+051675fccdcbb827d21588d185dd766a1f8bb6a832514f9e396c6919816ae9b5  /mnt/aosp17/tb371fc-p0-clock-1215/rpc01/modules/boot/fastrpc.ko
+75d6fdf49bddaa5d7548e51606c83961396936ed2300a470efd1023d933e6d6f

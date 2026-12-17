@@ -1,0 +1,121 @@
+02:40:55.425 watch start port=5038
+02:43:44.096 FIRST SIGHT: TB371FC-LINUX618-DIAG	device
+02:43:44.099 CAPTURE BEGIN
+02:43:44.101 CMD boot-state :: getprop sys.boot_completed; getprop init.svc.zygote; getprop init.svc.system_server; getprop init.svc.adbd; getprop init.svc.surfaceflinger; getprop init.svc.vendor.graphics.allocator
+    
+    running
+    
+    running
+    running
+    stopped
+02:43:44.236 CMD props :: getprop sys.use_memfd; getprop vendor.minigbm.debug; getprop ro.hardware.egl; getprop ro.frp.pst; getprop sys.usb.config; getprop sys.usb.ffs.ready
+    true
+    nocompression
+    mesa
+    /dev/block/bootdevice/by-name/frp
+    adb
+    1
+02:43:44.360 CMD uptime :: cat /proc/uptime; cat /proc/sys/kernel/random/boot_id
+    107.60 712.56
+    0556da12-5f88-4b79-8d48-e379d0ac5124
+02:43:44.434 CMD pdb :: cat /sys/class/block/loop54/loop/backing_file 2>&1; readlink -f /dev/block/bootdevice/by-name/frp
+    /data/local/tmp/tb371fc-pdb.qgmtv7/pdb-test.raw
+    /dev/block/loop54
+02:43:44.509 CMD services :: service list | grep -iE "allocator|mapper|SurfaceFlinger|composer"
+    /system/bin/sh: SurfaceFlinger: inaccessible or not found
+    /system/bin/sh: mapper: inaccessible or not found
+    /system/bin/sh: composer: inaccessible or not found
+02:43:44.633 CMD checks :: service check SurfaceFlinger; service check activity; service check window; service check package
+    Service SurfaceFlinger: not found
+    Service activity: not found
+    Service window: not found
+    Service package: not found
+02:43:44.775 CMD sf :: dumpsys SurfaceFlinger --display-id 2>&1 | head -30
+    Can't find service: SurfaceFlinger
+02:43:44.910 CMD ps :: ps -A -o PID,NAME | grep -iE "surfaceflinger|system_server|zygote|allocator|hwcomposer"
+    /system/bin/sh: system_server: inaccessible or not found
+    /system/bin/sh: zygote: inaccessible or not found
+    /system/bin/sh: allocator: inaccessible or not found
+    /system/bin/sh: hwcomposer: inaccessible or not found
+02:43:45.015 CMD kmsg :: dmesg | tail -80
+    [  107.141034] init: Service 'wfdvndservice' (pid 1136) received signal 6
+    [  107.141064] init: Sending signal 9 to service 'wfdvndservice' (pid 1136) process group...
+    [  107.142336] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1136
+    [  107.142911] init: Untracked pid 1308 exited with status 0
+    [  107.142935] init: Untracked pid 1308 did not have an associated service entry and will not be reaped
+    [  107.189199] logd: logdr: UID=1000 GID=1000 PID=1317 n tail=500 logMask=8 pid=1162 start=0ns deadline=0ns
+    [  107.189717] logd: logdr: UID=1000 GID=1000 PID=1317 n tail=500 logMask=1 pid=1162 start=0ns deadline=0ns
+    [  107.210622] init: Untracked pid 1317 exited with status 0
+    [  107.210643] init: Untracked pid 1317 did not have an associated service entry and will not be reaped
+    [  107.212351] init: Untracked pid 1319 exited with status 0
+    [  107.212374] init: Untracked pid 1319 did not have an associated service entry and will not be reaped
+    [  107.212438] init: Service 'sxrd' (pid 1162) received signal 6
+    [  107.212454] init: Sending signal 9 to service 'sxrd' (pid 1162) process group...
+    [  107.212937] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1162
+    [  107.242735] logd: logdr: UID=0 GID=0 PID=1340 b tail=500 logMask=1d pid=0 start=0ns deadline=0ns
+    [  107.273605] init: starting service 'qspmhal'...
+    [  107.301062] init: ... started service 'qspmhal' has pid 1369
+    [  107.301284] init: starting service 'hqkitservice'...
+    [  107.305938] init: ... started service 'hqkitservice' has pid 1373
+    [  107.306383] init: starting service 'audioserver'...
+    [  107.310883] init: ... started service 'audioserver' has pid 1374
+    [  107.311072] init: processing action (init.svc.audioserver=running) from (/system/etc/init/audioserver.rc:43)
+    [  107.311104] init: service 'vendor.audio-hal' requested start, but it is already running (flags: 4)
+    [  107.311167] init: Command 'start vendor.audio-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:45) took 0ms and failed: service vendor.audio-hal-aidl not found
+    [  107.311203] init: Command 'start vendor.audio-effect-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:46) took 0ms and failed: service vendor.audio-effect-hal-aidl not found
+    [  107.311233] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:47) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+    [  107.311260] init: Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:48) took 0ms and failed: service audio_proxy_service not found
+    [  107.315731] init: starting service 'vendor.tftp_server'...
+    [  107.328847] init: ... started service 'vendor.tftp_server' has pid 1376
+    [  107.344498] init: Service 'hqkitservice' (pid 1373) exited with status 0
+    [  107.344536] init: Sending signal 9 to service 'hqkitservice' (pid 1373) process group...
+    [  107.345242] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1373
+    [  107.345903] init: Service 'vendor.tftp_server' (pid 1376) exited with status 255
+    [  107.345930] init: Sending signal 9 to service 'vendor.tftp_server' (pid 1376) process group...
+    [  107.346461] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_1376
+    [  107.384102] logd: logdr: UID=1000 GID=1000 PID=1330 n tail=500 logMask=8 pid=1161 start=0ns deadline=0ns
+    [  107.384724] logd: logdr: UID=1000 GID=1000 PID=1330 n tail=500 logMask=1 pid=1161 start=0ns deadline=0ns
+    [  107.414593] init: Untracked pid 1330 exited with status 0
+    [  107.414618] init: Untracked pid 1330 did not have an associated service entry and will not be reaped
+    [  107.417177] init: Service 'qvrd_vndr' (pid 1161) received signal 6
+    [  107.417199] init: Sending signal 9 to service 'qvrd_vndr' (pid 1161) process group...
+    [  107.417807] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1161
+    [  107.418977] init: Untracked pid 1332 exited with status 0
+    [  107.418999] init: Untracked pid 1332 did not have an associated service entry and will not be reaped
+    [  107.450098] logd: logdr: UID=1000 GID=0 PID=1352 n tail=500 logMask=8 pid=1108 start=0ns deadline=0ns
+    [  107.450532] logd: logdr: UID=1000 GID=0 PID=1352 n tail=500 logMask=1 pid=1108 start=0ns deadline=0ns
+    [  107.459579] init: starting service 'hwdiag'...
+    [  107.493095] init: ... started service 'hwdiag' has pid 1398
+    [  107.493168] init: Service 'wfdhdcphalservice' (pid 1108) received signal 6
+    [  107.493181] init: Sending signal 9 to service 'wfdhdcphalservice' (pid 1108) process group...
+    [  107.493601] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1108
+    [  107.494397] init: Untracked pid 1352 exited with status 0
+    [  107.494421] init: Untracked pid 1352 did not have an associated service entry and will not be reaped
+    [  107.494519] init: Untracked pid 1355 exited with status 0
+    [  107.494539] init: Untracked pid 1355 did not have an associated service entry and will not be reaped
+    [  107.495494] logd: logdr: UID=1000 GID=1000 PID=1356 n tail=500 logMask=8 pid=1333 start=0ns deadline=0ns
+    [  107.495950] logd: logdr: UID=1000 GID=1000 PID=1356 n tail=500 logMask=1 pid=1333 start=0ns deadline=0ns
+    [  107.515741] init: Untracked pid 1356 exited with status 0
+    [  107.515765] init: Untracked pid 1356 did not have an associated service entry and will not be reaped
+    [  107.515835] init: Service 'vendor.dspservice' (pid 1333) received signal 6
+    [  107.515850] init: Sending signal 9 to service 'vendor.dspservice' (pid 1333) process group...
+    [  107.517060] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1333
+    [  107.517808] init: Untracked pid 1359 exited with status 0
+    [  107.517828] init: Untracked pid 1359 did not have an associated service entry and will not be reaped
+    [  107.532429] init: Service 'hwdiag' (pid 1398) exited with status 255
+    [  107.532466] init: Sending signal 9 to service 'hwdiag' (pid 1398) process group...
+    [  107.533115] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_1398
+    [  107.547688] logd: logdr: UID=1000 GID=1000 PID=1384 n tail=500 logMask=8 pid=1369 start=0ns deadline=0ns
+    [  107.548431] logd: logdr: UID=1000 GID=1000 PID=1384 n tail=500 logMask=1 pid=1369 start=0ns deadline=0ns
+    [  107.572741] init: Service 'qspmhal' (pid 1369) received signal 6
+    [  107.572779] init: Sending signal 9 to service 'qspmhal' (pid 1369) process group...
+    [  107.574190] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1369
+    [  107.574906] init: Untracked pid 1386 received signal 9
+    [  107.574925] init: Untracked pid 1386 did not have an associated service entry and will not be reaped
+    [  107.574992] init: Untracked pid 1384 exited with status 0
+    [  107.575008] init: Untracked pid 1384 did not have an associated service entry and will not be reaped
+    [  107.770395] servicemanager: Notifying apexservice they do (previously: don't) have clients when service is guaranteed to be in use
+    [  107.770539] AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification apexservice has clients: 1
+    [  107.770555] AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
+    [  107.973593] servicemanager: Caller(pid=1142,uid=0,sid=u:r:update_engine:s0) Could not find android.hardware.boot.IBootControl/default in the VINTF manifest. No alternative instances declared in VINTF.
+02:43:45.127 CAPTURE END

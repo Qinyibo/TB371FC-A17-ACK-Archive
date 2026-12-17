@@ -1,0 +1,15 @@
+PASS automatic missing link consumed without launch or notification
+PASS gesture + missing app: consume and show a single notice
+PASS gesture + installed app: open a browsable VIEW, no notice
+PASS unsafe context blocked: 1
+PASS unsafe context blocked: 2
+PASS unsafe context blocked: 3
+PASS external HTTPS fallback drops original request headers
+PASS fallback blocked: http%3A%2F%2Fexample.com
+PASS fallback blocked: https%3A%2F%2Fa%40example.com
+PASS fallback blocked: about%3Ablank
+PASS malformed intent stays in web page
+PASS intent may not dispatch a file target
+PASS standard HTTPS redirect never calls activity resolver first
+PASS standard HTTPS keeps local header-aware navigation
+RESULT 14 passed; JVM doubles, not real WebView runtime.

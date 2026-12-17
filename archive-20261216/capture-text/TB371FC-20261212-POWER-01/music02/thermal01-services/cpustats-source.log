@@ -1,0 +1,78 @@
+df3ee2c4-7415-42c1-b6b8-01ba4d0af513
+service cpustatsd /system/bin/cpustatsd
+    class core
+    disabled
+    user system
+    group system
+    capabilities BPF SYS_NICE PERFMON
+    task_profiles ServiceCapacityLow
+
+# We do not check ro.build.flags.com.android.os.cpustats.cpu_stats_migration_infra_enabled here
+# because fixed_read_only flags are evaluated at compile time and are not exported to system properties.
+on property:bpf.progs_loaded=1
+    start cpustatsd
+-rwxr-xr-x 1 root shell u:object_r:cpustatsd_exec:s0  86568 2026-12-09 03:52 /system/bin/cpustatsd
+-rw-r--r-- 1 root root  u:object_r:system_file:s0       429 2026-12-09 03:51 /system/etc/init/cpustats.rc
+Filesystem      1K-blocks    Used Available Use% Mounted on
+/dev/block/dm-2   1297796 1297796         0 100% /
+1
+restarting
+1
+271.19 1932.55
+kernelwakelockduration
+loader
+map_bpfRingbufProg_test_ringbuf
+map_gpuMem_gpu_mem_total_map
+map_gpuWork_gpu_work_global_data
+map_gpuWork_gpu_work_map
+memevents
+net_private
+net_shared
+netd_readonly
+netd_shared
+prog_bpfRingbufProg_skfilter_ringbuf_test
+prog_gpuMem_tracepoint_gpu_mem_gpu_mem_total
+prog_gpuWork_tracepoint_power_gpu_work_period
+tethering
+uprobestats
+vendor
+bpfRingbufProg.bpf
+cpustats
+cputimeinstate
+dmabuf
+fuseMedia.bpf
+gpuMem.bpf
+gpuWork.bpf
+kernelWakelockDuration.bpf
+kernelWakelockDurationTest.bpf
+kernelstats
+lock_contention
+memevents
+wakeupsources
+wattson
+0-7
+   260.318 10445 10445 E cpustatsd: main: Failed to get ringbuf handle for cpu 2: No such file or directory (os error 2)
+   260.318 10445 10445 E cpustatsd: main: Failed to get ringbuf handle for cpu 3: No such file or directory (os error 2)
+   260.318 10445 10445 E cpustatsd: main: Failed to get ringbuf handle for cpu 4: No such file or directory (os error 2)
+   260.318 10445 10445 E cpustatsd: main: Failed to get ringbuf handle for cpu 5: No such file or directory (os error 2)
+   260.318 10445 10445 E cpustatsd: main: Failed to get ringbuf handle for cpu 6: No such file or directory (os error 2)
+   260.318 10445 10445 E cpustatsd: main: Failed to get ringbuf handle for cpu 7: No such file or directory (os error 2)
+   260.328     0     0 I init    : Service 'cpustatsd' (pid 10445) exited with status 1
+   265.295 10498 10498 E cpustatsd: main: Failed to get ringbuf handle for cpu 0: No such file or directory (os error 2)
+   265.295 10498 10498 E cpustatsd: main: Failed to get ringbuf handle for cpu 1: No such file or directory (os error 2)
+   265.295 10498 10498 E cpustatsd: main: Failed to get ringbuf handle for cpu 2: No such file or directory (os error 2)
+   265.295 10498 10498 E cpustatsd: main: Failed to get ringbuf handle for cpu 3: No such file or directory (os error 2)
+   265.295 10498 10498 E cpustatsd: main: Failed to get ringbuf handle for cpu 4: No such file or directory (os error 2)
+   265.295 10498 10498 E cpustatsd: main: Failed to get ringbuf handle for cpu 5: No such file or directory (os error 2)
+   265.295 10498 10498 E cpustatsd: main: Failed to get ringbuf handle for cpu 6: No such file or directory (os error 2)
+   265.295 10498 10498 E cpustatsd: main: Failed to get ringbuf handle for cpu 7: No such file or directory (os error 2)
+   265.312     0     0 I init    : Service 'cpustatsd' (pid 10498) exited with status 1
+   270.296 10547 10547 E cpustatsd: main: Failed to get ringbuf handle for cpu 0: No such file or directory (os error 2)
+   270.296 10547 10547 E cpustatsd: main: Failed to get ringbuf handle for cpu 1: No such file or directory (os error 2)
+   270.296 10547 10547 E cpustatsd: main: Failed to get ringbuf handle for cpu 2: No such file or directory (os error 2)
+   270.296 10547 10547 E cpustatsd: main: Failed to get ringbuf handle for cpu 3: No such file or directory (os error 2)
+   270.296 10547 10547 E cpustatsd: main: Failed to get ringbuf handle for cpu 4: No such file or directory (os error 2)
+   270.296 10547 10547 E cpustatsd: main: Failed to get ringbuf handle for cpu 5: No such file or directory (os error 2)
+   270.296 10547 10547 E cpustatsd: main: Failed to get ringbuf handle for cpu 6: No such file or directory (os error 2)
+   270.296 10547 10547 E cpustatsd: main: Failed to get ringbuf handle for cpu 7: No such file or directory (os error 2)
+   270.322     0     0 I init    : Service 'cpustatsd' (pid 10547) exited with status 1

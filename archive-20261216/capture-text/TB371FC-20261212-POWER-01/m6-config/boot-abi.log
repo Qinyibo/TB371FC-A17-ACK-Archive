@@ -1,0 +1,21 @@
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/libboot_control_qti.so: error: Load segment has alignment 4096 but 16384 required.
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/libboot_control_qti.so: note:
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/libboot_control_qti.so: note: Fix suggestions:
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/libboot_control_qti.so: note:   use linker flag "-Wl,-z,max-page-size=16384" when compiling this lib
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/libboot_control_qti.so: note:
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/libboot_control_qti.so: note: If the fix above doesn't work, bypass this check with:
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/libboot_control_qti.so: note:   Android.bp: ignore_max_page_size: true,
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/libboot_control_qti.so: note:   Android.mk: LOCAL_IGNORE_MAX_PAGE_SIZE := true
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/libboot_control_qti.so: note:   Device mk: PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/librecovery_updater.so: error: Load segment has alignment 4096 but 16384 required.
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/librecovery_updater.so: note:
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/librecovery_updater.so: note: Fix suggestions:
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/librecovery_updater.so: note:   use linker flag "-Wl,-z,max-page-size=16384" when compiling this lib
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/librecovery_updater.so: note:
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/librecovery_updater.so: note: If the fix above doesn't work, bypass this check with:
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/librecovery_updater.so: note:   Android.bp: ignore_max_page_size: true,
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/librecovery_updater.so: note:   Android.mk: LOCAL_IGNORE_MAX_PAGE_SIZE := true
+/var/tmp/tb371fc-power-1212a/m3-memory/venus/c208/stage/vendor/lib64/librecovery_updater.so: note:   Device mk: PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
+bin/hw/android.hardware.boot-service.tb371fc required 16K: PASS
+lib64/libboot_control_qti.so required 16K: FAIL
+lib64/librecovery_updater.so required 16K: FAIL

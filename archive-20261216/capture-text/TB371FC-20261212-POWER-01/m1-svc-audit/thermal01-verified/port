@@ -1,0 +1,32 @@
+port_manager={
+    is_simulation_active=false
+    usb_ports={
+      port={
+        id=port0
+        supported_modes=ufp
+        supports_compliance_warnings=false
+        supports_power_profiles=false
+      }
+      status={
+        connected=true
+        current_mode=ufp
+        power_role=sink
+        data_role=device
+        role_combinations={
+          power_role=sink
+          data_role=device
+        }
+        contaminant_presence_status=not-supported
+        usb_data_status=enabled
+        is_power_transfer_limited=false
+        usb_power_brick_status=unknown
+        compliance_warning_status=[]
+        power_profile_status= mPortSinkPowerProfiles={} , mPortSourcePowerProfiles={} , mPartnerSinkPowerProfiles={} , mPartnerSourcePowerProfiles={} , mPortSinkPowerProfileMatches={} , mPortSourcePowerProfileMatches={}
+      }
+      can_change_mode=false
+      can_change_power_role=false
+      can_change_data_role=false
+      connected_at_millis=12998
+      last_connect_duration_millis=0
+    }
+    usb_hal_version=20

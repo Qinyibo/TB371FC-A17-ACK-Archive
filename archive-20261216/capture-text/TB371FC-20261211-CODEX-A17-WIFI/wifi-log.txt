@@ -1,0 +1,20 @@
+12-09 22:02:06.238  1554  1709 I WifiHalAidlImpl: Obtained the IWifi binder. Local Version: 4
+12-09 22:02:06.239  1554  1709 I WifiHalAidlImpl: Remote Version: 4
+12-09 22:02:06.240  1554  1709 I WifiHalAidlImpl: Initialization is complete
+12-09 22:02:06.240  1236  1236 I android.hardware.wifi@1.0-service: processing vendor HALs descriptions in /vendor/etc/wifi/vendor_hals
+12-09 22:02:06.239  1236  1236 I android.hardwar: type=1400 audit(0.0:4540): avc:  denied  { read } for  name="vendor_hals" dev="overlay" ino=59 scontext=u:r:hal_wifi_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-09 22:02:06.239  1236  1236 I android.hardwar: type=1400 audit(0.0:4541): avc:  denied  { open } for  path="/vendor/etc/wifi/vendor_hals" dev="overlay" ino=59 scontext=u:r:hal_wifi_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-09 22:02:06.239  1236  1236 I android.hardwar: type=1400 audit(0.0:4542): avc:  denied  { open } for  path="/etc/wifi/vendor_hals" dev="dm-4" ino=17521397 scontext=u:r:overlay_remounter:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-09 22:02:06.242  1236  1236 E android.hardware.wifi@1.0-service: failed to open vendor hal library: /vendor/lib64/a17-hals/libwifi-hal-emu.so
+12-09 22:02:06.242  1554  1709 E WifiHalAidlImpl: start failed with service-specific exception: android.os.ServiceSpecificException:  (code 9)
+12-09 22:02:06.242  1554  5112 I WifiHalAidlImpl: Invalidating the current binder
+12-09 22:02:06.242  1554  1709 E WifiVendorHal: Failed to start vendor HAL
+12-09 22:02:06.242  1554  1709 E WifiNative: Failed to start vendor HAL
+12-09 22:02:06.242  1554  1709 E WifiNative: Failed to start Hal
+12-09 22:02:06.243  1554  1709 E WifiHalAidlImpl: Unable to call isStarted because IWifi is null.
+12-09 22:02:06.243  1554  1709 I WifiVendorHal: Device Manager onStatusChanged. isReady(): false, isStarted(): false
+12-09 22:02:06.244  1554  1709 I WifiNative: Vendor HAL died. Cleaning up internal state.
+12-09 22:02:06.252  1554  1709 E WifiSelfRecovery: Triggering recovery for reason: WifiNative Failure
+12-09 22:02:26.308  1374  1374 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:getprop init.svc.vendor.wifi_hal_legacy; getprop init.svc.wpa_supplicant; logcat -d -v brief | grep -iE "emu.*hal|vendor_hals|Wifi HAL start failed|WifiVendorHal|wifi_start_hal|init_wifi_vendor_hal_func_table|WifiNative|wificond" | tail -n 45'
+12-09 22:02:26.469  1374  1374 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:service list | grep -E "IWifi|ISupplicant"; getprop init.svc.vendor.wifi_hal_legacy; getprop init.svc.wpa_supplicant; ip link show wlan0'
+12-09 22:02:26.654  1374  1374 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:logcat -d -v threadtime -t 3000 | grep -iE "WifiHAL|wifi-service|wpa_supplicant|SupplicantStaIfaceHal|libwifi-hal-emu|vendor_hals|HalDeviceManager|wificond|WifiNative|WifiVendorHal" | tail -n 110'

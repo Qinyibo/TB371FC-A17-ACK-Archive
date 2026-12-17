@@ -1,0 +1,99 @@
+[  669.739227] servicemanager: Caller(pid=2786,uid=0,sid=u:r:su:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[  669.742336] servicemanager: Caller(pid=2786,uid=0,sid=u:r:su:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[  669.744192] servicemanager: Caller(pid=2786,uid=0,sid=u:r:su:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.
+[  669.778528] cma: __cma_alloc: reserved: alloc failed, req-size: 2048 pages, ret: -16
+[  669.778554] cma: number of available pages: 
+[  669.778558] cma: range 0: +1536@6656
+[  669.778571] cma: 
+[  669.778579] => 1536 free of 8192 total pages
+[  669.778611] ------------[ cut here ]------------
+[  669.778617] WARNING: CPU: 2 PID: 2797 at mm/page_alloc.c:5660 __alloc_frozen_pages_noprof+0x26c/0x328
+[  669.778868] snd_pcm_dmaengine snd_compress snd_pcm snd_timer snd soundcore snd_q6dsp_common q6afe q6core apr pdr_interface qcom_pdr_msg fastrpc qrtr_smd i2c_hid_of i2c_hid hid_multitouch qcom_
+[  669.779026] CPU: 2 UID: 0 PID: 2797 Comm: CodecLooper Tainted: G        W  O        6.18.65-tb371fc-android16-firststage #4 PREEMPT 
+[  669.779039] Tainted: [W]=WARN, [O]=OOT_MODULE
+[  669.779045] Hardware name: Qualcomm Technologies, Inc. kona QRD (DT)
+[  669.779054] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[  669.779063] pc : __alloc_frozen_pages_noprof+0x26c/0x328
+[  669.779073] lr : __alloc_pages_noprof+0x10/0x28
+[  669.779082] sp : ffff800091b43ab0
+[  669.779184] x8 : ffff800083836000 x7 : 0000000000000000 x6 : 0000000000000000
+[  669.779196] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+[  669.779209] x2 : 0000000000000000 x1 : 000000000000000b x0 : 0000000000000000
+[  669.779222] Call trace:
+[  669.779230] __alloc_frozen_pages_noprof+0x26c/0x328 (P)
+[  669.779242] __alloc_pages_noprof+0x10/0x28
+[  669.779250] __dma_direct_alloc_pages+0x380/0x630
+[  669.779263] dma_direct_alloc+0x8c/0x3cc
+[  669.779272] dma_alloc_attrs+0x130/0x2f4
+[  669.779286] qcom_tzmem_pool_add_memory+0xb4/0x22c
+[  669.779299] qcom_tzmem_pool_new+0xbc/0x118
+[  669.779307] tb_ion_ioctl+0x22c/0x360 [tb371fc_qseecom_compat]
+[  669.779329] __arm64_sys_ioctl+0x88/0xd0
+[  669.779341] invoke_syscall+0x54/0xe4
+[  669.779354] el0_svc_common+0xa8/0xd4
+[  669.779364] do_el0_svc+0x1c/0x28
+[  669.779375] el0_svc+0x40/0xb8
+[  669.779388] el0t_64_sync_handler+0x68/0xdc
+[  669.779396] el0t_64_sync+0x1c0/0x1c4
+[  669.779407] ---[ end trace 0000000000000000 ]---
+[  669.779442] tb_ion: qcom_tzmem_pool_new(8388608) failed: -12
+[  669.781223] init: processing action (bootreceiver.enable=1 && dmesgd.start=1 && ro.product.cpu.abilist64=*) from (/system/etc/init/dmesgd.rc:12)
+[  669.781675] init: starting service 'dmesgd'...
+[  669.782566] type=1400 audit(1797212648.741:1204): avc:  denied  { read write } for  comm="MediaCodec_loop" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=5218 
+[  669.782647] Decoded path for audit(1797212648.741:1204): /memfd:MessageQueue (deleted)
+[  669.782862] type=1400 audit(1797212648.741:1205): avc:  denied  { map } for  comm="binder:562_4" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=5218 scontext=u
+[  669.782938] Decoded path for audit(1797212648.741:1205): /memfd:MessageQueue (deleted)
+[  669.783309] type=1400 audit(1797212648.741:1206): avc:  denied  { getattr } for  comm="binder:562_4" path="/dev/ion" dev="tmpfs" ino=1000 scontext=u:r:mediacodec:s0 tcontext=u:object_r:ion_dev
+[  669.783407] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1086/pid_2804
+[  669.795400] binder: release 562:2748 transaction 48280 in, still active
+[  669.795408] binder: send failed reply for transaction 48280 to 2786:2796
+[  669.795605] cma: __cma_alloc: reserved: alloc failed, req-size: 2048 pages, ret: -16
+[  669.795613] cma: number of available pages: 
+[  669.795614] cma: range 0: +1536@6656
+[  669.795621] cma: 
+[  669.795626] => 1536 free of 8192 total pages
+[  669.795635] tb_ion: qcom_tzmem_pool_new(8388608) failed: -12
+[  669.796508] cma: __cma_alloc: reserved: alloc failed, req-size: 2048 pages, ret: -16
+[  669.796515] cma: number of available pages: 
+[  669.796516] cma: range 0: +1536@6656
+[  669.796522] cma: 
+[  669.796527] => 1536 free of 8192 total pages
+[  669.796533] tb_ion: qcom_tzmem_pool_new(8388608) failed: -12
+[  669.796699] cma: __cma_alloc: reserved: alloc failed, req-size: 2048 pages, ret: -16
+[  669.796706] cma: number of available pages: 
+[  669.796707] cma: range 0: +1536@6656
+[  669.796712] cma: 
+[  669.796717] => 1536 free of 8192 total pages
+[  669.796722] tb_ion: qcom_tzmem_pool_new(8388608) failed: -12
+[  669.796865] cma: __cma_alloc: reserved: alloc failed, req-size: 2048 pages, ret: -16
+[  669.796872] cma: number of available pages: 
+[  669.796873] cma: range 0: +1536@6656
+[  669.796878] cma: 
+[  669.796883] => 1536 free of 8192 total pages
+[  669.796889] tb_ion: qcom_tzmem_pool_new(8388608) failed: -12
+[  669.797067] cma: __cma_alloc: reserved: alloc failed, req-size: 2048 pages, ret: -16
+[  669.797078] cma: number of available pages: 
+[  669.797080] cma: range 0: +1536@6656
+[  669.797085] cma: 
+[  669.797089] => 1536 free of 8192 total pages
+[  669.797095] tb_ion: qcom_tzmem_pool_new(8388608) failed: -12
+[  669.797290] cma: __cma_alloc: reserved: alloc failed, req-size: 2048 pages, ret: -16
+[  669.797294] cma: number of available pages: 
+[  669.797295] cma: range 0: +1536@6656
+[  669.797299] cma: 
+[  669.797302] => 1536 free of 8192 total pages
+[  669.797305] tb_ion: qcom_tzmem_pool_new(8388608) failed: -12
+[  669.805991] init: ... started service 'dmesgd' has pid 2804
+[  669.806186] init: Service 'vendor.tb371fc_codec2' (pid 562) received SIGSYS
+[  669.806241] init: Sending SIGKILL to service 'vendor.tb371fc_codec2' (pid 562) process group...
+[  669.807205] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1046/pid_562
+[  669.809741] init: starting service 'vendor.tb371fc_codec2'...
+[  669.813692] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1046/pid_2806
+[  669.816809] init: ... started service 'vendor.tb371fc_codec2' has pid 2806
+[  669.838975] init: Service 'dmesgd' (pid 2804) exited with status 0 oneshot service took 0.055000 seconds in background
+[  669.839019] init: Sending SIGKILL to service 'dmesgd' (pid 2804) process group...
+[  669.839558] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1086/pid_2804
+[  669.840599] binder: release 2786:2794 transaction 48294 in, still active
+[  669.840615] binder: send failed reply for transaction 48294 to 644:1004
+[  669.840634] binder: undelivered transaction 48298, process died.
+[  669.902077] servicemanager: Caller(pid=2806,uid=1046,sid=u:r:mediacodec:s0) Found android.hardware.media.c2.IComponentStore/default in device VINTF manifest.

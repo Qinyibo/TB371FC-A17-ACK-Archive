@@ -1,0 +1,18 @@
+
+-rwxr-xr-x 1 root root u:object_r:system_data_file:s0  51936 1969-12-31 13:01 /data/misc/tb371fc-c2-v4l2-service
+
+/apex/com.android.hardware.media.c2.v4l2/bin/hw:
+total 12
+-rwxr-xr-x 1 root root u:object_r:unlabeled:s0  51936 2008-12-31 13:00 android.hardware.media.c2-service-v4l2
+
+/vendor/tb371fc-c2-v4l2/bin/hw:
+total 12
+-rwxr-xr-x 1 root root u:object_r:unlabeled:s0  51936 2008-12-31 13:00 android.hardware.media.c2-service-v4l2
+5:    copy /vendor/tb371fc-c2-v4l2/bin/hw/android.hardware.media.c2-service-v4l2 /data/misc/tb371fc-c2-v4l2-service
+6:    chmod 0755 /data/misc/tb371fc-c2-v4l2-service
+9:    start vendor.tb371fc_c2_v4l2
+13:    start vendor.tb371fc_c2_v4l2
+15:service vendor.tb371fc_c2_v4l2 /data/misc/tb371fc-c2-v4l2-service
+aidl
+	linux-vdso.so.1 => [vdso] (0xe5fc80986000)
+CANNOT LINK EXECUTABLE "/system/bin/linker64": library "libandroidicu.so" not found: needed by /system/lib64/libmedia.so in namespace (default)

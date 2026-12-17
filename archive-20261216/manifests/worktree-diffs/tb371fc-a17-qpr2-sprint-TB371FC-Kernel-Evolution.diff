@@ -1,0 +1,19 @@
+worktree: <HOST-HOME>\.codex\worktrees\tb371fc-a17-qpr2-sprint\TB371FC-Kernel-Evolution
+status_rc=0
+ M aosp17/device/lenovo/tb371fc/wifi/Android.bp
+
+---diff---
+diff --git a/aosp17/device/lenovo/tb371fc/wifi/Android.bp b/aosp17/device/lenovo/tb371fc/wifi/Android.bp
+index 7afbb306b..6d5ee67ea 100644
+--- a/aosp17/device/lenovo/tb371fc/wifi/Android.bp
++++ b/aosp17/device/lenovo/tb371fc/wifi/Android.bp
+@@ -5,7 +5,7 @@ cc_library_shared {
+     vendor: true,
+     compile_multilib: "64",
+     relative_install_path: "a17-hals",
+-    whole_static_libs: ["libwifi-hal-emu"],
++    whole_static_libs: ["//device/generic/goldfish:libwifi-hal-emu"],
+     shared_libs: [
+         "libcutils",
+         "liblog",
+warning: in the working copy of 'aosp17/device/lenovo/tb371fc/wifi/Android.bp', LF will be replaced by CRLF the next time Git touches it

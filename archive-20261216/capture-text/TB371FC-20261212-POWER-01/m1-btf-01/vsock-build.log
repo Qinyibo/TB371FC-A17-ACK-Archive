@@ -1,0 +1,18 @@
+/var/tmp/tb371fc-sync-1207-build/out/.config: OK
+/var/tmp/tb371fc-sync-1207-build/out/arch/arm64/boot/Image.gz: OK
+make: Entering directory '/var/tmp/tb371fc-sync-1207-build/src'
+make[1]: Entering directory '/var/tmp/tb371fc-power-1212a/m1-btf-01/vsock'
+  CC [M]  af_vsock.o
+  CC [M]  af_vsock_tap.o
+  CC [M]  vsock_addr.o
+  CC [M]  vsock_bpf.o
+  LD [M]  vsock.o
+  MODPOST Module.symvers
+  CC [M]  vsock.mod.o
+  CC [M]  .module-common.o
+  LD [M]  vsock.ko
+make[1]: Leaving directory '/var/tmp/tb371fc-power-1212a/m1-btf-01/vsock'
+make: Leaving directory '/var/tmp/tb371fc-sync-1207-build/src'
+6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64
+Matching kernel symbol CRCs: 77
+3c0eebe92bdc296e60c3fcc45e1d4840c92cbe49d026bae80611592681158bb1  vsock.ko

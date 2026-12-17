@@ -1,0 +1,5 @@
+[  147.704811] type=1400 audit(1796893213.575:1030): avc:  denied  { write } for  comm="binder:1263_1" name="memfd:MessageQueue" dev="tmpfs" ino=6290 scontext=u:r:hal_audio_default:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+[  147.706169] type=1400 audit(1796893213.575:1031): avc:  denied  { map } for  comm="binder:1263_1" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=6290 scontext=u:r:hal_audio_default:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+[  147.706315] type=1400 audit(1796893213.575:1032): avc:  denied  { read } for  comm="binder:1263_1" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=6290 scontext=u:r:hal_audio_default:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+[  147.706474] type=1400 audit(1796893213.575:1033): avc:  denied  { read write } for  comm="binder:1263_1" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=6290 scontext=u:r:audioserver:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+[  147.726903] qcom-soundwire 3230000.soundwire: qcom_swrm_irq_handler: SWR read enable valid mismatch

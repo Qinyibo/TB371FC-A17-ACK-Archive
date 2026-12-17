@@ -1,0 +1,41 @@
+diff --git a/guard.c b/guard.c
+index 88691b7..0417789 100644
+--- a/guard.c
++++ b/guard.c
+@@ -129,6 +129,11 @@ static int relay(void)
+             continue;
+         char record[8192];
+         ssize_t n = read(log, record, sizeof(record) - 1);
++        if (n < 0 && (errno == EACCES || errno == EPERM)) {
++            /* ttyGS0 is the kernel console after handoff. Stop polling the denied fd. */
++            close(log);
++            fd.fd = -1;
++        }
+         if (n <= 0)
+             continue;
+         record[n] = '\0';
+diff --git a/start-native.sh b/start-native.sh
+index 5e17833..e867ddf 100644
+--- a/start-native.sh
++++ b/start-native.sh
+@@ -7,7 +7,8 @@ fi
+     "$bb" sleep 1200
+     /bin/tb371fc-reboot
+ ) &
+-start_watchdog
++start_watchdog || stop 'early watchdog did not arm'
++early_watchdog=$!
+ while :; do
+     if read -r state < "$udc/state" && [ "$state" = configured ] && create_serial_node; then
+         break
+@@ -49,4 +50,10 @@ done < /tb371fc-image-list
+ "$bb" umount -l /tb371fc-images || stop 'RAM image mount detach failed'
+ printf '<6>TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=%s\n' "$$" > /dev/kmsg
+ write_attribute "$acm_function/console" 1
++read -r watchdog_comm < "/proc/$early_watchdog/comm" || stop 'missing early watchdog'
++case "$watchdog_comm" in watchdog|busybox) ;; *) stop 'unexpected watchdog owner' ;; esac
++# NOWAYOUT keeps the timer armed across close until Android opens the device.
++"$bb" kill -KILL "$early_watchdog" || stop 'watchdog handoff failed'
++wait "$early_watchdog" 2>/dev/null || :
++printf '<6>TB371FC_NATIVE_WATCHDOG_RELEASED\n' > /dev/kmsg
+ exec /bin/tb371fc-android-guard handoff 2>/dev/kmsg

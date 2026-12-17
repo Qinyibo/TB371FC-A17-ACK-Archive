@@ -1,0 +1,25 @@
+service	program	declaration	linker
+cpustatsd	/system/bin/cpustatsd	/system/etc/init/cpustats.rc:1	
+display-color-hal-1-0	/vendor/bin/hw/vendor.display.color@1.0-service	/vendor/etc/init/vendor.display.color@1.0-service.rc:1	
+dms-hal-2-0	/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service	/vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc:1	library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+feature_enabler_client	/vendor/bin/feature_enabler_client	/vendor/etc/init/feature_enabler_client.rc:7	
+hqkitservice	/vendor/bin/hw/vendor.stc.hardware.hqkitservice@1.0-service	/vendor/etc/init/vendor.stc.hardware.hqkitservice@1.0-service.rc:1	
+hwdiag	/vendor/bin/hwdiag	/vendor/etc/init/yepdiag.rc:4	
+neuralnetworks_hal_service	/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti	/vendor/etc/init/android.hardware.neuralnetworks@1.3-service-qti.rc:6	library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+perf-hal-2-2	/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service	/vendor/etc/init/vendor.qti.hardware.perf@2.2-service.rc:10	library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+qcomsysd	/system/vendor/bin/qcom-system-daemon	/vendor/etc/init/hw/init.qcom.rc:425	library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+qteeconnector-hal-1-0	/vendor/bin/hw/vendor.qti.hardware.qteeconnector@1.0-service	/vendor/etc/init/vendor.qti.hardware.qteeconnector@1.0-service.rc:1	
+tb371fc_qseecomd	/vendor/bin/qseecomd	/vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc:1	library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+traced	/system/bin/traced	/system/etc/init/perfetto.rc:15	
+vendor.camera-provider-2-4	/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64	/vendor/etc/init/android.hardware.camera.provider@2.4-service_64.rc:18	library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+vendor.capabilityconfigstore	/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service	/vendor/etc/init/vendor.qti.hardware.capabilityconfigstore@1.0-service.rc:5	library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+vendor.cas-hal-1-2	/vendor/bin/hw/android.hardware.cas@1.2-service	/vendor/etc/init/android.hardware.cas@1.2-service.rc:1	library "android.hardware.cas@1.1.so" not found: needed by main executable
+vendor.drm-widevine-hal-1-3	/vendor/bin/hw/android.hardware.drm@1.3-service.widevine	/vendor/etc/init/android.hardware.drm@1.3-service.widevine.rc:12	cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+vendor.limits-hal	/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service	/vendor/etc/init/vendor.qti.hardware.limits@1.0-service.rc:5	library "android.hardware.thermal@2.0.so" not found: needed by main executable
+vendor.per_mgr	/vendor/bin/pm-service	/vendor/etc/init/hw/init.target.rc:241	
+vendor.per_proxy	/vendor/bin/pm-proxy	/vendor/etc/init/hw/init.target.rc:247	
+vendor.qrtr-ns	/vendor/bin/qrtr-ns	/vendor/etc/init/hw/init.qcom.rc:538	
+vendor.usb-hal-1-2	/vendor/bin/hw/android.hardware.usb@1.2-service-qti	/vendor/etc/init/android.hardware.usb@1.2-service-qti.rc:28	library "android.hardware.usb@1.0.so" not found: needed by main executable
+vndservicemanager	/vendor/bin/vndservicemanager	/vendor/etc/init/vndservicemanager.rc:1	cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+wfdvndservice	/vendor/bin/wfdvndservice	/vendor/etc/init/wfdvndservice.rc:7	library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+wifidisplayhalservice	/vendor/bin/wifidisplayhalservice	/vendor/etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc:6	library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)

@@ -1,0 +1,144 @@
+$ErrorActionPreference='Stop'
+$a='E:\android-sdk\platform-tools\adb.exe'; $f='E:\android-sdk\platform-tools\fastboot.exe'
+$s='TB371FC-LINUX618-DIAG'; $id='TB371FC-UNIT-A'
+$base='D:\capture\TB371FC-QS-Android-media-DIAG.img'
+$trial='D:\capture\TB371FC-CAMCC-PROBE-OFFLINE.img'
+$ko='D:\capture\TB371FC-CAMCC-PROBE.ko'
+$baseSha='07adf92ecdb9034fd642c6ce5afa64cac2a171a29f91df5cb382c5d8ca6bc55a'
+$trialSha='8d9327d9c1b8aa71d9aa83450794d3389b53d9afbd1931a5ee5d0a310e4d6fe8'
+$koSha='f22799464d46c14a02fa302e420f05d3632992e0b2c0b3fc7703bca809dde4e8'
+function Run([string]$Exe,[string[]]$Argv,[int]$Ms=6500){
+ $psi=[Diagnostics.ProcessStartInfo]::new($Exe)
+ foreach($x in $Argv){[void]$psi.ArgumentList.Add($x)}
+ $psi.UseShellExecute=$false;$psi.CreateNoWindow=$true
+ $psi.RedirectStandardOutput=$true;$psi.RedirectStandardError=$true
+ $p=[Diagnostics.Process]::Start($psi)
+ $o=$p.StandardOutput.ReadToEndAsync();$e=$p.StandardError.ReadToEndAsync()
+ if(!$p.WaitForExit($Ms)){
+  try{$p.Kill()}catch{}
+  throw "Timed out after $Ms ms: $($Argv[0]) $($Argv[1])"
+ }
+ [pscustomobject]@{rc=$p.ExitCode;text=($o.Result+$e.Result).Trim()}
+}
+function Ad([string]$cmd,[int]$Ms=6500,[string]$serial=$s){
+ $x=Run $a @('-s',$serial,'shell',$cmd) $Ms
+ if($x.rc){throw $x.text}
+ $x.text
+}
+function FB {
+ $l=Run $f @('devices') 4000
+ $l.text -match "(?m)^$id\s+fastboot"
+}
+function WaitFB([int]$Secs=35){
+ $end=[DateTime]::UtcNow.AddSeconds($Secs)
+ do{try{if(FB){return}}catch{}; Start-Sleep -Seconds 1}while([DateTime]::UtcNow -lt $end)
+ throw 'Verified Fastboot device not available'
+}
+function Flash([string]$img){
+ foreach($pair in @(@('product','product:\s*spinel\b'),@('current-slot','current-slot:\s*a\b'),@('unlocked','unlocked:\s*(yes|true)\b'),@('is-userspace','is-userspace:\s*(no|false)\b'),@('partition-size:boot_a','partition-size:boot_a:\s*0x0*6000000\b'))){
+  $z=Run $f @('-s',$id,'getvar',$pair[0])
+  if($z.rc -or $z.text -notmatch $pair[1]){throw "Fastboot guard $($pair[0]): $($z.text)"}
+ }
+ $z=Run $f @('-s',$id,'flash','boot_a',$img) 23000
+ $z.text
+ if($z.rc -or $z.text -notmatch "(?m)Writing 'boot_a'\s+OKAY"){throw 'Flash not confirmed'}
+ $z=Run $f @('-s',$id,'reboot')
+ $z.text
+ if($z.rc){throw 'Boot command failed'}
+}
+function Boot([string]$hash,[int]$Secs=110){
+ $end=[DateTime]::UtcNow.AddSeconds($Secs)
+ do{
+  $ok=$null
+  try{$ok=Ad 'getprop sys.boot_completed; getprop ro.boot.serialno; getprop ro.boot.slot_suffix' 2600}catch{}
+  if($ok -match "(?s)^1\s+$id\s+_a$"){
+   $disk=Ad 'sha256sum /dev/block/by-name/boot_a' 9500
+   if($disk -notmatch $hash){throw 'Boot hash readback mismatch'}
+   return
+  }
+  Start-Sleep -Seconds 2
+ }while([DateTime]::UtcNow -lt $end)
+ throw 'Android did not return within the bounded window'
+}
+foreach($x in @(@($base,$baseSha),@($trial,$trialSha))){
+ if((Get-Item -LiteralPath $x[0]).Length -ne 100663296 -or (Get-FileHash -LiteralPath $x[0]).Hash -ne $x[1]){throw 'Boot input image validation failed'}
+}
+if((Get-FileHash -LiteralPath $ko).Hash -ne $koSha){throw 'CAMCC module validation failed'}
+Boot $baseSha 6
+$b=Ad 'cat /sys/class/power_supply/mm8013/capacity'
+if($b -notmatch '^\d+$' -or [int]$b -lt 30){throw 'Battery below 30 percent'}
+if((Ad 'cat /proc/asound/card0/pcm0p/sub0/status') -ne 'closed'){throw 'User audio is still active; no reboot'}
+Ad 'test -b /dev/block/by-name/recovery_a; pidof watchdogd; cat /sys/class/watchdog/watchdog0/state; cat /sys/class/watchdog/watchdog0/timeout'
+$log='D:\capture\TB371FC-camcc-single-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log'
+Start-Transcript -LiteralPath $log | Out-Null
+$changed=$false;$probeAttempted=$false
+try{
+ $z=Run $a @('-s',$s,'reboot','bootloader')
+ if($z.rc){throw $z.text}
+ WaitFB
+ $changed=$true
+ Flash $trial
+ Boot $trialSha
+ 'CAMCC_TRIAL_BOOT_OK'
+ $check=@'
+set -eu
+b=/sys/firmware/devicetree/base/soc@0
+test "$(tr -d '\000' < "$b/clock-controller@ad00000/status")" = okay
+for node in camss@ac6a000 cci@ac4f000 cci@ac50000; do
+ test "$(tr -d '\000' < "$b/$node/status")" = disabled
+done
+test ! -L /sys/bus/platform/devices/ad00000.clock-controller/driver
+test ! -d /sys/module/camcc_sm8250
+test "$(cat /sys/class/watchdog/watchdog0/state)" = active
+pidof watchdogd
+ls -ld /sys/bus/platform/devices/ad00000.clock-controller
+cat /sys/class/watchdog/watchdog0/timeout
+'@
+ Ad $check
+ $dest='/data/local/tmp/tb371fc-camcc-probe-only.ko'
+ $z=Run $a @('-s',$s,'push',$ko,$dest)
+ if($z.rc -or (Ad "sha256sum $dest") -notmatch $koSha){throw 'CAMCC module transfer mismatch'}
+ Ad 'dmesg | grep -Ei "camss|camcc|watchdog|rpmh" | tail -22'
+ 'CAMCC_MANUAL_PROBE_BEGIN'
+ $probeAttempted=$true
+ Ad "insmod $dest" 12000
+ $link=Ad 'readlink /sys/bus/platform/devices/ad00000.clock-controller/driver'
+ $link
+ Ad 'dmesg | grep -Ei "cam.cc|camcc|camera|watchdog|abort|SError" | tail -38'
+ if($link -notmatch 'cam_cc-sm8250'){throw 'CAMCC module loaded but platform did not bind'}
+ Ad 'cat /proc/uptime; getprop sys.boot_completed; sleep 2; cat /proc/uptime'
+ 'CAMCC_SINGLE_BOUND_AND_ALIVE'
+} catch {
+ 'TRIAL_FAILED: '+$_.Exception.Message
+} finally {
+ try{
+  if($changed){
+   $end=[DateTime]::UtcNow.AddSeconds(140);$ready=$false
+   do{
+    try{
+     if(FB){$ready=$true;break}
+     $lst=Run $a @('devices') 3500
+     $which=$null
+     if($lst.text -match "(?m)^$s\s+device"){$which=$s}
+     elseif($lst.text -match "(?m)^$id\s+recovery"){$which=$id}
+     if($which){
+      $props=Ad 'getprop ro.boot.serialno; getprop ro.boot.slot_suffix; sha256sum /dev/block/by-name/boot_a' 7500 $which
+      if($props -match $id -and $props -match '_a' -and $props -match $trialSha){
+       try{Ad 'for p in /sys/fs/pstore/*; do if [ -f "$p" ]; then grep -Ei "cam.cc|abort|watchdog|panic" "$p" | tail -12; fi; done; true' 4000 $which}catch{}
+       $z=Run $a @('-s',$which,'reboot','bootloader') 4500
+       if(!$z.rc){WaitFB 24;$ready=$true;break}
+      }
+     }
+    }catch{}
+    Start-Sleep -Seconds 2
+   }while([DateTime]::UtcNow -lt $end)
+   if(!$ready){throw 'ROLLBACK_WAITING_FOR_BOOTLOADER: No additional partitions were touched'}
+   Flash $base
+   Boot $baseSha
+   'BASE_BOOT_READBACK_OK'
+   & 'D:\TB371FC-camera-native\tools\audio\qs\restore-approved-qs-media.ps1' -Apply
+   if($LASTEXITCODE){throw 'Audio route restore script returned nonzero'}
+   'CAMCC_TEST_ROLLBACK_COMPLETE'
+  }
+ } finally {Stop-Transcript|Out-Null;$log}
+}

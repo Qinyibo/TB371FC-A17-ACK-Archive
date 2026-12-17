@@ -1,0 +1,24 @@
+{('EM_AARCH64', 'aligned'): 65}
+{('EM_AARCH64', 'aligned'): 15}
+audio.tsv 65 all 16K
+gatekeeper.tsv 15 all 16K
+same ELFs 167
+daba69dbf111297ccb9d389da1ae6efed9dfe29fa012e99ed60e6ea55b8579e7  /mnt/aosp17/tb371fc-native25.ScCbLdec/vendor.raw
+105193472
+payload delta 1 ['overlay/TB371FCFramework.apk']
+Mapping:
+    0x010e0082 -> 0x7f020000 (integer/config_defaultPeakRefreshRate -> integer/config_defaultPeakRefreshRate)
+    0x01110298 -> 0x7f010000 (bool/config_showNavigationBar -> bool/config_showNavigationBar)
+    0x01170018 -> 0x7f030000 (xml/power_profile -> xml/power_profile)
+Constraints:
+    None
+Mapping:
+    0x7f050074 -> 0x7f010000 (bool/config_show_smooth_display -> bool/config_show_smooth_display)
+    0x01170018 -> 0x7f030000 (xml/power_profile -> xml/power_profile)
+b56cb19d773e9ce22ec94056ccc176270a5509fd7e45ca3906e0982d92e429a6  /mnt/aosp17/tb371fc-native25.ScCbLdec/merged-202704
+0 17 excluded []
+4 18 excluded []
+7 20 excluded [3187200]
+offline resource verification PASS
+Mon Dec 14 02:08:26 CST 2026
+Done verification

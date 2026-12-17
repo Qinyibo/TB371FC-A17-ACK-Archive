@@ -1,0 +1,38 @@
+--- /var/tmp/tb371fc-ack-usb-stream-sha.GIdIQI/base-init	2026-12-03 12:43:07.988436273 +0800
++++ /var/tmp/tb371fc-ack-usb-stream-sha.GIdIQI/inputs/init	2026-12-03 12:43:08.041102374 +0800
+@@ -269,7 +269,34 @@
+ "$bb" insmod /bin/nbd.ko nbds_max=3 max_part=0 2>/dev/kmsg ||
+     abort_transfer 'Could not load the matching read-only NBD driver'
+ start_nbd_network
+-stage_usb_image 0 3717 1617625088 aa939b439ac5784a9ce15f607a6aa5b3cfb0e5f3b50e172653e642c58809d57e 95c67d3bc20dfccf430e9f8dd869547a56966e1a35bdc19fdc3c60d38498fc21 system.raw
++# Sourced by the USB-only initramfs after stage-usb-only.sh.
++stage_usb_system()
++{
++    local index=$1 port=$2 bytes=$3 sample=$4 digest=$5 file=$6
++    local path=/tb371fc-images/$file partial observed
++    partial=$path.part
++
++    attach_nbd "$index" "$port" "$bytes" "$sample"
++    usb_memory "before-$file"
++    observed=$(
++        set -o pipefail || exit 1
++        "$bb" timeout -s KILL 150 "$bb" dd if="/dev/nbd$index" bs=1048576 2>/dev/kmsg |
++            "$bb" tee "$partial" |
++            "$bb" sha256sum
++    ) || abort_transfer 'USB system stream or hash failed'
++    /bin/tb371fc-nbd-attach --disconnect "/dev/nbd$index" 2>/dev/kmsg ||
++        abort_transfer 'USB system NBD disconnect failed'
++
++    [ "$("$bb" stat -c %s "$partial")" = "$bytes" ] ||
++        abort_transfer 'USB system length mismatch'
++    [ "${observed%% *}" = "$digest" ] ||
++        abort_transfer 'USB system stream SHA-256 mismatch'
++    "$bb" mv -- "$partial" "$path" || abort_transfer 'Cannot install verified USB system'
++    log "USB system stream SHA-256 verified ($bytes bytes)"
++    usb_memory "verified-$file"
++}
++
++stage_usb_system 0 3717 1617625088 aa939b439ac5784a9ce15f607a6aa5b3cfb0e5f3b50e172653e642c58809d57e 95c67d3bc20dfccf430e9f8dd869547a56966e1a35bdc19fdc3c60d38498fc21 system.raw
+ stage_usb_image 1 3718 537075712 9a3d0411eaf88bbd8841f5319a2ec0262d43857a5f58157945714825d8c44809 84e3f26efc3ea894cff9e0fc2233ccc85fb1e284aa4d29bb70b617120d7ba021 vendor.raw
+ stage_usb_image 2 3719 153329664 70cc204f745edf3510d5e6162ab2b15443fc43971bccc7c7dfaf7d2de755d29e d0649df16a842b37fce53408008958a6984254ee946598f0731dae58ac3be7f9 data.gz.nbd
+ expand_usb_data 153326158 1073741824 f2c4190489278cb6305b58eda942108d2e1298e307ab991e8d5b79210e3793c1

@@ -1,0 +1,54 @@
+--- a/aosp17/kernel/unified/check-vendor.py
++++ b/aosp17/kernel/unified/check-vendor.py
+@@ -6,6 +6,8 @@
+ import hashlib
+ import os
+ from pathlib import Path
++
++BOARD = Path(__file__).resolve().parents[2] / "device/lenovo/tb371fc"
+ 
+ 
+ def digest(path):
+@@ -32,12 +34,39 @@
+     for file in Path(__file__).with_name("boot.load").read_text().splitlines():
+         accept(file, "boot", boot)
+     vendor = set()
+-    for rc in (candidate / "etc/init").rglob("*.rc"):
+-        seen = boot.copy()
++    init = candidate / "etc/init"
++    # init.rc imports hw/init.${ro.hardware}.rc. Audio is a top-level init file.
++    hw = init / "hw/init.tb371fc.rc"
++    audio = init / "init.tb371fc.audio.rc"
++    phases = {
++        (hw, "early-init"): {"fuse.ko", "qcom_pd_mapper.ko", "qcom_q6v5_pas.ko"},
++        (hw, "init"): {"camcc-sm8250.ko", "i2c-qcom-cci.ko", "s5k4h7.ko",
++                       "videobuf2-dma-sg.ko", "qcom-camss.ko"},
++        (hw, "boot"): {"tb371fc_smb1396_pps.ko", "tb371fc_ctn730.ko"},
++        (audio, "post-fs"): {"snd-soc-tfa98xx.ko", "tb371fc_firstcard_listen.ko"},
++    }
++    for rc, source in ((hw, BOARD / "rootdir" / hw.name), (audio, BOARD / "audio" / audio.name)):
++        if rc.is_symlink() or digest(rc) != digest(source):
++            raise ValueError(("module rc differs from board source", rc, source))
++    for rc in init.rglob("*.rc"):
++        allowed = set()
+         for line in rc.read_text().splitlines():
+             fields = line.split()
+-            if fields[:1] == ["insmod"] and fields[1].startswith("/vendor/lib/modules/"):
++            if not fields or fields[0].startswith("#"):
++                continue
++            if fields[0] in ("on", "service", "import"):
++                allowed = set()
++                if fields[0] == "on" and len(fields) == 2:
++                    allowed = phases.get((rc, fields[1]), set())
++                seen = boot.copy()
++            if fields[0] == "insmod":
++                if len(fields) < 2:
++                    raise ValueError(("missing module path", rc, line))
+                 file = Path(fields[1]).name
++                if fields[1] != "/vendor/lib/modules/" + file:
++                    raise ValueError(("invalid module path", rc, line))
++                if file not in allowed:
++                    raise ValueError(("unexpected module trigger", rc, line))
+                 accept(file, "vendor", seen)
+                 vendor.add(file)
+     optional = {"hi1339_raw.ko", "tb371fc_gt9772.ko"}

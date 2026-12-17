@@ -1,0 +1,21 @@
+--- before.init	2026-12-04 18:11:24.274206685 +0800
++++ init	2026-12-04 18:11:24.431542478 +0800
+@@ -158,6 +158,18 @@
+     remaining=$((remaining - 1))
+ done
+ /bin/tb371fc-android-guard prepare > /dev/kmsg 2>&1 || stop 'test storage is not read-only'
++overlay_loop=/sys/class/block/loop5
++[ ! -e "$overlay_loop/loop/backing_file" ] || abort_transfer 'vendor overlay loop already in use'
++IFS=: read -r overlay_major overlay_minor < "$overlay_loop/dev" || abort_transfer 'vendor overlay loop missing'
++[ "$overlay_major" = 7 ] || abort_transfer 'vendor overlay loop identity mismatch'
++"$bb" mknod -m 0600 /dev/tb371fc-vendor-loop b "$overlay_major" "$overlay_minor" || abort_transfer 'vendor overlay mknod failed'
++"$bb" losetup -r /dev/tb371fc-vendor-loop /bin/vendor-overlay.erofs || abort_transfer 'vendor overlay loop setup failed'
++read -r overlay_ro < "$overlay_loop/ro" || abort_transfer 'vendor overlay cannot confirm read-only state'
++[ "$overlay_ro" = 1 ] || abort_transfer 'vendor overlay loop is writable'
++"$bb" mkdir -p /postinstall || abort_transfer 'vendor overlay mountpoint failed'
++"$bb" mount -t erofs -o ro,nosuid,nodev,noexec /dev/tb371fc-vendor-loop /postinstall || abort_transfer 'vendor overlay staging mount failed'
++"$bb" timeout -s KILL 4 "$bb" insmod /bin/overlay.ko || abort_transfer 'overlayfs module load failed'
++log 'TB371FC_NATIVE_VENDOR_RAM_LAYER_MOUNTED'
+ 
+ metadata_loop=/sys/class/block/loop7
+ [ -r "$metadata_loop/dev" ] || stop 'scratch metadata loop unavailable'

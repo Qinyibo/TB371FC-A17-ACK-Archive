@@ -1,0 +1,34 @@
+1
+running
+a600000.usb
+0x4ee6
+lrwxrwxrwx 1 root root 0 2026-12-14 23:01 /config/usb_gadget/g1/configs/b.1/f1 -> ../../../../usb_gadget/g1/functions/ffs.ptp
+lrwxrwxrwx 1 root root 0 2026-12-14 23:01 /config/usb_gadget/g1/configs/b.1/f2 -> ../../../../usb_gadget/g1/functions/ffs.adb
+configured
+high-speed
+USB MANAGER STATE (dumpsys usb):
+{
+  device_manager={
+    handler={
+      current_functions=PTP
+      current_functions_applied=true
+      screen_locked=false
+      connected=true
+      configured=true
+      host_connected=false
+      source_power=false
+      sink_power=true
+      usb_charging=true
+      hide_usb_notification=false
+      audio_accessory_connected=false
+    }
+12-14 22:59:49.377  2206  2206 D MtpService: starting MTP server in MTP mode with storage /storage/emulated/0 unlocked as user 0
+12-14 22:59:49.387  2206  2206 V MtpService: Adding MTP storage:/storage/emulated/0
+12-14 22:59:49.387  2206  2206 V MtpService: Adding MTP storage:/storage/8613-D218
+12-14 22:59:49.401   570   583 I UsbGadgetTB371FC: mtp_adb state=2
+12-14 23:01:23.765  2206  3706 E MtpServer: request read returned -1, errno: 108
+12-14 23:01:23.832   570   583 I UsbGadgetTB371FC: ptp_adb state=2
+12-14 23:01:24.231  2206  2206 D MtpService: starting MTP server in PTP mode with storage /storage/emulated/0 unlocked as user 0
+12-14 23:01:24.235  2206  2206 V MtpService: Adding MTP storage:/storage/emulated/0
+12-14 23:01:24.236  2206  2206 V MtpService: Adding MTP storage:/storage/8613-D218
+  mCurrentFocus=Window{e17c9d9 u0 com.android.settings/com.android.settings.Settings$UsbDetailsActivity}

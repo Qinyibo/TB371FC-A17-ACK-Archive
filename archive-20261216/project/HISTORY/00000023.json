@@ -1,0 +1,10 @@
+{
+  "rev": 23,
+  "time": "2026-12-16T12:33:52+08:00",
+  "id": "04",
+  "action": "claim",
+  "status": "active",
+  "result": "仅离线完成同一启动 5c5d3b36 的 DockLive/Garble 与 qmp-combo.c 比对：首错=13250.672891 PHYSTATUS 超时；already disabled/unprepared 是重复 clk_disable_unprepare 的清理告警；现有 qmp.patch 只修 force=true init_count--，未覆盖 mux_set/switch_set 忽略 power_on 返回与 usb_init_count 失衡",
+  "next": "隔离副本实现 mux_set/switch_set 返回值与计数守恒候选 + 离线故障注入；不带坞休眠、不刷机",
+  "git": null
+}

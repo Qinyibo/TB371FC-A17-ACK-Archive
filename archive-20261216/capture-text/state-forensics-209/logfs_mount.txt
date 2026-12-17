@@ -1,0 +1,7 @@
+$ mkdir -p /mnt/lf; mount -t vfat -o ro /dev/block/bootdevice/by-name/logfs /mnt/lf 2>&1; echo RC=$?; ls -laR /mnt/lf 2>/dev/null | head -40; for f in $(find /mnt/lf -type f 2>/dev/null | head -10); do echo "=== $f ==="; head -c 4000 "$f"; done
+
+RC=0
+/mnt/lf:
+total 16
+drwxrwxrwx 2 root root   16384 1969-12-31 19:00 .
+drwxr-xr-x 9 root system   180 2026-12-03 09:32 ..

@@ -1,0 +1,17 @@
+TB371FC-UNIT-A
+tb371fc
+_a
+0
+1
+vendor_a
+56
+3924000
+58f5f9df3c1f60c34f3640c7d8504c53164e28269866b0f6702ead84dfc8a978  -
+2b031db477c4e237a86e7bcb49205fbae23bcf1e48ab588729c41011a0ee9d80  -
+# APEX init owns vendor.audio-hal-aidl. Load only the two board modules here.
+# The dependency stack and QS firmware must be available before post-fs.
+on post-fs
+    insmod /vendor/lib/modules/snd-soc-tfa98xx.ko fw_name=tfa98xx_QS.cnt tb371fc_probe_only=0 qs_group=1
+    insmod /vendor/lib/modules/tb371fc_firstcard_listen.ko qs_group=1 permit_test_pcm=1 android_media=1
+00-00: MultiMedia1 (*) :  : playback 1
+00-02: MultiMedia2 (*) :  : capture 1

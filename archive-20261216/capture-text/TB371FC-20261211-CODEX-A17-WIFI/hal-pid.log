@@ -1,0 +1,17 @@
+--------- beginning of system
+12-09 21:59:49.426  1236  1246 E android.hardware.wifi@1.0-service: Can not initialize the vendor function pointer table
+12-09 21:59:49.426  1236  1246 I android.hardware.wifi@1.0-service: processing vendor HALs descriptions in /vendor/etc/wifi/vendor_hals
+12-09 21:59:49.427  1236  1246 I android.hardware.wifi@1.0-service: processing config file: emu.xml
+12-09 21:59:49.428  1236  1246 E android.hardware.wifi@1.0-service: failed to open vendor hal library: /vendor/lib64/a17-hals/libwifi-hal-emu.so
+12-09 21:59:49.428  1236  1246 E android.hardware.wifi@1.0-service: Wifi HAL start failed
+--------- beginning of main
+12-09 22:02:06.240  1236  1236 W android.hardware.wifi@1.0-service: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-09 22:02:06.240  1236  1236 E android.hardware.wifi@1.0-service: Can not initialize the vendor function pointer table
+12-09 22:02:06.240  1236  1236 I android.hardware.wifi@1.0-service: processing vendor HALs descriptions in /vendor/etc/wifi/vendor_hals
+12-09 22:02:06.240  1236  1236 I android.hardware.wifi@1.0-service: processing config file: emu.xml
+12-09 22:02:06.239  1236  1236 I android.hardwar: type=1400 audit(0.0:4539): avc:  denied  { search } for  name="/" dev="overlay" ino=2 scontext=u:r:hal_wifi_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-09 22:02:06.239  1236  1236 I android.hardwar: type=1400 audit(0.0:4540): avc:  denied  { read } for  name="vendor_hals" dev="overlay" ino=59 scontext=u:r:hal_wifi_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-09 22:02:06.239  1236  1236 I android.hardwar: type=1400 audit(0.0:4541): avc:  denied  { open } for  path="/vendor/etc/wifi/vendor_hals" dev="overlay" ino=59 scontext=u:r:hal_wifi_default:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-09 22:02:06.239  1236  1236 I android.hardwar: type=1400 audit(0.0:4542): avc:  denied  { open } for  path="/etc/wifi/vendor_hals" dev="dm-4" ino=17521397 scontext=u:r:overlay_remounter:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+12-09 22:02:06.242  1236  1236 E android.hardware.wifi@1.0-service: failed to open vendor hal library: /vendor/lib64/a17-hals/libwifi-hal-emu.so
+12-09 22:02:06.242  1236  1236 E android.hardware.wifi@1.0-service: Wifi HAL start failed

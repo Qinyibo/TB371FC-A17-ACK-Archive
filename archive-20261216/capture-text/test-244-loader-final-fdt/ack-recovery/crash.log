@@ -1,0 +1,783 @@
+--------- beginning of crash
+01-01 00:00:27.162   795   795 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 795 (dspservice), pid 795 (dspservice)
+01-01 00:00:27.256   818   818 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:27.256   818   818 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:27.256   818   818 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:27.256   818   818 F DEBUG   : Revision: '0'
+01-01 00:00:27.256   818   818 F DEBUG   : ABI: 'arm64'
+01-01 00:00:27.256   818   818 F DEBUG   : Timestamp: 1970-01-01 00:00:27.211536395+0000
+01-01 00:00:27.256   818   818 F DEBUG   : Process uptime: 0s
+01-01 00:00:27.256   818   818 F DEBUG   : Cmdline: /vendor/bin/dspservice
+01-01 00:00:27.256   818   818 F DEBUG   : pid: 795, tid: 795, name: dspservice  >>> /vendor/bin/dspservice <<<
+01-01 00:00:27.256   818   818 F DEBUG   : uid: 1000
+01-01 00:00:27.256   818   818 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-01 00:00:27.256   818   818 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:27.256   818   818 F DEBUG   :     x0  0000000000000000  x1  000000000000031b  x2  0000000000000006  x3  0000ffffc26c9100
+01-01 00:00:27.256   818   818 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-01 00:00:27.256   818   818 F DEBUG   :     x8  00000000000000f0  x9  99663aa8274020a9  x10 000000ff00000020  x11 0000ecde10adf7fc
+01-01 00:00:27.256   818   818 F DEBUG   :     x12 0000ffffc26c8f44  x13 000000007fffffff  x14 0000000000000010  x15 000000002f31d58f
+01-01 00:00:27.256   818   818 F DEBUG   :     x16 0000ecde10ba30f8  x17 0000ecde10b8a500  x18 0000ecde1a7c0000  x19 000000000000031b
+01-01 00:00:27.256   818   818 F DEBUG   :     x20 000000000000031b  x21 00000000ffffffff  x22 0000000000000000  x23 0000ecde19ca5000
+01-01 00:00:27.256   818   818 F DEBUG   :     x24 0000ecde19ca5000  x25 b400ecdd40a02208  x26 0000ffffc26c9561  x27 0000000000000000
+01-01 00:00:27.256   818   818 F DEBUG   :     x28 0000000000000000  x29 0000ffffc26c9180
+01-01 00:00:27.256   818   818 F DEBUG   :     lr  0000ecde10b28b40  sp  0000ffffc26c9100  pc  0000ecde10b28b64  pst 0000000000001000
+01-01 00:00:27.256   818   818 F DEBUG   : 7 total frames
+01-01 00:00:27.256   818   818 F DEBUG   : backtrace:
+01-01 00:00:27.256   818   818 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:27.256   818   818 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:27.257   818   818 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:27.257   818   818 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:27.257   818   818 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:27.257   818   818 F DEBUG   :       #05 pc 00000000000030d8  /vendor/bin/dspservice (main.cfi+108) (BuildId: b1d57235e8f91d642af9d62ab8b40b1f)
+01-01 00:00:27.257   818   818 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:27.329   849   849 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 849 (vendor.qti.qspm), pid 849 (vendor.qti.qspm)
+01-01 00:00:27.425   864   864 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:27.425   864   864 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:27.425   864   864 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:27.425   864   864 F DEBUG   : Revision: '0'
+01-01 00:00:27.425   864   864 F DEBUG   : ABI: 'arm64'
+01-01 00:00:27.425   864   864 F DEBUG   : Timestamp: 1970-01-01 00:00:27.377165041+0000
+01-01 00:00:27.425   864   864 F DEBUG   : Process uptime: 1s
+01-01 00:00:27.425   864   864 F DEBUG   : Cmdline: /vendor/bin/vendor.qti.qspmhal@1.0-service
+01-01 00:00:27.425   864   864 F DEBUG   : pid: 849, tid: 849, name: vendor.qti.qspm  >>> /vendor/bin/vendor.qti.qspmhal@1.0-service <<<
+01-01 00:00:27.425   864   864 F DEBUG   : uid: 1000
+01-01 00:00:27.425   864   864 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-01 00:00:27.425   864   864 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:27.425   864   864 F DEBUG   :     x0  0000000000000000  x1  0000000000000351  x2  0000000000000006  x3  0000ffffc7a8b390
+01-01 00:00:27.425   864   864 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-01 00:00:27.425   864   864 F DEBUG   :     x8  00000000000000f0  x9  d31f41b3b2f934c2  x10 000000ff00000020  x11 0000ea20ef2967fc
+01-01 00:00:27.425   864   864 F DEBUG   :     x12 0000ffffc7a8b1d4  x13 000000007fffffff  x14 0000000000000010  x15 000000002f62c50f
+01-01 00:00:27.425   864   864 F DEBUG   :     x16 0000ea20ef35a0f8  x17 0000ea20ef341500  x18 0000ea20f71e0000  x19 0000000000000351
+01-01 00:00:27.425   864   864 F DEBUG   :     x20 0000000000000351  x21 00000000ffffffff  x22 0000000000000000  x23 0000ea20f626d000
+01-01 00:00:27.425   864   864 F DEBUG   :     x24 0000ea20f626d000  x25 b400ea1f7f2063e8  x26 0000ffffc7a8b7f1  x27 0000000000000000
+01-01 00:00:27.425   864   864 F DEBUG   :     x28 0000000000000000  x29 0000ffffc7a8b410
+01-01 00:00:27.425   864   864 F DEBUG   :     lr  0000ea20ef2dfb40  sp  0000ffffc7a8b390  pc  0000ea20ef2dfb64  pst 0000000000001000
+01-01 00:00:27.425   864   864 F DEBUG   : 7 total frames
+01-01 00:00:27.425   864   864 F DEBUG   : backtrace:
+01-01 00:00:27.425   864   864 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:27.426   864   864 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:27.426   864   864 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:27.426   864   864 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:27.426   864   864 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:27.426   864   864 F DEBUG   :       #05 pc 00000000000010e8  /vendor/bin/vendor.qti.qspmhal@1.0-service (main.cfi+96) (BuildId: 2eb16b3c576618830024df8dce1142e0)
+01-01 00:00:27.426   864   864 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:29.184  1151  1151 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1151 (wfdhdcphalservi), pid 1151 (wfdhdcphalservi)
+01-01 00:00:29.214  1157  1157 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1157 (ims_rtp_daemon), pid 1157 (ims_rtp_daemon)
+01-01 00:00:29.427  1211  1211 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1211 (sxrservice), pid 1211 (sxrservice)
+01-01 00:00:29.446  1209  1209 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1209 (qvrservice), pid 1209 (qvrservice)
+01-01 00:00:29.451  1192  1192 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:29.451  1192  1192 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:29.451  1192  1192 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:29.451  1192  1192 F DEBUG   : Revision: '0'
+01-01 00:00:29.451  1192  1192 F DEBUG   : ABI: 'arm'
+01-01 00:00:29.451  1192  1192 F DEBUG   : Timestamp: 1970-01-01 00:00:29.247800093+0000
+01-01 00:00:29.451  1192  1192 F DEBUG   : Process uptime: 1s
+01-01 00:00:29.451  1192  1192 F DEBUG   : Cmdline: /vendor/bin/wfdhdcphalservice
+01-01 00:00:29.451  1192  1192 F DEBUG   : pid: 1151, tid: 1151, name: wfdhdcphalservi  >>> /vendor/bin/wfdhdcphalservice <<<
+01-01 00:00:29.451  1192  1192 F DEBUG   : uid: 1000
+01-01 00:00:29.451  1192  1192 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:29.451  1192  1192 F DEBUG   :     r0  00000000  r1  0000047f  r2  00000006  r3  ffdde740
+01-01 00:00:29.451  1192  1192 F DEBUG   :     r4  ffdde740  r5  0000047f  r6  0000047f  r7  0000016b
+01-01 00:00:29.452  1192  1192 F DEBUG   :     r8  00000000  r9  ffffffff  r10 eb154bf4  r11 ffddea68
+01-01 00:00:29.452  1192  1192 F DEBUG   :     ip  ffdde750  sp  ffdde738  lr  eb0d4dab  pc  eb0d4dbe
+01-01 00:00:29.452  1192  1192 F DEBUG   : 7 total frames
+01-01 00:00:29.452  1192  1192 F DEBUG   : backtrace:
+01-01 00:00:29.452  1192  1192 F DEBUG   :       #00 pc 0004bdbe  /apex/com.android.runtime/lib/bionic/libc.so (abort+138) (BuildId: fbf5e6b30574bcf6bba037b53c7c297b)
+01-01 00:00:29.452  1192  1192 F DEBUG   :       #01 pc 00013ed9  /apex/com.android.vndk.v30/lib/libminijail.so (do_fatal_log+96) (BuildId: 6887f8d7ebb60956ff0dfee22d27c803)
+01-01 00:00:29.452  1192  1192 F DEBUG   :       #02 pc 0000f5b3  /apex/com.android.vndk.v30/lib/libminijail.so (minijail_parse_seccomp_filters_from_fd+170) (BuildId: 6887f8d7ebb60956ff0dfee22d27c803)
+01-01 00:00:29.452  1192  1192 F DEBUG   :       #03 pc 000023a3  /vendor/lib/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&)+486) (BuildId: 7e3377c6430fe0857a24bd0ce725140a)
+01-01 00:00:29.452  1192  1192 F DEBUG   :       #04 pc 0000217f  /vendor/lib/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+58) (BuildId: 7e3377c6430fe0857a24bd0ce725140a)
+01-01 00:00:29.452  1192  1192 F DEBUG   :       #05 pc 0000a257  /vendor/bin/wfdhdcphalservice (main+62) (BuildId: 6b4a08c6a2ac9e0cd9a3962c0d6999f6)
+01-01 00:00:29.452  1192  1192 F DEBUG   :       #06 pc 00048525  /apex/com.android.runtime/lib/bionic/libc.so (__libc_init+72) (BuildId: fbf5e6b30574bcf6bba037b53c7c297b)
+01-01 00:00:29.519  1197  1197 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:29.520  1197  1197 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:29.520  1197  1197 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:29.520  1197  1197 F DEBUG   : Revision: '0'
+01-01 00:00:29.520  1197  1197 F DEBUG   : ABI: 'arm64'
+01-01 00:00:29.520  1197  1197 F DEBUG   : Timestamp: 1970-01-01 00:00:29.465038478+0000
+01-01 00:00:29.520  1197  1197 F DEBUG   : Process uptime: 0s
+01-01 00:00:29.520  1197  1197 F DEBUG   : Cmdline: /vendor/bin/ims_rtp_daemon
+01-01 00:00:29.520  1197  1197 F DEBUG   : pid: 1157, tid: 1157, name: ims_rtp_daemon  >>> /vendor/bin/ims_rtp_daemon <<<
+01-01 00:00:29.520  1197  1197 F DEBUG   : uid: 1001
+01-01 00:00:29.520  1197  1197 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-01 00:00:29.520  1197  1197 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:29.520  1197  1197 F DEBUG   :     x0  0000000000000000  x1  0000000000000485  x2  0000000000000006  x3  0000fffff6666110
+01-01 00:00:29.520  1197  1197 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-01 00:00:29.520  1197  1197 F DEBUG   :     x8  00000000000000f0  x9  13609c89a3a67220  x10 000000ff00000020  x11 0000e8d4d508c7fc
+01-01 00:00:29.520  1197  1197 F DEBUG   :     x12 0000fffff6665f54  x13 000000007fffffff  x14 0000000000000010  x15 00000000318aea41
+01-01 00:00:29.520  1197  1197 F DEBUG   :     x16 0000e8d4d51500f8  x17 0000e8d4d5137500  x18 0000e8d4e15f4000  x19 0000000000000485
+01-01 00:00:29.520  1197  1197 F DEBUG   :     x20 0000000000000485  x21 00000000ffffffff  x22 0000000000000000  x23 0000e8d4e0887000
+01-01 00:00:29.520  1197  1197 F DEBUG   :     x24 0000e8d4e0887000  x25 b400e8d3d080e3b8  x26 0000fffff6666571  x27 0000000000000000
+01-01 00:00:29.520  1197  1197 F DEBUG   :     x28 0000000000000000  x29 0000fffff6666190
+01-01 00:00:29.520  1197  1197 F DEBUG   :     lr  0000e8d4d50d5b40  sp  0000fffff6666110  pc  0000e8d4d50d5b64  pst 0000000000001000
+01-01 00:00:29.520  1197  1197 F DEBUG   : 7 total frames
+01-01 00:00:29.520  1197  1197 F DEBUG   : backtrace:
+01-01 00:00:29.520  1197  1197 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:29.520  1197  1197 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:29.520  1197  1197 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:29.520  1197  1197 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:29.520  1197  1197 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:29.520  1197  1197 F DEBUG   :       #05 pc 0000000000023db4  /vendor/bin/ims_rtp_daemon (main.cfi+84) (BuildId: 8514198acf8758ef794b05152a30bd43)
+01-01 00:00:29.521  1197  1197 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:29.602  1239  1239 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:29.602  1239  1239 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:29.602  1239  1239 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:29.602  1239  1239 F DEBUG   : Revision: '0'
+01-01 00:00:29.602  1239  1239 F DEBUG   : ABI: 'arm64'
+01-01 00:00:29.602  1239  1239 F DEBUG   : Timestamp: 1970-01-01 00:00:29.539916395+0000
+01-01 00:00:29.602  1239  1239 F DEBUG   : Process uptime: 1s
+01-01 00:00:29.602  1239  1239 F DEBUG   : Cmdline: /vendor/bin/hw/sxrservice
+01-01 00:00:29.602  1239  1239 F DEBUG   : pid: 1211, tid: 1211, name: sxrservice  >>> /vendor/bin/hw/sxrservice <<<
+01-01 00:00:29.602  1239  1239 F DEBUG   : uid: 1000
+01-01 00:00:29.602  1239  1239 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-01 00:00:29.602  1239  1239 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:29.602  1239  1239 F DEBUG   :     x0  0000000000000000  x1  00000000000004bb  x2  0000000000000006  x3  0000ffffdf2ea940
+01-01 00:00:29.602  1239  1239 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-01 00:00:29.602  1239  1239 F DEBUG   :     x8  00000000000000f0  x9  533a102dc95c12a5  x10 000000ff00000020  x11 0000fb0b00ef47fc
+01-01 00:00:29.602  1239  1239 F DEBUG   :     x12 0000ffffdf2ea784  x13 000000007fffffff  x14 0000000000000010  x15 0000000031c98206
+01-01 00:00:29.602  1239  1239 F DEBUG   :     x16 0000fb0b00fb80f8  x17 0000fb0b00f9f500  x18 0000fb0b0aa14000  x19 00000000000004bb
+01-01 00:00:29.602  1239  1239 F DEBUG   :     x20 00000000000004bb  x21 00000000ffffffff  x22 0000000000000000  x23 0000fb0b0a7cbf80
+01-01 00:00:29.602  1239  1239 F DEBUG   :     x24 0000fb0b0a7cbf80  x25 b400fb09af60c628  x26 0000ffffdf2eada1  x27 0000000000000000
+01-01 00:00:29.602  1239  1239 F DEBUG   :     x28 0000000000000000  x29 0000ffffdf2ea9c0
+01-01 00:00:29.602  1239  1239 F DEBUG   :     lr  0000fb0b00f3db40  sp  0000ffffdf2ea940  pc  0000fb0b00f3db64  pst 0000000000001000
+01-01 00:00:29.602  1239  1239 F DEBUG   : 7 total frames
+01-01 00:00:29.602  1239  1239 F DEBUG   : backtrace:
+01-01 00:00:29.602  1239  1239 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:29.603  1239  1239 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:29.603  1239  1239 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:29.603  1239  1239 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:29.603  1239  1239 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:29.603  1239  1239 F DEBUG   :       #05 pc 00000000000045e4  /vendor/bin/hw/sxrservice (main.cfi+116) (BuildId: c01c01401ab90d12e927a9bc087723fb)
+01-01 00:00:29.603  1239  1239 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:29.672  1243  1243 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:29.672  1243  1243 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:29.672  1243  1243 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:29.672  1243  1243 F DEBUG   : Revision: '0'
+01-01 00:00:29.672  1243  1243 F DEBUG   : ABI: 'arm64'
+01-01 00:00:29.672  1243  1243 F DEBUG   : Timestamp: 1970-01-01 00:00:29.613082749+0000
+01-01 00:00:29.672  1243  1243 F DEBUG   : Process uptime: 0s
+01-01 00:00:29.672  1243  1243 F DEBUG   : Cmdline: /vendor/bin/hw/qvrservice
+01-01 00:00:29.672  1243  1243 F DEBUG   : pid: 1209, tid: 1209, name: qvrservice  >>> /vendor/bin/hw/qvrservice <<<
+01-01 00:00:29.672  1243  1243 F DEBUG   : uid: 1000
+01-01 00:00:29.672  1243  1243 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-01 00:00:29.672  1243  1243 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:29.672  1243  1243 F DEBUG   :     x0  0000000000000000  x1  00000000000004b9  x2  0000000000000006  x3  0000ffffeb156bd0
+01-01 00:00:29.672  1243  1243 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-01 00:00:29.672  1243  1243 F DEBUG   :     x8  00000000000000f0  x9  e419bd3ee1745cad  x10 000000ff00000020  x11 0000f46fe0ef07fc
+01-01 00:00:29.672  1243  1243 F DEBUG   :     x12 0000ffffeb156a14  x13 000000007fffffff  x14 0000000000000010  x15 0000000031cede9e
+01-01 00:00:29.672  1243  1243 F DEBUG   :     x16 0000f46fe0fb40f8  x17 0000f46fe0f9b500  x18 0000f46fe9f94000  x19 00000000000004b9
+01-01 00:00:29.672  1243  1243 F DEBUG   :     x20 00000000000004b9  x21 00000000ffffffff  x22 0000000000000000  x23 0000f46fe8f46f80
+01-01 00:00:29.672  1243  1243 F DEBUG   :     x24 0000f46fe8f46f80  x25 b400f46ece8014d8  x26 0000ffffeb157031  x27 0000000000000000
+01-01 00:00:29.672  1243  1243 F DEBUG   :     x28 0000000000000000  x29 0000ffffeb156c50
+01-01 00:00:29.672  1243  1243 F DEBUG   :     lr  0000f46fe0f39b40  sp  0000ffffeb156bd0  pc  0000f46fe0f39b64  pst 0000000000001000
+01-01 00:00:29.672  1243  1243 F DEBUG   : 7 total frames
+01-01 00:00:29.672  1243  1243 F DEBUG   : backtrace:
+01-01 00:00:29.672  1243  1243 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:29.672  1243  1243 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:29.672  1243  1243 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:29.672  1243  1243 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:29.672  1243  1243 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:29.672  1243  1243 F DEBUG   :       #05 pc 00000000000010d4  /vendor/bin/hw/qvrservice (main.cfi+104) (BuildId: 9ca49496e02a31be7e3a383a73030021)
+01-01 00:00:29.672  1243  1243 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:32.202  1491  1491 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1491 (dspservice), pid 1491 (dspservice)
+01-01 00:00:32.273  1502  1502 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:32.273  1502  1502 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:32.273  1502  1502 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:32.273  1502  1502 F DEBUG   : Revision: '0'
+01-01 00:00:32.273  1502  1502 F DEBUG   : ABI: 'arm64'
+01-01 00:00:32.273  1502  1502 F DEBUG   : Timestamp: 1970-01-01 00:00:32.230270612+0000
+01-01 00:00:32.273  1502  1502 F DEBUG   : Process uptime: 0s
+01-01 00:00:32.273  1502  1502 F DEBUG   : Cmdline: /vendor/bin/dspservice
+01-01 00:00:32.273  1502  1502 F DEBUG   : pid: 1491, tid: 1491, name: dspservice  >>> /vendor/bin/dspservice <<<
+01-01 00:00:32.273  1502  1502 F DEBUG   : uid: 1000
+01-01 00:00:32.273  1502  1502 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-01 00:00:32.273  1502  1502 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:32.273  1502  1502 F DEBUG   :     x0  0000000000000000  x1  00000000000005d3  x2  0000000000000006  x3  0000ffffcc61df20
+01-01 00:00:32.273  1502  1502 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-01 00:00:32.273  1502  1502 F DEBUG   :     x8  00000000000000f0  x9  320d081234cc50f8  x10 000000ff00000020  x11 0000e972f72f27fc
+01-01 00:00:32.273  1502  1502 F DEBUG   :     x12 0000ffffcc61dd64  x13 000000007fffffff  x14 0000000000000010  x15 0000000034f66db8
+01-01 00:00:32.273  1502  1502 F DEBUG   :     x16 0000e972f73b60f8  x17 0000e972f739d500  x18 0000e972fb600000  x19 00000000000005d3
+01-01 00:00:32.273  1502  1502 F DEBUG   :     x20 00000000000005d3  x21 00000000ffffffff  x22 0000000000000000  x23 0000e972fac86000
+01-01 00:00:32.273  1502  1502 F DEBUG   :     x24 0000e972fac86000  x25 b400e97126c091d8  x26 0000ffffcc61e381  x27 0000000000000000
+01-01 00:00:32.273  1502  1502 F DEBUG   :     x28 0000000000000000  x29 0000ffffcc61dfa0
+01-01 00:00:32.273  1502  1502 F DEBUG   :     lr  0000e972f733bb40  sp  0000ffffcc61df20  pc  0000e972f733bb64  pst 0000000000001000
+01-01 00:00:32.273  1502  1502 F DEBUG   : 7 total frames
+01-01 00:00:32.273  1502  1502 F DEBUG   : backtrace:
+01-01 00:00:32.273  1502  1502 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:32.273  1502  1502 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:32.273  1502  1502 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:32.273  1502  1502 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:32.273  1502  1502 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:32.273  1502  1502 F DEBUG   :       #05 pc 00000000000030d8  /vendor/bin/dspservice (main.cfi+108) (BuildId: b1d57235e8f91d642af9d62ab8b40b1f)
+01-01 00:00:32.273  1502  1502 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:32.361  1515  1515 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1515 (vendor.qti.qspm), pid 1515 (vendor.qti.qspm)
+01-01 00:00:32.439  1530  1530 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:32.439  1530  1530 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:32.439  1530  1530 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:32.439  1530  1530 F DEBUG   : Revision: '0'
+01-01 00:00:32.439  1530  1530 F DEBUG   : ABI: 'arm64'
+01-01 00:00:32.439  1530  1530 F DEBUG   : Timestamp: 1970-01-01 00:00:32.395913425+0000
+01-01 00:00:32.440  1530  1530 F DEBUG   : Process uptime: 1s
+01-01 00:00:32.440  1530  1530 F DEBUG   : Cmdline: /vendor/bin/vendor.qti.qspmhal@1.0-service
+01-01 00:00:32.440  1530  1530 F DEBUG   : pid: 1515, tid: 1515, name: vendor.qti.qspm  >>> /vendor/bin/vendor.qti.qspmhal@1.0-service <<<
+01-01 00:00:32.440  1530  1530 F DEBUG   : uid: 1000
+01-01 00:00:32.440  1530  1530 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-01 00:00:32.440  1530  1530 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:32.440  1530  1530 F DEBUG   :     x0  0000000000000000  x1  00000000000005eb  x2  0000000000000006  x3  0000fffff3892430
+01-01 00:00:32.440  1530  1530 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-01 00:00:32.440  1530  1530 F DEBUG   :     x8  00000000000000f0  x9  9e6c8a5b1b5e90c8  x10 000000ff00000020  x11 0000e9e98b2f47fc
+01-01 00:00:32.440  1530  1530 F DEBUG   :     x12 0000fffff3892274  x13 000000007fffffff  x14 0000000000000010  x15 000000003524f291
+01-01 00:00:32.440  1530  1530 F DEBUG   :     x16 0000e9e98b3b80f8  x17 0000e9e98b39f500  x18 0000e9e98eda4000  x19 00000000000005eb
+01-01 00:00:32.440  1530  1530 F DEBUG   :     x20 00000000000005eb  x21 00000000ffffffff  x22 0000000000000000  x23 0000e9e98df05000
+01-01 00:00:32.440  1530  1530 F DEBUG   :     x24 0000e9e98df05000  x25 b400e9e89b010238  x26 0000fffff3892891  x27 0000000000000000
+01-01 00:00:32.440  1530  1530 F DEBUG   :     x28 0000000000000000  x29 0000fffff38924b0
+01-01 00:00:32.440  1530  1530 F DEBUG   :     lr  0000e9e98b33db40  sp  0000fffff3892430  pc  0000e9e98b33db64  pst 0000000000001000
+01-01 00:00:32.440  1530  1530 F DEBUG   : 7 total frames
+01-01 00:00:32.440  1530  1530 F DEBUG   : backtrace:
+01-01 00:00:32.440  1530  1530 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:32.440  1530  1530 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:32.440  1530  1530 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:32.440  1530  1530 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:32.440  1530  1530 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:32.440  1530  1530 F DEBUG   :       #05 pc 00000000000010e8  /vendor/bin/vendor.qti.qspmhal@1.0-service (main.cfi+96) (BuildId: 2eb16b3c576618830024df8dce1142e0)
+01-01 00:00:32.440  1530  1530 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:34.104  1587  1587 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1587 (wfdhdcphalservi), pid 1587 (wfdhdcphalservi)
+01-01 00:00:34.112  1588  1588 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1588 (ims_rtp_daemon), pid 1588 (ims_rtp_daemon)
+01-01 00:00:34.204  1598  1598 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:34.204  1598  1598 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:34.204  1598  1598 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:34.204  1598  1598 F DEBUG   : Revision: '0'
+01-01 00:00:34.204  1598  1598 F DEBUG   : ABI: 'arm'
+01-01 00:00:34.204  1598  1598 F DEBUG   : Timestamp: 1970-01-01 00:00:34.129979049+0000
+01-01 00:00:34.204  1598  1598 F DEBUG   : Process uptime: 1s
+01-01 00:00:34.204  1598  1598 F DEBUG   : Cmdline: /vendor/bin/wfdhdcphalservice
+01-01 00:00:34.204  1598  1598 F DEBUG   : pid: 1587, tid: 1587, name: wfdhdcphalservi  >>> /vendor/bin/wfdhdcphalservice <<<
+01-01 00:00:34.204  1598  1598 F DEBUG   : uid: 1000
+01-01 00:00:34.204  1598  1598 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:34.204  1598  1598 F DEBUG   :     r0  00000000  r1  00000633  r2  00000006  r3  ffc8c9d0
+01-01 00:00:34.204  1598  1598 F DEBUG   :     r4  ffc8c9d0  r5  00000633  r6  00000633  r7  0000016b
+01-01 00:00:34.204  1598  1598 F DEBUG   :     r8  00000000  r9  ffffffff  r10 e915ebf4  r11 ffc8ccf8
+01-01 00:00:34.204  1598  1598 F DEBUG   :     ip  ffc8c9e0  sp  ffc8c9c8  lr  e90dedab  pc  e90dedbe
+01-01 00:00:34.204  1598  1598 F DEBUG   : 7 total frames
+01-01 00:00:34.204  1598  1598 F DEBUG   : backtrace:
+01-01 00:00:34.204  1598  1598 F DEBUG   :       #00 pc 0004bdbe  /apex/com.android.runtime/lib/bionic/libc.so (abort+138) (BuildId: fbf5e6b30574bcf6bba037b53c7c297b)
+01-01 00:00:34.204  1598  1598 F DEBUG   :       #01 pc 00013ed9  /apex/com.android.vndk.v30/lib/libminijail.so (do_fatal_log+96) (BuildId: 6887f8d7ebb60956ff0dfee22d27c803)
+01-01 00:00:34.204  1598  1598 F DEBUG   :       #02 pc 0000f5b3  /apex/com.android.vndk.v30/lib/libminijail.so (minijail_parse_seccomp_filters_from_fd+170) (BuildId: 6887f8d7ebb60956ff0dfee22d27c803)
+01-01 00:00:34.204  1598  1598 F DEBUG   :       #03 pc 000023a3  /vendor/lib/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&)+486) (BuildId: 7e3377c6430fe0857a24bd0ce725140a)
+01-01 00:00:34.204  1598  1598 F DEBUG   :       #04 pc 0000217f  /vendor/lib/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+58) (BuildId: 7e3377c6430fe0857a24bd0ce725140a)
+01-01 00:00:34.204  1598  1598 F DEBUG   :       #05 pc 0000a257  /vendor/bin/wfdhdcphalservice (main+62) (BuildId: 6b4a08c6a2ac9e0cd9a3962c0d6999f6)
+01-01 00:00:34.204  1598  1598 F DEBUG   :       #06 pc 00048525  /apex/com.android.runtime/lib/bionic/libc.so (__libc_init+72) (BuildId: fbf5e6b30574bcf6bba037b53c7c297b)
+01-01 00:00:34.267  1601  1601 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:34.267  1601  1601 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:34.267  1601  1601 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:34.267  1601  1601 F DEBUG   : Revision: '0'
+01-01 00:00:34.267  1601  1601 F DEBUG   : ABI: 'arm64'
+01-01 00:00:34.267  1601  1601 F DEBUG   : Timestamp: 1970-01-01 00:00:34.215400247+0000
+01-01 00:00:34.267  1601  1601 F DEBUG   : Process uptime: 0s
+01-01 00:00:34.267  1601  1601 F DEBUG   : Cmdline: /vendor/bin/ims_rtp_daemon
+01-01 00:00:34.267  1601  1601 F DEBUG   : pid: 1588, tid: 1588, name: ims_rtp_daemon  >>> /vendor/bin/ims_rtp_daemon <<<
+01-01 00:00:34.268  1601  1601 F DEBUG   : uid: 1001
+01-01 00:00:34.268  1601  1601 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-01 00:00:34.268  1601  1601 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:34.268  1601  1601 F DEBUG   :     x0  0000000000000000  x1  0000000000000634  x2  0000000000000006  x3  0000ffffce4612d0
+01-01 00:00:34.268  1601  1601 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-01 00:00:34.268  1601  1601 F DEBUG   :     x8  00000000000000f0  x9  5b6ad29b12c094b7  x10 000000ff00000020  x11 0000f38621a9b7fc
+01-01 00:00:34.268  1601  1601 F DEBUG   :     x12 0000ffffce461114  x13 000000007fffffff  x14 0000000000000010  x15 000000003725dda8
+01-01 00:00:34.268  1601  1601 F DEBUG   :     x16 0000f38621b5f0f8  x17 0000f38621b46500  x18 0000f3862c488000  x19 0000000000000634
+01-01 00:00:34.268  1601  1601 F DEBUG   :     x20 0000000000000634  x21 00000000ffffffff  x22 0000000000000000  x23 0000f3862c09d000
+01-01 00:00:34.268  1601  1601 F DEBUG   :     x24 0000f3862c09d000  x25 b400f3855ee067d8  x26 0000ffffce461731  x27 0000000000000000
+01-01 00:00:34.268  1601  1601 F DEBUG   :     x28 0000000000000000  x29 0000ffffce461350
+01-01 00:00:34.268  1601  1601 F DEBUG   :     lr  0000f38621ae4b40  sp  0000ffffce4612d0  pc  0000f38621ae4b64  pst 0000000000001000
+01-01 00:00:34.268  1601  1601 F DEBUG   : 7 total frames
+01-01 00:00:34.268  1601  1601 F DEBUG   : backtrace:
+01-01 00:00:34.268  1601  1601 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:34.268  1601  1601 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:34.268  1601  1601 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:34.268  1601  1601 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:34.268  1601  1601 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:34.268  1601  1601 F DEBUG   :       #05 pc 0000000000023db4  /vendor/bin/ims_rtp_daemon (main.cfi+84) (BuildId: 8514198acf8758ef794b05152a30bd43)
+01-01 00:00:34.268  1601  1601 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:34.370  1616  1616 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1616 (sxrservice), pid 1616 (sxrservice)
+01-01 00:00:34.379  1615  1615 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1615 (qvrservice), pid 1615 (qvrservice)
+01-01 00:00:34.485  1627  1627 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:34.485  1627  1627 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:34.485  1627  1627 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:34.485  1627  1627 F DEBUG   : Revision: '0'
+01-01 00:00:34.485  1627  1627 F DEBUG   : ABI: 'arm64'
+01-01 00:00:34.485  1627  1627 F DEBUG   : Timestamp: 1970-01-01 00:00:34.406870976+0000
+01-01 00:00:34.485  1627  1627 F DEBUG   : Process uptime: 1s
+01-01 00:00:34.485  1627  1627 F DEBUG   : Cmdline: /vendor/bin/hw/sxrservice
+01-01 00:00:34.485  1627  1627 F DEBUG   : pid: 1616, tid: 1616, name: sxrservice  >>> /vendor/bin/hw/sxrservice <<<
+01-01 00:00:34.485  1627  1627 F DEBUG   : uid: 1000
+01-01 00:00:34.485  1627  1627 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-01 00:00:34.486  1627  1627 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:34.486  1627  1627 F DEBUG   :     x0  0000000000000000  x1  0000000000000650  x2  0000000000000006  x3  0000ffffd77982d0
+01-01 00:00:34.486  1627  1627 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-01 00:00:34.486  1627  1627 F DEBUG   :     x8  00000000000000f0  x9  11e59c1658c415c2  x10 000000ff00000020  x11 0000f0de540b17fc
+01-01 00:00:34.486  1627  1627 F DEBUG   :     x12 0000ffffd7798114  x13 000000007fffffff  x14 0000000000000010  x15 000000003771a6ae
+01-01 00:00:34.486  1627  1627 F DEBUG   :     x16 0000f0de541750f8  x17 0000f0de5415c500  x18 0000f0de5b5cc000  x19 0000000000000650
+01-01 00:00:34.486  1627  1627 F DEBUG   :     x20 0000000000000650  x21 00000000ffffffff  x22 0000000000000000  x23 0000f0de5ac85f80
+01-01 00:00:34.486  1627  1627 F DEBUG   :     x24 0000f0de5ac85f80  x25 b400f0dd13e0d2c8  x26 0000ffffd7798731  x27 0000000000000000
+01-01 00:00:34.486  1627  1627 F DEBUG   :     x28 0000000000000000  x29 0000ffffd7798350
+01-01 00:00:34.486  1627  1627 F DEBUG   :     lr  0000f0de540fab40  sp  0000ffffd77982d0  pc  0000f0de540fab64  pst 0000000000001000
+01-01 00:00:34.486  1627  1627 F DEBUG   : 7 total frames
+01-01 00:00:34.486  1627  1627 F DEBUG   : backtrace:
+01-01 00:00:34.486  1627  1627 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:34.486  1627  1627 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:34.486  1627  1627 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:34.486  1627  1627 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:34.486  1627  1627 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:34.486  1627  1627 F DEBUG   :       #05 pc 00000000000045e4  /vendor/bin/hw/sxrservice (main.cfi+116) (BuildId: c01c01401ab90d12e927a9bc087723fb)
+01-01 00:00:34.486  1627  1627 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:34.590  1629  1629 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:34.590  1629  1629 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:34.590  1629  1629 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:34.590  1629  1629 F DEBUG   : Revision: '0'
+01-01 00:00:34.590  1629  1629 F DEBUG   : ABI: 'arm64'
+01-01 00:00:34.590  1629  1629 F DEBUG   : Timestamp: 1970-01-01 00:00:34.497043476+0000
+01-01 00:00:34.590  1629  1629 F DEBUG   : Process uptime: 0s
+01-01 00:00:34.590  1629  1629 F DEBUG   : Cmdline: /vendor/bin/hw/qvrservice
+01-01 00:00:34.590  1629  1629 F DEBUG   : pid: 1615, tid: 1615, name: qvrservice  >>> /vendor/bin/hw/qvrservice <<<
+01-01 00:00:34.590  1629  1629 F DEBUG   : uid: 1000
+01-01 00:00:34.590  1629  1629 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-01 00:00:34.590  1629  1629 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:34.590  1629  1629 F DEBUG   :     x0  0000000000000000  x1  000000000000064f  x2  0000000000000006  x3  0000ffffcb6ee5d0
+01-01 00:00:34.590  1629  1629 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-01 00:00:34.590  1629  1629 F DEBUG   :     x8  00000000000000f0  x9  e6cc1791e7998238  x10 000000ff00000020  x11 0000fe19c87177fc
+01-01 00:00:34.590  1629  1629 F DEBUG   :     x12 0000ffffcb6ee414  x13 000000007fffffff  x14 0000000000000010  x15 000000003774125a
+01-01 00:00:34.590  1629  1629 F DEBUG   :     x16 0000fe19c87db0f8  x17 0000fe19c87c2500  x18 0000fe19d22a0000  x19 000000000000064f
+01-01 00:00:34.590  1629  1629 F DEBUG   :     x20 000000000000064f  x21 00000000ffffffff  x22 0000000000000000  x23 0000fe19d1cddf80
+01-01 00:00:34.590  1629  1629 F DEBUG   :     x24 0000fe19d1cddf80  x25 b400fe175820b058  x26 0000ffffcb6eea31  x27 0000000000000000
+01-01 00:00:34.590  1629  1629 F DEBUG   :     x28 0000000000000000  x29 0000ffffcb6ee650
+01-01 00:00:34.590  1629  1629 F DEBUG   :     lr  0000fe19c8760b40  sp  0000ffffcb6ee5d0  pc  0000fe19c8760b64  pst 0000000000001000
+01-01 00:00:34.590  1629  1629 F DEBUG   : 7 total frames
+01-01 00:00:34.590  1629  1629 F DEBUG   : backtrace:
+01-01 00:00:34.590  1629  1629 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:34.590  1629  1629 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:34.590  1629  1629 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:34.590  1629  1629 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:34.590  1629  1629 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:34.590  1629  1629 F DEBUG   :       #05 pc 00000000000010d4  /vendor/bin/hw/qvrservice (main.cfi+104) (BuildId: 9ca49496e02a31be7e3a383a73030021)
+01-01 00:00:34.590  1629  1629 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:37.195  1784  1784 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1784 (dspservice), pid 1784 (dspservice)
+01-01 00:00:37.277  1787  1787 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:37.277  1787  1787 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:37.277  1787  1787 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:37.277  1787  1787 F DEBUG   : Revision: '0'
+01-01 00:00:37.277  1787  1787 F DEBUG   : ABI: 'arm64'
+01-01 00:00:37.277  1787  1787 F DEBUG   : Timestamp: 1970-01-01 00:00:37.225478319+0000
+01-01 00:00:37.277  1787  1787 F DEBUG   : Process uptime: 0s
+01-01 00:00:37.277  1787  1787 F DEBUG   : Cmdline: /vendor/bin/dspservice
+01-01 00:00:37.277  1787  1787 F DEBUG   : pid: 1784, tid: 1784, name: dspservice  >>> /vendor/bin/dspservice <<<
+01-01 00:00:37.277  1787  1787 F DEBUG   : uid: 1000
+01-01 00:00:37.277  1787  1787 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-01 00:00:37.277  1787  1787 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:37.277  1787  1787 F DEBUG   :     x0  0000000000000000  x1  00000000000006f8  x2  0000000000000006  x3  0000fffffaed9c00
+01-01 00:00:37.277  1787  1787 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-01 00:00:37.277  1787  1787 F DEBUG   :     x8  00000000000000f0  x9  10533f549ee9ee4c  x10 000000ff00000020  x11 0000fd2400ce97fc
+01-01 00:00:37.277  1787  1787 F DEBUG   :     x12 0000fffffaed9a44  x13 000000007fffffff  x14 0000000000000010  x15 000000003aad5599
+01-01 00:00:37.277  1787  1787 F DEBUG   :     x16 0000fd2400dad0f8  x17 0000fd2400d94500  x18 0000fd240876c000  x19 00000000000006f8
+01-01 00:00:37.277  1787  1787 F DEBUG   :     x20 00000000000006f8  x21 00000000ffffffff  x22 0000000000000000  x23 0000fd24076c9000
+01-01 00:00:37.277  1787  1787 F DEBUG   :     x24 0000fd24076c9000  x25 b400fd2300a082f8  x26 0000fffffaeda061  x27 0000000000000000
+01-01 00:00:37.277  1787  1787 F DEBUG   :     x28 0000000000000000  x29 0000fffffaed9c80
+01-01 00:00:37.277  1787  1787 F DEBUG   :     lr  0000fd2400d32b40  sp  0000fffffaed9c00  pc  0000fd2400d32b64  pst 0000000000001000
+01-01 00:00:37.277  1787  1787 F DEBUG   : 7 total frames
+01-01 00:00:37.277  1787  1787 F DEBUG   : backtrace:
+01-01 00:00:37.277  1787  1787 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:37.277  1787  1787 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:37.277  1787  1787 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:37.278  1787  1787 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:37.278  1787  1787 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:37.278  1787  1787 F DEBUG   :       #05 pc 00000000000030d8  /vendor/bin/dspservice (main.cfi+108) (BuildId: b1d57235e8f91d642af9d62ab8b40b1f)
+01-01 00:00:37.278  1787  1787 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:37.349  1792  1792 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1792 (vendor.qti.qspm), pid 1792 (vendor.qti.qspm)
+01-01 00:00:37.432  1796  1796 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-01 00:00:37.432  1796  1796 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-01 00:00:37.432  1796  1796 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-01 00:00:37.432  1796  1796 F DEBUG   : Revision: '0'
+01-01 00:00:37.432  1796  1796 F DEBUG   : ABI: 'arm64'
+01-01 00:00:37.432  1796  1796 F DEBUG   : Timestamp: 1970-01-01 00:00:37.379084881+0000
+01-01 00:00:37.432  1796  1796 F DEBUG   : Process uptime: 1s
+01-01 00:00:37.432  1796  1796 F DEBUG   : Cmdline: /vendor/bin/vendor.qti.qspmhal@1.0-service
+01-01 00:00:37.432  1796  1796 F DEBUG   : pid: 1792, tid: 1792, name: vendor.qti.qspm  >>> /vendor/bin/vendor.qti.qspmhal@1.0-service <<<
+01-01 00:00:37.432  1796  1796 F DEBUG   : uid: 1000
+01-01 00:00:37.432  1796  1796 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-01 00:00:37.432  1796  1796 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-01 00:00:37.432  1796  1796 F DEBUG   :     x0  0000000000000000  x1  0000000000000700  x2  0000000000000006  x3  0000ffffc9eb4a10
+01-01 00:00:37.432  1796  1796 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-01 00:00:37.432  1796  1796 F DEBUG   :     x8  00000000000000f0  x9  e0ee93edbb8bd3fb  x10 000000ff00000020  x11 0000fb2542cd37fc
+01-01 00:00:37.432  1796  1796 F DEBUG   :     x12 0000ffffc9eb4854  x13 000000007fffffff  x14 0000000000000010  x15 000000003ada6923
+01-01 00:00:37.432  1796  1796 F DEBUG   :     x16 0000fb2542d970f8  x17 0000fb2542d7e500  x18 0000fb2544630000  x19 0000000000000700
+01-01 00:00:37.432  1796  1796 F DEBUG   :     x20 0000000000000700  x21 00000000ffffffff  x22 0000000000000000  x23 0000fb2543e51000
+01-01 00:00:37.432  1796  1796 F DEBUG   :     x24 0000fb2543e51000  x25 b400fb2472a0e358  x26 0000ffffc9eb4e71  x27 0000000000000000
+01-01 00:00:37.432  1796  1796 F DEBUG   :     x28 0000000000000000  x29 0000ffffc9eb4a90
+01-01 00:00:37.432  1796  1796 F DEBUG   :     lr  0000fb2542d1cb40  sp  0000ffffc9eb4a10  pc  0000fb2542d1cb64  pst 0000000000001000
+01-01 00:00:37.433  1796  1796 F DEBUG   : 7 total frames
+01-01 00:00:37.433  1796  1796 F DEBUG   : backtrace:
+01-01 00:00:37.433  1796  1796 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-01 00:00:37.433  1796  1796 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:37.433  1796  1796 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-01 00:00:37.433  1796  1796 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:37.433  1796  1796 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-01 00:00:37.433  1796  1796 F DEBUG   :       #05 pc 00000000000010e8  /vendor/bin/vendor.qti.qspmhal@1.0-service (main.cfi+96) (BuildId: 2eb16b3c576618830024df8dce1142e0)
+01-01 00:00:37.433  1796  1796 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:47.797  1913  1913 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1913 (ims_rtp_daemon), pid 1913 (ims_rtp_daemon)
+01-09 07:55:47.825  1911  1911 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1911 (wfdhdcphalservi), pid 1911 (wfdhdcphalservi)
+01-09 07:55:47.929  1925  1925 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-09 07:55:47.929  1925  1925 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-09 07:55:47.929  1925  1925 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-09 07:55:47.929  1925  1925 F DEBUG   : Revision: '0'
+01-09 07:55:47.929  1925  1925 F DEBUG   : ABI: 'arm64'
+01-09 07:55:47.929  1925  1925 F DEBUG   : Timestamp: 2026-01-09 07:55:47.837262499+0000
+01-09 07:55:47.929  1925  1925 F DEBUG   : Process uptime: 0s
+01-09 07:55:47.929  1925  1925 F DEBUG   : Cmdline: /vendor/bin/ims_rtp_daemon
+01-09 07:55:47.929  1925  1925 F DEBUG   : pid: 1913, tid: 1913, name: ims_rtp_daemon  >>> /vendor/bin/ims_rtp_daemon <<<
+01-09 07:55:47.929  1925  1925 F DEBUG   : uid: 1001
+01-09 07:55:47.929  1925  1925 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-09 07:55:47.929  1925  1925 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-09 07:55:47.929  1925  1925 F DEBUG   :     x0  0000000000000000  x1  0000000000000779  x2  0000000000000006  x3  0000fffff12225b0
+01-09 07:55:47.929  1925  1925 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-09 07:55:47.929  1925  1925 F DEBUG   :     x8  00000000000000f0  x9  2d86b0cd49717211  x10 000000ff00000020  x11 0000e7a2c6a737fc
+01-09 07:55:47.929  1925  1925 F DEBUG   :     x12 0000fffff12223f4  x13 000000007fffffff  x14 0000000000000010  x15 000000003cdb5b39
+01-09 07:55:47.929  1925  1925 F DEBUG   :     x16 0000e7a2c6b370f8  x17 0000e7a2c6b1e500  x18 0000e7a2cacac000  x19 0000000000000779
+01-09 07:55:47.929  1925  1925 F DEBUG   :     x20 0000000000000779  x21 00000000ffffffff  x22 0000000000000000  x23 0000e7a2c9efa000
+01-09 07:55:47.929  1925  1925 F DEBUG   :     x24 0000e7a2c9efa000  x25 b400e7a1e320d238  x26 0000fffff1222a11  x27 0000000000000000
+01-09 07:55:47.929  1925  1925 F DEBUG   :     x28 0000000000000000  x29 0000fffff1222630
+01-09 07:55:47.929  1925  1925 F DEBUG   :     lr  0000e7a2c6abcb40  sp  0000fffff12225b0  pc  0000e7a2c6abcb64  pst 0000000000001000
+01-09 07:55:47.929  1925  1925 F DEBUG   : 7 total frames
+01-09 07:55:47.929  1925  1925 F DEBUG   : backtrace:
+01-09 07:55:47.929  1925  1925 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:47.929  1925  1925 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:47.929  1925  1925 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:47.929  1925  1925 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:47.929  1925  1925 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:47.929  1925  1925 F DEBUG   :       #05 pc 0000000000023db4  /vendor/bin/ims_rtp_daemon (main.cfi+84) (BuildId: 8514198acf8758ef794b05152a30bd43)
+01-09 07:55:47.929  1925  1925 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:48.015  1933  1933 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-09 07:55:48.015  1933  1933 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-09 07:55:48.015  1933  1933 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-09 07:55:48.015  1933  1933 F DEBUG   : Revision: '0'
+01-09 07:55:48.015  1933  1933 F DEBUG   : ABI: 'arm'
+01-09 07:55:48.015  1933  1933 F DEBUG   : Timestamp: 2026-01-09 07:55:47.937798385+0000
+01-09 07:55:48.015  1933  1933 F DEBUG   : Process uptime: 1s
+01-09 07:55:48.015  1933  1933 F DEBUG   : Cmdline: /vendor/bin/wfdhdcphalservice
+01-09 07:55:48.015  1933  1933 F DEBUG   : pid: 1911, tid: 1911, name: wfdhdcphalservi  >>> /vendor/bin/wfdhdcphalservice <<<
+01-09 07:55:48.015  1933  1933 F DEBUG   : uid: 1000
+01-09 07:55:48.015  1933  1933 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-09 07:55:48.015  1933  1933 F DEBUG   :     r0  00000000  r1  00000777  r2  00000006  r3  ffbec8e0
+01-09 07:55:48.015  1933  1933 F DEBUG   :     r4  ffbec8e0  r5  00000777  r6  00000777  r7  0000016b
+01-09 07:55:48.015  1933  1933 F DEBUG   :     r8  00000000  r9  ffffffff  r10 f28dcbf4  r11 ffbecc08
+01-09 07:55:48.015  1933  1933 F DEBUG   :     ip  ffbec8f0  sp  ffbec8d8  lr  f285cdab  pc  f285cdbe
+01-09 07:55:48.015  1933  1933 F DEBUG   : 7 total frames
+01-09 07:55:48.015  1933  1933 F DEBUG   : backtrace:
+01-09 07:55:48.015  1933  1933 F DEBUG   :       #00 pc 0004bdbe  /apex/com.android.runtime/lib/bionic/libc.so (abort+138) (BuildId: fbf5e6b30574bcf6bba037b53c7c297b)
+01-09 07:55:48.015  1933  1933 F DEBUG   :       #01 pc 00013ed9  /apex/com.android.vndk.v30/lib/libminijail.so (do_fatal_log+96) (BuildId: 6887f8d7ebb60956ff0dfee22d27c803)
+01-09 07:55:48.015  1933  1933 F DEBUG   :       #02 pc 0000f5b3  /apex/com.android.vndk.v30/lib/libminijail.so (minijail_parse_seccomp_filters_from_fd+170) (BuildId: 6887f8d7ebb60956ff0dfee22d27c803)
+01-09 07:55:48.015  1933  1933 F DEBUG   :       #03 pc 000023a3  /vendor/lib/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&)+486) (BuildId: 7e3377c6430fe0857a24bd0ce725140a)
+01-09 07:55:48.016  1933  1933 F DEBUG   :       #04 pc 0000217f  /vendor/lib/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+58) (BuildId: 7e3377c6430fe0857a24bd0ce725140a)
+01-09 07:55:48.016  1933  1933 F DEBUG   :       #05 pc 0000a257  /vendor/bin/wfdhdcphalservice (main+62) (BuildId: 6b4a08c6a2ac9e0cd9a3962c0d6999f6)
+01-09 07:55:48.016  1933  1933 F DEBUG   :       #06 pc 00048525  /apex/com.android.runtime/lib/bionic/libc.so (__libc_init+72) (BuildId: fbf5e6b30574bcf6bba037b53c7c297b)
+01-09 07:55:48.108  1962  1962 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1962 (qvrservice), pid 1962 (qvrservice)
+01-09 07:55:48.135  1964  1964 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1964 (sxrservice), pid 1964 (sxrservice)
+01-09 07:55:48.241  1988  1988 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-09 07:55:48.241  1988  1988 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-09 07:55:48.241  1988  1988 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-09 07:55:48.241  1988  1988 F DEBUG   : Revision: '0'
+01-09 07:55:48.241  1988  1988 F DEBUG   : ABI: 'arm64'
+01-09 07:55:48.241  1988  1988 F DEBUG   : Timestamp: 2026-01-09 07:55:48.150089218+0000
+01-09 07:55:48.241  1988  1988 F DEBUG   : Process uptime: 0s
+01-09 07:55:48.241  1988  1988 F DEBUG   : Cmdline: /vendor/bin/hw/qvrservice
+01-09 07:55:48.241  1988  1988 F DEBUG   : pid: 1962, tid: 1962, name: qvrservice  >>> /vendor/bin/hw/qvrservice <<<
+01-09 07:55:48.241  1988  1988 F DEBUG   : uid: 1000
+01-09 07:55:48.241  1988  1988 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-09 07:55:48.241  1988  1988 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-09 07:55:48.242  1988  1988 F DEBUG   :     x0  0000000000000000  x1  00000000000007aa  x2  0000000000000006  x3  0000ffffdbbc8730
+01-09 07:55:48.242  1988  1988 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-09 07:55:48.242  1988  1988 F DEBUG   :     x8  00000000000000f0  x9  36eba4d9dc5556c9  x10 000000ff00000020  x11 0000e10de68d87fc
+01-09 07:55:48.242  1988  1988 F DEBUG   :     x12 0000ffffdbbc8574  x13 000000007fffffff  x14 0000000000000010  x15 000000003d368bc7
+01-09 07:55:48.242  1988  1988 F DEBUG   :     x16 0000e10de699c0f8  x17 0000e10de6983500  x18 0000e10deff30000  x19 00000000000007aa
+01-09 07:55:48.242  1988  1988 F DEBUG   :     x20 00000000000007aa  x21 00000000ffffffff  x22 0000000000000000  x23 0000e10def0e9f80
+01-09 07:55:48.242  1988  1988 F DEBUG   :     x24 0000e10def0e9f80  x25 b400e10bf6405778  x26 0000ffffdbbc8b91  x27 0000000000000000
+01-09 07:55:48.242  1988  1988 F DEBUG   :     x28 0000000000000000  x29 0000ffffdbbc87b0
+01-09 07:55:48.242  1988  1988 F DEBUG   :     lr  0000e10de6921b40  sp  0000ffffdbbc8730  pc  0000e10de6921b64  pst 0000000000001000
+01-09 07:55:48.242  1988  1988 F DEBUG   : 7 total frames
+01-09 07:55:48.242  1988  1988 F DEBUG   : backtrace:
+01-09 07:55:48.242  1988  1988 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:48.242  1988  1988 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:48.242  1988  1988 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:48.242  1988  1988 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:48.242  1988  1988 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:48.242  1988  1988 F DEBUG   :       #05 pc 00000000000010d4  /vendor/bin/hw/qvrservice (main.cfi+104) (BuildId: 9ca49496e02a31be7e3a383a73030021)
+01-09 07:55:48.242  1988  1988 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:48.331  2000  2000 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-09 07:55:48.331  2000  2000 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-09 07:55:48.331  2000  2000 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-09 07:55:48.331  2000  2000 F DEBUG   : Revision: '0'
+01-09 07:55:48.331  2000  2000 F DEBUG   : ABI: 'arm64'
+01-09 07:55:48.331  2000  2000 F DEBUG   : Timestamp: 2026-01-09 07:55:48.260151718+0000
+01-09 07:55:48.331  2000  2000 F DEBUG   : Process uptime: 1s
+01-09 07:55:48.331  2000  2000 F DEBUG   : Cmdline: /vendor/bin/hw/sxrservice
+01-09 07:55:48.331  2000  2000 F DEBUG   : pid: 1964, tid: 1964, name: sxrservice  >>> /vendor/bin/hw/sxrservice <<<
+01-09 07:55:48.331  2000  2000 F DEBUG   : uid: 1000
+01-09 07:55:48.331  2000  2000 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-09 07:55:48.331  2000  2000 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-09 07:55:48.331  2000  2000 F DEBUG   :     x0  0000000000000000  x1  00000000000007ac  x2  0000000000000006  x3  0000ffffec6323a0
+01-09 07:55:48.331  2000  2000 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-09 07:55:48.331  2000  2000 F DEBUG   :     x8  00000000000000f0  x9  66135a341d7b45a8  x10 000000ff00000020  x11 0000ea68c56337fc
+01-09 07:55:48.331  2000  2000 F DEBUG   :     x12 0000ffffec6321e4  x13 000000007fffffff  x14 0000000000000010  x15 000000003d3e6016
+01-09 07:55:48.331  2000  2000 F DEBUG   :     x16 0000ea68c56f70f8  x17 0000ea68c56de500  x18 0000ea68ca2f8000  x19 00000000000007ac
+01-09 07:55:48.331  2000  2000 F DEBUG   :     x20 00000000000007ac  x21 00000000ffffffff  x22 0000000000000000  x23 0000ea68ca612f80
+01-09 07:55:48.331  2000  2000 F DEBUG   :     x24 0000ea68ca612f80  x25 b400ea6684209148  x26 0000ffffec632801  x27 0000000000000000
+01-09 07:55:48.331  2000  2000 F DEBUG   :     x28 0000000000000000  x29 0000ffffec632420
+01-09 07:55:48.331  2000  2000 F DEBUG   :     lr  0000ea68c567cb40  sp  0000ffffec6323a0  pc  0000ea68c567cb64  pst 0000000000001000
+01-09 07:55:48.331  2000  2000 F DEBUG   : 7 total frames
+01-09 07:55:48.331  2000  2000 F DEBUG   : backtrace:
+01-09 07:55:48.331  2000  2000 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:48.331  2000  2000 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:48.331  2000  2000 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:48.331  2000  2000 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:48.331  2000  2000 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:48.331  2000  2000 F DEBUG   :       #05 pc 00000000000045e4  /vendor/bin/hw/sxrservice (main.cfi+116) (BuildId: c01c01401ab90d12e927a9bc087723fb)
+01-09 07:55:48.331  2000  2000 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:50.874  2508  2508 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2508 (dspservice), pid 2508 (dspservice)
+01-09 07:55:50.971  2513  2513 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-09 07:55:50.971  2513  2513 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-09 07:55:50.971  2513  2513 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-09 07:55:50.971  2513  2513 F DEBUG   : Revision: '0'
+01-09 07:55:50.971  2513  2513 F DEBUG   : ABI: 'arm64'
+01-09 07:55:50.971  2513  2513 F DEBUG   : Timestamp: 2026-01-09 07:55:50.909290102+0000
+01-09 07:55:50.971  2513  2513 F DEBUG   : Process uptime: 0s
+01-09 07:55:50.971  2513  2513 F DEBUG   : Cmdline: /vendor/bin/dspservice
+01-09 07:55:50.971  2513  2513 F DEBUG   : pid: 2508, tid: 2508, name: dspservice  >>> /vendor/bin/dspservice <<<
+01-09 07:55:50.971  2513  2513 F DEBUG   : uid: 1000
+01-09 07:55:50.971  2513  2513 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-09 07:55:50.971  2513  2513 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-09 07:55:50.971  2513  2513 F DEBUG   :     x0  0000000000000000  x1  00000000000009cc  x2  0000000000000006  x3  0000fffffe9ea9e0
+01-09 07:55:50.971  2513  2513 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-09 07:55:50.971  2513  2513 F DEBUG   :     x8  00000000000000f0  x9  e8cc80c8e2bd6ea2  x10 000000ff00000020  x11 0000eb06a3c697fc
+01-09 07:55:50.972  2513  2513 F DEBUG   :     x12 0000fffffe9ea824  x13 000000007fffffff  x14 0000000000000010  x15 000000004060f74c
+01-09 07:55:50.972  2513  2513 F DEBUG   :     x16 0000eb06a3d2d0f8  x17 0000eb06a3d14500  x18 0000eb06a6178000  x19 00000000000009cc
+01-09 07:55:50.972  2513  2513 F DEBUG   :     x20 00000000000009cc  x21 00000000ffffffff  x22 0000000000000000  x23 0000eb06a6213000
+01-09 07:55:50.972  2513  2513 F DEBUG   :     x24 0000eb06a6213000  x25 b400eb055380e418  x26 0000fffffe9eae41  x27 0000000000000000
+01-09 07:55:50.972  2513  2513 F DEBUG   :     x28 0000000000000000  x29 0000fffffe9eaa60
+01-09 07:55:50.972  2513  2513 F DEBUG   :     lr  0000eb06a3cb2b40  sp  0000fffffe9ea9e0  pc  0000eb06a3cb2b64  pst 0000000000001000
+01-09 07:55:50.972  2513  2513 F DEBUG   : 7 total frames
+01-09 07:55:50.972  2513  2513 F DEBUG   : backtrace:
+01-09 07:55:50.972  2513  2513 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:50.972  2513  2513 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:50.972  2513  2513 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:50.972  2513  2513 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:50.972  2513  2513 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:50.972  2513  2513 F DEBUG   :       #05 pc 00000000000030d8  /vendor/bin/dspservice (main.cfi+108) (BuildId: b1d57235e8f91d642af9d62ab8b40b1f)
+01-09 07:55:50.972  2513  2513 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:51.072  2531  2531 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2531 (vendor.qti.qspm), pid 2531 (vendor.qti.qspm)
+01-09 07:55:51.159  2538  2538 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-09 07:55:51.159  2538  2538 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-09 07:55:51.159  2538  2538 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-09 07:55:51.159  2538  2538 F DEBUG   : Revision: '0'
+01-09 07:55:51.159  2538  2538 F DEBUG   : ABI: 'arm64'
+01-09 07:55:51.159  2538  2538 F DEBUG   : Timestamp: 2026-01-09 07:55:51.116573956+0000
+01-09 07:55:51.159  2538  2538 F DEBUG   : Process uptime: 1s
+01-09 07:55:51.159  2538  2538 F DEBUG   : Cmdline: /vendor/bin/vendor.qti.qspmhal@1.0-service
+01-09 07:55:51.159  2538  2538 F DEBUG   : pid: 2531, tid: 2531, name: vendor.qti.qspm  >>> /vendor/bin/vendor.qti.qspmhal@1.0-service <<<
+01-09 07:55:51.159  2538  2538 F DEBUG   : uid: 1000
+01-09 07:55:51.159  2538  2538 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-09 07:55:51.159  2538  2538 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-09 07:55:51.159  2538  2538 F DEBUG   :     x0  0000000000000000  x1  00000000000009e3  x2  0000000000000006  x3  0000ffffe3094340
+01-09 07:55:51.159  2538  2538 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-09 07:55:51.159  2538  2538 F DEBUG   :     x8  00000000000000f0  x9  9ce815c09c898ab9  x10 000000ff00000020  x11 0000fe00438c27fc
+01-09 07:55:51.159  2538  2538 F DEBUG   :     x12 0000ffffe3094184  x13 000000007fffffff  x14 0000000000000010  x15 00000000409ade16
+01-09 07:55:51.159  2538  2538 F DEBUG   :     x16 0000fe00439860f8  x17 0000fe004396d500  x18 0000fe0045334000  x19 00000000000009e3
+01-09 07:55:51.159  2538  2538 F DEBUG   :     x20 00000000000009e3  x21 00000000ffffffff  x22 0000000000000000  x23 0000fe00448db000
+01-09 07:55:51.159  2538  2538 F DEBUG   :     x24 0000fe00448db000  x25 b400fdff92806268  x26 0000ffffe30947a1  x27 0000000000000000
+01-09 07:55:51.159  2538  2538 F DEBUG   :     x28 0000000000000000  x29 0000ffffe30943c0
+01-09 07:55:51.159  2538  2538 F DEBUG   :     lr  0000fe004390bb40  sp  0000ffffe3094340  pc  0000fe004390bb64  pst 0000000000001000
+01-09 07:55:51.159  2538  2538 F DEBUG   : 7 total frames
+01-09 07:55:51.159  2538  2538 F DEBUG   : backtrace:
+01-09 07:55:51.159  2538  2538 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:51.159  2538  2538 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:51.159  2538  2538 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:51.159  2538  2538 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:51.159  2538  2538 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:51.159  2538  2538 F DEBUG   :       #05 pc 00000000000010e8  /vendor/bin/vendor.qti.qspmhal@1.0-service (main.cfi+96) (BuildId: 2eb16b3c576618830024df8dce1142e0)
+01-09 07:55:51.159  2538  2538 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:52.886  2696  2696 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2696 (ims_rtp_daemon), pid 2696 (ims_rtp_daemon)
+01-09 07:55:52.896  2692  2692 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2692 (wfdhdcphalservi), pid 2692 (wfdhdcphalservi)
+01-09 07:55:53.004  2713  2713 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-09 07:55:53.004  2713  2713 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-09 07:55:53.004  2713  2713 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-09 07:55:53.004  2713  2713 F DEBUG   : Revision: '0'
+01-09 07:55:53.004  2713  2713 F DEBUG   : ABI: 'arm64'
+01-09 07:55:53.004  2713  2713 F DEBUG   : Timestamp: 2026-01-09 07:55:52.928420310+0000
+01-09 07:55:53.004  2713  2713 F DEBUG   : Process uptime: 0s
+01-09 07:55:53.004  2713  2713 F DEBUG   : Cmdline: /vendor/bin/ims_rtp_daemon
+01-09 07:55:53.005  2713  2713 F DEBUG   : pid: 2696, tid: 2696, name: ims_rtp_daemon  >>> /vendor/bin/ims_rtp_daemon <<<
+01-09 07:55:53.005  2713  2713 F DEBUG   : uid: 1001
+01-09 07:55:53.005  2713  2713 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-09 07:55:53.005  2713  2713 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-09 07:55:53.005  2713  2713 F DEBUG   :     x0  0000000000000000  x1  0000000000000a88  x2  0000000000000006  x3  0000fffffe78bbe0
+01-09 07:55:53.005  2713  2713 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-09 07:55:53.005  2713  2713 F DEBUG   :     x8  00000000000000f0  x9  3e72e29f06c2892a  x10 000000ff00000020  x11 0000fa006b25d7fc
+01-09 07:55:53.005  2713  2713 F DEBUG   :     x12 0000fffffe78ba24  x13 000000007fffffff  x14 0000000000000010  x15 0000000042ae64cc
+01-09 07:55:53.005  2713  2713 F DEBUG   :     x16 0000fa006b3210f8  x17 0000fa006b308500  x18 0000fa0072dd0000  x19 0000000000000a88
+01-09 07:55:53.005  2713  2713 F DEBUG   :     x20 0000000000000a88  x21 00000000ffffffff  x22 0000000000000000  x23 0000fa0071cc7000
+01-09 07:55:53.005  2713  2713 F DEBUG   :     x24 0000fa0071cc7000  x25 b400f9ffdb00e358  x26 0000fffffe78c041  x27 0000000000000000
+01-09 07:55:53.005  2713  2713 F DEBUG   :     x28 0000000000000000  x29 0000fffffe78bc60
+01-09 07:55:53.005  2713  2713 F DEBUG   :     lr  0000fa006b2a6b40  sp  0000fffffe78bbe0  pc  0000fa006b2a6b64  pst 0000000000001000
+01-09 07:55:53.005  2713  2713 F DEBUG   : 7 total frames
+01-09 07:55:53.005  2713  2713 F DEBUG   : backtrace:
+01-09 07:55:53.005  2713  2713 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:53.005  2713  2713 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:53.005  2713  2713 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:53.005  2713  2713 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:53.005  2713  2713 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:53.005  2713  2713 F DEBUG   :       #05 pc 0000000000023db4  /vendor/bin/ims_rtp_daemon (main.cfi+84) (BuildId: 8514198acf8758ef794b05152a30bd43)
+01-09 07:55:53.005  2713  2713 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:53.136  2716  2716 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-09 07:55:53.136  2716  2716 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-09 07:55:53.136  2716  2716 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-09 07:55:53.136  2716  2716 F DEBUG   : Revision: '0'
+01-09 07:55:53.136  2716  2716 F DEBUG   : ABI: 'arm'
+01-09 07:55:53.136  2716  2716 F DEBUG   : Timestamp: 2026-01-09 07:55:53.014972028+0000
+01-09 07:55:53.136  2716  2716 F DEBUG   : Process uptime: 1s
+01-09 07:55:53.136  2716  2716 F DEBUG   : Cmdline: /vendor/bin/wfdhdcphalservice
+01-09 07:55:53.136  2716  2716 F DEBUG   : pid: 2692, tid: 2692, name: wfdhdcphalservi  >>> /vendor/bin/wfdhdcphalservice <<<
+01-09 07:55:53.136  2716  2716 F DEBUG   : uid: 1000
+01-09 07:55:53.136  2716  2716 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-09 07:55:53.136  2716  2716 F DEBUG   :     r0  00000000  r1  00000a84  r2  00000006  r3  fff36520
+01-09 07:55:53.136  2716  2716 F DEBUG   :     r4  fff36520  r5  00000a84  r6  00000a84  r7  0000016b
+01-09 07:55:53.136  2716  2716 F DEBUG   :     r8  00000000  r9  ffffffff  r10 f3ecbbf4  r11 fff36848
+01-09 07:55:53.136  2716  2716 F DEBUG   :     ip  fff36530  sp  fff36518  lr  f3e4bdab  pc  f3e4bdbe
+01-09 07:55:53.136  2716  2716 F DEBUG   : 7 total frames
+01-09 07:55:53.136  2716  2716 F DEBUG   : backtrace:
+01-09 07:55:53.136  2716  2716 F DEBUG   :       #00 pc 0004bdbe  /apex/com.android.runtime/lib/bionic/libc.so (abort+138) (BuildId: fbf5e6b30574bcf6bba037b53c7c297b)
+01-09 07:55:53.136  2716  2716 F DEBUG   :       #01 pc 00013ed9  /apex/com.android.vndk.v30/lib/libminijail.so (do_fatal_log+96) (BuildId: 6887f8d7ebb60956ff0dfee22d27c803)
+01-09 07:55:53.136  2716  2716 F DEBUG   :       #02 pc 0000f5b3  /apex/com.android.vndk.v30/lib/libminijail.so (minijail_parse_seccomp_filters_from_fd+170) (BuildId: 6887f8d7ebb60956ff0dfee22d27c803)
+01-09 07:55:53.136  2716  2716 F DEBUG   :       #03 pc 000023a3  /vendor/lib/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&)+486) (BuildId: 7e3377c6430fe0857a24bd0ce725140a)
+01-09 07:55:53.137  2716  2716 F DEBUG   :       #04 pc 0000217f  /vendor/lib/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+58) (BuildId: 7e3377c6430fe0857a24bd0ce725140a)
+01-09 07:55:53.137  2716  2716 F DEBUG   :       #05 pc 0000a257  /vendor/bin/wfdhdcphalservice (main+62) (BuildId: 6b4a08c6a2ac9e0cd9a3962c0d6999f6)
+01-09 07:55:53.137  2716  2716 F DEBUG   :       #06 pc 00048525  /apex/com.android.runtime/lib/bionic/libc.so (__libc_init+72) (BuildId: fbf5e6b30574bcf6bba037b53c7c297b)
+01-09 07:55:53.141  2735  2735 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2735 (sxrservice), pid 2735 (sxrservice)
+01-09 07:55:53.148  2734  2734 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2734 (qvrservice), pid 2734 (qvrservice)
+01-09 07:55:53.285  2779  2779 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-09 07:55:53.285  2779  2779 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-09 07:55:53.285  2779  2779 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-09 07:55:53.285  2779  2779 F DEBUG   : Revision: '0'
+01-09 07:55:53.285  2779  2779 F DEBUG   : ABI: 'arm64'
+01-09 07:55:53.285  2779  2779 F DEBUG   : Timestamp: 2026-01-09 07:55:53.179790258+0000
+01-09 07:55:53.285  2779  2779 F DEBUG   : Process uptime: 1s
+01-09 07:55:53.285  2779  2779 F DEBUG   : Cmdline: /vendor/bin/hw/sxrservice
+01-09 07:55:53.285  2779  2779 F DEBUG   : pid: 2735, tid: 2735, name: sxrservice  >>> /vendor/bin/hw/sxrservice <<<
+01-09 07:55:53.285  2779  2779 F DEBUG   : uid: 1000
+01-09 07:55:53.285  2779  2779 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-09 07:55:53.285  2779  2779 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-09 07:55:53.285  2779  2779 F DEBUG   :     x0  0000000000000000  x1  0000000000000aaf  x2  0000000000000006  x3  0000ffffce7c9ee0
+01-09 07:55:53.285  2779  2779 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-09 07:55:53.285  2779  2779 F DEBUG   :     x8  00000000000000f0  x9  dc78bff1e05c4b26  x10 000000ff00000020  x11 0000fe59ca0767fc
+01-09 07:55:53.285  2779  2779 F DEBUG   :     x12 0000ffffce7c9d24  x13 000000007fffffff  x14 0000000000000010  x15 0000000042f8f976
+01-09 07:55:53.285  2779  2779 F DEBUG   :     x16 0000fe59ca13a0f8  x17 0000fe59ca121500  x18 0000fe59cb880000  x19 0000000000000aaf
+01-09 07:55:53.285  2779  2779 F DEBUG   :     x20 0000000000000aaf  x21 00000000ffffffff  x22 0000000000000000  x23 0000fe59cb123f80
+01-09 07:55:53.285  2779  2779 F DEBUG   :     x24 0000fe59cb123f80  x25 b400fe58a7a04928  x26 0000ffffce7ca341  x27 0000000000000000
+01-09 07:55:53.285  2779  2779 F DEBUG   :     x28 0000000000000000  x29 0000ffffce7c9f60
+01-09 07:55:53.285  2779  2779 F DEBUG   :     lr  0000fe59ca0bfb40  sp  0000ffffce7c9ee0  pc  0000fe59ca0bfb64  pst 0000000000001000
+01-09 07:55:53.285  2779  2779 F DEBUG   : 7 total frames
+01-09 07:55:53.285  2779  2779 F DEBUG   : backtrace:
+01-09 07:55:53.285  2779  2779 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:53.286  2779  2779 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:53.286  2779  2779 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:53.286  2779  2779 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:53.286  2779  2779 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:53.286  2779  2779 F DEBUG   :       #05 pc 00000000000045e4  /vendor/bin/hw/sxrservice (main.cfi+116) (BuildId: c01c01401ab90d12e927a9bc087723fb)
+01-09 07:55:53.286  2779  2779 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:53.412  2778  2778 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-09 07:55:53.412  2778  2778 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-09 07:55:53.413  2778  2778 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-09 07:55:53.413  2778  2778 F DEBUG   : Revision: '0'
+01-09 07:55:53.413  2778  2778 F DEBUG   : ABI: 'arm64'
+01-09 07:55:53.413  2778  2778 F DEBUG   : Timestamp: 2026-01-09 07:55:53.307770258+0000
+01-09 07:55:53.413  2778  2778 F DEBUG   : Process uptime: 0s
+01-09 07:55:53.413  2778  2778 F DEBUG   : Cmdline: /vendor/bin/hw/qvrservice
+01-09 07:55:53.413  2778  2778 F DEBUG   : pid: 2734, tid: 2734, name: qvrservice  >>> /vendor/bin/hw/qvrservice <<<
+01-09 07:55:53.413  2778  2778 F DEBUG   : uid: 1000
+01-09 07:55:53.413  2778  2778 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-09 07:55:53.413  2778  2778 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-09 07:55:53.413  2778  2778 F DEBUG   :     x0  0000000000000000  x1  0000000000000aae  x2  0000000000000006  x3  0000fffff5e202e0
+01-09 07:55:53.413  2778  2778 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-09 07:55:53.413  2778  2778 F DEBUG   :     x8  00000000000000f0  x9  979021c79c7b2672  x10 000000ff00000020  x11 0000ee666d4f97fc
+01-09 07:55:53.413  2778  2778 F DEBUG   :     x12 0000fffff5e20124  x13 000000007fffffff  x14 0000000000000010  x15 0000000042faf628
+01-09 07:55:53.413  2778  2778 F DEBUG   :     x16 0000ee666d5bd0f8  x17 0000ee666d5a4500  x18 0000ee666e070000  x19 0000000000000aae
+01-09 07:55:53.413  2778  2778 F DEBUG   :     x20 0000000000000aae  x21 00000000ffffffff  x22 0000000000000000  x23 0000ee666db28f80
+01-09 07:55:53.413  2778  2778 F DEBUG   :     x24 0000ee666db28f80  x25 b400ee6504e02838  x26 0000fffff5e20741  x27 0000000000000000
+01-09 07:55:53.413  2778  2778 F DEBUG   :     x28 0000000000000000  x29 0000fffff5e20360
+01-09 07:55:53.413  2778  2778 F DEBUG   :     lr  0000ee666d542b40  sp  0000fffff5e202e0  pc  0000ee666d542b64  pst 0000000000001000
+01-09 07:55:53.413  2778  2778 F DEBUG   : 7 total frames
+01-09 07:55:53.413  2778  2778 F DEBUG   : backtrace:
+01-09 07:55:53.413  2778  2778 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:53.413  2778  2778 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:53.413  2778  2778 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:53.413  2778  2778 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:53.413  2778  2778 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:53.413  2778  2778 F DEBUG   :       #05 pc 00000000000010d4  /vendor/bin/hw/qvrservice (main.cfi+104) (BuildId: 9ca49496e02a31be7e3a383a73030021)
+01-09 07:55:53.413  2778  2778 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:55.882  2965  2965 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2965 (dspservice), pid 2965 (dspservice)
+01-09 07:55:55.968  2968  2968 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-09 07:55:55.968  2968  2968 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-09 07:55:55.968  2968  2968 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-09 07:55:55.968  2968  2968 F DEBUG   : Revision: '0'
+01-09 07:55:55.968  2968  2968 F DEBUG   : ABI: 'arm64'
+01-09 07:55:55.968  2968  2968 F DEBUG   : Timestamp: 2026-01-09 07:55:55.912279527+0000
+01-09 07:55:55.968  2968  2968 F DEBUG   : Process uptime: 0s
+01-09 07:55:55.968  2968  2968 F DEBUG   : Cmdline: /vendor/bin/dspservice
+01-09 07:55:55.968  2968  2968 F DEBUG   : pid: 2965, tid: 2965, name: dspservice  >>> /vendor/bin/dspservice <<<
+01-09 07:55:55.968  2968  2968 F DEBUG   : uid: 1000
+01-09 07:55:55.968  2968  2968 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-09 07:55:55.969  2968  2968 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-09 07:55:55.969  2968  2968 F DEBUG   :     x0  0000000000000000  x1  0000000000000b95  x2  0000000000000006  x3  0000ffffe458ff10
+01-09 07:55:55.969  2968  2968 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-09 07:55:55.969  2968  2968 F DEBUG   :     x8  00000000000000f0  x9  1ec1fdf173a7cb5d  x10 000000ff00000020  x11 0000f6aeef4b67fc
+01-09 07:55:55.969  2968  2968 F DEBUG   :     x12 0000ffffe458fd54  x13 000000007fffffff  x14 0000000000000010  x15 00000000461c15de
+01-09 07:55:55.969  2968  2968 F DEBUG   :     x16 0000f6aeef57a0f8  x17 0000f6aeef561500  x18 0000f6aef1c14000  x19 0000000000000b95
+01-09 07:55:55.969  2968  2968 F DEBUG   :     x20 0000000000000b95  x21 00000000ffffffff  x22 0000000000000000  x23 0000f6aef18ab000
+01-09 07:55:55.969  2968  2968 F DEBUG   :     x24 0000f6aef18ab000  x25 b400f6acff4026e8  x26 0000ffffe4590371  x27 0000000000000000
+01-09 07:55:55.969  2968  2968 F DEBUG   :     x28 0000000000000000  x29 0000ffffe458ff90
+01-09 07:55:55.969  2968  2968 F DEBUG   :     lr  0000f6aeef4ffb40  sp  0000ffffe458ff10  pc  0000f6aeef4ffb64  pst 0000000000001000
+01-09 07:55:55.969  2968  2968 F DEBUG   : 7 total frames
+01-09 07:55:55.969  2968  2968 F DEBUG   : backtrace:
+01-09 07:55:55.969  2968  2968 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:55.969  2968  2968 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:55.969  2968  2968 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:55.969  2968  2968 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:55.969  2968  2968 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:55.969  2968  2968 F DEBUG   :       #05 pc 00000000000030d8  /vendor/bin/dspservice (main.cfi+108) (BuildId: b1d57235e8f91d642af9d62ab8b40b1f)
+01-09 07:55:55.969  2968  2968 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:56.042  2974  2974 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2974 (vendor.qti.qspm), pid 2974 (vendor.qti.qspm)
+01-09 07:55:56.128  2978  2978 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+01-09 07:55:56.128  2978  2978 F DEBUG   : LineageOS Version: '23.0-20260109-VANILLA-EXT4-GSI'
+01-09 07:55:56.128  2978  2978 F DEBUG   : Build fingerprint: 'google/lineage_arm64_bvN4/tdgsi_arm64_ab:16/BP2A.250805.005/eng.andrew:userdebug/release-keys'
+01-09 07:55:56.128  2978  2978 F DEBUG   : Revision: '0'
+01-09 07:55:56.128  2978  2978 F DEBUG   : ABI: 'arm64'
+01-09 07:55:56.128  2978  2978 F DEBUG   : Timestamp: 2026-01-09 07:55:56.071917288+0000
+01-09 07:55:56.128  2978  2978 F DEBUG   : Process uptime: 1s
+01-09 07:55:56.128  2978  2978 F DEBUG   : Cmdline: /vendor/bin/vendor.qti.qspmhal@1.0-service
+01-09 07:55:56.128  2978  2978 F DEBUG   : pid: 2974, tid: 2974, name: vendor.qti.qspm  >>> /vendor/bin/vendor.qti.qspmhal@1.0-service <<<
+01-09 07:55:56.128  2978  2978 F DEBUG   : uid: 1000
+01-09 07:55:56.129  2978  2978 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+01-09 07:55:56.129  2978  2978 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+01-09 07:55:56.129  2978  2978 F DEBUG   :     x0  0000000000000000  x1  0000000000000b9e  x2  0000000000000006  x3  0000ffffe46c73f0
+01-09 07:55:56.129  2978  2978 F DEBUG   :     x4  0000000000000033  x5  0000000000000033  x6  0000000000000033  x7  5b6c69616a696e69
+01-09 07:55:56.129  2978  2978 F DEBUG   :     x8  00000000000000f0  x9  033d3e9a8392abab  x10 000000ff00000020  x11 0000f5c759ebc7fc
+01-09 07:55:56.129  2978  2978 F DEBUG   :     x12 0000ffffe46c7234  x13 000000007fffffff  x14 0000000000000010  x15 00000000464b03c2
+01-09 07:55:56.129  2978  2978 F DEBUG   :     x16 0000f5c759f800f8  x17 0000f5c759f67500  x18 0000f5c75c87c000  x19 0000000000000b9e
+01-09 07:55:56.129  2978  2978 F DEBUG   :     x20 0000000000000b9e  x21 00000000ffffffff  x22 0000000000000000  x23 0000f5c75c4e5000
+01-09 07:55:56.129  2978  2978 F DEBUG   :     x24 0000f5c75c4e5000  x25 b400f5c6b8801838  x26 0000ffffe46c7851  x27 0000000000000000
+01-09 07:55:56.129  2978  2978 F DEBUG   :     x28 0000000000000000  x29 0000ffffe46c7470
+01-09 07:55:56.129  2978  2978 F DEBUG   :     lr  0000f5c759f05b40  sp  0000ffffe46c73f0  pc  0000f5c759f05b64  pst 0000000000001000
+01-09 07:55:56.129  2978  2978 F DEBUG   : 7 total frames
+01-09 07:55:56.129  2978  2978 F DEBUG   : backtrace:
+01-09 07:55:56.129  2978  2978 F DEBUG   :       #00 pc 0000000000070b64  /apex/com.android.runtime/lib64/bionic/libc.so (abort+156) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+01-09 07:55:56.129  2978  2978 F DEBUG   :       #01 pc 0000000000018138  /apex/com.android.vndk.v30/lib64/libminijail.so (do_fatal_log+288) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:56.129  2978  2978 F DEBUG   :       #02 pc 0000000000011958  /apex/com.android.vndk.v30/lib64/libminijail.so (minijail_parse_seccomp_filters_from_fd+276) (BuildId: e14ba5364f1a56d3b0da118d4b4dfd1a)
+01-09 07:55:56.129  2978  2978 F DEBUG   :       #03 pc 000000000000293c  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijailList(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&) (.cfi)+644) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:56.129  2978  2978 F DEBUG   :       #04 pc 0000000000002660  /vendor/lib64/libavservices_minijail.so (android::SetUpMinijail(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) (.cfi)+88) (BuildId: bf9953ee46a066f3ef38ed7640b661f7)
+01-09 07:55:56.129  2978  2978 F DEBUG   :       #05 pc 00000000000010e8  /vendor/bin/vendor.qti.qspmhal@1.0-service (main.cfi+96) (BuildId: 2eb16b3c576618830024df8dce1142e0)
+01-09 07:55:56.129  2978  2978 F DEBUG   :       #06 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)

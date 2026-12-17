@@ -1,0 +1,48 @@
+**********************
+PowerShell transcript start
+Start time: 20261206122029
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop'; $a='E:\android-sdk\platform-tools\adb.exe'; $s='TB371FC-LINUX618-DIAG'; $d='D:\capture\TB371FC-video-probe\front-stock-hi1339'; $log=Join-Path $d ('hi1339-live-id-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log'); Start-Transcript -LiteralPath $log|Out-Null
+try{
+ function A($q){& $a -s $s shell $q}
+ function Push($name,$hash){$p=Join-Path $d $name;if((Get-FileHash -LiteralPath $p).Hash -ne $hash){throw 'Host hash mismatch'};& $a -s $s push $p "/dev/$name";if($LASTEXITCODE -ne 0 -or (A "sha256sum /dev/$name") -notmatch "^$hash\s"){throw 'Device copy verification failed'}}
+ $r=A 'getprop ro.boot.serialno; getprop sys.boot_completed; cat /proc/uptime; readlink /sys/bus/platform/devices/ac50000.cci/driver; test ! -e /sys/module/hi1339_id'; $r; if($LASTEXITCODE -ne 0 -or $r[0] -ne 'TB371FC-UNIT-A' -or $r[1] -ne '1' -or $r[3] -notmatch 'i2c-qcom-cci'){throw 'Controller not ready'}
+ Push 'tb371fc-hi1339-overlay.ko' 'b94dbbcd60a265accc64353136e29a1a74e7f7c13b38722daa6781bd1a85f295'
+ Push 'hi1339-id.ko' '3d236e5f1b09bbcb28b91cf0d7403022f6f78d9fd0f71d15dfb60b94006f9b24'
+ A 'timeout 12 insmod /dev/tb371fc-hi1339-overlay.ko armed=1'; if($LASTEXITCODE -ne 0){A 'dmesg | grep -Ei "TB371FC_HI1339_RUNTIME|OF: overlay|regulators-tb371fc-front" | tail -18';throw 'Overlay rejected'}
+ $guard=A 'for f in /sys/class/regulator/regulator.*/name; do n=$(cat "$f"); case "$n" in tb371fc_front_*) echo "$n $(cat "${f%/*}/microvolts" 2>/dev/null)";; esac; done; for f in /sys/bus/i2c/devices/*-0020; do readlink -f "$f"; done'
+ $guard
+ if(($guard -join ' ') -notmatch 'tb371fc_front_dig' -or ($guard -join ' ') -notmatch 'tb371fc_front_ana' -or ($guard -join ' ') -notmatch '/ac50000\.cci/i2c-[0-9]+/[0-9]+-0020'){A 'dmesg | grep -Ei "HI1339|regulators-tb371fc-front|ac50000" | tail -25';throw 'Both regulators and the CCI1 client must exist before power-on'}
+ A 'timeout 12 insmod /dev/hi1339-id.ko'; $irc=$LASTEXITCODE
+ $e=A 'dmesg | grep -Ei "TB371FC_HI1339|tb371fc-hi1339-id|ac50000" | tail -30; getprop sys.boot_completed'
+ $e
+ if($irc -ne 0 -or ($e -join ' ') -notmatch 'transfer=2 raw=0x1339'){throw 'Physical ID not verified'}
+ A 'rm -f /dev/tb371fc-hi1339-overlay.ko /dev/hi1339-id.ko; sm list-volumes all'
+}finally{Stop-Transcript|Out-Null;"LOG=$log"}
+Process ID: 41840
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+TB371FC-UNIT-A
+1
+586.79 4114.13
+../../../../bus/platform/drivers/i2c-qcom-cci
+
+
+
+/sys/devices/platform/soc@0/ac50000.cci/i2c-22/22-0020
+
+**********************
+PowerShell transcript end
+End time: 20261206122031
+**********************

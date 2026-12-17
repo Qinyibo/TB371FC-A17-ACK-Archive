@@ -1,0 +1,10 @@
+{
+  "rev": 67,
+  "time": "2026-12-16T15:57:24+08:00",
+  "id": "01",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 #01：既有 off-c/cmd-1g 停传反例与 bright-01/反向读通过证据整理；旧 boot-lpm01 基于旧 SS03 不直接刷；基于当前 boot-qmp01 重建 LPM02 离线候选，仅在 DTB usb@a600000 增加 snps,usb2-gadget-lpm-disable（DTS diff +1/-0），空重打一致、解包 kernel/ramdisk/dtb 均一致，候选大小31657984 SHA256 75fe5ff...",
+  "next": "等待安全现场/专项条件并用 Gemini 复核后再考虑 boot_a 单变量对照；不自动刷入，不重跑断联大传输",
+  "git": null
+}

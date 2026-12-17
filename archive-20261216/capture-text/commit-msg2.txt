@@ -1,0 +1,24 @@
+test-094..104: ACK 6.18.65 bring-up, SD redriver fix, and the display bisect
+
+test-094: the qcom_wdt clamp holds timeout=20 for the whole Android runtime with
+normal feeding; the natural window moved 92 s -> 56 s, so the freeze time varies
+and the watchdog only executes it.
+
+test-096: ACK boot needs platform/0005 (SD redriver) before the SD card enumerates
+at all; with it the card comes up, Android init and ADB work, but there is no DRM
+device and SurfaceFlinger dies with "no suitable EGLConfig". That configuration is
+stable for 647 s.
+
+test-097..104: once the DSI PHY cfg and the TB371FC panel driver are ported the DSI
+hosts bind and the device resets ~8.6 s after the 6.18 console appears. Bisect:
+DPU disabled still resets (102), stock 7nm PHY cfg still resets (101), stock panel
+module still resets (098); only leaving the DSI hosts unbound stays alive (103,
+>=468 s, PHY confirmed bound). The fault is in the DSI host bind path, not in the
+PHY probe, the DPU or the panel driver.
+
+Two source-level hypotheses disproved: sm8250 clock providers never register
+clk_sync_state (the 104 switch is inert), and clk_rcg2_shared_floor_ops is not used
+by sm8250.
+
+Also records the ACK build artifacts, module hashes, symbol CRC results and the
+three module-build pitfalls.

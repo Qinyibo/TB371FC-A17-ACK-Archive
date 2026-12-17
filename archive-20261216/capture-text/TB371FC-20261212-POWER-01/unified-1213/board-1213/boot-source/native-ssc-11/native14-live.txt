@@ -1,0 +1,58 @@
+$ cat /proc/sys/kernel/random/boot_id /proc/uptime;getprop ro.boot.slot_suffix;getprop ro.zygote;getprop ro.vendor.api_level;getprop ro.vendor.build.security_patch; getprop sys.use_memfd;getprop sys.boot_completed;getprop init.svc.bootanim;getprop ro.hardware.egl;getprop ro.hardware.vulkan;cat /proc/asound/pcm;bootctl is-slot-marked-successful 0
+bd3704c9-cff5-4314-85a4-b99612919fbc
+657.69 4386.34
+_a
+zygote64_32
+33
+2024-02-05
+true
+
+running
+mesa
+freedreno
+00-00: MultiMedia1 (*) :  : playback 1
+00-02: MultiMedia2 (*) :  : capture 1
+1
+$ mount |grep -E " /vendor | /data | /sys/fs/pstore "
+/dev/block/dm-4 on /vendor type erofs (ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround)
+none on /sys/fs/pstore type pstore (rw,seclabel,nosuid,nodev,noexec,relatime)
+/dev/block/dm-47 on /data type f2fs (rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,nogc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,barrier,extent_cache,mode=adaptive,active_logs=6,alloc_mode=default,checkpoint_merge,fsync_mode=posix,memory=normal,errors=continue,lookup_mode=perf)
+$ ls -l /sys/fs/pstore;dmesg |grep -iE "ramoops|pstore|adsp.b[0-9]+.*-2|sound.*-517"|head -20
+total 0
+[   76.544271] type=1400 audit(1796893203.063:2097): avc:  denied  { read } for  comm="ls" name="/" dev="pstore" ino=14641 scontext=u:r:shell:s0 tcontext=u:object_r:pstorefs:s0 tclass=dir permissive=1
+[   76.544457] type=1400 audit(1796893203.063:2098): avc:  denied  { open } for  comm="ls" path="/sys/fs/pstore" dev="pstore" ino=14641 scontext=u:r:shell:s0 tcontext=u:object_r:pstorefs:s0 tclass=dir permissive=1
+[  645.700165] type=1400 audit(1796893772.219:6517): avc:  denied  { read } for  comm="ls" name="/" dev="pstore" ino=14641 scontext=u:r:shell:s0 tcontext=u:object_r:pstorefs:s0 tclass=dir permissive=1
+[  645.700290] type=1400 audit(1796893772.219:6518): avc:  denied  { open } for  comm="ls" path="/sys/fs/pstore" dev="pstore" ino=14641 scontext=u:r:shell:s0 tcontext=u:object_r:pstorefs:s0 tclass=dir permissive=1
+[  658.059889] type=1400 audit(1796893784.579:6660): avc:  denied  { read } for  comm="ls" name="/" dev="pstore" ino=14641 scontext=u:r:shell:s0 tcontext=u:object_r:pstorefs:s0 tclass=dir permissive=1
+[  658.060046] type=1400 audit(1796893784.579:6661): avc:  denied  { open } for  comm="ls" path="/sys/fs/pstore" dev="pstore" ino=14641 scontext=u:r:shell:s0 tcontext=u:object_r:pstorefs:s0 tclass=dir permissive=1
+$ service list |grep -E "android.hardware.(boot.IBoot|security.keymint|gatekeeper.IGate|graphics.allocator|graphics.composer|sensors.ISensors|audio.core)"
+2	android.hardware.audio.core.IConfig/default: [android.hardware.audio.core.IConfig]
+3	android.hardware.audio.core.IModule/bluetooth: [android.hardware.audio.core.IModule]
+4	android.hardware.audio.core.IModule/default: [android.hardware.audio.core.IModule]
+5	android.hardware.audio.core.IModule/r_submix: [android.hardware.audio.core.IModule]
+6	android.hardware.audio.core.IModule/usb: [android.hardware.audio.core.IModule]
+9	android.hardware.boot.IBootControl/default: [android.hardware.boot.IBootControl]
+10	android.hardware.gatekeeper.IGatekeeper/default: [android.hardware.gatekeeper.IGatekeeper]
+11	android.hardware.graphics.allocator.IAllocator/default: [android.hardware.graphics.allocator.IAllocator]
+12	android.hardware.graphics.composer3.IComposer/default: [android.hardware.graphics.composer3.IComposer]
+18	android.hardware.security.keymint.IKeyMintDevice/default: [android.hardware.security.keymint.IKeyMintDevice]
+19	android.hardware.security.keymint.IRemotelyProvisionedComponent/default: [android.hardware.security.keymint.IRemotelyProvisionedComponent]
+23	android.hardware.sensors.ISensors/default: [android.hardware.sensors.ISensors]
+$ logcat -b crash -d|grep -E "Failed to create ashmem|ABI: |Abort message:|Cmdline:"|tail -10
+12-09 22:09:28.612 26822 26822 F DEBUG   : Abort message: 'couldn't find an OpenGL ES implementation, make sure one of persist.graphics.egl, ro.hardware.egl and ro.board.platform is set'
+12-09 22:09:33.382 27018 27018 F DEBUG   : ABI: 'arm'
+12-09 22:09:33.383 27018 27018 F DEBUG   : Cmdline: zygote
+12-09 22:09:33.383 27018 27018 F DEBUG   : Abort message: 'couldn't find an OpenGL ES implementation, make sure one of persist.graphics.egl, ro.hardware.egl and ro.board.platform is set'
+12-09 22:09:38.466 27220 27220 F DEBUG   : ABI: 'arm'
+12-09 22:09:38.467 27220 27220 F DEBUG   : Cmdline: zygote
+12-09 22:09:38.467 27220 27220 F DEBUG   : Abort message: 'couldn't find an OpenGL ES implementation, make sure one of persist.graphics.egl, ro.hardware.egl and ro.board.platform is set'
+12-09 22:09:43.447 27435 27435 F DEBUG   : ABI: 'arm'
+12-09 22:09:43.447 27435 27435 F DEBUG   : Cmdline: zygote
+12-09 22:09:43.447 27435 27435 F DEBUG   : Abort message: 'couldn't find an OpenGL ES implementation, make sure one of persist.graphics.egl, ro.hardware.egl and ro.board.platform is set'
+$ logcat -b main -d -t 6000|grep -F "audio_effects_config.xml not found" |grep -v adbd|tail -3
+12-09 22:09:36.233 27078 27078 E android.hardware.audio.effect.service-aidl.tb371fc: main: config file audio_effects_config.xml not found!
+12-09 22:09:41.235 27287 27287 E android.hardware.audio.effect.service-aidl.tb371fc: main: config file audio_effects_config.xml not found!
+12-09 22:09:46.235 27532 27532 E android.hardware.audio.effect.service-aidl.tb371fc: main: config file audio_effects_config.xml not found!
+$ cat /sys/class/power_supply/mm8013/capacity /sys/class/power_supply/mm8013/voltage_now
+63
+3897000

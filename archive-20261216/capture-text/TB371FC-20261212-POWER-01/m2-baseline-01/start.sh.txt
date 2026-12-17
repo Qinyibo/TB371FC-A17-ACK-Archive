@@ -1,0 +1,222 @@
+#!/system/bin/sh
+set -u
+PATH=/system/bin:/vendor/bin
+export PATH
+D=/vendor/etc/tb371fc-boot-media
+LOG=/dev/tb371fc-boot-media.log
+: > "$LOG" || exit 1
+exec >> "$LOG" 2>&1
+log(){ echo "TB371FC_BOOT_MEDIA $*"; echo "<6>TB371FC_BOOT_MEDIA $*" > /dev/kmsg 2>/dev/null || :; }
+need(){ [ "$(sha256sum "$1" | cut -d ' ' -f1)" = "$2" ]; }
+mod(){ m=$(echo "$1" | tr '-' '_'); grep -q "^${m} " /proc/modules && return 0; timeout 9 insmod "$D/$1.ko"; }
+waitfor(){ i=0; until "$@"; do i=$((i+1)); [ "$i" -lt 10 ] || return 1; sleep 1; done; }
+camera(){
+ set -e
+ R=/dev/tb371fc-boot-media
+ HAL=/vendor/lib64/hw/camera.qcom.so
+ EXE=/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64
+ camera_ready(){ timeout 3 dumpsys media.camera | grep -qE '^Number of camera devices: 2$'; }
+ if [ -f "$R/provider" ] && cmp -s "$R/provider" "$EXE" 2>/dev/null; then
+   waitfor camera_ready
+   return 0
+ fi
+ B=/sys/firmware/devicetree/base/soc@0
+ for n in clock-controller@ad00000 cci@ac4f000 camss@ac6a000; do
+   [ "$(tr -d '\000' < "$B/$n/status")" = okay ]
+ done
+ [ "$(tr -d '\000' < "$B/cci@ac50000/status")" = disabled ]
+ mod camcc
+ waitfor test -L /sys/bus/platform/devices/ad00000.clock-controller/driver
+ mod cci
+ waitfor test -L /sys/bus/platform/devices/ac4f000.cci/driver
+ for n in mc videodev v4l2-async v4l2-fwnode v4l2-cci s5k4h7; do mod "$n"; done
+ waitfor test -L /sys/bus/i2c/devices/20-0010/driver
+ case "$(readlink /sys/bus/i2c/devices/20-0010/driver)" in */drivers/s5k4h7) ;; *) return 1 ;; esac
+ if ! grep -q '^tb371fc_gt9772 ' /proc/modules; then
+   timeout 9 insmod "$D/tb371fc_gt9772.ko" armed=1 stage=2 read_only=0 || log "GT9772_LOAD_WARN"
+ fi
+ if ! grep -q '^tb371fc_front_hi1339_dt ' /proc/modules; then
+   timeout 9 insmod "$D/tb371fc_front_hi1339_dt.ko" || log "FRONT_DT_LOAD_WARN"
+ fi
+ waitfor test -L /sys/bus/platform/devices/ac50000.cci/driver || log "FRONT_CCI1_WAIT_WARN"
+ sleep 1
+ if ! grep -q '^hi1339_live_test ' /proc/modules; then
+   timeout 9 insmod "$D/hi1339-live-test.ko" || log "FRONT_HI1339_LOAD_WARN"
+ fi
+ for _try in 1 2 3; do
+   [ -L /sys/bus/i2c/devices/22-0020/driver ] && break
+   sleep 1
+   echo 22-0020 > /sys/bus/i2c/drivers/hi1339/bind 2>/dev/null || :
+ done
+ for d in /sys/class/video4linux/*; do
+   if [ "$(cat "$d/name" 2>/dev/null)" = "tb371fc-rear-gt9772" ]; then
+     chown root:camera "/dev/$(basename "$d")"; chmod 0660 "/dev/$(basename "$d")"
+   fi
+ done
+ if [ -e /sys/class/leds/white:torch/device/tb371fc_torch_sync ]; then
+   chown cameraserver:camera /sys/class/leds/white:torch/device/tb371fc_torch_sync
+   chmod 0660 /sys/class/leds/white:torch/device/tb371fc_torch_sync
+ fi
+ for n in videobuf2-common videobuf2-memops videobuf2-dma-sg videobuf2-v4l2 qcom-camss; do mod "$n"; done
+ waitfor test -L /sys/bus/platform/devices/ac6a000.camss/driver
+ waitfor test -c /dev/media0
+ count=0
+ for d in /sys/class/video4linux/*; do
+   n=$(cat "$d/name")
+   case "$n" in "s5k4h7 20-0010"|msm_csiphy0|msm_csid0|msm_vfe0_rdi0|msm_vfe0_video0)
+     f=/dev/$(basename "$d")
+     [ -c "$f" ]
+     chown root:camera "$f"; chmod 0660 "$f"
+     count=$((count+1))
+   esac
+ done
+ [ "$count" -eq 5 ]
+ chown root:camera /dev/media0; chmod 0660 /dev/media0
+ for d in /sys/class/video4linux/*; do
+   n=$(cat "$d/name" 2>/dev/null)
+   case "$n" in hi1339*|msm_csiphy*|msm_csid*|msm_vfe*)
+     f=/dev/$(basename "$d")
+     [ -c "$f" ] && chown root:camera "$f" && chmod 0660 "$f"
+   esac
+ done
+ nsenter -t 1 -m -- sha256sum "$HAL" | grep -q '^28e8d1ba2a7e1f769b6d315118f08ff3a12c6c7526569aeba9bbb040ed24257f '
+ nsenter -t 1 -m -- sha256sum "$EXE" | grep -q '^79e94b93f33a16eacd32146e6b4abd06480edd9837a2fde915e68bd17be017f5 '
+ mkdir -m 0700 -p "$R"
+ cp "$D/camera-provider" "$R/provider"; chmod 0755 "$R/provider"; chcon u:object_r:hal_camera_default_exec:s0 "$R/provider"
+ good=0; stopped=0; mounted_hal=0; mounted_exe=0
+ cleanup(){
+   [ "$good" = 1 ] && return 0
+   if [ "$stopped" = 1 ]; then setprop ctl.stop vendor.camera-provider-2-4 || :; fi
+   if [ "$mounted_exe" = 1 ]; then nsenter -t 1 -m -- umount "$EXE" || :; fi
+   if [ "$mounted_hal" = 1 ]; then nsenter -t 1 -m -- umount "$HAL" || :; fi
+   if [ "$stopped" = 1 ]; then setprop ctl.start vendor.camera-provider-2-4 || :; fi
+ }
+ trap cleanup EXIT
+ setprop ctl.stop vendor.camera-provider-2-4
+ stopped=1
+ sleep 1
+ nsenter -t 1 -m -- mount --bind "$R/provider" "$EXE"; mounted_exe=1
+ if [ -z "$(getprop ro.hardware.camera)" ]; then setprop ro.hardware.camera qcom; fi
+ [ "$(getprop ro.hardware.camera)" = qcom ]
+ setprop debug.tb371fc.camera.rgb_preview 1
+ [ "$(getprop debug.tb371fc.camera.rgb_preview)" = 1 ]
+ setprop ctl.start vendor.camera-provider-2-4
+ waitfor camera_ready
+ good=1
+}
+release_boot_deadline(){
+ [ "$(cat /sys/class/watchdog/watchdog0/state)" = active ] && pidof watchdogd >/dev/null || return 1
+ timer=; relay=
+ for f in /proc/[0-9]*/cmdline; do
+   cmd=$(tr '\000' ' ' < "$f" 2>/dev/null) || continue
+   case "$cmd" in
+     '/bin/busybox sh /bin/tb371fc-media-timeout ')
+       [ -z "$timer" ] || return 1
+       timer=$(basename "$(dirname "$f")") ;;
+     '/bin/tb371fc-android-guard relay ')
+       [ -z "$relay" ] || return 1
+       relay=$(basename "$(dirname "$f")") ;;
+     */bin/tb371fc-android-guard*relay*) log DEADLINE_UNEXPECTED_RELAY; return 1 ;;
+   esac
+ done
+ [ -n "$timer" ] || { log "DEADLINE_ALREADY_RELEASED"; return 0; }
+ [ "$(tr '\000' ' ' < "/proc/$timer/cmdline")" = '/bin/busybox sh /bin/tb371fc-media-timeout ' ] || return 1
+ if [ -n "$relay" ]; then
+   [ "$(tr '\000' ' ' < "/proc/$relay/cmdline")" = '/bin/tb371fc-android-guard relay ' ] || return 1
+   kill -TERM "$relay" || return 1
+ fi
+ kill -TERM "$timer" || return 1
+ sleep 1
+ for proc in "$timer" "$relay"; do
+   [ -n "$proc" ] || continue
+   if [ -r "/proc/$proc/stat" ]; then
+     proc_stat=$(cat "/proc/$proc/stat")
+     case "$proc_stat" in *') Z '*|*') X '*) ;; *) return 1 ;; esac
+   fi
+ done
+ log DEADLINE_RELEASED_HARDWARE_WATCHDOG_ACTIVE
+}
+
+lowpower_stability_smooth(){
+ for inst in /sys/kernel/tracing/instances/*; do
+   [ -w "$inst/tracing_on" ] && echo 0 > "$inst/tracing_on" 2>/dev/null || :
+ done
+ [ -w /sys/kernel/tracing/tracing_on ] && echo 0 > /sys/kernel/tracing/tracing_on 2>/dev/null || :
+ setprop ctl.stop time_daemon 2>/dev/null || :
+ setprop ctl.stop tb371fc-diag-beacon 2>/dev/null || :
+ # Re-assert SM8250 cpuset isolation & fast Big/Prime schedutil ramp
+ echo 0-7 > /dev/cpuset/top-app/cpus 2>/dev/null || :
+ echo 0-6 > /dev/cpuset/foreground/cpus 2>/dev/null || :
+ echo 0-3 > /dev/cpuset/system-background/cpus 2>/dev/null || :
+ echo 0-2 > /dev/cpuset/background/cpus 2>/dev/null || :
+ echo 500 > /sys/devices/system/cpu/cpu4/cpufreq/schedutil/rate_limit_us 2>/dev/null || :
+ echo 500 > /sys/devices/system/cpu/cpu7/cpufreq/schedutil/rate_limit_us 2>/dev/null || :
+ echo 10 > /sys/class/devfreq/3d00000.gpu/polling_interval 2>/dev/null || :
+ echo 15 > /sys/class/devfreq/1d84000.ufshc/polling_interval 2>/dev/null || :
+ echo 50 > /proc/sys/vm/vfs_cache_pressure 2>/dev/null || :
+ # Native UFS 3.1 I/O tuning
+ for b in sda sdb sdc sdd sde sdf dm-0 dm-1 dm-2 dm-3 dm-4 dm-5; do
+   if [ -d "/sys/block/$b/queue" ]; then
+     [ -w "/sys/block/$b/queue/scheduler" ] && echo none > "/sys/block/$b/queue/scheduler" 2>/dev/null || :
+     echo 128 > "/sys/block/$b/queue/read_ahead_kb" 2>/dev/null || :
+     echo 0 > "/sys/block/$b/queue/iostats" 2>/dev/null || :
+   fi
+ done
+ log "SMOOTH_V2_ACTIVE"
+ # 4GB ZRAM (lzo-rle)
+ if [ -b /dev/block/zram0 ] && [ "$(cat /sys/block/zram0/disksize 2>/dev/null)" = "0" ]; then
+   echo 4294967296 > /sys/block/zram0/disksize 2>/dev/null &&    mkswap /dev/block/zram0 >/dev/null 2>&1 &&    swapon /dev/block/zram0 >/dev/null 2>&1 &&    log "ZRAM_4G_ACTIVE"
+ fi
+ # Primary 144Hz peak, 120Hz compatibility tier (content detection / stylus), 60Hz app-requested / camera / battery-saver tier
+ if [ "$(getprop persist.tb371fc.rr_safe_init)" != "4" ]; then
+   settings put secure match_content_frame_rate 2 2>/dev/null || :
+   settings put system min_refresh_rate 120.0 2>/dev/null || :
+   settings put system peak_refresh_rate 144.0 2>/dev/null || :
+   setprop persist.tb371fc.rr_safe_init 4
+   log "RR_144_120_60_POLICY_APPLIED"
+ fi
+}
+
+fp_gatekeeper(){
+ mkdir -p /data/vendor/tzstorage
+ chmod 0770 /data/vendor/tzstorage
+ chown system:system /data/vendor/tzstorage
+ chmod 0666 /dev/sg* 2>/dev/null || :
+ setprop vendor.gatekeeper.disable_spu true
+ if ! pidof qseecomd >/dev/null 2>&1; then
+   if [ -d /dev/block/bootdevice ] && [ ! -L /dev/block/bootdevice ]; then
+     mv /dev/block/bootdevice /dev/block/bootdevice.frp_bak 2>/dev/null || :
+   fi
+   ln -sfn /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+   setprop ctl.start tb371fc_qseecomd || :
+   sleep 2
+   if [ -d /dev/block/bootdevice.frp_bak ]; then
+     rm -f /dev/block/bootdevice
+     mv /dev/block/bootdevice.frp_bak /dev/block/bootdevice
+   fi
+ fi
+ if [ "$(getprop vendor.sys.listeners.registered)" != "true" ]; then
+   setprop vendor.sys.listeners.registered true
+ fi
+ LD_LIBRARY_PATH=/system/lib64:/vendor/lib64:/apex/com.android.vndk.v30/lib64 /vendor/bin/tb371fc-km64-hmac-init >/dev/tb371fc-hmac.log 2>&1
+ log "FP_HMAC_RC=$?"
+ setprop ctl.start vendor.fps_hal || :
+}
+
+[ "$(id -u)" = 0 ] || exit 1
+[ "$(getprop ro.boot.serialno)" = TB371FC-UNIT-A ] || exit 1
+[ "$(getprop ro.boot.slot_suffix)" = _a ] || exit 1
+[ "$(getprop sys.boot_completed)" = 1 ] || exit 1
+(cd "$D" && sha256sum -c SHA256SUMS) || { log INTEGRITY_FAILED; exit 1; }
+test -c /dev/snd/pcmC0D0p && test -c /dev/snd/pcmC0D2c
+a=$?
+log "AUDIO_RESULT=$a"
+(camera)
+c=$?
+log "CAMERA_RESULT=$c"
+if [ "$a" = 0 ] && [ "$c" = 0 ]; then
+ release_boot_deadline || { log DEADLINE_NOT_RELEASED; exit 1; }
+fi
+(lowpower_stability_smooth) || :
+(fp_gatekeeper) || log "FP_GK_WARN=$?"
+exit "$c"

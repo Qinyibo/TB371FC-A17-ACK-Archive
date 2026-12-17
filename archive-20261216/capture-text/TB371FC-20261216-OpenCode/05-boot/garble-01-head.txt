@@ -1,0 +1,35 @@
+==UPTIME==
+14204.81 112192.24
+5c5d3b36-b5e4-44ff-8b38-0c1f9de37b73
+1
+==POWER==
+mWakefulness=Awake
+mScreenBrightnessBoostInProgress=false
+mHoldingDisplaySuspendBlocker=true
+mScreenBrightnessMinimum=0.035433073
+mScreenBrightnessMaximum=1.0
+mScreenBrightnessDefault=0.39763778
+==FOCUS==
+mCurrentFocus=Window{555ceec u0 NotificationShade}
+mFocusedApp=ActivityRecord{120373276 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t50}
+mShowingDream=false mDreamingLockscreen=true
+==DRM_STATUS==
+/sys/class/drm/card0-DP-1/status=disconnected
+/sys/class/drm/card0-DP-1/enabled=disabled
+/sys/class/drm/card0-DSI-1/status=connected
+/sys/class/drm/card0-DSI-1/enabled=enabled
+==HALL==
+5368 root         tb371fc-hall-lid
+==DMESG_TAIL==
+[14115.653026] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[14115.667162] healthd: battery l=83 v=4110 t=19.3 h=2 st=3 c=1159000 fc=9012000 cc=139 chg=u
+[14115.720511] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 APSD result=0x01 floor=500mA
+[14115.720569] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[14115.968619] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[14116.620296] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[14116.639288] healthd: battery l=83 v=4112 t=19.3 h=2 st=3 c=988000 fc=9012000 cc=139 chg=u
+[14116.941066] type=1400 audit(1797389782.898:5198): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[14116.941435] type=1400 audit(1797389782.898:5199): avc:  denied  { search } for  comm="android.hardwar" name="udc" dev="sysfs" ino=14049 scontext=u:r:hal_usb_default:s0 tcontext=u:object_r:sysfs_udc:s0 tclass=dir permissive=1
+[14116.957738] healthd: battery l=83 v=4112 t=19.3 h=2 st=3 c=988000 fc=9012000 cc=139 chg=u
+[14119.907896] servicemanager: Notifying media.codeclist.generator they don't (previously: do) have clients when we now have no record of a client
+[14119.909035] servicemanager: Caller(pid=6195,uid=1013,sid=u:r:mediacodeclist_generator:s0) Unregistering media.codeclist.generator

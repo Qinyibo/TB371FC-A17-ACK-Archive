@@ -1,0 +1,38 @@
+0
+3.7.1_12-0
+TB371FC-UNIT-A
+_a
+e0656d62-73f6-4388-8b4f-a6e99a278122
+731.08 5770.97
+
+=== display connector ===
+connected
+enabled
+On
+2944x1840x120x375888vid
+2944x1840x144x375888vid
+2944x1840x60x375888vid
+2944x1840x30x375888vid
+
+=== active display interrupts T0 ===
+528:          0          0          0          0          0          0          0          0       sde  12 Edge      dp_display_isr
+529:          1          0          0          0          0          0          0          0       sde   4 Edge      dsi_ctrl
+530:          0          0          0          0          0          0          0          0       sde   5 Edge      dsi_ctrl
+
+=== active display interrupts T2 ===
+528:          0          0          0          0          0          0          0          0       sde  12 Edge      dp_display_isr
+529:          1          0          0          0          0          0          0          0       sde   4 Edge      dsi_ctrl
+530:          0          0          0          0          0          0          0          0       sde   5 Edge      dsi_ctrl
+
+=== boot splash and reserved memory ===
+[    0.000000] OF: reserved mem: OVERLAP DETECTED!\x0adisp_rdump_region@9c000000 (0x000000009c000000--0x000000009c800000) overlaps with cont_splash_region@9c000000 (0x000000009c000000--0x000000009e300000)
+[    1.631566] [drm] cont_splash enabled in 1 of 1 display(s)
+
+=== physical memory boundary ===
+  9c000000-9e3fffff : reserved
+
+=== debugfs ===
+
+=== selected partition integrity ===
+123f86d1650656ad2581687d59d5bc587b3948d6852ed8e667415dc501833626  /dev/block/bootdevice/by-name/boot_a
+2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7  /dev/block/bootdevice/by-name/recovery_a

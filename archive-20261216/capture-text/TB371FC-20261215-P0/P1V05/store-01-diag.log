@@ -1,0 +1,32 @@
+12-15 01:42:37.854   688   688 I /apex/com.android.adbd/bin/adbd: type=1400 audit(0.0:2252): avc:  denied  { add_name } for  comm=73796E6320737663203231 name="checkstore" scontext=u:r:adbd:s0 tcontext=u:object_r:device:s0 tclass=dir permissive=1
+12-15 01:42:37.854   688   688 I /apex/com.android.adbd/bin/adbd: type=1400 audit(0.0:2253): avc:  denied  { create } for  comm=73796E6320737663203231 name="checkstore" scontext=u:r:adbd:s0 tcontext=u:object_r:device:s0 tclass=file permissive=1
+12-15 01:42:37.854   688   688 I /apex/com.android.adbd/bin/adbd: type=1400 audit(0.0:2254): avc:  denied  { write open } for  comm=73796E6320737663203231 path="/dev/venus-native.eO8zvj51/checkstore" dev="tmpfs" ino=2074 scontext=u:r:adbd:s0 tcontext=u:object_r:device:s0 tclass=file permissive=1
+12-15 01:42:37.854   688   688 I /apex/com.android.adbd/bin/adbd: type=1400 audit(0.0:2255): avc:  denied  { getattr } for  comm=73796E6320737663203231 path="/dev/venus-native.eO8zvj51/checkstore" dev="tmpfs" ino=2074 scontext=u:r:adbd:s0 tcontext=u:object_r:device:s0 tclass=file permissive=1
+12-15 01:42:37.854   688   688 I /apex/com.android.adbd/bin/adbd: type=1400 audit(0.0:2256): avc:  denied  { setattr } for  comm=73796E6320737663203231 name="checkstore" dev="tmpfs" ino=2074 scontext=u:r:adbd:s0 tcontext=u:object_r:device:s0 tclass=file permissive=1
+12-15 01:42:37.946   688   688 I adbd    : adbd service requested 'shell,v2,raw:su 0 sh -c 'set -eu; cd /dev/venus-native.eO8zvj51;chown root:root . checkstore libv4l2_codec2_v4l2.so libv4l2_codec2_components.so; chmod 0700 .;chmod 0400 checkstore libv4l2_codec2_v4l2.so libv4l2_codec2_components.so;chmod 0500 checkstore''
+12-15 01:42:38.054   688   688 I adbd    : adbd service requested 'shell,v2,raw:su 0 sh -c 'set -eu; sha256sum /dev/venus-native.eO8zvj51/checkstore''
+12-15 01:42:38.240   688   688 I adbd    : adbd service requested 'shell,v2,raw:su 0 sh -c 'set -eu; cd /dev/venus-native.eO8zvj51;export LD_LIBRARY_PATH=/dev/venus-native.eO8zvj51:/vendor/lib64;/system/bin/linker64 --list /dev/venus-native.eO8zvj51/checkstore''
+12-15 01:42:38.340   688   688 I adbd    : adbd service requested 'shell,v2,raw:su 0 sh -c 'set -eu; cd /dev/venus-native.eO8zvj51;export LD_LIBRARY_PATH=/dev/venus-native.eO8zvj51:/vendor/lib64;exec /dev/venus-native.eO8zvj51/checkstore''
+12-15 01:42:38.402 13730 13732 E libbinder.ProcessState: vndservicemanager is not started on this device, you can save resources/threads by not initializing ProcessState with /dev/vndbinder.
+12-15 01:42:38.402 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:39.404 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:40.405 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:41.406 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:42.407 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:43.408 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:44.409 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:45.410 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:46.411 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:47.411 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:48.412 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:49.412 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:50.413 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:51.414 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:52.415 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:53.416 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:54.416 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:55.417 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:56.418 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:57.419 13730 13732 E libbinder.BackendUnifiedServiceManager: Waiting 1s on context object(s) on /dev/vndbinder, /dev/socket/rpc_servicemanager.
+12-15 01:42:58.427   688   688 I adbd    : adbd service requested 'shell,v2,raw:su 0 sh -c 'set -eu; cd /dev/venus-native.eO8zvj51;for p in checkstore libv4l2_codec2_v4l2.so libv4l2_codec2_components.so;do if test -f "$p";then rm "$p";fi;done;cd /dev;rmdir /dev/venus-native.eO8zvj51''
+12-15 01:43:14.917   688   688 I adbd    : adbd service requested 'shell,v2,raw:su 0 sh -c 'logcat -d -b main -b system -t 2400 -v threadtime |grep -iE '"'"'checkstore|v4l2encode|encodecomponent|graphicbufferallocator|V4L2Component|GetCodec2|C2Allocator|libbinder.*thread pool|libbinder.*ServiceManager|libminigbm|gralloc4|AidlAllocator|c2android'"'"' |tail -38''

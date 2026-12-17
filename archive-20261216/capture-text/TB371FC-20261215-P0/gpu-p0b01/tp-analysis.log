@@ -1,0 +1,12 @@
+Trace loaded: 33.58 MB in 0.58s (57.6 MB/s)
+
+
+Trace health issues:
+
+  Import errors
+    systrace_parse_failure: 30170
+
+  Data losses
+    traced_buf_patches_failed[0]: 213 | The tracing service potentially lost data from one of the data sources writing into the given target_buffer. This entry can be ignored if you're using DISCARD buffers and traced_buf_chunks_discarded is nonzero, meaning that the buffer was filled.
+
+Query executed in 87 ms

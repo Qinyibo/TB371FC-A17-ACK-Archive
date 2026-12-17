@@ -1,0 +1,9 @@
+#!/system/bin/sh
+set -eu
+test "$(readlink /proc/self/ns/mnt)" != "$(readlink /proc/1/ns/mnt)"
+cd /vendor/bin/hw
+if test -f tb371fc-aidl;then
+    /system/bin/linker64 --list /vendor/bin/hw/tb371fc-aidl
+fi
+exec /vendor/bin/hw/probe
+

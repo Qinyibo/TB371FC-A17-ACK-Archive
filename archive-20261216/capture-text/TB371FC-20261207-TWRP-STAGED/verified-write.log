@@ -1,0 +1,133 @@
++ set -eu
++ set -o pipefail
++ base=/tmp/tb371fc-integration-v3
++ boot_id=e7ca86a8-de54-407a-800b-3c676888b9fc
++ sh /tmp/tb371fc-integration-v3/recovery-preflight.sh preflight e7ca86a8-de54-407a-800b-3c676888b9fc
+TARGET_PREFLIGHT_OK
++ sh /tmp/tb371fc-integration-v3/recovery-preflight.sh verify-files e7ca86a8-de54-407a-800b-3c676888b9fc
+boot_a.img: OK
+dtbo_a.img: OK
+vendor_a.raw: OK
+boot_a.img: OK
+dtbo_a.img: OK
+vendor_a.raw: OK
+STAGING_VERIFIED
++ test '!' -e /tmp/tb371fc-integration-v3/write-state
++ boot=/dev/block/sde11
++ dtbo=/dev/block/sde17
+++ readlink -f /dev/block/mapper/vendor_a
++ vendor=/dev/block/dm-4
+++ meta_hash
+++ dd if=/dev/block/sda6 bs=4096 count=512 status=none
+++ sha256sum
+++ cut -d ' ' -f 1
++ meta=e997550814fc5ecca347a97930d953152a8fa97d8b050411166044008c66c4df
++ b0=3278af4dcc977be389d333e3afdb142d5a2bb4a692f0498859ce75c7370d1e22
++ d0=c1000d95b0177df0f52b93a941352b42a6aaf6c8c64c2b4653778ac26cedd372
++ v0=b08b1c213f00078be587f28bfeed298f2db80f1e36f463d266d28f38d25cd016
++ b1=2ad3236b26ae326c9eb1913dd260ca4c67b56af4caa35213f58c614f9ec9f95e
++ d1=b376a4e8f1a8f81e99baa8bec74615e0b2bf1b7bfdecbcb360dcc763dc596056
++ v1=356598aefb97b676ae1627a3c72874f96668692be429b8981b8e5ae578651e9d
+++ checked /tmp/tb371fc-integration-v3/candidate/boot_a.img
+++ sha256sum /tmp/tb371fc-integration-v3/candidate/boot_a.img
+++ cut -d ' ' -f 1
++ test 2ad3236b26ae326c9eb1913dd260ca4c67b56af4caa35213f58c614f9ec9f95e = 2ad3236b26ae326c9eb1913dd260ca4c67b56af4caa35213f58c614f9ec9f95e
+++ checked /tmp/tb371fc-integration-v3/candidate/dtbo_a.img
+++ sha256sum /tmp/tb371fc-integration-v3/candidate/dtbo_a.img
+++ cut -d ' ' -f 1
++ test b376a4e8f1a8f81e99baa8bec74615e0b2bf1b7bfdecbcb360dcc763dc596056 = b376a4e8f1a8f81e99baa8bec74615e0b2bf1b7bfdecbcb360dcc763dc596056
+++ checked /tmp/tb371fc-integration-v3/candidate/vendor_a.raw
+++ sha256sum /tmp/tb371fc-integration-v3/candidate/vendor_a.raw
+++ cut -d ' ' -f 1
++ test 356598aefb97b676ae1627a3c72874f96668692be429b8981b8e5ae578651e9d = 356598aefb97b676ae1627a3c72874f96668692be429b8981b8e5ae578651e9d
+++ checked /tmp/tb371fc-integration-v3/rollback/boot_a.img
+++ sha256sum /tmp/tb371fc-integration-v3/rollback/boot_a.img
+++ cut -d ' ' -f 1
++ test 3278af4dcc977be389d333e3afdb142d5a2bb4a692f0498859ce75c7370d1e22 = 3278af4dcc977be389d333e3afdb142d5a2bb4a692f0498859ce75c7370d1e22
+++ checked /tmp/tb371fc-integration-v3/rollback/dtbo_a.img
+++ sha256sum /tmp/tb371fc-integration-v3/rollback/dtbo_a.img
+++ cut -d ' ' -f 1
++ test c1000d95b0177df0f52b93a941352b42a6aaf6c8c64c2b4653778ac26cedd372 = c1000d95b0177df0f52b93a941352b42a6aaf6c8c64c2b4653778ac26cedd372
+++ checked /tmp/tb371fc-integration-v3/rollback/vendor_a.raw
+++ sha256sum /tmp/tb371fc-integration-v3/rollback/vendor_a.raw
+++ cut -d ' ' -f 1
++ test b08b1c213f00078be587f28bfeed298f2db80f1e36f463d266d28f38d25cd016 = b08b1c213f00078be587f28bfeed298f2db80f1e36f463d266d28f38d25cd016
++ echo vendor
++ trap unwind EXIT
++ write_img /tmp/tb371fc-integration-v3/candidate/vendor_a.raw /dev/block/dm-4 356598aefb97b676ae1627a3c72874f96668692be429b8981b8e5ae578651e9d
++ src=/tmp/tb371fc-integration-v3/candidate/vendor_a.raw
++ node=/dev/block/dm-4
++ wanted=356598aefb97b676ae1627a3c72874f96668692be429b8981b8e5ae578651e9d
+++ cat /proc/sys/kernel/random/boot_id
++ test e7ca86a8-de54-407a-800b-3c676888b9fc = e7ca86a8-de54-407a-800b-3c676888b9fc
+++ readlink -f /dev/block/mapper/vendor_a
++ test /dev/block/dm-4 = /dev/block/dm-4
+++ wc -c
+++ blockdev --getsize64 /dev/block/dm-4
++ test 899739648 = 899739648
++ dd if=/tmp/tb371fc-integration-v3/candidate/vendor_a.raw of=/dev/block/dm-4 bs=1048576 conv=notrunc,fsync
+conv=5
+858+1 records in
+858+1 records out
+899739648 bytes (858 M) copied, 1.076202 s, 797 M/s
+++ checked /dev/block/dm-4
+++ sha256sum /dev/block/dm-4
+++ cut -d ' ' -f 1
++ test 356598aefb97b676ae1627a3c72874f96668692be429b8981b8e5ae578651e9d = 356598aefb97b676ae1627a3c72874f96668692be429b8981b8e5ae578651e9d
++ echo 'READBACK_OK /dev/block/dm-4 356598aefb97b676ae1627a3c72874f96668692be429b8981b8e5ae578651e9d'
+READBACK_OK /dev/block/dm-4 356598aefb97b676ae1627a3c72874f96668692be429b8981b8e5ae578651e9d
++ echo dtbo
++ write_img /tmp/tb371fc-integration-v3/candidate/dtbo_a.img /dev/block/sde17 b376a4e8f1a8f81e99baa8bec74615e0b2bf1b7bfdecbcb360dcc763dc596056
++ src=/tmp/tb371fc-integration-v3/candidate/dtbo_a.img
++ node=/dev/block/sde17
++ wanted=b376a4e8f1a8f81e99baa8bec74615e0b2bf1b7bfdecbcb360dcc763dc596056
+++ cat /proc/sys/kernel/random/boot_id
++ test e7ca86a8-de54-407a-800b-3c676888b9fc = e7ca86a8-de54-407a-800b-3c676888b9fc
+++ readlink -f /dev/block/mapper/vendor_a
++ test /dev/block/dm-4 = /dev/block/dm-4
+++ wc -c
+++ blockdev --getsize64 /dev/block/sde17
++ test 25165824 = 25165824
++ dd if=/tmp/tb371fc-integration-v3/candidate/dtbo_a.img of=/dev/block/sde17 bs=1048576 conv=notrunc,fsync
+conv=5
+24+0 records in
+24+0 records out
+25165824 bytes (24 M) copied, 0.040421 s, 594 M/s
+++ checked /dev/block/sde17
+++ sha256sum /dev/block/sde17
+++ cut -d ' ' -f 1
++ test b376a4e8f1a8f81e99baa8bec74615e0b2bf1b7bfdecbcb360dcc763dc596056 = b376a4e8f1a8f81e99baa8bec74615e0b2bf1b7bfdecbcb360dcc763dc596056
++ echo 'READBACK_OK /dev/block/sde17 b376a4e8f1a8f81e99baa8bec74615e0b2bf1b7bfdecbcb360dcc763dc596056'
+READBACK_OK /dev/block/sde17 b376a4e8f1a8f81e99baa8bec74615e0b2bf1b7bfdecbcb360dcc763dc596056
++ echo boot
++ write_img /tmp/tb371fc-integration-v3/candidate/boot_a.img /dev/block/sde11 2ad3236b26ae326c9eb1913dd260ca4c67b56af4caa35213f58c614f9ec9f95e
++ src=/tmp/tb371fc-integration-v3/candidate/boot_a.img
++ node=/dev/block/sde11
++ wanted=2ad3236b26ae326c9eb1913dd260ca4c67b56af4caa35213f58c614f9ec9f95e
+++ cat /proc/sys/kernel/random/boot_id
++ test e7ca86a8-de54-407a-800b-3c676888b9fc = e7ca86a8-de54-407a-800b-3c676888b9fc
+++ readlink -f /dev/block/mapper/vendor_a
++ test /dev/block/dm-4 = /dev/block/dm-4
+++ wc -c
+++ blockdev --getsize64 /dev/block/sde11
++ test 100663296 = 100663296
++ dd if=/tmp/tb371fc-integration-v3/candidate/boot_a.img of=/dev/block/sde11 bs=1048576 conv=notrunc,fsync
+conv=5
+96+0 records in
+96+0 records out
+100663296 bytes (96 M) copied, 0.262381 s, 366 M/s
+++ checked /dev/block/sde11
+++ sha256sum /dev/block/sde11
+++ cut -d ' ' -f 1
++ test 2ad3236b26ae326c9eb1913dd260ca4c67b56af4caa35213f58c614f9ec9f95e = 2ad3236b26ae326c9eb1913dd260ca4c67b56af4caa35213f58c614f9ec9f95e
++ echo 'READBACK_OK /dev/block/sde11 2ad3236b26ae326c9eb1913dd260ca4c67b56af4caa35213f58c614f9ec9f95e'
+READBACK_OK /dev/block/sde11 2ad3236b26ae326c9eb1913dd260ca4c67b56af4caa35213f58c614f9ec9f95e
+++ meta_hash
+++ dd if=/dev/block/sda6 bs=4096 count=512 status=none
+++ sha256sum
+++ cut -d ' ' -f 1
++ test e997550814fc5ecca347a97930d953152a8fa97d8b050411166044008c66c4df = e997550814fc5ecca347a97930d953152a8fa97d8b050411166044008c66c4df
++ trap - EXIT
++ echo verified
++ echo THREE_TARGETS_WRITE_AND_READBACK_OK
+THREE_TARGETS_WRITE_AND_READBACK_OK

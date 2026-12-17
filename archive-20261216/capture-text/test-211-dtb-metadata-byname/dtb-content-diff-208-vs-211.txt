@@ -1,0 +1,18 @@
+# content-level diff: dump208.txt -> dump211.txt
+# container header lines excluded from the content diff: 10 in A, 10 in B
+REMOVED=1
+ADDED=1
+--- removed content lines ---
+-                    dev = "/dev/block/sda11";
+--- added content lines ---
++                    dev = "/dev/block/by-name/metadata";
+--- container header diff (informational) ---
+-// totalsize:		0x1c1c6 (115142)
++// totalsize:		0x1c1ce (115150)
+-// off_dt_strings:	0x1b220
++// off_dt_strings:	0x1b228
+-// size_dt_struct:	0x1b1e8
++// size_dt_struct:	0x1b1f0
+OK: removed content lines match expected-removed-208-vs-211.txt exactly
+OK: added content lines match expected-added-208-vs-211.txt exactly
+RESULT: PASS

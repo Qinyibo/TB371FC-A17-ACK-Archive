@@ -1,0 +1,15 @@
+boot 57dfca7f-236c-40be-b12c-a6f62e87762f
+observed loader errors:
+[    7.586044] BpfLoader-rs: Error when loading /system/etc/bpf/fuseMedia.bpf: Failed to read fuse prog type: No such file or directory (os error 2)
+[    7.726174] BpfLoader-rs: Error when loading /system/etc/bpf/kernelstats/dmabufStats.bpf: Failed to attach prog dma_buf_export_entry: failed to attach BPF program
+cputimeinstate/timeInState.bpf all program nodes present 3
+fuseMedia.bpf missing prog_fuseMedia_fuse_media 1
+dmabuf/dmabufIter.bpf all program nodes present 1
+wakeupsources/wakeupsourcesIter.bpf all program nodes present 1
+cpustats/cpustats.bpf all program nodes present 4
+kernelstats/cmaAllocation.bpf all program nodes present 2
+kernelstats/compaction.bpf all program nodes present 2
+kernelstats/directReclaim.bpf all program nodes present 2
+kernelstats/dmabufStats.bpf missing kernelstats/prog_dmabufStats_dma_buf_export_entry 1
+kernelstats/kswapdLatency.bpf all program nodes present 2
+hash match 10 objects with all pins and no load error 8 / 10 pinned 17 / 19

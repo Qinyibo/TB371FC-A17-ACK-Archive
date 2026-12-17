@@ -1,0 +1,52 @@
+stock-overlay-2.dtbo
+model
+compatible
+qcom,board-id
+qcom,msm-id absent
+qcom,board-id b 0
+qcom,pmic-id absent
+qcom,pmic-id-size absent
+../test-262-neutral-overlay-ack-dtb/neutral-02.dtbo
+model
+compatible
+qcom,board-id
+qcom,msm-id absent
+qcom,board-id b 0
+qcom,pmic-id absent
+qcom,pmic-id-size absent
+Load Image recovery_a total time: 115 ms 
+GetHandleInfo: No media!
+AvbGetSizeOfPartition: GetHandleInfo failedVB2: Authenticate complete! boot state is: orange
+VB2: boot state: orange(1)
+Memory Base Address: 0x80000000
+Dtbo hdr magic mismatch 52444E41, with D7B7AB1E
+DTB offset is incorrect, kernel image does not have appended DTB
+GetSnInfo enter
+GetSnInfo,sninfo->serialno=0x99813FF0
+BoardSerialNum,enter
+BoardSerialNum,get sninfo.serialno=0x99813FF0
+pcab_id_info is :  androidboot.pcbaidinfo=Prc
+pcab_ver_info is :  androidboot.pcbaverinfo=SOVP
+hwboardid is :  androidboot.hwboardid=SOVP_Prc
+13, BatteryStatus = 0  IsChargingScreenEnable =1 Recovery =1VB: RWDeviceState: read_req err ! status: 0 read status: -15 
+VBRwDevice failed with: 00000050
+Unable to read display cmdline: 00000050
+ SecureBootStatus: 1
+Partition not found : lenovolock
+ERROR: Cannot read device info for read_csdk_cfg_mmc
+access partition lenovolock fail for read_csdk_cfg_mmc
+Partition not found : proinfo
+Partition not found : proinfo
+Cmdline: rdinit=/init raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 lsm=landlock,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchd
+RAM Partitions
+Add Base: 0x0000000080000000 Available Length: 0x000000003BB00000 
+Add Base: 0x0000000180000000 Available Length: 0x0000000100000000 
+Add Base: 0x00000000C0000000 Available Length: 0x00000000C0000000 
+ERROR: Could not get splash memory region node
+PartialGoods Value: 0x0
+Update Device Tree total time: 11 ms 
+Shutting Down UEFI Boot Services: 13460 ms
+Start EBS        [13460] 
+BDS: LogFs sync skipped, Unsupported
+App Log Flush : 0 ms
+Exit EBS        [13467] UEFI End

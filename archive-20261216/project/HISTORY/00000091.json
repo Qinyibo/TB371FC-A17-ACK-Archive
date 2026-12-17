@@ -1,0 +1,10 @@
+{
+  "rev": 91,
+  "time": "2026-12-16T16:27:32+08:00",
+  "id": "07",
+  "action": "note",
+  "status": "active",
+  "result": "离线核对 #07：pm8941_pwrkey 已注册/启用并有 wakeup event_count 路径；异常/恢复快照 irq 行计数 0、同窗有锁屏超时/软件注入睡眠唤醒记录，缺同时段物理短按同步证据，不能与 #06 并案或定因；驱动 pm8941-pwrkey.c 支持 wakeup_default=true、IRQF_ONESHOT，regmap_read 失败静默返回 IRQ_HANDLED 是无日志可观测缺口（未见实际失败）；发现 InputReader 读 pwrkey/wakeup0/event_count 的 permissive=1 AVC 拒绝，属观测权限线索非按键根因；长按菜单资源另案已确认，不等同短按唤醒",
+  "next": "仅在机主在场/授权下复现异常窗时同步短按一次并采父IRQ->pm8941_pwrkey_irq->event0->PowerManager->DSI/背光；禁止长按强复位、不写PMIC/不改触发沿",
+  "git": null
+}

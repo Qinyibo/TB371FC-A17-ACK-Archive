@@ -1,0 +1,9 @@
+READY system_a target=/dev/block/dm-2 bytes=1735544832 sha256=688c8152d360d0895142d538e83107a4445abfefacc57ef1df8eff0ecddfa4c9
+WRITE_START system_a target=/dev/block/dm-2 bytes=1735544832
+conv=5
+1655+1 records in
+1655+1 records out
+1735544832 bytes (1.6 G) copied, 1.747049 s, 947 M/s
+FAIL system_a-extent-readback: actual=af4137ba4a9892e337620a34c5817b739cde6581033c3762a10eb24b050544e9 expected=688c8152d360d0895142d538e83107a4445abfefacc57ef1df8eff0ecddfa4c9
+
+PASS system_a bytes=1735544832 sha256=688c8152d360d0895142d538e83107a4445abfefacc57ef1df8eff0ecddfa4c9 (fresh recovery, mapper and physical range)

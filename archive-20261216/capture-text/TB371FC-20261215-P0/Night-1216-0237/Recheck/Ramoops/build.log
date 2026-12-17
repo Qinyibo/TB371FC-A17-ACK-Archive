@@ -1,0 +1,9 @@
+base.boot: size=31657984 sha256=ab22a4b20df7cc7a462092ad1e68d57143e01b9769ddebd7467ba0dd8988ef5a
+base.kernel: size=21265807 sha256=edad336f411940bc36f1573cc6941d546f7f2856a275ee4fa03d8e6c47a06e51
+base.ramdisk: size=10259119 sha256=c45fccade7b90f57064c893d4a892c1cd8a7f565f3d69d43d05e506bdc298d65
+base.dtb: size=126596 sha256=9e189187afc7e73bc4d55098813db7f092b15ee759b2f1eaf9dc165c5055abe3
+empty.boot: identical=True
+candidate.dtb: size=126623 sha256=a631c225300cd636eb76ff2114a75dda9cdcc43a1e0113b3c97092c7abc55d6c
+candidate.boot: size=31657984 sha256=629f0ab82a3798e366fc84a2cf4036045b23f5826c5c69bb8560c75d9028c669
+dtb.diff: +			max-reason = <0x04>;
+verify: args_same=True kernel_same=True ramdisk_same=True dtb_same=True

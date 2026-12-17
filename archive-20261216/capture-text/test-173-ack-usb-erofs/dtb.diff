@@ -1,0 +1,13 @@
+--- /var/tmp/tb371fc-ack-usb-erofs.1JmPaL/before.dts	2026-12-03 11:28:11.914825108 +0800
++++ /var/tmp/tb371fc-ack-usb-erofs.1JmPaL/after.dts	2026-12-03 11:28:11.922825107 +0800
+@@ -722,8 +722,8 @@
+ 
+ 				system {
+ 					fsmgr_flags = "wait,first_stage_mount";
+-					mnt_flags = "ro,noload";
+-					type = "ext4";
++					mnt_flags = "ro";
++					type = "erofs";
+ 					dev = "/dev/block/loop0";
+ 				};
+ 			};

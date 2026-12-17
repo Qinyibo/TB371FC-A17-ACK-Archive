@@ -1,0 +1,16 @@
+total 0
+lrwxrwxrwx 1 root root 0 2026-12-11 00:45 port0 -> ../../devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/typec/port0
+lrwxrwxrwx 1 root root 0 2026-12-11 00:45 port0-partner -> ../../devices/platform/soc@0/c440000.spmi/spmi-0/0-02/c440000.spmi:pmic@2:typec@1500/typec/port0/port0-partner
+/sys/class/typec/port0/power_role [sink]
+/sys/class/typec/port0/data_role [device]
+/sys/class/typec/port0/power_operation_mode default
+/sys/class/typec/port0/port_type [sink]
+234:          2          0          0          0          0          0          0          0 pmic_arb 559022115 Edge      cc-state-change
+237:          2          0          0          0          0          0          0          0 pmic_arb 559218723 Edge      attach-detach
+241:          0          0          0          0          0          0          0          0 pmic_arb 561053733 Edge      sig-rx
+243:          0          0          0          0          0          0          0          0 pmic_arb 561184805 Edge      msg-rx
+246:          0          0          0          0          0          0          0          0 pmic_arb 561381413 Edge      msg-rx-discarded
+247:          1          0          0          0          0          0          0          0 pmic_arb 557056033 Edge      usbin-plugin
+248:          1          0          0          0          0          0          0          0 pmic_arb 553713694 Edge      chg-state-change
+249:          0          0          0          0          0          0          0          0 pmic_arb 557252641 Edge      usbin-icl-change
+30

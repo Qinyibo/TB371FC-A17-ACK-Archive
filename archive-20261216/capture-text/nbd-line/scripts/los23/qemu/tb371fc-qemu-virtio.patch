@@ -1,0 +1,66 @@
+diff --git a/configs/devices/aarch64-softmmu/tb371fc.mak b/configs/devices/aarch64-softmmu/tb371fc.mak
+index 412a5bc..99393c1 100644
+--- a/configs/devices/aarch64-softmmu/tb371fc.mak
++++ b/configs/devices/aarch64-softmmu/tb371fc.mak
+@@ -1,2 +1,5 @@
+ # Minimal TB371FC development build; deliberately excludes virt.
+ CONFIG_LENOVO_TB371FC=y
++CONFIG_VIRTIO_MMIO=y
++CONFIG_VIRTIO_NET=y
++CONFIG_VIRTIO_GPU=y
+diff --git a/hw/arm/lenovo-tb371fc.c b/hw/arm/lenovo-tb371fc.c
+index ff38ea9..0c7a85b 100644
+--- a/hw/arm/lenovo-tb371fc.c
++++ b/hw/arm/lenovo-tb371fc.c
+@@ -695,6 +695,12 @@ static void tb371fc_add_smem_fdt(TB371FCMachineState *s, void *fdt)
+                             "no captured SBL, socinfo or remote services");
+ }
+ 
++/* Test-only transports in a reserved virtual aperture. */
++#define TB371FC_TEST_VIRTIO_BASE 0x70000000ULL
++#define TB371FC_TEST_VIRTIO_STRIDE 0x200
++#define TB371FC_TEST_VIRTIO_SPI 950
++#define TB371FC_TEST_VIRTIO_COUNT 2
++
+ static void tb371fc_create_fdt(TB371FCMachineState *s)
+ {
+     MachineState *ms = MACHINE(s);
+@@ -792,6 +798,19 @@ static void tb371fc_create_fdt(TB371FCMachineState *s)
+ 
+     gic_phandle = qemu_fdt_alloc_phandle(fdt);
+     qemu_fdt_setprop_cell(fdt, "/", "interrupt-parent", gic_phandle);
++    for (unsigned i = 0; i < TB371FC_TEST_VIRTIO_COUNT; i++) {
++        hwaddr base = TB371FC_TEST_VIRTIO_BASE + i * TB371FC_TEST_VIRTIO_STRIDE;
++        g_autofree char *node = g_strdup_printf("/virtio_mmio@%" PRIx64, base);
++
++        qemu_fdt_add_subnode(fdt, node);
++        qemu_fdt_setprop_string(fdt, node, "compatible", "virtio,mmio");
++        qemu_fdt_setprop_sized_cells(fdt, node, "reg", 2, base,
++                                     2, TB371FC_TEST_VIRTIO_STRIDE);
++        qemu_fdt_setprop_cells(fdt, node, "interrupts", 0,
++                               TB371FC_TEST_VIRTIO_SPI + i, 1);
++        qemu_fdt_setprop(fdt, node, "dma-coherent", NULL, 0);
++    }
++
+     qemu_fdt_add_subnode(fdt, TB371FC_GIC_NODE);
+     qemu_fdt_setprop_string(fdt, TB371FC_GIC_NODE, "compatible", "arm,gic-v3");
+     qemu_fdt_setprop(fdt, TB371FC_GIC_NODE, "interrupt-controller", NULL, 0);
+@@ -2280,6 +2299,18 @@ static void tb371fc_init(MachineState *ms)
+     tb371fc_create_dsu_pmu(s);
+     tb371fc_create_cpus(s, sysmem);
+     tb371fc_create_gic(s);
++    for (unsigned i = 0; i < TB371FC_TEST_VIRTIO_COUNT; i++) {
++        DeviceState *transport = qdev_new("virtio-mmio");
++        SysBusDevice *busdev = SYS_BUS_DEVICE(transport);
++
++        qdev_prop_set_bit(transport, "force-legacy", false);
++        sysbus_realize_and_unref(busdev, &error_fatal);
++        sysbus_mmio_map(busdev, 0, TB371FC_TEST_VIRTIO_BASE +
++                        i * TB371FC_TEST_VIRTIO_STRIDE);
++        sysbus_connect_irq(busdev, 0,
++                           qdev_get_gpio_in(s->gic, TB371FC_TEST_VIRTIO_SPI + i));
++    }
++
+     /* Original DT /soc/dsu_pmu@0: all eight CPUs, level-high SPI 50. */
+     sysbus_connect_irq(SYS_BUS_DEVICE(s->dsu_pmu), 0,
+                        qdev_get_gpio_in(s->gic, 50));

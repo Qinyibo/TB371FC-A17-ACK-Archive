@@ -1,0 +1,32 @@
+[  507.808369] init: starting service 'tb371fc_qseecomd'...
+[  507.815879] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_0/pid_5839
+[  507.818254] servicemanager: Caller(pid=2049,uid=1013,sid=u:r:mediacodeclist_generator:s0) Since 'android.hardware.media.c2.IComponentStore/v4l2' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  507.841371] init: ... started service 'tb371fc_qseecomd' has pid 5839
+[  507.841711] init: Control message: Could not find 'aidl/android.hardware.media.c2.IComponentStore/v4l2' for ctl.interface_start from pid: 970 (/system/bin/servicemanager)
+[  507.842468] servicemanager: Caller(pid=2049,uid=1013,sid=u:r:mediacodeclist_generator:s0) Tried to start aidl service android.hardware.media.c2.IComponentStore/v4l2 as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  507.842924] type=1400 audit(1796996853.552:8841): avc:  denied  { search } for  comm="qseecomd" name="/" dev="overlay" ino=2 scontext=u:r:tee:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=1
+[  507.843039] audit: audit_lost=6594 audit_rate_limit=5 audit_backlog_limit=64
+[  507.843044] audit: rate limit exceeded
+[  507.846121] init: Service 'tb371fc_qseecomd' (pid 5839) exited with status 1
+[  507.846159] init: Sending SIGKILL to service 'tb371fc_qseecomd' (pid 5839) process group...
+[  507.846773] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_5839
+[  507.846845] init: process with updatable components 'tb371fc_qseecomd' exited 4 times in 4 minutes
+[  507.848176] init: processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+[  507.848456] init: starting service 'exec 1627 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[  507.849367] tfa98xx 15-0034: ASoC error (-1): at snd_soc_dai_hw_params() on tfa98xx-aif-f-34
+[  507.849379] tfa98xx 15-0034: TB371FC_TRACE: mute_stream=1 direction=0
+[  507.852938] libprocessgroup: Created cgroup /sys/fs/cgroup/system/uid_1000/pid_5846
+[  507.853923] tfa98xx 15-0034: TB371FC: supervised stream stopped; mute requested
+[  507.853942] tfa98xx 15-0035: TB371FC_TRACE: mute_stream=1 direction=0
+[  507.854519] init: ... started service 'exec 1627 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 5846
+[  507.854575] init: SVC_EXEC service 'exec 1627 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 5846 (uid 1000 gid 1000+0 context default) started; waiting...
+[  507.858270] tfa98xx 15-0035: TB371FC: supervised stream stopped; mute requested
+[  507.858275] tfa98xx 15-0036: TB371FC_TRACE: mute_stream=1 direction=0
+[  507.862566] tfa98xx 15-0036: TB371FC: supervised stream stopped; mute requested
+[  507.862571] tfa98xx 15-0037: TB371FC_TRACE: mute_stream=1 direction=0
+[  507.866918] tfa98xx 15-0037: TB371FC: supervised stream stopped; mute requested
+[  507.867309] Primary TDM RX enumeration: ASoC error (-1): at __soc_pcm_hw_params() on Primary TDM RX enumeration
+[  507.867322] MultiMedia1: ASoC error (-1): at dpcm_fe_dai_hw_params() on MultiMedia1
+[  507.886438] init: Service 'exec 1627 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 5846) exited with status 0 waiting took 0.033000 seconds
+[  507.886508] init: Sending SIGKILL to service 'exec 1627 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 5846) process group...
+[  507.887574] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_5846

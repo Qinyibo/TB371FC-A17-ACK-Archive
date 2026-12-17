@@ -1,0 +1,13 @@
+82.38 504.98
+3277e79d-2dc6-4c87-892d-09d345fc36de
+2
+orange
+Permissive
+overlay_marker=entry-2
+completed=
+bootanim=
+/dev/block/loop7 /metadata ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/dm-4 /vendor erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+overlay /vendor overlay ro,seclabel,noatime,lowerdir=/postinstall:/vendor,redirect_dir=nofollow,userxattr 0 0
+/dev/block/dm-49 /data f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,nogc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,barrier,extent_cache,mode=adaptive,active_logs=6,alloc_mode=reuse,checkpoint_merge,fsync_mode=posix,memory=normal,errors=continue,lookup_mode=perf 0 0
+Can't find service: activity

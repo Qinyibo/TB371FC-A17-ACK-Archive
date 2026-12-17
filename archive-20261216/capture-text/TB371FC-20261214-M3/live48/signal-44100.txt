@@ -1,0 +1,67 @@
+7e4d078ba08c1102b8d1d504669129f097a63d27346e0737ee4497a311ef43d5  /dev/music48.jDBSZdVz/play
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:5
+   Current: 2 (speaker): 5, 80 (bt_a2dp): 2, 100 (bt_a2dp_hp): 2, 4000000 (usb_headset): 3, 20000000 (ble_headset): 2, 20000002 (ble_broadcast): 2, 40000000 (default): 5
+   Devices: speaker(2)
+closed
+session s118 started (pid 26668)
+rate=44100 burst=3767 buffer=7534
+0.759 sec=1 written=44100 read=37632 xrun=0
+1.781 sec=2 written=88200 read=82790 xrun=0
+2.801 sec=3 written=132300 read=127948 xrun=0
+[2887ms · session s118 · pid 26668]3.820 sec=4 written=176400 read=173107 xrun=0
+[566ms · session s118 · running]4.840 sec=5 written=220500 read=218265 xrun=0
+[1005ms · session s118 · running]5.888 sec=6 written=264600 read=262144 xrun=0
+[1033ms · session s118 · running]6.909 sec=7 written=308700 read=308582 xrun=0
+[1005ms · session s118 · running]late_xruns=0 max_write_ms=176.95
+[3ms · session s118 · running][0ms · session s118 · exited 0]
+2353.32 18640.91
+state: RUNNING
+owner_pid   : 656
+trigger_time: 2350.474494154
+tstamp      : 2353.331176028
+delay       : 5760
+avail       : 0
+avail_max   : 5280
+-----
+hw_ptr      : 138240
+appl_ptr    : 144000
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 4
+rate: 48000 (48000/1)
+period_size: 1440
+buffer_size: 5760
+tstamp_mode: ENABLE
+period_step: 1
+avail_min: 1440
+start_threshold: 2880
+stop_threshold: 5760
+silence_threshold: 0
+silence_size: 0
+boundary: 6485183463413514240
+Output thread 0xb400e7c511e9a790, name AudioOut_D, tid 658, type 0 (MIXER):
+  Standby: no
+  Sample rate: 48000 Hz
+  Timestamp stats: n=32 disc=2 cold=0 nRdy=0 err=156 rate=nan jitterMs(ave=-0.812771 std=4.3967 min=-23.7015 max=1.12943) localSR(48098.3, 1.54423e-06) correctedJitterMs(ave=-0.890523 std=4.35603 min=-23.7015 max=0.058281)
+  Hal write jitter ms stats: ave=-1.39604 std=13.3873 min=-48.7535 max=5.01495
+  Delayed writes: 0
+  Normal mixer raw underrun counters: partial=0 empty=0
+    Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate x ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+             56    yes    2981/      0      73       9 A  0x000 00000001 00000003  44100 1  3   1  2   -33     0     0     0          -33      false 00020280   7534    3770 A         0        0      false        false  217.58 t
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate x ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+[ 2326.160299] tfa98xx 15-0036: TB371FC_GROUP: UNMUTE rc=0
+[ 2326.164022] tfa98xx 15-0037: TB371FC_GROUP: UNMUTE rc=0
+[ 2350.488778] tfa98xx 15-0034: TB371FC_TRACE: DSP start returned 0
+[ 2350.507540] tfa98xx 15-0035: TB371FC_TRACE: DSP start returned 0
+[ 2350.528603] tfa98xx 15-0036: TB371FC_TRACE: DSP start returned 0
+[ 2350.552365] tfa98xx 15-0037: TB371FC_TRACE: DSP start returned 0
+[ 2350.565810] tfa98xx 15-0034: TB371FC_GROUP: UNMUTE rc=0
+[ 2350.568069] tfa98xx 15-0035: TB371FC_GROUP: UNMUTE rc=0
+[ 2350.570326] tfa98xx 15-0036: TB371FC_GROUP: UNMUTE rc=0
+[ 2350.572589] tfa98xx 15-0037: TB371FC_GROUP: UNMUTE rc=0

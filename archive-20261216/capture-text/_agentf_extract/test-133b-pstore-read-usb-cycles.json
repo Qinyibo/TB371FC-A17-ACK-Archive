@@ -1,0 +1,85 @@
+{
+    "tag":  "test-133b-pstore-read",
+    "usb_exists":  true,
+    "intervals":  {
+                      "n":  788,
+                      "min":  171,
+                      "p50":  203,
+                      "p95":  234,
+                      "max":  422
+                  },
+    "cycles":  [
+
+               ],
+    "changes":  [
+                    {
+                        "line":  1,
+                        "utc":  "2026-12-01T18:59:40.973+00:00",
+                        "mono":  11019671000000,
+                        "kind":  "stage1",
+                        "ifaces":  "USB\\VID_1D6B\u0026PID_0104\\TB371FC-R108-STAGE1",
+                        "classKeys":  "r108_stage1",
+                        "coms":  "COM3"
+                    },
+                    {
+                        "line":  151,
+                        "utc":  "2026-12-01T19:00:12.395+00:00",
+                        "mono":  11051093000000,
+                        "kind":  "absent",
+                        "ifaces":  "",
+                        "classKeys":  "",
+                        "coms":  "COM3"
+                    },
+                    {
+                        "line":  153,
+                        "utc":  "2026-12-01T19:00:12.848+00:00",
+                        "mono":  11051546000000,
+                        "kind":  "diag",
+                        "ifaces":  "USB\\VID_1D6B\u0026PID_0104\\TB371FC-LINUX618-DIAG",
+                        "classKeys":  "android_usb",
+                        "coms":  "COM7"
+                    },
+                    {
+                        "line":  625,
+                        "utc":  "2026-12-01T19:01:51.286+00:00",
+                        "mono":  11149984000000,
+                        "kind":  "absent",
+                        "ifaces":  "",
+                        "classKeys":  "",
+                        "coms":  "COM7"
+                    },
+                    {
+                        "line":  627,
+                        "utc":  "2026-12-01T19:01:51.723+00:00",
+                        "mono":  11150421000000,
+                        "kind":  "diag",
+                        "ifaces":  "USB\\VID_1D6B\u0026PID_0106\\TB371FC-LINUX618-DIAG",
+                        "classKeys":  "android_usb",
+                        "coms":  "COM8"
+                    },
+                    {
+                        "line":  644,
+                        "utc":  "2026-12-01T19:01:55.255+00:00",
+                        "mono":  11153953000000,
+                        "kind":  "absent",
+                        "ifaces":  "",
+                        "classKeys":  "",
+                        "coms":  "COM8"
+                    },
+                    {
+                        "line":  724,
+                        "utc":  "2026-12-01T19:02:11.677+00:00",
+                        "mono":  11170375000000,
+                        "kind":  "fastboot",
+                        "ifaces":  "USB\\VID_18D1\u0026PID_D00D\\TB371FC-UNIT-A",
+                        "classKeys":  "fastboot",
+                        "coms":  ""
+                    }
+                ],
+    "meta":  {
+                 "files":  "adb-watch.log,run-manifest.json"
+             },
+    "first_utc":  "2026-12-01T18:59:40.973+00:00",
+    "last_utc":  "2026-12-01T19:02:25.333+00:00",
+    "lines":  789
+}

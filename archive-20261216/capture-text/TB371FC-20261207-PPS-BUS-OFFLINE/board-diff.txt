@@ -1,0 +1,19 @@
+--- board-v7.dts	2026-12-07 21:22:58.473477100 +0800
++++ board-pps-bus.dts	2026-12-07 21:22:58.494331300 +0800
+@@ -2441,6 +2441,7 @@
+ 			i2c@888000 {
+ 				#address-cells = <0x01>;
+ 				#size-cells = <0x00>;
++				clock-frequency = <0x61a80>;
+ 				clock-names = "se";
+ 				clocks = <0x30 0x7b>;
+ 				compatible = "qcom,geni-i2c";
+@@ -2453,7 +2454,7 @@
+ 				pinctrl-names = "default";
+ 				power-domains = <0x34 0x00>;
+ 				reg = <0x00 0x888000 0x00 0x4000>;
+-				status = "disabled";
++				status = "okay";
+ 			};
+ 
+ 			i2c@88c000 {

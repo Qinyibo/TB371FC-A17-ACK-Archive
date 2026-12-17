@@ -1,0 +1,144 @@
+[
+  {
+    "node": "/smp2p-adsp",
+    "compatible": [
+      "qcom,smp2p"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/smp2p-adsp/master-kernel",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/smp2p-adsp/slave-kernel",
+    "compatible": [],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc@0/codec@3240000",
+    "compatible": [
+      "qcom,sm8250-lpass-wsa-macro"
+    ],
+    "status": "disabled",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc@0/soundwire@3250000",
+    "compatible": [
+      "qcom,soundwire-v1.5.1"
+    ],
+    "status": "disabled",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc@0/codec@3370000",
+    "compatible": [
+      "qcom,sm8250-lpass-va-macro"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc@0/rxmacro@3200000",
+    "compatible": [
+      "qcom,sm8250-lpass-rx-macro"
+    ],
+    "status": "disabled",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc@0/soundwire@3210000",
+    "compatible": [
+      "qcom,soundwire-v1.5.1"
+    ],
+    "status": "disabled",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc@0/txmacro@3220000",
+    "compatible": [
+      "qcom,sm8250-lpass-tx-macro"
+    ],
+    "status": "disabled",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc@0/soundwire@3230000",
+    "compatible": [
+      "qcom,soundwire-v1.5.1"
+    ],
+    "status": "disabled",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc@0/pinctrl@33c0000",
+    "compatible": [
+      "qcom,sm8250-lpass-lpi-pinctrl"
+    ],
+    "status": "okay",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc@0/remoteproc@17300000",
+    "compatible": [
+      "qcom,sm8250-adsp-pas"
+    ],
+    "status": "disabled",
+    "blocked_parent": []
+  },
+  {
+    "node": "/soc@0/remoteproc@17300000/glink-edge/apr/service@4",
+    "compatible": [
+      "qcom,q6afe"
+    ],
+    "status": "okay",
+    "blocked_parent": [
+      "/soc@0/remoteproc@17300000"
+    ]
+  },
+  {
+    "node": "/soc@0/remoteproc@17300000/glink-edge/apr/service@4/dais",
+    "compatible": [
+      "qcom,q6afe-dais"
+    ],
+    "status": "okay",
+    "blocked_parent": [
+      "/soc@0/remoteproc@17300000"
+    ]
+  },
+  {
+    "node": "/soc@0/remoteproc@17300000/glink-edge/apr/service@4/clock-controller",
+    "compatible": [
+      "qcom,q6afe-clocks"
+    ],
+    "status": "okay",
+    "blocked_parent": [
+      "/soc@0/remoteproc@17300000"
+    ]
+  },
+  {
+    "node": "/soc@0/remoteproc@17300000/glink-edge/apr/service@7",
+    "compatible": [
+      "qcom,q6asm"
+    ],
+    "status": "okay",
+    "blocked_parent": [
+      "/soc@0/remoteproc@17300000"
+    ]
+  },
+  {
+    "node": "/soc@0/remoteproc@17300000/glink-edge/apr/service@7/dais",
+    "compatible": [
+      "qcom,q6asm-dais"
+    ],
+    "status": "okay",
+    "blocked_parent": [
+      "/soc@0/remoteproc@17300000"
+    ]
+  }
+]

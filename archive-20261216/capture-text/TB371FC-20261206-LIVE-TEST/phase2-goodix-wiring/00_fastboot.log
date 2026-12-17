@@ -1,0 +1,24 @@
+﻿
+---FLASH---
+fastboot.exe : Sending 'boot_a' (98304 KB)                        OKAY [  2.498s]
+At <HOST-HOME>\.gemini\antigravity\brain\b627741f-03c8-4bcf-be59-1dbb7a492eb0\scratch\run_phase2.ps1:29 char
+:8
++ $fl = (& $fb -s $fbSer flash boot_a $img 2>&1 | Out-String)
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Sending 'boot_a...OKAY [  2.498s]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Writing 'boot_a'                                   OKAY [  0.518s]
+Finished. Total time: 3.047s
+
+---REBOOT---
+fastboot.exe : Rebooting                                          OKAY [  0.000s]
+At <HOST-HOME>\.gemini\antigravity\brain\b627741f-03c8-4bcf-be59-1dbb7a492eb0\scratch\run_phase2.ps1:32 char
+:8
++ $rb = (& $fb -s $fbSer reboot 2>&1 | Out-String)
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Rebooting      ...OKAY [  0.000s]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Finished. Total time: 0.000s
+

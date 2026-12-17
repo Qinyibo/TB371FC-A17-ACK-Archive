@@ -1,0 +1,29 @@
+{('EM_AARCH64', 'aligned'): 65}
+{('EM_AARCH64', 'aligned'): 15}
+audio.tsv 65 all 16K
+gatekeeper.tsv 15 all 16K
+ELF changes {'bin/hw/android.hardware.power-service.tb371fc'} {'bin/hw/android.hardware.usb.gadget-service.tb371fc'}
+7947a1b6ab7d81e99ae59dad5e687a899be9a6662abc51fbaa12b99b5bbc63d9  /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/peripherals33/graph34/hostcheck.2EReLIje/vendor.raw
+106164224
+payload delta 32 ['bin/hw/android.hardware.power-service.tb371fc', 'bin/hw/android.hardware.usb.gadget-service.tb371fc', 'build.prop', 'etc/NOTICE.xml.gz', 'etc/fstab.tb371fc', 'etc/init/gadget.rc', 'etc/init/hw/init.tb371fc.rc', 'etc/init/init.tb371fc.gadget.rc', 'etc/permissions/android.hardware.usb.device.xml', 'etc/powerhint.json', 'etc/selinux/vendor_file_contexts', 'etc/selinux/vendor_sepolicy.cil', 'etc/vintf/manifest/gadget.xml', 'firmware/qcom/tb371fc', 'firmware/qcom/tb371fc/venus.b02', 'firmware/qcom/tb371fc/venus.b03', 'firmware/qcom/tb371fc/venus.b04', 'firmware/qcom/tb371fc/venus.b05', 'firmware/qcom/tb371fc/venus.b06', 'firmware/qcom/tb371fc/venus.b07', 'firmware/qcom/tb371fc/venus.b08', 'firmware/qcom/tb371fc/venus.b09', 'firmware/qcom/tb371fc/venus.b10', 'firmware/qcom/tb371fc/venus.b19', 'firmware/qcom/tb371fc/venus.mdt', 'lib/modules/modules.alias', 'lib/modules/modules.dep', 'lib/modules/sdhci-msm.ko', 'lib/modules/venus-core.ko', 'lib/modules/venus-dec.ko', 'overlay/TB371FCFramework.apk', 'overlay/TB371FCWifiPno.apk']
+    0x010e0082 -> 0x7f020000 (integer/config_defaultPeakRefreshRate -> integer/config_defaultPeakRefreshRate)
+    0x011101cc -> 0x7f010000 (bool/config_enableUdcSysfsUsbStateUpdate -> bool/config_enableUdcSysfsUsbStateUpdate)
+    0x01110298 -> 0x7f010001 (bool/config_showNavigationBar -> bool/config_showNavigationBar)
+    0x01170018 -> 0x7f030000 (xml/power_profile -> xml/power_profile)
+Constraints:
+    None
+Mapping:
+    0x7f050074 -> 0x7f010000 (bool/config_show_smooth_display -> bool/config_show_smooth_display)
+    0x01170018 -> 0x7f030000 (xml/power_profile -> xml/power_profile)
+    0x011101cc -> 0x7f010000 (bool/config_enableUdcSysfsUsbStateUpdate -> bool/config_enableUdcSysfsUsbStateUpdate)
+    0x7f02007a -> 0x7f010000 (bool/config_wifiSwPnoEnabled -> bool/config_wifiSwPnoEnabled)
+7f40b9bf3940d90e492b2fb3d1e3c913997994c38607bd53f989edf37ae3d7b4  /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/peripherals33/graph34/hostcheck.2EReLIje/mounted/bin/hw/android.hardware.power-service.tb371fc
+2b788bcfec885c429c2e9be8e1593bfa5834cf0d4a59fe49f820735fd7451b0c  /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/peripherals33/graph34/hostcheck.2EReLIje/mounted/lib64/libperfmgr.so
+a428ffb3cc846eff0ad171d9c971a5ac2f290564ca42ceee30a449ad403e8114  /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/peripherals33/graph34/hostcheck.2EReLIje/mounted/bin/hw/android.hardware.usb.gadget-service.tb371fc
+1933755eb16b4b7593f6ea23f76b061812826e100d64a164501f72ff5e0c2cd6  /mnt/aosp17/tb371fc-m3-23.P5Q9BtRP/peripherals33/graph34/hostcheck.2EReLIje/merged-202704
+0 17 excluded []
+4 18 excluded []
+7 20 excluded [3187200]
+offline resource verification PASS
+Mon Dec 14 04:38:22 CST 2026
+Done verification

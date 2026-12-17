@@ -1,0 +1,8 @@
+import json,sys,csv,subprocess as sp,io
+from pathlib import Path
+tp,=Path.home().glob('.local/share/perfetto/prebuilts/trace_processor_shell-*')
+for tag in sys.argv[1:]:
+ marks=[json.loads(l) for l in Path(tag+'.jsonl').read_text().splitlines()]
+ inside=' or '.join(f'(f.ts/1e9 between {m[2]} and {m[3]+.75})' for m in marks)
+ sql=f"""with app as (select distinct display_frame_token as tok from actual_frame_timeline_slice f where layer_name like '%VRI-com.android.launcher3/%' and f.dur>0 and f.present_type in ('Early Present','Late Present','On-time Present') and ({inside})), finals as (select a.display_frame_token tok, a.jank_type j,b.ts+b.dur target, a.ts+a.dur real from actual_frame_timeline_slice a join expected_frame_timeline_slice b on a.display_frame_token=b.display_frame_token and b.layer_name is null where a.layer_name is null and a.display_frame_token in (select tok from app)), compos as (select s.ts st,s.ts+s.dur et,finals.* from slice s join finals on s.name='composite '||finals.tok), waits as (select s.ts,s.dur from slice s join thread_track tt on tt.id=s.track_id join thread t using(utid) join process p using(upid) where p.name like '%surfaceflinger' and s.name glob 'waiting for GPU completion *'), stat as (select c.*,round((target-(w.ts+w.dur))/1e6,3) margin from compos c left join waits w on w.ts between c.st and c.et) select j,count(*) n,count(margin) m,sum(margin<1) tight,round(min(margin),3) lo,round(avg(margin),3) avg_ms,round(max(margin),3) hi,round(avg((real-target)/1e6),3) delay from stat group by 1 order by n desc;"""
+ print(tag,sp.run([tp,'-Q',sql,tag+'.pftrace'],capture_output=True,text=True,check=True).stdout)

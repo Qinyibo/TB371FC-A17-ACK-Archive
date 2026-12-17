@@ -1,0 +1,19 @@
+--- a/aosp17/device/lenovo/tb371fc/tools/verify_tb371fc.sh
++++ b/aosp17/device/lenovo/tb371fc/tools/verify_tb371fc.sh
+@@ -213,11 +213,11 @@
+ record "USB online=${input[0]} VBUS uV=${input[1]}"
+ if [[ ${input[0]} != 1 ]] || ((input[1] == 0)); then fail 'no live USB supply'; fi
+ match battery '^Charging$' 'battery charging status'
+-# The 6.18.65 gauge reports positive discharge. Normalize to current into the cell.
+-raw=$(tail -n 1 "$log/battery")
+-[[ "$raw" =~ ^-?[0-9]+$ ]] || exit 2
+-record "Net battery charge uA=$((-raw))"
+-if ((raw >= 0)); then fail 'battery has no net gain'; fi
++# BatteryManager defines positive current as net charge entering the cell.
++ua=$(tail -n 1 "$log/battery")
++[[ "$ua" =~ ^-?[0-9]+$ ]] || exit 2
++record "Net battery charge uA=$ua"
++if ((ua <= 0)); then fail 'battery has no net gain'; fi
+ 
+ original_brightness=$(device cat "$backlight/brightness")
+ [[ "$original_brightness" =~ ^[0-9]+$ ]] || exit 2

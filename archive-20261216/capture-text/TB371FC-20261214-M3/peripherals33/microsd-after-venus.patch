@@ -1,0 +1,68 @@
+diff --git replay-base/device/lenovo/tb371fc/rootdir/fstab.tb371fc replay-sd/device/lenovo/tb371fc/rootdir/fstab.tb371fc
+index eba4b2a..ded8b68 100644
+--- replay-base/device/lenovo/tb371fc/rootdir/fstab.tb371fc
++++ replay-sd/device/lenovo/tb371fc/rootdir/fstab.tb371fc
+@@ -5,3 +5,4 @@
+ /dev/block/by-name/modem /vendor/firmware_mnt vfat ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:vendor_tb_modem_fw:s0 wait,slotselect
+ /dev/block/by-name/dsp /vendor/dsp ext4 ro,nosuid,nodev,barrier=1 wait,slotselect
+ /dev/block/by-name/bluetooth /vendor/bt_firmware vfat ro,shortname=lower,uid=1002,gid=3002,dmask=227,fmask=337,context=u:object_r:vendor_tb_bt_fw:s0 wait,slotselect
++/devices/platform/soc@0/8804000.mmc/mmc_host/mmc[0-9]/mmc[0-9]:????/block/mmcblk[0-9] auto auto defaults voldmanaged=sdcard1:auto
+diff --git replay-base/device/lenovo/tb371fc/rootdir/init.tb371fc.rc replay-sd/device/lenovo/tb371fc/rootdir/init.tb371fc.rc
+index 6805a7c..bcf639b 100644
+--- replay-base/device/lenovo/tb371fc/rootdir/init.tb371fc.rc
++++ replay-sd/device/lenovo/tb371fc/rootdir/init.tb371fc.rc
+@@ -26,6 +26,7 @@ on early-init
+     insmod /vendor/lib/modules/venus-dec.ko
+ 
+ on init
++    insmod /vendor/lib/modules/sdhci-msm.ko
+     insmod /vendor/lib/modules/camcc-sm8250.ko
+     insmod /vendor/lib/modules/i2c-qcom-cci.ko
+     insmod /vendor/lib/modules/s5k4h7.ko
+diff --git replay-base/kernel/config-audit/board.rules replay-sd/kernel/config-audit/board.rules
+index 9fccbb7..81361b8 100644
+--- replay-base/kernel/config-audit/board.rules
++++ replay-sd/kernel/config-audit/board.rules
+@@ -58,3 +58,5 @@ keep network VSOCKETS XFRM_INTERFACE NET_NS NETFILTER_XT_MARK NETFILTER_XT_MATCH
+ keep usb USB_CONFIGFS_NCM
+ keep core ANDROID_KABI_RESERVE QCOM_FASTRPC=m
+ @keep core qcom_stats rtc_pm8xxx fastrpc
++keep microsd MMC MMC_BLOCK MMC_SDHCI MMC_SDHCI_PLTFM MMC_SDHCI_MSM=m MMC_CQHCI
++@keep microsd sdhci_msm
+diff --git replay-base/kernel/unified/code.sha256 replay-sd/kernel/unified/code.sha256
+index a0a564f..13cb9ad 100644
+--- replay-base/kernel/unified/code.sha256
++++ replay-sd/kernel/unified/code.sha256
+@@ -104,6 +104,7 @@ e125621cd94c5cfad76cd75e078f28a9e11948d178081e29cf94df6d1131667b  vendor/i2c-qco
+ 400e892d106cabc2b1b998a6eaec19ae030ff2a60be822da2e530d203faf6b3c  vendor/qcom_pd_mapper.ko
+ c870baa34d14663726798df72080879e7c8f91a7a0344b55d66b45cb6d1dae79  vendor/qcom_q6v5_pas.ko
+ 0e7b7530091cf81dbfa0eb2ffe94d65fc9ef587356b72e8b5c5137af00bd0e87  vendor/s5k4h7.ko
++409da354820c96b49e7a0179ad1bcd299a40f85ca222376a547e846820482de8  vendor/sdhci-msm.ko
+ 490108bd2ceec3c9d32fc1d554e01171c3f39a395278cbaf463dc69e64891f7f  vendor/snd-soc-tfa98xx.ko
+ 5bc2a21ea49875449b116ec88c5ec6daec6e7584719f5a566aad48f827d85768  vendor/tb371fc_ctn730.ko
+ c577a10e140ef231affcd477cc27478ea0058ffe0c95a0b7ddeae0e8b7780e79  vendor/tb371fc_firstcard_listen.ko
+diff --git replay-base/kernel/unified/vendor.list replay-sd/kernel/unified/vendor.list
+index b089897..56d77ed 100644
+--- replay-base/kernel/unified/vendor.list
++++ replay-sd/kernel/unified/vendor.list
+@@ -6,6 +6,7 @@ qcom-camss.ko
+ qcom_pd_mapper.ko
+ qcom_q6v5_pas.ko
+ s5k4h7.ko
++sdhci-msm.ko
+ snd-soc-tfa98xx.ko
+ tb371fc_ctn730.ko
+ tb371fc_firstcard_listen.ko
+diff --git replay-base/vendor/lenovo/tb371fc/README.md replay-sd/vendor/lenovo/tb371fc/README.md
+index 3023b9c..1aa8667 100644
+--- replay-base/vendor/lenovo/tb371fc/README.md
++++ replay-sd/vendor/lenovo/tb371fc/README.md
+@@ -18,7 +18,7 @@ bash "$board_vendor/import-bootctrl.sh" "$CAF_CHECKOUT"
+ 
+ ## 同一内核构建的 Vendor 模块
+ 
+-在 lunch 前准备 16 个 Vendor 模块（含内核 PD Mapper 和负责 ADSP、SLPI 的 PAS）。以本项目 `aosp17/kernel/unified` 下的 `vendor.list` 为唯一列表。KERNEL_TOOLS 指向本项目 aosp17/kernel，MODULES 指向该版本 stage.py 的完整输出，包含 boot、vendor 和 sources.tsv。统一构建要求同一套配置、内核、符号及模块。使用 unified/README.md 指定的 LLVM，确保 llvm-strip、llvm-objcopy、depmod 在 PATH。已有经核验的 MODULES 可直接进入下方准备步骤。若从已完成的独立内核构建 WORK 开始，可指定尚不存在的 MODULES 路径执行以下步骤，保留与该批 boot 配套的完整输出。
++在 lunch 前准备 清单中全部 Vendor 模块（含内核 PD Mapper 和负责 ADSP、SLPI 的 PAS）。以本项目 `aosp17/kernel/unified` 下的 `vendor.list` 为唯一列表。KERNEL_TOOLS 指向本项目 aosp17/kernel，MODULES 指向该版本 stage.py 的完整输出，包含 boot、vendor 和 sources.tsv。统一构建要求同一套配置、内核、符号及模块。使用 unified/README.md 指定的 LLVM，确保 llvm-strip、llvm-objcopy、depmod 在 PATH。已有经核验的 MODULES 可直接进入下方准备步骤。若从已完成的独立内核构建 WORK 开始，可指定尚不存在的 MODULES 路径执行以下步骤，保留与该批 boot 配套的完整输出。
+ 
+ ```bash
+ set -euo pipefail

@@ -1,0 +1,59 @@
+最终结论：可刷。批准改用 TWRP root ADB 方案（先 adb push 到 /tmp 校验完整，再守卫 dd 写入 /dev/block/mapper/system_a 并回读）执行写入。
+
+
+
+1. 方案安全性复核
+
+比 fastbootd 更安全：adb push 阶段只写内存盘 /tmp，即便 USB 传输中途断开也不会触碰 system_a；在设备端 sha256sum 确认 /tmp/system-media32.raw 100% 完整后，再由本地 dd 写入 UFS，彻底绕开了 fastbootd 的 USB 写端点停滞问题。
+
+
+
+分区边界完全匹配：fastbootd 已经把 system_a 调整为 1,330,266,112 字节，与候选 raw 镜像逐字节相等，且当前 dm-2 未挂载、getro=0，电量 91%，具备安全写入条件。
+
+
+
+2. 建议在执行前顺手补上的 2 个小细节
+
+核对 ro.product.device 大小写：你上面贴的 TWRP 实测值是 ro.product.device=TB371FC（大写），而脚本守卫里写的是 tb371fc（小写），执行前注意统一大小写或做不区分大小写匹配，避免被守卫误拦。
+
+
+
+回读前清一次块设备缓存：dd ... conv=fsync 完成后，直接 head -c ... | sha256sum 可能会命中 Linux 页缓存而非真实从 UFS 读回。建议在 dd 与回读之间加一句：
+
+
+
+Bash
+
+sync && blockdev --flushbufs /dev/block/mapper/system_a
+
+这样回读校验 c1861cbf... 就能 100% 确认数据已完整落盘。
+
+
+
+3. 关于回退后是否需要恢复原始分区大小 0x250000000
+
+不需要。
+
+
+
+EROFS 挂载严格依据超级块自身的 blocks=324449（1,328,943,104 字节），逻辑分区末尾多出约 1.26 MiB 的余量对只读挂载和系统运行没有任何影响。
+
+
+
+既然已确认本机 fastbootd 链路不稳定，回退时直接走 TWRP dd 写回 RC9 system.raw 并核对前 1,328,943,104 字节 SHA256 一致即可，无需再去折腾 resize-logical-partition。
+
+
+
+TWRP 写入并重启验收后，下一步直接告诉我结果：
+
+
+
+写入并开机成功，同步验收
+
+
+
+重启异常，准备回退 RC9
+
+
+
+adb push 到 /tmp 也超时

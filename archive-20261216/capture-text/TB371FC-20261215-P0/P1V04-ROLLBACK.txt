@@ -1,0 +1,4 @@
+D:/TB371FC/platform-tools/adb.exe -s TB371FC-UNIT-A push D:/capture/TB371FC-20261215-P0/vendor-p1v03.img /tmp/rc01.raw
+D:/TB371FC/platform-tools/adb.exe -s TB371FC-UNIT-A push D:/capture/TB371FC-20261215-P0/vendor-a.sh /tmp/vendor-a.sh
+D:/TB371FC/platform-tools/adb.exe -s TB371FC-UNIT-A shell sh -ex /tmp/vendor-a.sh 109252608 238596793df044bf259676b286a76ef19f468c55771e640e26c911ae59ba4faa 109248512 118a303af56d28fd6b16150308a6bbc5d4aa4be3ee32f22be0a05909e9a927d7
+D:/TB371FC/platform-tools/adb.exe -s TB371FC-UNIT-A reboot

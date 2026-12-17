@@ -1,0 +1,16 @@
+--- /dev/fd/63	2026-12-04 00:35:34.458705436 +0800
++++ /dev/fd/62	2026-12-04 00:35:34.458705436 +0800
+@@ -710,6 +710,13 @@
+ 			fstab {
+ 				compatible = "android,fstab";
+ 
++				metadata {
++					dev = "/dev/block/by-name/metadata";
++					type = "ext4";
++					mnt_flags = "ro,noload,noatime,nosuid,nodev";
++					fsmgr_flags = "wait,first_stage_mount";
++				};
++
+ 				vendor {
+ 					fsmgr_flags = "wait,slotselect,logical,first_stage_mount,avb";
+ 					mnt_flags = "ro";

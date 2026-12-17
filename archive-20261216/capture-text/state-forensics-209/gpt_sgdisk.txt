@@ -1,0 +1,4 @@
+$ sgdisk -p /dev/block/sda 2>&1 | head -60 || echo NO_SGDISK
+
+sgdisk: invalid option -- p
+sgdisk: invalid option -- p

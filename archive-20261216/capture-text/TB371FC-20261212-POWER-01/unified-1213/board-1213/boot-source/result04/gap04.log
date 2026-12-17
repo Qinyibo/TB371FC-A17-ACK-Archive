@@ -1,0 +1,14 @@
+planned 104 physical files 75
+hardware services 7
+android.hardware.boot-service.tb371fc direct shared references 9
+android.hardware.lights-service.tb371fc direct shared references 5
+android.hardware.power-service.tb371fc direct shared references 10
+android.hardware.thermal-service.tb371fc direct shared references 5
+android.hardware.usb-service.tb371fc direct shared references 6
+android.hardware.wifi-service direct shared references 14
+wpa_supplicant direct shared references 15
+direct NEEDED outside vendor plan ['libbinder_ndk.so', 'libc.so', 'libdl.so', 'liblog.so', 'libm.so']
+unified modules missing in plan 12 of 12
+camcc-sm8250.ko fuse.ko hi1339_raw.ko i2c-qcom-cci.ko qcom-camss.ko s5k4h7.ko snd-soc-tfa98xx.ko tb371fc_ctn730.ko tb371fc_firstcard_listen.ko tb371fc_gt9772.ko tb371fc_smb1396_pps.ko videobuf2-dma-sg.ko
+unsatisfied insmod init.tb371fc.audio.rc lib/modules/snd-soc-tfa98xx.ko
+unsatisfied insmod init.tb371fc.audio.rc lib/modules/tb371fc_firstcard_listen.ko

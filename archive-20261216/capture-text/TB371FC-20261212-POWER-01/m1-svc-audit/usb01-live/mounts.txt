@@ -1,0 +1,5 @@
+117 58 8:68 / /vendor/firmware_mnt ro,relatime shared:33 - vfat /dev/block/sde4 ro,context=u:object_r:firmware_file:s0,uid=1000,gid=1000,fmask=0337,dmask=0227,codepage=437,iocharset=iso8859-1,shortname=lower,errors=remount-ro
+119 58 8:73 / /vendor/dsp ro,nosuid,nodev,relatime shared:34 - ext4 /dev/block/sde9 ro,seclabel
+121 58 8:69 / /vendor/bt_firmware ro,relatime shared:35 - vfat /dev/block/sde5 ro,context=u:object_r:bt_firmware_file:s0,uid=1002,gid=3002,fmask=0337,dmask=0227,codepage=437,iocharset=iso8859-1,shortname=lower,errors=remount-ro
+123 53 8:2 / /mnt/vendor/persist ro,nosuid,nodev,noatime shared:36 - ext4 /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist ro,seclabel
+7

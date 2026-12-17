@@ -1,0 +1,10 @@
+{
+  "rev": 103,
+  "time": "2026-12-16T16:44:49+08:00",
+  "id": "36",
+  "action": "note",
+  "status": "active",
+  "result": "按 Gemini 意见完成 #36 v2 隔离修正：enable_mainlink_clocks 检查 phy_configure/power_on/opp_set_rate/link_clk_enable 并在 opp/link失败分别 phy_power_off(+opp0)；on_link 检查 core_clk_enable; on_stream retrain 失败仅清 training pattern、关 pixel clk/清 stream_clks_on、不写 SEND_VIDEO，不再 deinitialize_mainlink/opp0 以免与 DRM disable 双重释放；补丁 4e0d2428... 源 58abd940... Werror 隔离编译成功 obj b068c8b3... 472504B，原树与v1未变，未上机",
+  "next": "送 Gemini 复核 v2 回滚边界与 PHY/clock/OPP 对称性；deinitialize_mainlink/host_phy_init 返回值另立候选；等待带坞安全现场",
+  "git": null
+}

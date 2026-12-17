@@ -1,0 +1,60 @@
+vendor_a before: 253e3910f96563f04c1c878d4dd771355b622c968dc2cd584f5ae9c5d4c4fcf3  -
+vendor_a readback bytes=109223936 sha256=3ea9b7f89295144fa88b273070f9c142704d6ff1d31f344ce8b4940518714048  -
++ set -eu
++ set -o pipefail
++ test 4 -eq 4
++ from_size=109203456
++ from_sha=253e3910f96563f04c1c878d4dd771355b622c968dc2cd584f5ae9c5d4c4fcf3
++ to_size=109223936
++ to_sha=3ea9b7f89295144fa88b273070f9c142704d6ff1d31f344ce8b4940518714048
++ img=/tmp/rc01.raw
++ dev=/dev/block/mapper/vendor_a
+++ id -u
++ test 0 = 0
+++ getprop ro.serialno
++ test TB371FC-UNIT-A = TB371FC-UNIT-A
+++ getprop ro.boot.slot_suffix
++ test _a = _a
+++ tr '[:upper:]' '[:lower:]'
+++ getprop ro.product.device
++ test tb371fc = tb371fc
+++ getprop ro.boot.verifiedbootstate
++ test orange = orange
+++ getprop ro.twrp.version
++ test -n 3.7.1_12-0
++ test -b /dev/block/mapper/vendor_a
+++ readlink -f /dev/block/mapper/vendor_a
++ path=/dev/block/dm-4
+++ cat /sys/class/block/dm-4/dm/name
++ test vendor_a = vendor_a
+++ blockdev --getsize64 /dev/block/mapper/vendor_a
++ test 580661248 -eq 580661248
+++ wc -c
++ test 109223936 -eq 109223936
++ test 109223936 -le 580661248
++ test 109203456 -le 580661248
++ test 109223936 -gt 0
++ test 109203456 -gt 0
+++ sha256sum /tmp/rc01.raw
++ hash='3ea9b7f89295144fa88b273070f9c142704d6ff1d31f344ce8b4940518714048  /tmp/rc01.raw'
++ test 3ea9b7f89295144fa88b273070f9c142704d6ff1d31f344ce8b4940518714048 = 3ea9b7f89295144fa88b273070f9c142704d6ff1d31f344ce8b4940518714048
+++ cat /sys/class/block/dm-4/dev
++ d=252:4
++ awk -v d=252:4 '$3==d { print "Mounted target:",$5; mounted=1 } END { exit mounted }' /proc/self/mountinfo
+++ head -c 109203456 /dev/block/mapper/vendor_a
+++ sha256sum
++ previous='253e3910f96563f04c1c878d4dd771355b622c968dc2cd584f5ae9c5d4c4fcf3  -'
++ echo 'vendor_a before: 253e3910f96563f04c1c878d4dd771355b622c968dc2cd584f5ae9c5d4c4fcf3  -'
++ test 253e3910f96563f04c1c878d4dd771355b622c968dc2cd584f5ae9c5d4c4fcf3 = 253e3910f96563f04c1c878d4dd771355b622c968dc2cd584f5ae9c5d4c4fcf3
+++ blockdev --getro /dev/block/mapper/vendor_a
++ test 0 -eq 0
++ dd if=/tmp/rc01.raw of=/dev/block/mapper/vendor_a bs=1048576 conv=fsync
+conv=1
+104+1 records in
+104+1 records out
+109223936 bytes (104 M) copied, 0.243488 s, 428 M/s
+++ head -c 109223936 /dev/block/mapper/vendor_a
+++ sha256sum
++ readback='3ea9b7f89295144fa88b273070f9c142704d6ff1d31f344ce8b4940518714048  -'
++ echo 'vendor_a readback bytes=109223936 sha256=3ea9b7f89295144fa88b273070f9c142704d6ff1d31f344ce8b4940518714048  -'
++ test 3ea9b7f89295144fa88b273070f9c142704d6ff1d31f344ce8b4940518714048 = 3ea9b7f89295144fa88b273070f9c142704d6ff1d31f344ce8b4940518714048

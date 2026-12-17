@@ -1,0 +1,83 @@
+Subject: [PATCH] power: supply: mm8013: report signed charge flow on TB371FC
+
+The fuel gauge reports a positive current when its stored charge rises.
+Do not invert this reading. After the PMIC stops charging, the CHG flag
+can remain set with zero average current. In that state do not report
+active charging. Preserve the full indication and propagate read errors.
+
+---
+diff --git a/drivers/power/supply/mm8013.c b/drivers/power/supply/mm8013.c
+--- a/drivers/power/supply/mm8013.c
++++ b/drivers/power/supply/mm8013.c
+@@ -93,6 +93,35 @@
+ 	POWER_SUPPLY_PROP_VOLTAGE_NOW,
+ };
+ 
++/* The MM8013 signed current is positive when charge is entering the cell. */
++static int mm8013_current_ua(s16 raw)
++{
++	return raw * 1000;
++}
++
++static int mm8013_read_current(struct mm8013_chip *chip, int *ua)
++{
++	u32 raw;
++	int ret;
++
++	ret = regmap_read(chip->regmap, REG_AVERAGE_CURRENT, &raw);
++	if (ret)
++		return ret;
++
++	*ua = mm8013_current_ua(raw);
++	return 0;
++}
++
++static int mm8013_charge_status(int ua)
++{
++	/* CHG can remain asserted after the charger has stopped. */
++	if (ua > 0)
++		return POWER_SUPPLY_STATUS_CHARGING;
++	if (ua < 0)
++		return POWER_SUPPLY_STATUS_DISCHARGING;
++	return POWER_SUPPLY_STATUS_NOT_CHARGING;
++}
++
+ static int mm8013_get_property(struct power_supply *psy,
+ 			       enum power_supply_property psp,
+ 			       union power_supply_propval *val)
+@@ -138,12 +167,7 @@
+ 		val->intval = -1000 * (s16)regval;
+ 		break;
+ 	case POWER_SUPPLY_PROP_CURRENT_NOW:
+-		ret = regmap_read(chip->regmap, REG_AVERAGE_CURRENT, &regval);
+-		if (ret < 0)
+-			return ret;
+-
+-		val->intval = -1000 * (s16)regval;
+-		break;
++		return mm8013_read_current(chip, &val->intval);
+ 	case POWER_SUPPLY_PROP_CYCLE_COUNT:
+ 		ret = regmap_read(chip->regmap, REG_CYCLE_COUNT, &regval);
+ 		if (ret < 0)
+@@ -185,12 +209,18 @@
+ 			val->intval = POWER_SUPPLY_STATUS_DISCHARGING;
+ 		else if (regval & MM8013_FLAG_CHG_INH)
+ 			val->intval = POWER_SUPPLY_STATUS_NOT_CHARGING;
+-		else if (regval & MM8013_FLAG_CHG)
+-			val->intval = POWER_SUPPLY_STATUS_CHARGING;
+ 		else if (regval & MM8013_FLAG_FC)
+ 			val->intval = POWER_SUPPLY_STATUS_FULL;
+-		else
++		else if (regval & MM8013_FLAG_CHG) {
++			int ua;
++
++			ret = mm8013_read_current(chip, &ua);
++			if (ret)
++				return ret;
++			val->intval = mm8013_charge_status(ua);
++		} else {
+ 			val->intval = POWER_SUPPLY_STATUS_UNKNOWN;
++		}
+ 		break;
+ 	case POWER_SUPPLY_PROP_TEMP:
+ 		ret = regmap_read(chip->regmap, REG_TEMPERATURE, &regval);

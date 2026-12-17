@@ -1,0 +1,20 @@
+sensor/s5k4h7.c: OK
+/var/tmp/tb371fc-power-1212a/m1-btf-01/perfetto122/.config: OK
+/var/tmp/tb371fc-power-1212a/m1-btf-01/perfetto122/Module.symvers: OK
+/var/tmp/tb371fc-power-1212a/m1-btf-01/perfetto122/arch/arm64/boot/Image.gz: OK
+Android (15682573, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad)
+InstalledDir: /var/tmp/tb371fc-ack17-lts-c22205f/clang-r596125/bin
+make: Entering directory '/var/tmp/tb371fc-sync-1207-build/src'
+make[1]: Entering directory '/var/tmp/tb371fc-power-1212a/m3-memory/cam01/rebuild-02/sensor'
+  CC [M]  s5k4h7.o
+  MODPOST Module.symvers
+  CC [M]  s5k4h7.mod.o
+  CC [M]  .module-common.o
+  LD [M]  s5k4h7.ko
+make[1]: Leaving directory '/var/tmp/tb371fc-power-1212a/m3-memory/cam01/rebuild-02/sensor'
+make: Leaving directory '/var/tmp/tb371fc-sync-1207-build/src'
+b9b074e5726ac9903bacf983b26e753fba0b6e153dac5c4742373d436186a979  camcc-sm8250.ko
+a41cc1e7a611310e9ef1b7c9a86676e0bd300a7f7cadb2dedbfff2a8c0e25ab8  i2c-qcom-cci.ko
+115c857d0137c413c710530047f5aac6bc138a2777f1de760d8c75abe65277c0  qcom-camss.ko
+a1eb927248eb6f558fa9c835b5687412000fb0cf79a67bddd60581cdba3df91e  s5k4h7.ko
+8e7d863ff208bd288d45cad36bc9fdff8d6ace18fb521ae03fa3199947dbeb10  videobuf2-dma-sg.ko

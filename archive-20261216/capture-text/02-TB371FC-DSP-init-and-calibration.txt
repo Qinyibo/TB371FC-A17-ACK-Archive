@@ -1,0 +1,290 @@
+# TB371FC 实机三段源码：供 Gemini 复核
+来源：Linux 6.18.65，21:49 日志版实际编译源；只摘取相关片段。已恢复原版本和循环。
+最新实测（内核秒）：55.642429 mute(0)，55.642454 init_work，55.644394 DSP start，56.022698 start rc=0，56.025420 UNMUTE rc=0，56.088772 mute(1)。现场明确没有听到短音；UNMUTE 返回离 mute(0) 请求约 383ms，离停流 63ms。不是功放出声或硬件锁钟的直接证明。播放器只有 120ms 前导静音和约 100ms 有效音。
+
+## 2. 实验 codec: init work、出厂校准门槛与状态赋值
+
+~~~c
+static void tfa98xx_dsp_init(struct tfa98xx *tfa98xx)
+{
+	int ret;
+	bool failed = false;
+	bool reschedule = false;
+	bool sync = false;
+
+	if (tb371fc_audio_board())
+		dev_info(tfa98xx->dev, "TB371FC_TRACE: init_work fw=%d init=%d pending=%d stream=%d\n",
+			 tfa98xx->dsp_fw_state, tfa98xx->dsp_init,
+			 tfa98xx->init_count, READ_ONCE(tfa98xx->pstream));
+	if (tfa98xx->dsp_fw_state != TFA98XX_DSP_FW_OK) {
+		/* pr_debug("Skipping tfa_dev_start (no FW: %d)\n", tfa98xx->dsp_fw_state); */
+		return;
+	}
+
+	if (tfa98xx->dsp_init == TFA98XX_DSP_INIT_DONE) {
+		/* pr_debug("Stream already started, skipping DSP power-on\n"); */
+		return;
+	}
+
+	mutex_lock(&tfa98xx->dsp_lock);
+
+	tfa98xx->dsp_init = TFA98XX_DSP_INIT_PENDING;
+
+	if (tfa98xx->init_count < TF98XX_MAX_DSP_START_TRY_COUNT) {
+		/* directly try to start DSP */
+		ret = tfa98xx_tfa_start(tfa98xx, tfa98xx->profile,
+					tfa98xx->vstep);
+		if (ret == Tfa98xx_Error_Not_Supported) {
+			tfa98xx->dsp_fw_state = TFA98XX_DSP_FW_FAIL;
+			dev_err(&tfa98xx->i2c->dev, "Failed starting device\n");
+			failed = true;
+		} else if (ret != Tfa98xx_Error_Ok) {
+			/* It may fail as we may not have a valid clock at that
+			 * time, so re-schedule and re-try later.
+			 */
+			dev_err(&tfa98xx->i2c->dev,
+				"tfa_dev_start failed! (err %d) - %d\n", ret,
+				tfa98xx->init_count);
+			reschedule = true;
+		} else {
+			sync = true;
+
+			/* Subsystem ready, tfa init complete */
+			tfa98xx->dsp_init = TFA98XX_DSP_INIT_DONE;
+			dev_dbg(&tfa98xx->i2c->dev,
+				"tfa_dev_start success (%d)\n",
+				tfa98xx->init_count);
+			/* cancel other pending init works */
+			cancel_delayed_work(&tfa98xx->init_work);
+			tfa98xx->init_count = 0;
+		}
+	} else {
+		/* exceeded max number ot start tentatives, cancel start */
+		dev_err(&tfa98xx->i2c->dev, "Failed starting device (%d)\n",
+			tfa98xx->init_count);
+		failed = true;
+	}
+	if (reschedule) {
+		/* reschedule this init work for later */
+		queue_delayed_work(tfa98xx->tfa98xx_wq, &tfa98xx->init_work,
+				   msecs_to_jiffies(5));
+		tfa98xx->init_count++;
+	}
+	if (failed) {
+		tfa98xx->dsp_init = TFA98XX_DSP_INIT_FAIL;
+		/* cancel other pending init works */
+		cancel_delayed_work(&tfa98xx->init_work);
+		tfa98xx->init_count = 0;
+	}
+	mutex_unlock(&tfa98xx->dsp_lock);
+
+	if (sync) {
+		/* check if all devices have started */
+		bool do_sync;
+		mutex_lock(&tfa98xx_mutex);
+
+		if (tfa98xx_sync_count < tfa98xx_device_count)
+			tfa98xx_sync_count++;
+
+		do_sync = (tfa98xx_sync_count >= tfa98xx_device_count);
+		mutex_unlock(&tfa98xx_mutex);
+
+		/* when all devices have started then unmute */
+		if (do_sync) {
+			tfa98xx_sync_count = 0;
+			list_for_each_entry(tfa98xx, &tfa98xx_device_list,
+					    list) {
+				mutex_lock(&tfa98xx->dsp_lock);
+				ret = tfa_dev_set_state(tfa98xx->tfa,
+							  TFA_STATE_UNMUTE, 0);
+				if (tb371fc_audio_board())
+					dev_info(tfa98xx->dev, "TB371FC_TRACE: UNMUTE returned %d\n", ret);
+
+				/*
+				 * start monitor thread to check IC status bit
+				 * periodically, and re-init IC to recover if
+				 * needed.
+				 */
+				if (!tb371fc_audio_board() && tfa98xx->tfa->dev_ops.tfa_status != NULL)
+					queue_delayed_work(
+						tfa98xx->tfa98xx_wq,
+						&tfa98xx->monitor_work, 1 * HZ);
+				mutex_unlock(&tfa98xx->dsp_lock);
+			}
+		}
+	}
+
+	return;
+}
+
+static void tfa98xx_dsp_init_work(struct work_struct *work)
+{
+	struct tfa98xx *tfa98xx =
+		container_of(work, struct tfa98xx, init_work.work);
+
+	tfa98xx_dsp_init(tfa98xx);
+}
+
+static enum tfa_error tfa98xx_tfa_start(struct tfa98xx *tfa98xx,
+					int next_profile, int vstep)
+{
+	enum tfa_error err;
+	ktime_t start_time, stop_time;
+	u64 delta_time;
+
+	if (tb371fc_audio_board()) {
+		if (tb371fc_output_locked() || !READ_ONCE(tfa98xx->pstream))
+			return Tfa98xx_Error_Not_Supported;
+		/* Never start an automatic/rewrite calibration in this test. */
+		if (tfa_dev_mtp_get(tfa98xx->tfa, TFA_MTP_OTC) != 1 ||
+		    tfa_dev_mtp_get(tfa98xx->tfa, TFA_MTP_EX) != 1 ||
+		    tfa_dev_mtp_get(tfa98xx->tfa, TFA_MTP_RE25) <= 0) {
+			dev_err(tfa98xx->dev, "TB371FC: audition refused; no confirmed factory calibration\n");
+			return Tfa98xx_Error_Not_Supported;
+		}
+	}
+
+	start_time = ktime_get_boottime();
+	if (tb371fc_audio_board())
+		dev_info(tfa98xx->dev, "TB371FC_TRACE: DSP start enter profile=%d vstep=%d\n",
+			 next_profile, vstep);
+	err = tfa_dev_start(tfa98xx->tfa, next_profile, vstep);
+	if (tb371fc_audio_board())
+		dev_info(tfa98xx->dev, "TB371FC_TRACE: DSP start returned %d\n", err);
+
+	if (0) {
+		stop_time = ktime_get_boottime();
+		delta_time = ktime_to_ns(ktime_sub(stop_time, start_time));
+		do_div(delta_time, 1000);
+		dev_dbg(&tfa98xx->i2c->dev,
+			"tfa_dev_start(%d, %d) time = %lld us\n", next_profile,
+			vstep, delta_time);
+	}
+
+	if ((err == tfa_error_ok) && (tfa98xx->set_mtp_cal)) {
+		enum tfa_error err_cal;
+		err_cal = tfa98xx_write_re25(tfa98xx->tfa, tfa98xx->cal_data);
+		if (err_cal != tfa_error_ok) {
+			pr_err("Error, setting calibration value in mtp, err=%d\n",
+			       err_cal);
+		} else {
+			tfa98xx->set_mtp_cal = false;
+			pr_info("Calibration value (%d) set in mtp\n",
+				tfa98xx->cal_data);
+		}
+	}
+
+	/* Check and update tap-detection state (in case of profile change) */
+
+	/* Remove sticky bit by reading it once */
+	tfa_get_noclk(tfa98xx->tfa);
+
+	/* A cold start erases the configuration, including interrupts setting.
+	 * Restore it if required
+	 */
+	tfa98xx_interrupt_enable(tfa98xx, true);
+
+	return err;
+}
+
+/* tfa98xx.c lines 1217–1228 (selected context) */
+{
+	TfaContainer_t *container;
+	enum tfa_error tfa_err;
+	int container_size;
+	int ret;
+
+	tfa98xx->dsp_fw_state = TFA98XX_DSP_FW_FAIL;
+
+	if (!data) {
+		pr_err("Failed to read %s\n", fw_name);
+		return;
+	}
+
+/* tfa98xx.c lines 1297–1337 (selected context) */
+
+	/* set default profile/vstep */
+	tfa98xx->profile = 0;
+	tfa98xx->vstep = 0;
+
+
+	tfa98xx->dsp_fw_state = TFA98XX_DSP_FW_OK;
+	/* In enumeration mode, never preload or expose playback controls. */
+	if (tb371fc_output_locked()) {
+		dev_info(tfa98xx->dev, "TB371FC: QS file validated; DSP/output remain locked\n");
+		return;
+	}
+
+	if (tb371fc_audio_board()) {
+		dev_info(tfa98xx->dev, "TB371FC: QS valid; await supervised PCM before DSP start\n");
+		return;
+	}
+
+	/* Only controls for master device */
+	if (tfa98xx->tfa->dev_idx == 0)
+		tfa98xx_create_controls(tfa98xx);
+
+
+	if (tfa_is_cold(tfa98xx->tfa) == 0) {
+		/* pr_debug("Warning: device 0x%.2x is still warm\n", tfa98xx->i2c->addr); */
+		tfa_reset(tfa98xx->tfa);
+	}
+
+	/* Preload settings using internal clock on TFA2 */
+	mutex_lock(&tfa98xx->dsp_lock);
+	ret = tfa98xx_tfa_start(tfa98xx, tfa98xx->profile, tfa98xx->vstep);
+	if (ret == Tfa98xx_Error_Not_Supported)
+		tfa98xx->dsp_fw_state = TFA98XX_DSP_FW_FAIL;
+	mutex_unlock(&tfa98xx->dsp_lock);
+	tfa98xx_interrupt_enable(tfa98xx, true);
+}
+
+static void tfa98xx_container_loaded(const struct firmware *fw, void *ctx)
+{
+	tfa98xx_container_load_bytes(fw ? fw->data : NULL,
+				     fw ? fw->size : 0, ctx);
+
+/* tfa98xx.c lines 1349–1374 (selected context) */
+	/*
+	 * This one-device, locked diagnostic is attached synchronously from
+	 * Android after /vendor is mounted; the normal firmware worker's
+	 * initial FS root cannot see that overlay. Do not generalize this
+	 * exception to active playback, other chips, or arbitrary paths.
+	 */
+	if (tb371fc_audio_board() && tfa98xx->i2c->addr == 0x34 &&
+	    !strcmp(fw_name, "tfa98xx_QS.cnt")) {
+		bytes = kernel_read_file_from_path(TB371FC_QS_PATH, 0, &data,
+						  TB371FC_QS_SIZE, NULL,
+						  READING_FIRMWARE);
+		if (bytes != TB371FC_QS_SIZE) {
+			vfree(data);
+			return dev_err_probe(tfa98xx->dev, bytes < 0 ? bytes : -EBADMSG,
+					     "TB371FC: verified QS path read returned %zd\n", bytes);
+		}
+		tfa98xx_container_load_bytes(data, bytes, tfa98xx);
+		vfree(data);
+		return tfa98xx->dsp_fw_state == TFA98XX_DSP_FW_OK ? 0 : -EBADMSG;
+	}
+
+	tfa98xx->dsp_fw_state = TFA98XX_DSP_FW_PENDING;
+
+	return request_firmware_nowait(THIS_MODULE, FW_ACTION_HOTPLUG, fw_name,
+				       tfa98xx->dev, GFP_KERNEL, tfa98xx,
+				       tfa98xx_container_loaded);
+
+/* tfa98xx.c lines 2044–2056 (selected context) */
+	}
+
+	tfa98xx = devm_kzalloc(&i2c->dev, sizeof(struct tfa98xx), GFP_KERNEL);
+	if (tfa98xx == NULL)
+		return -ENOMEM;
+
+	tfa98xx->dev = &i2c->dev;
+	tfa98xx->i2c = i2c;
+	tfa98xx->dsp_init = TFA98XX_DSP_INIT_STOPPED;
+	tfa98xx->rate = 48000; /* init to the default sample rate (48kHz) */
+	tfa98xx->tfa = NULL;
+
+	tfa98xx->regmap = devm_regmap_init_i2c(i2c, &tfa98xx_regmap);
+~~~
+

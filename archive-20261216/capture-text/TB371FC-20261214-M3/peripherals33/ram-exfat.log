@@ -1,0 +1,24 @@
+tmpfs /dev tmpfs rw,seclabel,nosuid,relatime,mode=755 0 0
+03a39eac94c5c21f71ecfe8a91184f54d7b287c92e57a4a8ddeb27169400c2fa  /system/bin/mkfs.exfat
+57485d567b7667ebcacee180127aefcfabe1ad209d8d7c9c46618db8ee9d8db1  /system/bin/fsck.exfat
+exfatprogs version : 1.3.2
+Creating exFAT filesystem(./sample.img, cluster size=4096)
+
+Writing volume boot record: done
+Writing backup volume boot record: done
+Fat table creation: done
+Allocation bitmap creation: done
+Upcase table creation: done
+Writing root directory entry: done
+Synchronizing...
+
+exFAT format complete!
+edc556410105454b5ef70a4cdb80420cca7983270db046fcf110b55e91ee02c3  ./sample.img
+exfatprogs version : 1.3.2
+./sample.img: clean. directories 1, files 0
+fsck -n same bytes
+exfatprogs version : 1.3.2
+blank-image status=8
+Off
+removed RAM sample
+Bad fs_name in boot sector, which does not describe a valid exfat filesystem

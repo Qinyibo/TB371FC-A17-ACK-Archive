@@ -1,0 +1,67 @@
+=== TB371FC AOSP 17 QPR2 Offline Preflight Audit ===
+Timestamp (UTC): 2026-12-09T02:46:40Z
+
+[1/6] Host environment & disk check
+  python3: 3.12.3 (Android 17 QPR2 CTS-V/host tests require >= 3.12)
+  Filesystem      Size  Used Avail Use% Mounted on
+  D:\              17T   11T  6.0T  64% /mnt/d
+  (Recommended free space for AOSP 17 QPR2 source + out: >= 550G)
+
+[2/6] ueventd.rc path check in /mnt/d/TB371FC-work/TB371FC-Kernel-Evolution
+  -> Verify ueventd rules install to /vendor/etc/ueventd.rc (NOT /vendor/ueventd.rc)
+
+[3/6] Deprecated Android 17 / QPR2 properties & APIs
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/AOSP17-QPR2/01-MIGRATION-ASSESSMENT-AND-PITFALLS.md:27:| **废弃属性与隐藏 API** | **必改** | QPR2 移除 `ro.surface_flinger.supports_background_blur`；QPR1 禁用 `IActivityManager.setProcessImportant`；`LockPatternUtils#getLockoutAttemptDeadline` 改名 `getLockoutEndTime` | 清理 `vendor.prop`/device tree 中的模糊属性；检查自定义系统应用/补丁 |
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/AOSP17-QPR2/02-MULTI-AI-HANDOFF-PROTOCOL.md:45:   - Step 2：按预检结果修复 `ueventd.rc` 路径、清理 `ro.surface_flinger.supports_background_blur`、核对自定义 HAL（`camera-af-torch.qcom.so` / `Mesa 25.2.8 Turnip`）并导入 `tools/aosp17-qpr2/overlays/`。
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/tools/aosp17-qpr2/preflight_audit.sh:31:  grep -rnE "supports_background_blur|setProcessImportant|getLockoutAttemptDeadline" "${DEVICE_TREE}" 2>/dev/null | head -n 25 || echo "  OK: none found"
+
+[4/6] Legacy /dev/ion & HIDL (lights/dumpstate/power.stats) references
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/AOSP17-QPR2/01-MIGRATION-ASSESSMENT-AND-PITFALLS.md:28:| **ION 彻底移除** | **必查** | 平台移除 `/dev/ion` 的 `file_contexts` 与 `ion_device` SELinux 规则 | 排查指纹/TEE/Camera 残留闭源库是否仍有 `/dev/ion` 打开调用 |
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/AOSP17-QPR2/01-MIGRATION-ASSESSMENT-AND-PITFALLS.md:29:| **VINTF / FCM 与 HIDL** | **必查** | AOSP 17 兼容矩阵从 Level 7 起步，新设备目标 `202604`；移除 HIDL `lights`/`dumpstate`，`libui` 在 API 36+ 默认只加载 `IMapper 4.0+` | 首轮保持现有 `ro.vendor.api_level` 不强升 `202604`；核查 Audio/Camera/Lights/Power/Fingerprint 残留 HIDL 与 `LEGACY_GRALLOC` 需求 |
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/AOSP17-QPR2/01-MIGRATION-ASSESSMENT-AND-PITFALLS.md:40:3. **`gralloc-mapper is missing` 崩溃**：`libui` 在 API 36+ 默认只认 `IMapper 4.0+`，若 Minigbm/显示栈版本不匹配，需在 Soong 配置确认 `LEGACY_GRALLOC` 或升级 Mapper。
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/PORTING/TEST-081-C-INTEGRATION-CHECK.md:58:导出:   AIMapper_loadIMapper (T)
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/PORTING/TEST-081-R2-READY.md:72:1. allocator 二进制里有 `getIMapperLibrarySuffix`，它自己按 VINTF 的实例名去加载 `mapper.<suffix>.so`，
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/TB371FC-Q6-QRD-NAME-ACDB-FAILURE.md:7:No /dev/msm_audio_cal or /dev/ion was present in this boot. DMA heaps exist. This is consistent with a missing legacy ACDB/ION path but the cleanup crash alone does not prove which failing initialization step came first. Do not suppress the cleanup crash or fake calibrated output. Use a real ALSA/Q6 path for digital testing, retain verified TFA limiter/calibration before any physical playback. The safe baseline remains the previously verified d11c06d9 boot.
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/evidence/los23/local-test-076-memfd-ashmem-r5/android-excerpts.txt:9:01-09 07:55:50.757   839   839 E ion     : open /dev/ion failed: No such file or directory
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/evidence/los23/local-test-076-memfd-ashmem-r8/android-excerpts.txt:7:01-09 07:56:01.140   840   840 E ion     : open /dev/ion failed: No such file or directory
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/evidence/los23/local-test-076-memfd-ashmem-r9/audio-hal-before.txt:8:ls: /dev/ion: No such file or directory
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/host-work/session-helpers/2026-11-28-codex/los23-local/los23-relink-minigbm.sh:37:grep -F AIMapper_loadIMapper "$out/$mapper.readelf.txt"
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/tools/aosp17-qpr2/preflight_audit.sh:34:  echo "[4/6] Legacy /dev/ion & HIDL (lights/dumpstate/power.stats) references"
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/tools/aosp17-qpr2/preflight_audit.sh:35:  grep -rnE "/dev/ion|ion_device|android\.hardware\.light@|android\.hardware\.dumpstate@|android\.hardware\.power\.stats@|IMapper" "${DEVICE_TREE}" 2>/dev/null | head -n 30 || echo "  OK: none found"
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/tools/biometrics/live_readonly.sh:16:for f in /dev/goodix_fp /dev/qseecom /dev/tee0 /dev/teepriv0 /dev/ion; do
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/tools/bringup-20261207/fingerprint-gatekeeper-rpmb/tb371fc_qseecom_compat.c:4: * Bridges legacy /dev/ion and /dev/qseecom ioctl ABIs used by vendor
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/tools/camera/hi1339-rawcal/tb371fc_camera_provider_rawcal.cpp:11: *    直接克隆/释放主线 `elish618_native_handle_t` DMA-BUF 句柄，绕开已淘汰的 4.19 私有 `IMapper@4.0`。
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/tools/camera/s5k4h7-rawcal/tb371fc_camera_provider_rear_color.cpp:11: *    直接克隆/释放主线 `elish618_native_handle_t` DMA-BUF 句柄，绕开已淘汰的 4.19 私有 `IMapper@4.0`。
+
+[5/6] Vendor API / FCM level & fstab wrappedkey check
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/AOSP17-QPR2/01-MIGRATION-ASSESSMENT-AND-PITFALLS.md:6:- **核心策略**：**复用已验证的 Linux 6.18.65 内核与 8 个 OOT `.ko`，首轮保持原 `ro.vendor.api_level`（不强升 `202604`），以最小改动跑通原生 AOSP 17 QPR2 并同步根治界面/动画割裂问题。**
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/AOSP17-QPR2/01-MIGRATION-ASSESSMENT-AND-PITFALLS.md:29:| **VINTF / FCM 与 HIDL** | **必查** | AOSP 17 兼容矩阵从 Level 7 起步，新设备目标 `202604`；移除 HIDL `lights`/`dumpstate`，`libui` 在 API 36+ 默认只加载 `IMapper 4.0+` | 首轮保持现有 `ro.vendor.api_level` 不强升 `202604`；核查 Audio/Camera/Lights/Power/Fingerprint 残留 HIDL 与 `LEGACY_GRALLOC` 需求 |
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/AOSP17-QPR2/01-MIGRATION-ASSESSMENT-AND-PITFALLS.md:34:| **硬件封装密钥 `wrappedkey`** | **禁止修改** | Android 17 新机改用内核 ioctl + `wrappedkey`（磁盘格式变更） | **严禁改动现有 fstab 加密字段**，升级设备必须沿用原配置 |
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/AOSP17-QPR2/01-MIGRATION-ASSESSMENT-AND-PITFALLS.md:39:2. **不要首轮同时拉高 `ro.vendor.api_level`**：沿用原 `ro.vendor.api_level` 可让 Treble 走旧 FCM 兼容矩阵，避开首轮强制重写 `memfd_class` 全量策略。
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/AOSP17-QPR2/02-MULTI-AI-HANDOFF-PROTOCOL.md:39:   - 首轮升级保持现有 `ro.vendor.api_level`，不要强行升到 `202604` 或开启 `memfd_class`。
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/AOSP17-QPR2/02-MULTI-AI-HANDOFF-PROTOCOL.md:40:   - 严禁修改 `fstab` 加密/wrappedkey 配置。
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/docs/PORTING/30-2026-11-28-LOS23-LOCAL-CDC.md:51:沿用已通过的 USB NCM 传输。优先在 RAM vendor 副本中验证 AOSP 软件 KeyMint、SecureClock、SharedSecret 和 Gatekeeper，保留原 vendor 的其余声明、SELinux enforcing 和实体 UFS 只读策略。此轮 `/data` 使用无 `inlinecrypt` 和 `wrappedkey` 的独立 RAM ext4。锁定旧 vendor 的 FCM target-level 5，避免在其余 HAL 尚未更换时抬升级别。[DragonBoard 软件服务配置](https://android.googlesource.com/device/linaro/dragonboard/+/2d8664771db45e0e23f9a4aa9611da80760b6728/full.mk#158)
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/evidence/android/2026-11-20-ack-kmi-vintf.md:29:| vendor device manifest | device FCM `5`，kernel target-level `5` |
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/evidence/android/ufs-native-184-first-stage.txt:41:  This vendor fstab still includes original ext4 logical mounts and wrappedkey_v0 for /data.
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/evidence/los23/test-079-forensics/02-all-props.txt:886:[ro.vendor.api_level]: [30]
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/host-work/scripts/compare_tb371fc_vendor.py:30:    target_levels = re.findall(r'<(manifest|kernel)[^>]*?target-level="(\d+)"', manifest)
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/host-work/scripts/read_originos_vintf_levels.py:30:                    key = (kernel.get('version', ''), kernel.get('target-level', ''), kernel.get('level', ''))
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/host-work/scripts/read_originos_vintf_levels.py:33:                               'target_level': parsed.get('target-level'), 'type': parsed.get('type'),
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/tools/ack-workflow/render-native-vendor-fstab.py:60:                and b"wrappedkey_v0" in re.split(rb"[,+:=]", options + b"," + flags)
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/tools/aosp17-qpr2/collect_boot_report.sh:24:    echo "vendor_api=$(getprop ro.vendor.api_level) selinux=$(getenforce) slot=$(getprop ro.boot.slot_suffix)"
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/tools/aosp17-qpr2/HANDOFF.yaml:20:  modify_fstab_wrappedkey: false
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/tools/aosp17-qpr2/preflight_audit.sh:38:  echo "[5/6] Vendor API / FCM level & fstab wrappedkey check"
+/mnt/d/TB371FC-work/TB371FC-Kernel-Evolution/tools/aosp17-qpr2/preflight_audit.sh:39:  grep -rnE "ro\.vendor\.api_level|BOARD_SHIPPING_API_LEVEL|PRODUCT_SHIPPING_API_LEVEL|target-level|wrappedkey" "${DEVICE_TREE}" 2>/dev/null | head -n 25 || echo "  INFO: no explicit entries found"
+
+[6/6] Linux 6.18.65 kernel config check
+  CONFIG_EROFS_FS=y
+  CONFIG_MEMCG=y
+  CONFIG_CGROUP_FREEZER=y
+  MISSING: CONFIG_CACHED_APPS_FREEZER
+  MISSING: CONFIG_DEBUG_INFO_BTF
+  CONFIG_BPF_SYSCALL=y
+  MISSING: CONFIG_DM_DEFAULT_KEY
+  # CONFIG_ZRAM_WRITEBACK is not set
+  MISSING: CONFIG_ZRAM_ANDROID_IOCTL
+
+=== Preflight Audit Complete ===

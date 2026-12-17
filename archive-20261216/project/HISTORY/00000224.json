@@ -1,0 +1,10 @@
+{
+  "rev": 224,
+  "time": "2026-12-16T18:07:14+08:00",
+  "id": "48",
+  "action": "note",
+  "status": "active",
+  "result": "已按裁定从TWRP正常重启回Android并成功恢复：ADB在uptime9.3s上线即连续抢抓0s起早期dmesg（dmesg-001..005、uptime70s全量已存）；dmesg显示5.405s F2FS-fs(dm-46) recovery fsync data check_only:0、5.406s Mounted checkpoint version=1b93da1e；/data dm-46 f2fs rw errors=continue，debugfs CP: Good；boot_completed=1、Launcher焦点、Screen ON；256KiB fsync读写探针成功；ioerr_cnt在uptime45-192s保持0x3未递增且crash日志0 fatal；早期dmesg无SCSI/UFS/I/O/F2FS错误行；未修复/清数据/刷写",
+  "next": "继续观察ioerr_cnt（当前基线0x3）与CP状态；若再次CP:Error或ioerr_cnt增长则停止反复重启并基于本次早期日志评估兼容ACK6.18/AOSP17恢复环境；不自动清数据",
+  "git": null
+}

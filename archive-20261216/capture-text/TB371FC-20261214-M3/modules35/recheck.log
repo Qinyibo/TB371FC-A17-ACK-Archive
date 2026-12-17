@@ -1,0 +1,21 @@
+load order: boot 98 vendor rc 15 optional ['hi1339_raw.ko', 'tb371fc_gt9772.ko']
+vendor entries 650, unlabeled 0, matching modules 17
+firmware/qcom/tb371fc/venus.b02: OK
+firmware/qcom/tb371fc/venus.b03: OK
+firmware/qcom/tb371fc/venus.b04: OK
+firmware/qcom/tb371fc/venus.b05: OK
+firmware/qcom/tb371fc/venus.b06: OK
+firmware/qcom/tb371fc/venus.b07: OK
+firmware/qcom/tb371fc/venus.b08: OK
+firmware/qcom/tb371fc/venus.b09: OK
+firmware/qcom/tb371fc/venus.b10: OK
+firmware/qcom/tb371fc/venus.b19: OK
+firmware/qcom/tb371fc/venus.mdt: OK
+9499580866f97f7bbb66ae718d48ddd3dd1a47cb69f188de572525488c90bf9f  bin/modprobe
+bluetooth.profile.hid.host.enabled=true
+etc/init/hw/init.tb371fc.rc:    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules tb371fc_smb1396_pps enable=0
+etc/init/hw/init.tb371fc.rc:    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules tb371fc_ctn730
+etc/init/hw/init.tb371fc.rc:    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules fuse qcom_pd_mapper qcom_q6v5_pas venus-core venus-dec
+etc/init/hw/init.tb371fc.rc:    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules sdhci-msm camcc-sm8250 i2c-qcom-cci s5k4h7 videobuf2-dma-sg qcom-camss
+etc/init/init.tb371fc.audio.rc:    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules snd-soc-tfa98xx fw_name=tfa98xx_QS.cnt tb371fc_probe_only=0 qs_group=1
+etc/init/init.tb371fc.audio.rc:    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -s -d /vendor/lib/modules tb371fc_firstcard_listen qs_group=1 permit_test_pcm=1 android_media=1

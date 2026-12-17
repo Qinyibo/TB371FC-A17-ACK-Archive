@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><title>Jelly external links smoke</title>
+<h1 id="anchor">Original page must remain usable</h1>
+<p><input aria-label="editable-state" placeholder="Type here, then test a missing app"></p>
+<p><a id="tap" href="tb371fc-jelly-test://missing/open">Tap unhandled external link</a></p>
+<p><a href="https://example.com/">Normal HTTPS link</a></p>
+<p><a href="intent://missing/#Intent;scheme=tb371fc-jelly-test;S.browser_fallback_url=https%3A%2F%2Fexample.com%2F;end">Explicit valid HTTPS fallback</a></p>
+<p><a href="intent://missing/#Intent;scheme=tb371fc-jelly-test;S.browser_fallback_url=about%3Ablank;end">Invalid non-HTTPS fallback</a></p>
+<script>if(new URL(location.href).searchParams.get("auto")==="1"){setTimeout(()=>{location.href="tb371fc-jelly-test://missing/open";},800);}</script>
+</html>

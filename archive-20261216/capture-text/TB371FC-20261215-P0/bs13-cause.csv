@@ -1,0 +1,63 @@
+start_ms,duration_ms,tid,thread,label
+13.643,15.144,16438,RenderThread,DrawFrames 562162
+14.29,14.904,16363,droid.launcher3,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+14.307,14.882,16363,droid.launcher3,Choreographer#doFrame 562170
+14.411,14.777,16363,droid.launcher3,Choreographer#doFrame - resynced to 562171 in 7.0ms
+28.807,14.69,16438,RenderThread,DrawFrames 562171
+14.601,14.548,16363,droid.launcher3,draw-VRI[QuickstepLauncher]
+29.34,14.49,16363,droid.launcher3,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+29.353,14.472,16363,droid.launcher3,Choreographer#doFrame 562179
+29.44,14.383,16363,droid.launcher3,Choreographer#doFrame - resynced to 562181 in 12.8ms
+29.602,14.168,16363,droid.launcher3,draw-VRI[QuickstepLauncher]
+-0.497,14.108,16438,RenderThread,DrawFrames 562154
+-0.008,14.01,16363,droid.launcher3,android.view.Choreographer$FrameHandler: android.view.Choreographer$FrameDisplayEventReceive
+13.928,14.001,16438,RenderThread,dequeueBuffer
+0.007,13.99,16363,droid.launcher3,Choreographer#doFrame 562162
+13.931,13.985,16438,RenderThread,waitForBufferRelease
+15.214,13.929,16363,droid.launcher3,postAndWait
+0.255,13.676,16363,droid.launcher3,draw-VRI[QuickstepLauncher]
+29.148,13.553,16438,RenderThread,dequeueBuffer
+29.152,13.536,16438,RenderThread,waitForBufferRelease
+30.227,13.536,16363,droid.launcher3,postAndWait
+-0.242,12.884,16438,RenderThread,dequeueBuffer
+-0.24,12.869,16438,RenderThread,waitForBufferRelease
+1.056,12.868,16363,droid.launcher3,postAndWait
+8.493,4.108,15810,surfaceflinger,composite 562176
+24.176,3.93,15810,surfaceflinger,composite 562185
+8.535,3.82,15810,surfaceflinger,present
+8.63,3.351,15810,surfaceflinger,prepareFrameAsync
+8.752,3.218,15823,RenderEngine,REThreaded::drawLayers
+8.764,3.201,15823,RenderEngine,drawLayersInternal for Primary display (0)
+24.327,2.939,15810,surfaceflinger,present
+21.695,2.457,15810,surfaceflinger,commit 562185
+24.67,1.444,15810,surfaceflinger,prepareFrameAsync
+10.596,1.268,15823,RenderEngine,flushGL
+10.624,1.169,15823,RenderEngine,st_context_flush
+10.628,1.161,15823,RenderEngine,st_flush
+9.48,1.113,15823,RenderEngine,flush context
+25.011,1.03,15823,RenderEngine,REThreaded::drawLayers
+25.015,1.023,15823,RenderEngine,drawLayersInternal for Primary display (0)
+26.296,0.942,15810,surfaceflinger,presentFrameAndReleaseLayers for Primary display (0)
+12.662,0.941,16438,RenderThread,Drawing  0.00  0.00 1840.00 2944.00
+10.633,0.902,15823,RenderEngine,tc_flush
+27.955,0.827,16438,RenderThread,Drawing  0.00  0.00 1840.00 2944.00
+0.27,0.782,16363,droid.launcher3,Record View#draw()
+26.303,0.744,15810,surfaceflinger,presentAndGetReleaseFences
+7.878,0.609,15810,surfaceflinger,commit 562176
+29.614,0.607,16363,droid.launcher3,Record View#draw()
+14.613,0.594,16363,droid.launcher3,Record View#draw()
+26.362,0.594,15810,surfaceflinger,binder transaction
+13.12,0.431,16438,RenderThread,queueBuffer
+25.277,0.377,15823,RenderEngine,flush context
+13.129,0.375,15823,RenderEngine,REThreaded::drawLayers
+13.134,0.369,15823,RenderEngine,"drawLayersInternal for RegionSampling, Primary display (0)"
+13.147,0.35,16438,RenderThread,queueBuffer
+25.655,0.344,15823,RenderEngine,flushGL
+9.034,0.34,15823,RenderEngine,DrawLayer: VRI-com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher#152
+13.177,0.317,16438,RenderThread,"onFrameAvailable - VRI[QuickstepLauncher]#41(f:0,a:3)"
+28.124,0.309,16438,RenderThread,flush commands
+25.666,0.306,15823,RenderEngine,st_context_flush
+25.668,0.304,15823,RenderEngine,st_flush
+13.188,0.303,16438,RenderThread,"acquireNextBufferLocked - VRI[QuickstepLauncher]#41(f:0,a:3)frame=25"
+12.042,0.301,15810,surfaceflinger,presentFrameAndReleaseLayers for Primary display (0)
+28.824,0.3,16438,RenderThread,syncFrameState

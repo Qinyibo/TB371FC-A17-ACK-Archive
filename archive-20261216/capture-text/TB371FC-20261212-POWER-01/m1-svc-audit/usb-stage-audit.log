@@ -1,0 +1,71 @@
+-rwxr-xr-x. 1 root 2000 u:object_r:hal_thermal_default_exec:s0 198640 Jan  1  2009 bin/hw/android.hardware.thermal@2.0-service.qti
+-rwxr-xr-x. 1 root 2000 u:object_r:vendor_hal_usb_qti_exec:s0  115296 Jan  1  2009 bin/hw/android.hardware.usb@1.2-service-qti
+-rw-r--r--. 1 root root u:object_r:vendor_configs_file:s0        1774 Jan  1  2009 etc/init/android.hardware.thermal@2.0-service.qti.rc
+-rw-r--r--. 1 root root u:object_r:vendor_configs_file:s0        1692 Jan  1  2009 etc/init/android.hardware.usb@1.2-service-qti.rc
+-rw-r--r--. 1 root root u:object_r:vendor_configs_file:s0        1386 Jan  1  2009 etc/init/init.tb371fc.usb.rc
+-rw-r--r--. 1 root root u:object_r:vendor_configs_file:s0         595 Jan  1  2009 etc/init/init_thermal-engine.rc
+-rw-r--r--. 1 root root u:object_r:vendor_configs_file:s0         204 Dec 12 23:49 etc/vintf/manifest/bootctrl.xml
+# Copyright (c) 2020, The Linux Foundation. All rights reserved.
+
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are
+# met:
+#     * Redistributions of source code must retain the above copyright
+#       notice, this list of conditions and the following disclaimer.
+#     * Redistributions in binary form must reproduce the above
+#       copyright notice, this list of conditions and the following
+#       disclaimer in the documentation and/or other materials provided
+#       with the distribution.
+#     * Neither the name of The Linux Foundation nor the names of its
+#       contributors may be used to endorse or promote products derived
+#       from this software without specific prior written permission.
+
+# THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED
+# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT
+# ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS
+# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+# BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+# WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+# OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+# IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+service vendor.usb-hal-1-2 /vendor/bin/hw/android.hardware.usb@1.2-service-qti
+    class hal
+    user root
+    group root system mtp
+etc/selinux/vendor_sepolicy.cil:243:(typeattributeset file_type (adbd_exec_30_0 aidl_lazy_test_server_exec_30_0 apexd_exec_30_0 appdomain_tmpfs_30_0 app_zygote_tmpfs_30_0 audioserver_tmpfs_30_0 bootanim_exec_30
+etc/selinux/vendor_sepolicy.cil:244:(typeattributeset exec_type (adbd_exec_30_0 aidl_lazy_test_server_exec_30_0 apexd_exec_30_0 bootanim_exec_30_0 bootstat_exec_30_0 bufferhubd_exec_30_0 cameraserver_exec_30_0 
+etc/selinux/vendor_sepolicy.cil:246:(typeattributeset vendor_file_type (vendor_cgroup_desc_file_30_0 vendor_task_profiles_file_30_0 vendor_hal_file_30_0 vendor_file_30_0 vendor_app_file_30_0 vendor_configs_file
+etc/selinux/vendor_sepolicy.cil:772:(type hal_thermal_default_exec)
+etc/selinux/vendor_sepolicy.cil:773:(roletype object_r hal_thermal_default_exec)
+etc/selinux/vendor_sepolicy.cil:788:(type hal_usb_default_exec)
+etc/selinux/vendor_sepolicy.cil:789:(roletype object_r hal_usb_default_exec)
+etc/selinux/vendor_sepolicy.cil:2735:(allow init_30_0 hal_thermal_default_exec (file (read getattr map execute open)))
+etc/selinux/vendor_sepolicy.cil:2737:(allow hal_thermal_default hal_thermal_default_exec (file (read getattr map execute open entrypoint)))
+etc/selinux/vendor_sepolicy.cil:2740:(typetransition init_30_0 hal_thermal_default_exec process hal_thermal_default)
+etc/selinux/vendor_sepolicy.cil:2760:(allow init_30_0 hal_usb_default_exec (file (read getattr map execute open)))
+etc/selinux/vendor_sepolicy.cil:2762:(allow hal_usb_default hal_usb_default_exec (file (read getattr map execute open entrypoint)))
+etc/selinux/vendor_sepolicy.cil:2765:(typetransition init_30_0 hal_usb_default_exec process hal_usb_default)
+etc/selinux/vendor_file_contexts:62:/(vendor|system/vendor)/bin/hw/android\.hardware\.thermal@1\.[01]-service        u:object_r:hal_thermal_default_exec:s0
+etc/selinux/vendor_file_contexts:66:/(vendor|system/vendor)/bin/hw/android\.hardware\.usb@1\.0-service            u:object_r:hal_usb_default_exec:s0
+etc/selinux/vendor_file_contexts:412:/vendor/bin/hw/android.hardware.thermal@2.0-service.qti      u:object_r:hal_thermal_default_exec:s0
+etc/selinux/vendor_file_contexts:786:/vendor/bin/hw/android\.hardware\.usb@1\.1-service.crosshatch             u:object_r:hal_usb_default_exec:s0
+etc/init/android.hardware.thermal@2.0-service.qti.rc:29:service android.thermal-hal /vendor/bin/hw/android.hardware.thermal@2.0-service.qti
+etc/init/android.hardware.thermal@2.0-service.qti.rc:30:	interface android.hardware.thermal@1.0::IThermal default
+etc/init/android.hardware.thermal@2.0-service.qti.rc:31:	interface android.hardware.thermal@2.0::IThermal default
+etc/init/android.hardware.usb@1.2-service-qti.rc:28:service vendor.usb-hal-1-2 /vendor/bin/hw/android.hardware.usb@1.2-service-qti
+total 56
+-rw-r--r-- 1 root root  1943 Dec  9 13:26 Android.bp
+-rw-r--r-- 1 root root 32038 Dec  9 13:26 Usb.cpp
+-rw-r--r-- 1 root root  3338 Dec  9 13:26 Usb.h
+-rw-r--r-- 1 root root   126 Dec  9 13:26 android.hardware.usb-service.example.rc
+-rw-r--r-- 1 root root   269 Dec  9 13:26 android.hardware.usb-service.example.xml
+drwxr-xr-x 2 root root  4096 Dec  9 13:26 apex
+-rw-r--r-- 1 root root  1210 Dec  9 13:26 service.cpp
+service vendor.usb_default /vendor/bin/hw/android.hardware.usb-service.example
+    class hal
+    user system
+    group system

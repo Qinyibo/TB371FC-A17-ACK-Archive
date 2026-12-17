@@ -1,0 +1,21 @@
+vendor_init -> vendor_init:capability sys_module deny
+vendor_init -> vendor_file:system module_load deny
+vendor_init -> vendor_kernel_modules:system module_load deny
+init -> vendor_modprobe:process transition allow
+vendor_modprobe -> vendor_toolbox_exec:file entrypoint allow
+vendor_modprobe -> vendor_modprobe:capability sys_module allow
+vendor_modprobe -> vendor_kernel_modules:system module_load allow
+vendor_modprobe -> vendor_kernel_modules:file open allow
+vendor_modprobe -> vendor_kernel_modules:file read allow
+vendor_modprobe -> vendor_tb_tfa_firmware:system firmware_load deny
+vendor_modprobe -> vendor_tb_tfa_firmware:file read allow
+kernel -> vendor_tb_tfa_firmware:system firmware_load deny
+kernel -> vendor_tb_tfa_firmware:file read deny
+vendor_init -> vendor_tb_tfa_firmware:system firmware_load allow
+vendor_modprobe -> vendor_kernel_modules:file getattr allow
+vendor_modprobe -> vendor_firmware_file:dir search allow
+vendor_modprobe -> vendor_tb_tfa_firmware:file open allow
+vendor_modprobe -> vendor_tb_tfa_firmware:file getattr allow
+kernel -> vendor_tb_tfa_firmware:file open deny
+kernel -> vendor_tb_tfa_firmware:file getattr deny
+Unexpected decisions 0

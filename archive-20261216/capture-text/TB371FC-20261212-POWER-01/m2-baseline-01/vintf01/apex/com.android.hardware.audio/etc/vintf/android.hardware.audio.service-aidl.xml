@@ -1,0 +1,31 @@
+<!--
+    Input:
+        out/soong/.intermediates/hardware/interfaces/audio/aidl/default/android.hardware.audio.service-aidl.xml/android_arm64_armv8-a/android.hardware.audio.service-aidl.xml
+-->
+<manifest version="9.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.audio.core</name>
+        <version>5</version>
+        <fqname>IModule/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.audio.core</name>
+        <version>5</version>
+        <fqname>IModule/r_submix</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.audio.core</name>
+        <version>5</version>
+        <fqname>IModule/bluetooth</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.audio.core</name>
+        <version>5</version>
+        <fqname>IConfig/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.audio.effect</name>
+        <version>5</version>
+        <fqname>IFactory/default</fqname>
+    </hal>
+</manifest>

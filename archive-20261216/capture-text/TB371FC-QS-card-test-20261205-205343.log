@@ -1,0 +1,213 @@
+**********************
+PowerShell transcript start
+Start time: 20261205205343
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command try {
+[Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'; $PSNativeCommandUseErrorActionPreference=$false
+$a='E:\android-sdk\platform-tools\adb.exe'; $f='E:\android-sdk\platform-tools\fastboot.exe'
+$s='TB371FC-LINUX618-DIAG'; $hw='TB371FC-UNIT-A'
+$b='D:\capture\TB371FC-QS-0034-CARD-LOCKED-DIAG.img'; $r='D:\capture\TB371FC-stockhost-S32-BE-cmdline-DIAG.img'
+$h='ad32d8092b50eca6be3beb6f98b88732b46f0112ba8c5535c7960538b4c0425d'; $rh='abd30bdfc5e11df2f872e1807448e590fa388b9bc1936c82f59a7a734a8e4241'
+$log=Join-Path 'D:\capture' ('TB371FC-QS-card-test-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log'); Start-Transcript -LiteralPath $log | Out-Null
+try {
+ if(!(Invoke-WebRequest -Uri 'http://127.0.0.1:8767/' -TimeoutSec 3).Content.Contains('TB371FC')){throw 'Playback test page unavailable; reboot not attempted'}
+ if((Get-Item -LiteralPath $b).Length -ne 100663296 -or (Get-Item -LiteralPath $r).Length -ne 100663296){throw 'Image sizes do not match boot_a'}
+ if((Get-FileHash -LiteralPath $b).Hash -ne $h -or (Get-FileHash -LiteralPath $r).Hash -ne $rh){throw 'Image hash mismatch'}
+ if( (& $a -s $s shell getprop ro.boot.serialno).Trim() -ne $hw -or (& $a -s $s shell getprop ro.boot.slot_suffix).Trim() -ne '_a' -or (& $a -s $s shell getprop sys.boot_completed).Trim() -ne '1'){throw 'Identity / boot preflight failed'}
+ $before=(& $a -s $s shell 'sha256sum /dev/block/by-name/boot_a' | Out-String)
+ if($before -notmatch $rh){throw 'Active boot_a is not the pinned fallback'}
+ & $a -s $s shell 'cat /proc/sys/kernel/random/boot_id; getprop ro.boot.dtbo_idx; cat /proc/asound/cards; dumpsys battery | grep "level:"'
+ $battery=(& $a -s $s shell 'dumpsys battery' | Out-String)
+ $m=[regex]::Match($battery,'(?m)^\s*level:\s*(\d+)\s*$')
+ $level=$m.Groups[1].Value
+ if($level -notmatch '^\d+$' -or [int]$level -lt 20){throw 'Battery preflight failed; no reboot'}
+ & $a -s $s reboot bootloader; if($LASTEXITCODE){throw 'Failed to request bootloader'}
+ $ready=$false
+ for($i=0;$i -lt 35;$i++){if((& $f devices) -match "^$hw\s+fastboot"){ $ready=$true; break }; Start-Sleep -Seconds 1}
+ if(!$ready){throw 'Expected tablet did not enumerate in Fastboot; no write performed'}
+ $vars=@{}
+ foreach($v in @('product','current-slot','unlocked','is-userspace','partition-size:boot_a')) {
+  $value=(& $f -s $hw getvar $v 2>&1 | Out-String); Write-Output $value; $vars[$v]=$value
+ }
+ if($vars['product'] -notmatch 'product:\s*spinel\b' -or $vars['current-slot'] -notmatch 'current-slot:\s*a\b' -or $vars['unlocked'] -notmatch 'unlocked:\s*(yes|true)\b' -or $vars['is-userspace'] -notmatch 'is-userspace:\s*(no|false)\b' -or $vars['partition-size:boot_a'] -notmatch 'partition-size:boot_a:\s*0x0*6000000\b') {
+  & $f -s $hw reboot 2>&1 | Out-String; throw 'Fastboot guard failed, no write performed'
+ }
+ & $f -s $hw flash boot_a $b 2>&1 | Out-String
+ if($LASTEXITCODE){ & $f -s $hw flash boot_a $r 2>&1 | Out-String; if(!$LASTEXITCODE){& $f -s $hw reboot 2>&1 | Out-String}; throw 'Candidate write failed; fallback attempted and logged'}
+ & $f -s $hw reboot 2>&1 | Out-String; if($LASTEXITCODE){throw 'Fastboot reboot failed'}
+ $ok=$false
+ for($i=0;$i -lt 45;$i++){ if((& $a devices) -match "^$s\s+device\s*$") { if((& $a -s $s shell getprop sys.boot_completed | Out-String).Trim() -eq '1'){$ok=$true;break} }; Start-Sleep -Seconds 2 }
+ if(!$ok) {
+  if((& $a devices) -match "^$s\s+device\s*$"){& $a -s $s shell 'cat /proc/uptime; getprop sys.boot_completed; logcat -d -s SystemServerTiming Watchdog | tail -40'}
+  throw 'Candidate boot exceeded bounded observation window'
+ }
+ & $a -s $s shell 'cat /proc/uptime; getprop sys.boot_completed'
+ $phys=@'
+set -e
+test "$(getprop ro.boot.serialno)" = TB371FC-UNIT-A
+test "$(getprop sys.boot_completed)" = 1
+test "$(cat /sys/module/tb371fc_tdm_diag/parameters/allow_pcm)" = N
+test "$(cat /sys/module/tb371fc_tdm_diag/parameters/test_be_s32)" = N
+for n in 34 35 36 37; do
+ v=$(tr -d '\000' < /sys/firmware/devicetree/base/soc@0/geniqup@8c0000/i2c@884000/tfa98xx@$n/status)
+ echo "$n=$v"
+ if [ "$n" = 34 ]; then test "$v" = okay; else test "$v" = disabled; fi
+done
+test "$(readlink -f /sys/bus/i2c/devices/15-0034/of_node)" = /sys/firmware/devicetree/base/soc@0/geniqup@8c0000/i2c@884000/tfa98xx@34
+test ! -e /sys/bus/i2c/devices/15-0034/driver
+test ! -d /sys/module/snd_soc_tfa98xx
+sha256sum /dev/block/by-name/boot_a /vendor/firmware/tfa98xx_QS.cnt
+test "$(tr -d '\000' < /sys/firmware/devicetree/base/tb371fc-tdm-diag/status)" = disabled
+'@
+ $out=(& $a -s $s shell $phys|Out-String)
+ $out
+ if($LASTEXITCODE -or $out -notmatch $h -or $out -notmatch 'a3f641609cbb617ea2c3169e5a9edc6c04f89a342e99fd96dacc44f216cdfa81'){throw 'Single amp and PCM-off preflight failed'}
+ $ko='D:\capture\TB371FC-tfa98xx-QS-locked.ko'
+ $kh='f04d1e52a9ca4048ac99478ebc3c27446edd6faaec11a26dbb02f9b4f01608b1'
+ $rk='/data/local/tmp/tb371fc_first_amp_qs_locked.ko'
+ if((Get-FileHash -LiteralPath $ko).Hash -ne $kh){throw 'Protected module hash mismatch'}
+ & $a -s $s push $ko $rk
+ if($LASTEXITCODE){throw 'Module copy failed'}
+ $loaded=$false
+ try {
+  if((& $a -s $s shell "sha256sum $rk"|Out-String) -notmatch $kh){throw 'Staged module hash mismatch'}
+  & $a -s $s shell "insmod $rk fw_name=tfa98xx_QS.cnt tb371fc_probe_only=1"
+  if($LASTEXITCODE){throw 'Module insmod failed'}
+  $loaded=$true
+  $bound=(& $a -s $s shell 'cat /sys/module/snd_soc_tfa98xx/parameters/tb371fc_probe_only; readlink /sys/bus/i2c/devices/15-0034/driver; cat /proc/asound/cards; dmesg | grep -Ei "TFA9894|tfa98xx_i2c_probe|calibration required|probe.*0034" | tail -25'|Out-String)
+  $bound
+  if($bound -notmatch '(?m)^Y\s*$' -or $bound -notmatch '/tfa98xx' -or $bound -notmatch 'TFA9894 detected'){throw 'Driver did not bind with output locked'}
+  $cm='D:\capture\TB371FC-firstcard-locked.ko'
+  $ch='eaaa50517a31d4c4b63c4fa39a3f134482612f4787c3991cf26676c9688211bc'
+  $cr='/data/local/tmp/tb371fc_firstcard_guarded.ko'
+  if((Get-FileHash -LiteralPath $cm).Hash -ne $ch){throw 'Locked card module hash mismatch'}
+  & $a -s $s push $cm $cr
+  if($LASTEXITCODE){throw 'Locked card copy failed'}
+  if((& $a -s $s shell "sha256sum $cr"|Out-String) -notmatch $ch){throw 'Locked card readback mismatch'}
+  & $a -s $s shell "insmod $cr"
+  if($LASTEXITCODE){throw 'Locked card load did not complete'}
+  try {
+   $okFw=$false
+   for($j=0;$j -lt 18;$j++){
+    $fw=(& $a -s $s shell 'dmesg | grep -Ei "QS file validated|Failed to read|Cannot load container|Failed to find TFA|TFA9894.*[Ee]rror" | tail -20'|Out-String)
+    if($fw -match 'QS file validated; DSP/output remain locked'){$okFw=$true;break}
+    Start-Sleep -Seconds 1
+   }
+   $fw
+   $card=(& $a -s $s shell 'cat /proc/asound/cards; cat /proc/asound/pcm; cat /sys/module/snd_soc_tfa98xx/parameters/tb371fc_probe_only; for f in /proc/asound/card*/pcm*p/sub0/status; do [ ! -f "$f" ] || cat "$f"; done'|Out-String)
+   $card
+   if(!$okFw -or $card -notmatch 'TB371FC-First-TFA9894-Preflight' -or $card -match '(?m)^state:\s+RUNNING'){throw 'QS card firmware acceptance or locked state not confirmed'}
+   'ONE_AMP_CARD_QS_VALIDATED_LOCKED'
+  } finally {
+   & $a -s $s shell 'rmmod tb371fc_firstcard_locked'
+   if($LASTEXITCODE){throw 'Locked card removal failed; restoring image'}
+   & $a -s $s shell "rm -f $cr"
+  }
+ } finally {
+  if($loaded){& $a -s $s shell 'rmmod snd_soc_tfa98xx';if($LASTEXITCODE){throw 'Module removal failed; restoring image'}}
+  & $a -s $s shell "rm -f $rk"
+ }
+
+} finally {Stop-Transcript | Out-Null; Write-Output $log}
+} catch { 'CANDIDATE_FAILED: '+$_.Exception.Message } finally {
+[Console]::OutputEncoding=[Text.Encoding]::UTF8; $ErrorActionPreference='Stop'; $PSNativeCommandUseErrorActionPreference=$false
+$a='E:\android-sdk\platform-tools\adb.exe'; $f='E:\android-sdk\platform-tools\fastboot.exe'; $hw='TB371FC-UNIT-A'; $s='TB371FC-LINUX618-DIAG'
+$old='D:\capture\TB371FC-stockhost-S32-BE-cmdline-DIAG.img'; $good='abd30bdfc5e11df2f872e1807448e590fa388b9bc1936c82f59a7a734a8e4241'; $failed='ad32d8092b50eca6be3beb6f98b88732b46f0112ba8c5535c7960538b4c0425d'
+$log=Join-Path 'D:\capture' ('TB371FC-QS-card-restore-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log'); Start-Transcript -LiteralPath $log | Out-Null
+try {
+ if((Get-Item -LiteralPath $old).Length -ne 100663296 -or (Get-FileHash -LiteralPath $old).Hash -ne $good){throw 'Rollback artifact invalid'}
+ $need=$true
+ if((& $a devices) -match "^$s\s+device\s*$"){
+   if((& $a -s $s shell getprop ro.boot.serialno).Trim() -ne $hw -or (& $a -s $s shell getprop ro.boot.slot_suffix).Trim() -ne '_a'){throw 'Identity guard failed'}
+   $h=(& $a -s $s shell 'sha256sum /dev/block/by-name/boot_a' | Out-String)
+   if($h -match $good){$need=$false}
+   elseif($h -match $failed){& $a -s $s reboot bootloader; if($LASTEXITCODE){throw 'Cannot enter bootloader'}}
+   else{throw 'Unexpected running image'}
+ } elseif(!((& $f devices) -match "^$hw\s+fastboot")) {throw 'Same tablet not accessible'}
+ if($need){
+   $seen=$false;for($i=0;$i -lt 35;$i++){if((& $f devices) -match "^$hw\s+fastboot"){$seen=$true;break};Start-Sleep -Seconds 1}
+   if(!$seen){throw 'Bootloader absent, no write'}
+   $vals=@{};foreach($k in @('product','current-slot','unlocked','is-userspace','partition-size:boot_a')){$vals[$k]=(& $f -s $hw getvar $k 2>&1|Out-String);$vals[$k]}
+   if($vals['product'] -notmatch 'product:\s*spinel\b' -or $vals['current-slot'] -notmatch 'current-slot:\s*a\b' -or $vals['unlocked'] -notmatch 'unlocked:\s*(yes|true)\b' -or $vals['is-userspace'] -notmatch 'is-userspace:\s*(no|false)\b' -or $vals['partition-size:boot_a'] -notmatch 'partition-size:boot_a:\s*0x0*6000000\b'){throw 'Bootloader guard failed, no write'}
+   & $f -s $hw flash boot_a $old 2>&1|Out-String;if($LASTEXITCODE){throw 'Rollback write failed'}
+   & $f -s $hw reboot 2>&1|Out-String
+ }
+ $ok=$false;for($i=0;$i -lt 90;$i++){if(((& $a devices) -match "^$s\s+device\s*$") -and ((& $a -s $s shell getprop sys.boot_completed|Out-String).Trim() -eq '1')){$ok=$true;break};Start-Sleep -Seconds 2}
+ if(!$ok){throw 'Rollback Android boot not yet verified'}
+ $h=(& $a -s $s shell 'sha256sum /dev/block/by-name/boot_a'|Out-String);$h;if($h -notmatch $good){throw 'Rollback readback mismatch'}
+ & $a -s $s reverse 'tcp:8767' 'tcp:8767'
+ & $a -s $s shell input keyevent KEYCODE_WAKEUP
+ & $a -s $s shell am start -W -a android.intent.action.VIEW -d 'http://127.0.0.1:8767/' -n org.lineageos.jelly/.MainActivity
+ for($i=0;$i -lt 6;$i++){
+  $raw=(& $a -s $s shell 'uiautomator dump /data/local/tmp/tb371fc-loop-ui.xml >/dev/null && cat /data/local/tmp/tb371fc-loop-ui.xml'|Out-String).Trim()
+  if($raw.StartsWith('<?xml')){[xml]$ui=$raw;$z=$ui.SelectNodes('//node');if($z|Where-Object {$_.text -eq '低音量循环播放中' -or $_.text -eq '停止循环'}){'LOOP_CONFIRMED';break};$btn=$z|Where-Object {$_.text -eq '开始循环播放' -and $_.package -eq 'org.lineageos.jelly'}|Select-Object -First 1
+   if($btn -and $btn.bounds -match '\[(\d+),(\d+)\]\[(\d+),(\d+)\]'){& $a -s $s shell input tap ([int](([int]$Matches[1]+[int]$Matches[3])/2)) ([int](([int]$Matches[2]+[int]$Matches[4])/2))}
+  };Start-Sleep -Seconds 2
+ }
+ & $a -s $s shell 'getprop sys.boot_completed; cat /proc/asound/cards; dumpsys media.audio_flinger | grep -m 1 "Frames written"; sleep 2; dumpsys media.audio_flinger | grep -m 1 "Frames written"'
+}finally{Stop-Transcript|Out-Null;$log}
+}
+Process ID: 42700
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+product: spinel
+Finished. Total time: 0.003s
+current-slot: a
+Finished. Total time: 0.002s
+unlocked: yes
+Finished. Total time: 0.002s
+is-userspace: no
+Finished. Total time: 0.005s
+partition-size:boot_a:  0x6000000
+Finished. Total time: 0.003s
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (98304 KB)                        OKAY [  2.546s]
+Writing 'boot_a'                                   OKAY [  0.385s]
+Finished. Total time: 2.948s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+
+34=okay
+35=disabled
+36=disabled
+37=disabled
+ad32d8092b50eca6be3beb6f98b88732b46f0112ba8c5535c7960538b4c0425d  /dev/block/by-name/boot_a
+a3f641609cbb617ea2c3169e5a9edc6c04f89a342e99fd96dacc44f216cdfa81  /vendor/firmware/tfa98xx_QS.cnt
+
+
+Y
+../../../../../../../bus/i2c/drivers/tfa98xx
+--- no soundcards ---
+[   33.404038] TFA9894 detected
+[   33.404069] tfa98xx_i2c_probe Probe completed successfully!
+
+
+[    5.002118] init: [libfstab] ReadFstabFromDt(): failed to read fstab from dt
+[   34.248119] Failed to read tfa98xx_QS.cnt
+ 0 [TB371FCFirstTFA]: tb371fc-physica - TB371FC-First-TFA9894-Preflight
+                      TB371FC-First-TFA9894-Preflight
+00-00: MultiMedia1 (*) :  : playback 1
+Y
+closed
+
+
+
+
+**********************
+PowerShell transcript end
+End time: 20261205205516
+**********************

@@ -1,0 +1,108 @@
+--- a/front/hi1339_raw.c
++++ b/front/hi1339_raw.c
+@@ -22,6 +22,9 @@
+ 
+ #define HI1339_REG_CHIP_ID		CCI_REG16(0x0716)
+ #define HI1339_CHIP_ID			0x1339
++#define HI1339_REG_EXPOSURE		CCI_REG16(0x020a)
++#define HI1339_EXPOSURE_MIN		4
++#define HI1339_EXPOSURE_MARGIN		4
+ #define HI1339_REG_MODE_SELECT		CCI_REG16(0x0b00)
+ #define HI1339_MODE_STANDBY		0x00
+ #define HI1339_MODE_STREAMING		0x0100
+@@ -2261,28 +2264,57 @@
+ 	},
+ };
+ 
++static int hi1339_set_ctrl(struct v4l2_ctrl *ctrl)
++{
++	struct hi1339 *sensor = container_of(ctrl->handler, struct hi1339, ctrl_handler);
++	int ret;
++
++	if (ctrl->id != V4L2_CID_EXPOSURE)
++		return -EINVAL;
++
++	/* Cache while idle. Stream start applies the controls after the mode table. */
++	ret = pm_runtime_get_if_in_use(sensor->dev);
++	if (ret <= 0)
++		return ret;
++
++	ret = cci_write(sensor->regmap, HI1339_REG_EXPOSURE, ctrl->val, NULL);
++	pm_runtime_put(sensor->dev);
++	return ret;
++}
++
++static const struct v4l2_ctrl_ops hi1339_ctrl_ops = {
++	.s_ctrl = hi1339_set_ctrl,
++};
++
+ static int hi1339_init_controls(struct hi1339 *sensor)
+ {
+-    struct v4l2_ctrl_handler *hdl = &sensor->ctrl_handler;
+-    int ret;
+-    ret = v4l2_ctrl_handler_init(hdl, 2);
+-    if (ret)
+-        return ret;
+-    sensor->link_freq = v4l2_ctrl_new_int_menu(hdl, NULL, V4L2_CID_LINK_FREQ,
+-                                              0, 0, hi1339_link_freq_menu);
+-    if (sensor->link_freq)
+-        sensor->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+-    sensor->pixel_rate = v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_PIXEL_RATE,
+-                        HI1339_PIXEL_RATE, HI1339_PIXEL_RATE, 1, HI1339_PIXEL_RATE);
+-    if (sensor->pixel_rate)
+-        sensor->pixel_rate->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+-    if (hdl->error) {
+-        ret = hdl->error;
+-        v4l2_ctrl_handler_free(hdl);
+-        return ret;
+-    }
+-    sensor->sd.ctrl_handler = hdl;
+-    return 0;
++	struct v4l2_ctrl_handler *hdl = &sensor->ctrl_handler;
++	const u32 max_exposure = sensor->mode->vts - HI1339_EXPOSURE_MARGIN;
++	int ret;
++
++	ret = v4l2_ctrl_handler_init(hdl, 3);
++	if (ret)
++		return ret;
++
++	sensor->link_freq = v4l2_ctrl_new_int_menu(hdl, NULL, V4L2_CID_LINK_FREQ,
++						  0, 0, hi1339_link_freq_menu);
++	if (sensor->link_freq)
++		sensor->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	sensor->pixel_rate = v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_PIXEL_RATE,
++					       HI1339_PIXEL_RATE, HI1339_PIXEL_RATE,
++					       1, HI1339_PIXEL_RATE);
++	if (sensor->pixel_rate)
++		sensor->pixel_rate->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++
++	v4l2_ctrl_new_std(hdl, &hi1339_ctrl_ops, V4L2_CID_EXPOSURE,
++			  HI1339_EXPOSURE_MIN, max_exposure, 1, max_exposure);
++	if (hdl->error) {
++		ret = hdl->error;
++		v4l2_ctrl_handler_free(hdl);
++		return ret;
++	}
++	sensor->sd.ctrl_handler = hdl;
++	return 0;
+ }
+ 
+ static u32 hi1339_get_format_code(struct hi1339 *sensor)
+@@ -2402,6 +2434,8 @@
+ 	ret = hi1339_write_stock_array(sensor, hi1339_common_regs, ARRAY_SIZE(hi1339_common_regs));
+ 	if (!ret)
+ 		ret = hi1339_write_stock_array(sensor, regs->regs, regs->num_regs);
++	if (!ret)
++		ret = __v4l2_ctrl_handler_setup(&sensor->ctrl_handler);
+ 	if (!ret)
+ 		ret = cci_write(sensor->regmap, HI1339_REG_MODE_SELECT, HI1339_MODE_STREAMING, NULL);
+ 	if (!ret)
+@@ -2503,7 +2537,7 @@
+     if (ret) goto off_digital;
+     fsleep(1000);
+     gpiod_set_value_cansleep(sensor->reset_gpio, 0);
+-    fsleep(10000);
++    fsleep(25000);
+     return 0;
+ off_digital:
+     regulator_disable(sensor->vddd);

@@ -1,0 +1,300 @@
+﻿[ 9319.117584] init: starting service 'exec 1185 (/system/bin/vdc volume abort_fuse)'...
+[ 9319.146393] init: ... started service 'exec 1185 (/system/bin/vdc volume abort_fuse)' has pid 3377
+[ 9319.146985] init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+[ 9319.147283] init: Sending SIGKILL to service 'audioserver' (pid 3330) process group...
+[ 9319.168067] init: Sending SIGKILL to service 'cameraserver' (pid 3333) process group...
+[ 9319.180849] init: Sending SIGKILL to service 'media' (pid 3334) process group...
+[ 9319.196488] init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+[ 9319.196543] init: Sending SIGKILL to service 'netd' (pid 3335) process group...
+[ 9319.205067] init: Command 'restart wificond' action=onrestart (<Service 'zygote' onrestart>:9) took 0ms and failed: service wificond not found
+[ 9319.208131] init: Service 'audioserver' (pid 3330) received SIGKILL
+[ 9319.208216] init: Command 'restart vendor.audio-hal' action=onrestart (<Service 'audioserver' onrestart>:1) took 0ms and failed: service vendor.audio-hal not found
+[ 9319.208284] init: Sending SIGKILL to service 'vendor.audio-hal-aidl' (pid 3327) process group...
+[ 9319.215735] init: Sending SIGKILL to service 'vendor.audio-effect-hal-aidl' (pid 3328) process group...
+[ 9319.219004] init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[ 9319.219079] init: Command 'restart audioproxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audioproxy_service not found
+[ 9319.219144] init: Command 'restart audio_input_service' action=onrestart (<Service 'audioserver' onrestart>:6) took 0ms and failed: service audio_input_service not found
+[ 9319.220856] init: Service 'vendor.audio-hal-aidl' (pid 3327) received SIGKILL
+[ 9319.222117] init: Service 'vendor.audio-effect-hal-aidl' (pid 3328) received SIGKILL
+[ 9319.223262] init: Service 'cameraserver' (pid 3333) received SIGKILL
+[ 9319.225448] init: Service 'media' (pid 3334) received SIGKILL
+[ 9319.227358] init: Service 'netd' (pid 3335) received SIGKILL
+[ 9319.227629] init: Command 'restart zygote_secondary' action=onrestart (<Service 'netd' onrestart>:2) took 0ms and failed: service zygote_secondary not found
+[ 9319.229014] init: Untracked process (pid: 3356 name: (app_process64) ppid: 1 pgrp: 3356 state: Z) did not have an associated service entry and will not be reaped
+[ 9319.229179] init: Service 'exec 1185 (/system/bin/vdc volume abort_fuse)' (pid 3377) exited with status 0 oneshot service took 0.107000 seconds in background
+[ 9319.231031] init: Sending SIGKILL to service 'exec 1185 (/system/bin/vdc volume abort_fuse)' (pid 3377) process group...
+[ 9319.232724] init: Untracked process (pid: 3336 name: (iptables-restor) ppid: 1 pgrp: 3335 state: Z) did not have an associated service entry and will not be reaped
+[ 9319.233173] init: Untracked process (pid: 3337 name: (ip6tables-resto) ppid: 1 pgrp: 3335 state: Z) did not have an associated service entry and will not be reaped
+[ 9319.234192] init: starting service 'exec 1186 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[ 9319.257851] init: ... started service 'exec 1186 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 3379
+[ 9319.257959] init: SVC_EXEC service 'exec 1186 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 3379 (uid 1000 gid 1000+0 context default) started; waiting...
+[ 9319.277073] init: Service 'exec 1186 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 3379) exited with status 0 waiting took 0.037000 seconds
+[ 9319.277146] init: Sending SIGKILL to service 'exec 1186 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 3379) process group...
+[ 9323.846141] init: starting service 'tombstoned'...
+[ 9323.878275] init: ... started service 'tombstoned' has pid 3380
+[ 9323.878559] init: starting service 'vendor.audio-hal-aidl'...
+[ 9323.883498] init: ... started service 'vendor.audio-hal-aidl' has pid 3381
+[ 9323.883729] init: starting service 'vendor.audio-effect-hal-aidl'...
+[ 9323.888220] init: ... started service 'vendor.audio-effect-hal-aidl' has pid 3382
+[ 9323.888771] init: starting service 'zygote'...
+[ 9323.894364] init: ... started service 'zygote' has pid 3383
+[ 9323.894659] init: starting service 'audioserver'...
+[ 9323.900465] init: ... started service 'audioserver' has pid 3384
+[ 9323.900746] init: starting service 'cameraserver'...
+[ 9323.902143] servicemanager: Caller(pid=3381,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IConfig/default in device VINTF manifest.
+[ 9323.902382] servicemanager: Caller(pid=3381,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9323.902615] servicemanager: Caller(pid=3381,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/r_submix in device VINTF manifest.
+[ 9323.902873] servicemanager: Caller(pid=3381,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 9323.903216] servicemanager: Caller(pid=3381,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/bluetooth in device VINTF manifest.
+[ 9323.903426] servicemanager: Caller(pid=3381,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/usb in device VINTF manifest.
+[ 9323.904969] servicemanager: Caller(pid=3382,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9323.906333] init: ... started service 'cameraserver' has pid 3387
+[ 9323.906607] init: starting service 'media'...
+[ 9323.912256] init: ... started service 'media' has pid 3388
+[ 9323.912571] init: starting service 'netd'...
+[ 9323.919448] init: ... started service 'netd' has pid 3389
+[ 9323.920237] init: Command 'start vendor.audio-hal' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:50) took 0ms and failed: service vendor.audio-hal not found
+[ 9323.920308] init: service 'vendor.audio-hal-aidl' requested start, but it is already running (flags: 4, pid: 3381, started 39ms ago)
+[ 9323.920346] init: service 'vendor.audio-effect-hal-aidl' requested start, but it is already running (flags: 4, pid: 3382, started 34ms ago)
+[ 9323.920401] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:53) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[ 9323.920449] init: Command 'start audioproxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:54) took 0ms and failed: service audioproxy_service not found
+[ 9323.920485] init: Command 'start audio_input_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:55) took 0ms and failed: service audio_input_service not found
+[ 9323.943152] servicemanager: Caller(pid=3384,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9323.943400] servicemanager: Caller(pid=3384,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9323.946878] servicemanager: Caller(pid=3384,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9323.947114] servicemanager: Caller(pid=3384,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9323.966449] servicemanager: Caller(pid=3387,uid=1047,sid=u:r:cameraserver:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
+[ 9323.966643] servicemanager: Caller(pid=3387,uid=1047,sid=u:r:cameraserver:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
+[ 9323.970962] servicemanager: Caller(pid=3384,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9323.971197] servicemanager: Caller(pid=3384,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9323.972733] servicemanager: Caller(pid=3384,uid=1041,sid=u:r:audioserver:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+[ 9323.992375] selinux: SELinux:  Could not stat /sys/devices/virtual/net/ipsec_test: No such file or directory.
+[ 9324.023805] servicemanager: Caller(pid=3384,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9324.023967] servicemanager: Caller(pid=3389,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[ 9324.024125] servicemanager: Caller(pid=3384,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9324.024887] servicemanager: Caller(pid=3384,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 9324.025632] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 359 (/system/bin/servicemanager)
+[ 9324.025805] servicemanager: Caller(pid=3384,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 9324.045235] init: Service 'tombstoned' (pid 3380) exited with status 1
+[ 9324.045267] init: Sending SIGKILL to service 'tombstoned' (pid 3380) process group...
+[ 9324.136510] DEBUG: Abort message: 'Error changing dalvik-cache ownership : I/O error'
+[ 9324.145368] init: Service 'zygote' (pid 3383) received SIGABRT
+[ 9324.145451] init: Sending SIGKILL to service 'zygote' (pid 3383) process group...
+[ 9324.176399] init: starting service 'exec 1187 (/system/bin/vdc volume abort_fuse)'...
+[ 9324.197985] init: ... started service 'exec 1187 (/system/bin/vdc volume abort_fuse)' has pid 3432
+[ 9324.198622] init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+[ 9324.198971] init: Sending SIGKILL to service 'audioserver' (pid 3384) process group...
+[ 9324.219577] init: Sending SIGKILL to service 'cameraserver' (pid 3387) process group...
+[ 9324.223763] init: Sending SIGKILL to service 'media' (pid 3388) process group...
+[ 9324.239482] init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+[ 9324.239552] init: Sending SIGKILL to service 'netd' (pid 3389) process group...
+[ 9324.246531] init: Command 'restart wificond' action=onrestart (<Service 'zygote' onrestart>:9) took 0ms and failed: service wificond not found
+[ 9324.250426] init: Service 'audioserver' (pid 3384) received SIGKILL
+[ 9324.250522] init: Command 'restart vendor.audio-hal' action=onrestart (<Service 'audioserver' onrestart>:1) took 0ms and failed: service vendor.audio-hal not found
+[ 9324.250593] init: Sending SIGKILL to service 'vendor.audio-hal-aidl' (pid 3381) process group...
+[ 9324.259858] init: Sending SIGKILL to service 'vendor.audio-effect-hal-aidl' (pid 3382) process group...
+[ 9324.261626] init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[ 9324.261660] init: Command 'restart audioproxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audioproxy_service not found
+[ 9324.261690] init: Command 'restart audio_input_service' action=onrestart (<Service 'audioserver' onrestart>:6) took 0ms and failed: service audio_input_service not found
+[ 9324.262880] init: Service 'vendor.audio-hal-aidl' (pid 3381) received SIGKILL
+[ 9324.263650] init: Service 'vendor.audio-effect-hal-aidl' (pid 3382) received SIGKILL
+[ 9324.264683] init: Service 'cameraserver' (pid 3387) received SIGKILL
+[ 9324.266535] init: Service 'media' (pid 3388) received SIGKILL
+[ 9324.267884] init: Service 'netd' (pid 3389) received SIGKILL
+[ 9324.268040] init: Command 'restart zygote_secondary' action=onrestart (<Service 'netd' onrestart>:2) took 0ms and failed: service zygote_secondary not found
+[ 9324.268870] init: Untracked process (pid: 3410 name: (crash_dump64) ppid: 1 pgrp: 3409 state: Z) did not have an associated service entry and will not be reaped
+[ 9324.269091] init: Untracked process (pid: 3412 name: (app_process64) ppid: 1 pgrp: 3412 state: Z) did not have an associated service entry and will not be reaped
+[ 9324.269178] init: Service 'exec 1187 (/system/bin/vdc volume abort_fuse)' (pid 3432) exited with status 0 oneshot service took 0.087000 seconds in background
+[ 9324.269262] init: Sending SIGKILL to service 'exec 1187 (/system/bin/vdc volume abort_fuse)' (pid 3432) process group...
+[ 9324.270951] init: Untracked process (pid: 3398 name: (iptables-restor) ppid: 1 pgrp: 3389 state: Z) did not have an associated service entry and will not be reaped
+[ 9324.271400] init: Untracked process (pid: 3399 name: (ip6tables-resto) ppid: 1 pgrp: 3389 state: Z) did not have an associated service entry and will not be reaped
+[ 9324.272383] init: starting service 'exec 1188 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[ 9324.289858] init: ... started service 'exec 1188 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 3434
+[ 9324.289971] init: SVC_EXEC service 'exec 1188 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 3434 (uid 1000 gid 1000+0 context default) started; waiting...
+[ 9324.303858] init: Service 'exec 1188 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 3434) exited with status 0 waiting took 0.026000 seconds
+[ 9324.303924] init: Sending SIGKILL to service 'exec 1188 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 3434) process group...
+[ 9328.858020] init: starting service 'tombstoned'...
+[ 9328.886667] init: ... started service 'tombstoned' has pid 3435
+[ 9328.887038] init: starting service 'vendor.audio-hal-aidl'...
+[ 9328.893844] init: ... started service 'vendor.audio-hal-aidl' has pid 3436
+[ 9328.894150] init: starting service 'vendor.audio-effect-hal-aidl'...
+[ 9328.899975] init: ... started service 'vendor.audio-effect-hal-aidl' has pid 3437
+[ 9328.900696] init: starting service 'zygote'...
+[ 9328.909635] init: ... started service 'zygote' has pid 3438
+[ 9328.910233] init: starting service 'audioserver'...
+[ 9328.915833] servicemanager: Caller(pid=3436,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IConfig/default in device VINTF manifest.
+[ 9328.916135] servicemanager: Caller(pid=3436,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9328.916425] servicemanager: Caller(pid=3436,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/r_submix in device VINTF manifest.
+[ 9328.916753] servicemanager: Caller(pid=3436,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 9328.917066] servicemanager: Caller(pid=3436,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/bluetooth in device VINTF manifest.
+[ 9328.917376] servicemanager: Caller(pid=3436,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/usb in device VINTF manifest.
+[ 9328.918201] servicemanager: Caller(pid=3437,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9328.918351] init: ... started service 'audioserver' has pid 3441
+[ 9328.918493] init: starting service 'cameraserver'...
+[ 9328.920790] init: ... started service 'cameraserver' has pid 3442
+[ 9328.920903] init: starting service 'media'...
+[ 9328.922566] init: ... started service 'media' has pid 3443
+[ 9328.922667] init: starting service 'netd'...
+[ 9328.924821] init: ... started service 'netd' has pid 3444
+[ 9328.925057] init: Command 'start vendor.audio-hal' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:50) took 0ms and failed: service vendor.audio-hal not found
+[ 9328.925071] init: service 'vendor.audio-hal-aidl' requested start, but it is already running (flags: 4, pid: 3436, started 35ms ago)
+[ 9328.925080] init: service 'vendor.audio-effect-hal-aidl' requested start, but it is already running (flags: 4, pid: 3437, started 28ms ago)
+[ 9328.925092] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:53) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[ 9328.925103] init: Command 'start audioproxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:54) took 0ms and failed: service audioproxy_service not found
+[ 9328.925111] init: Command 'start audio_input_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:55) took 0ms and failed: service audio_input_service not found
+[ 9328.983834] servicemanager: Caller(pid=3441,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9328.983956] servicemanager: Caller(pid=3441,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9328.986070] servicemanager: Caller(pid=3441,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9328.986169] servicemanager: Caller(pid=3441,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9329.000481] servicemanager: Caller(pid=3441,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9329.000738] servicemanager: Caller(pid=3441,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9329.002478] servicemanager: Caller(pid=3441,uid=1041,sid=u:r:audioserver:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+[ 9329.014271] init: Service 'tombstoned' (pid 3435) exited with status 1
+[ 9329.014288] init: Sending SIGKILL to service 'tombstoned' (pid 3435) process group...
+[ 9329.017794] servicemanager: Caller(pid=3442,uid=1047,sid=u:r:cameraserver:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
+[ 9329.017956] servicemanager: Caller(pid=3442,uid=1047,sid=u:r:cameraserver:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
+[ 9329.055490] servicemanager: Caller(pid=3441,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9329.055717] servicemanager: Caller(pid=3441,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9329.056563] servicemanager: Caller(pid=3441,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 9329.057263] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 359 (/system/bin/servicemanager)
+[ 9329.057483] servicemanager: Caller(pid=3441,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 9329.079363] servicemanager: Caller(pid=3444,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[ 9329.103354] DEBUG: Abort message: 'Error changing dalvik-cache ownership : I/O error'
+[ 9329.111426] init: Untracked process (pid: 3460 name: (crash_dump64) ppid: 1 pgrp: 3454 state: Z) did not have an associated service entry and will not be reaped
+[ 9329.113150] init: Service 'zygote' (pid 3438) received SIGABRT
+[ 9329.113167] init: Sending SIGKILL to service 'zygote' (pid 3438) process group...
+[ 9329.131249] init: starting service 'exec 1189 (/system/bin/vdc volume abort_fuse)'...
+[ 9329.150165] init: ... started service 'exec 1189 (/system/bin/vdc volume abort_fuse)' has pid 3486
+[ 9329.150904] init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+[ 9329.151313] init: Sending SIGKILL to service 'audioserver' (pid 3441) process group...
+[ 9329.175271] init: Sending SIGKILL to service 'cameraserver' (pid 3442) process group...
+[ 9329.180060] init: Sending SIGKILL to service 'media' (pid 3443) process group...
+[ 9329.194729] init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+[ 9329.194789] init: Sending SIGKILL to service 'netd' (pid 3444) process group...
+[ 9329.201527] init: Command 'restart wificond' action=onrestart (<Service 'zygote' onrestart>:9) took 0ms and failed: service wificond not found
+[ 9329.203475] init: Service 'audioserver' (pid 3441) received SIGKILL
+[ 9329.203520] init: Command 'restart vendor.audio-hal' action=onrestart (<Service 'audioserver' onrestart>:1) took 0ms and failed: service vendor.audio-hal not found
+[ 9329.203553] init: Sending SIGKILL to service 'vendor.audio-hal-aidl' (pid 3436) process group...
+[ 9329.207409] init: Sending SIGKILL to service 'vendor.audio-effect-hal-aidl' (pid 3437) process group...
+[ 9329.210309] init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[ 9329.210384] init: Command 'restart audioproxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audioproxy_service not found
+[ 9329.210453] init: Command 'restart audio_input_service' action=onrestart (<Service 'audioserver' onrestart>:6) took 0ms and failed: service audio_input_service not found
+[ 9329.211889] init: Service 'vendor.audio-hal-aidl' (pid 3436) received SIGKILL
+[ 9329.212887] init: Service 'vendor.audio-effect-hal-aidl' (pid 3437) received SIGKILL
+[ 9329.214708] init: Service 'cameraserver' (pid 3442) received SIGKILL
+[ 9329.217386] init: Service 'media' (pid 3443) received SIGKILL
+[ 9329.219852] init: Service 'netd' (pid 3444) received SIGKILL
+[ 9329.220178] init: Command 'restart zygote_secondary' action=onrestart (<Service 'netd' onrestart>:2) took 0ms and failed: service zygote_secondary not found
+[ 9329.223203] init: Untracked process (pid: 3465 name: (app_process64) ppid: 1 pgrp: 3465 state: Z) did not have an associated service entry and will not be reaped
+[ 9329.223366] init: Service 'exec 1189 (/system/bin/vdc volume abort_fuse)' (pid 3486) exited with status 0 oneshot service took 0.087000 seconds in background
+[ 9329.223416] init: Sending SIGKILL to service 'exec 1189 (/system/bin/vdc volume abort_fuse)' (pid 3486) process group...
+[ 9329.225065] init: Untracked process (pid: 3447 name: (iptables-restor) ppid: 1 pgrp: 3444 state: Z) did not have an associated service entry and will not be reaped
+[ 9329.225868] init: Untracked process (pid: 3448 name: (ip6tables-resto) ppid: 1 pgrp: 3444 state: Z) did not have an associated service entry and will not be reaped
+[ 9329.226666] init: starting service 'exec 1190 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[ 9329.253982] init: ... started service 'exec 1190 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 3488
+[ 9329.254100] init: SVC_EXEC service 'exec 1190 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 3488 (uid 1000 gid 1000+0 context default) started; waiting...
+[ 9329.269497] init: Service 'exec 1190 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 3488) exited with status 0 waiting took 0.038000 seconds
+[ 9329.269570] init: Sending SIGKILL to service 'exec 1190 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 3488) process group...
+[ 9333.869990] init: starting service 'tombstoned'...
+[ 9333.903884] init: ... started service 'tombstoned' has pid 3489
+[ 9333.904178] init: starting service 'vendor.audio-hal-aidl'...
+[ 9333.908661] init: ... started service 'vendor.audio-hal-aidl' has pid 3490
+[ 9333.908895] init: starting service 'vendor.audio-effect-hal-aidl'...
+[ 9333.913437] init: ... started service 'vendor.audio-effect-hal-aidl' has pid 3491
+[ 9333.913987] init: starting service 'zygote'...
+[ 9333.919561] init: ... started service 'zygote' has pid 3492
+[ 9333.919839] init: starting service 'audioserver'...
+[ 9333.925037] init: ... started service 'audioserver' has pid 3493
+[ 9333.925374] init: starting service 'cameraserver'...
+[ 9333.929620] servicemanager: Caller(pid=3490,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IConfig/default in device VINTF manifest.
+[ 9333.929756] servicemanager: Caller(pid=3490,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9333.929906] servicemanager: Caller(pid=3490,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/r_submix in device VINTF manifest.
+[ 9333.930091] servicemanager: Caller(pid=3490,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 9333.930222] servicemanager: Caller(pid=3490,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/bluetooth in device VINTF manifest.
+[ 9333.930345] servicemanager: Caller(pid=3490,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/usb in device VINTF manifest.
+[ 9333.931147] init: ... started service 'cameraserver' has pid 3496
+[ 9333.931274] init: starting service 'media'...
+[ 9333.931604] servicemanager: Caller(pid=3491,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9333.935147] init: ... started service 'media' has pid 3497
+[ 9333.935273] init: starting service 'netd'...
+[ 9333.937478] init: ... started service 'netd' has pid 3498
+[ 9333.937770] init: Command 'start vendor.audio-hal' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:50) took 0ms and failed: service vendor.audio-hal not found
+[ 9333.937788] init: service 'vendor.audio-hal-aidl' requested start, but it is already running (flags: 4, pid: 3490, started 31ms ago)
+[ 9333.937797] init: service 'vendor.audio-effect-hal-aidl' requested start, but it is already running (flags: 4, pid: 3491, started 26ms ago)
+[ 9333.937810] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:53) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[ 9333.937856] init: Command 'start audioproxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:54) took 0ms and failed: service audioproxy_service not found
+[ 9333.937868] init: Command 'start audio_input_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:55) took 0ms and failed: service audio_input_service not found
+[ 9333.962202] servicemanager: Caller(pid=3493,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9333.962303] servicemanager: Caller(pid=3493,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9333.964253] servicemanager: Caller(pid=3493,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9333.964339] servicemanager: Caller(pid=3493,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9333.977384] servicemanager: Caller(pid=3493,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9333.977531] servicemanager: Caller(pid=3493,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9333.979445] servicemanager: Caller(pid=3493,uid=1041,sid=u:r:audioserver:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+[ 9334.025577] servicemanager: Caller(pid=3496,uid=1047,sid=u:r:cameraserver:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
+[ 9334.025783] servicemanager: Caller(pid=3496,uid=1047,sid=u:r:cameraserver:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
+[ 9334.032800] servicemanager: Caller(pid=3493,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9334.032890] servicemanager: Caller(pid=3493,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9334.033696] servicemanager: Caller(pid=3493,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 9334.034251] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 359 (/system/bin/servicemanager)
+[ 9334.034342] servicemanager: Caller(pid=3493,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[ 9334.039636] servicemanager: Caller(pid=3498,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+[ 9334.047558] init: Service 'tombstoned' (pid 3489) exited with status 1
+[ 9334.047592] init: Sending SIGKILL to service 'tombstoned' (pid 3489) process group...
+[ 9334.139880] DEBUG: Abort message: 'Error changing dalvik-cache ownership : I/O error'
+[ 9334.145719] init: Untracked process (pid: 3515 name: (crash_dump64) ppid: 1 pgrp: 3514 state: Z) did not have an associated service entry and will not be reaped
+[ 9334.147714] init: Service 'zygote' (pid 3492) received SIGABRT
+[ 9334.147751] init: Sending SIGKILL to service 'zygote' (pid 3492) process group...
+[ 9334.173431] init: starting service 'exec 1191 (/system/bin/vdc volume abort_fuse)'...
+[ 9334.194162] init: ... started service 'exec 1191 (/system/bin/vdc volume abort_fuse)' has pid 3540
+[ 9334.194917] init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+[ 9334.195274] init: Sending SIGKILL to service 'audioserver' (pid 3493) process group...
+[ 9334.213848] init: Sending SIGKILL to service 'cameraserver' (pid 3496) process group...
+[ 9334.226673] init: Sending SIGKILL to service 'media' (pid 3497) process group...
+[ 9334.231396] init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
+[ 9334.231439] init: Sending SIGKILL to service 'netd' (pid 3498) process group...
+[ 9334.239515] init: Command 'restart wificond' action=onrestart (<Service 'zygote' onrestart>:9) took 0ms and failed: service wificond not found
+[ 9334.242608] init: Service 'audioserver' (pid 3493) received SIGKILL
+[ 9334.242696] init: Command 'restart vendor.audio-hal' action=onrestart (<Service 'audioserver' onrestart>:1) took 0ms and failed: service vendor.audio-hal not found
+[ 9334.242765] init: Sending SIGKILL to service 'vendor.audio-hal-aidl' (pid 3490) process group...
+[ 9334.247040] init: Sending SIGKILL to service 'vendor.audio-effect-hal-aidl' (pid 3491) process group...
+[ 9334.249467] init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+[ 9334.249541] init: Command 'restart audioproxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audioproxy_service not found
+[ 9334.249609] init: Command 'restart audio_input_service' action=onrestart (<Service 'audioserver' onrestart>:6) took 0ms and failed: service audio_input_service not found
+[ 9334.251523] init: Service 'vendor.audio-hal-aidl' (pid 3490) received SIGKILL
+[ 9334.252776] init: Service 'vendor.audio-effect-hal-aidl' (pid 3491) received SIGKILL
+[ 9334.254846] init: Service 'cameraserver' (pid 3496) received SIGKILL
+[ 9334.257935] init: Service 'media' (pid 3497) received SIGKILL
+[ 9334.259467] init: Service 'netd' (pid 3498) received SIGKILL
+[ 9334.259629] init: Command 'restart zygote_secondary' action=onrestart (<Service 'netd' onrestart>:2) took 0ms and failed: service zygote_secondary not found
+[ 9334.260772] init: Untracked process (pid: 3530 name: (app_process64) ppid: 1 pgrp: 3530 state: Z) did not have an associated service entry and will not be reaped
+[ 9334.260930] init: Service 'exec 1191 (/system/bin/vdc volume abort_fuse)' (pid 3540) exited with status 0 oneshot service took 0.082000 seconds in background
+[ 9334.260982] init: Sending SIGKILL to service 'exec 1191 (/system/bin/vdc volume abort_fuse)' (pid 3540) process group...
+[ 9334.262207] init: Untracked process (pid: 3510 name: (iptables-restor) ppid: 1 pgrp: 3498 state: Z) did not have an associated service entry and will not be reaped
+[ 9334.262424] init: Untracked process (pid: 3511 name: (ip6tables-resto) ppid: 1 pgrp: 3498 state: Z) did not have an associated service entry and will not be reaped
+[ 9334.262978] init: starting service 'exec 1192 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+[ 9334.294082] init: ... started service 'exec 1192 (/system/bin/flags_health_check UPDATABLE_CRASHING)' has pid 3542
+[ 9334.294184] init: SVC_EXEC service 'exec 1192 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 3542 (uid 1000 gid 1000+0 context default) started; waiting...
+[ 9334.344604] init: Service 'exec 1192 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 3542) exited with status 0 waiting took 0.077000 seconds
+[ 9334.344643] init: Sending SIGKILL to service 'exec 1192 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 3542) process group...
+[ 9338.882102] init: starting service 'tombstoned'...
+[ 9338.918487] init: ... started service 'tombstoned' has pid 3543
+[ 9338.918842] init: starting service 'vendor.audio-hal-aidl'...
+[ 9338.925487] init: ... started service 'vendor.audio-hal-aidl' has pid 3544
+[ 9338.925773] init: starting service 'vendor.audio-effect-hal-aidl'...
+[ 9338.931970] init: ... started service 'vendor.audio-effect-hal-aidl' has pid 3545
+[ 9338.932525] init: starting service 'zygote'...
+[ 9338.939842] init: ... started service 'zygote' has pid 3546
+[ 9338.940233] init: starting service 'audioserver'...
+[ 9338.947613] servicemanager: Caller(pid=3544,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IConfig/default in device VINTF manifest.
+[ 9338.947750] servicemanager: Caller(pid=3544,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+[ 9338.947889] servicemanager: Caller(pid=3544,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/r_submix in device VINTF manifest.
+[ 9338.948074] servicemanager: Caller(pid=3544,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 9338.948231] servicemanager: Caller(pid=3544,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/bluetooth in device VINTF manifest.
+[ 9338.948332] servicemanager: Caller(pid=3544,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/usb in device VINTF manifest.
+[ 9338.950758] servicemanager: Caller(pid=3545,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+[ 9338.952331] init: ... started service 'audioserver' has pid 3549
+[ 9338.952657] init: starting service 'cameraserver'...
+[ 9338.958243] init: ... started service 'cameraserver' has pid 3550
+[ 9338.958370] init: starting service 'media'...
+[ 9338.960146] init: ... started service 'media' has pid 3551

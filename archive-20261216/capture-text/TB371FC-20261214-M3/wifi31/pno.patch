@@ -1,0 +1,55 @@
+diff --git before/device/lenovo/tb371fc/tb371fc.mk after/device/lenovo/tb371fc/tb371fc.mk
+index b194d04..5a007ea 100644
+--- before/device/lenovo/tb371fc/tb371fc.mk
++++ after/device/lenovo/tb371fc/tb371fc.mk
+@@ -30,3 +30,9 @@ PRODUCT_COPY_FILES += \
+     device/lenovo/tb371fc/migration/mediaextractor.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
+ 
+ $(call inherit-product, device/lenovo/tb371fc/device.mk)
++
++# Software PNO requires both Wi-Fi resources and a platform bootstrap key.
++# The QCA6390 WoW network detector is not a scheduled scan engine.
++PRODUCT_PACKAGES += TB371FCWifiPno
++PRODUCT_COPY_FILES += \
++    device/lenovo/tb371fc/wifi/pno/device-config-defaults:$(TARGET_COPY_OUT_SYSTEM)/etc/device-config-defaults
+diff --git after/device/lenovo/tb371fc/wifi/pno/TB371FCWifiPno/Android.bp after/device/lenovo/tb371fc/wifi/pno/TB371FCWifiPno/Android.bp
+new file mode 100644
+index 0000000..56ab4ed
+--- /dev/null
++++ after/device/lenovo/tb371fc/wifi/pno/TB371FCWifiPno/Android.bp
+@@ -0,0 +1,5 @@
++runtime_resource_overlay {
++    name: "TB371FCWifiPno",
++    vendor: true,
++    sdk_version: "current",
++}
+diff --git after/device/lenovo/tb371fc/wifi/pno/TB371FCWifiPno/AndroidManifest.xml after/device/lenovo/tb371fc/wifi/pno/TB371FCWifiPno/AndroidManifest.xml
+new file mode 100644
+index 0000000..91b47d1
+--- /dev/null
++++ after/device/lenovo/tb371fc/wifi/pno/TB371FCWifiPno/AndroidManifest.xml
+@@ -0,0 +1,8 @@
++<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++    package="com.lenovo.tb371fc.wifi.pno">
++    <application android:hasCode="false" />
++    <overlay android:targetPackage="com.android.wifi.resources"
++        android:targetName="WifiCustomization"
++        android:isStatic="true"
++        android:priority="3" />
++</manifest>
+diff --git after/device/lenovo/tb371fc/wifi/pno/TB371FCWifiPno/res/values/config.xml after/device/lenovo/tb371fc/wifi/pno/TB371FCWifiPno/res/values/config.xml
+new file mode 100644
+index 0000000..b5487bf
+--- /dev/null
++++ after/device/lenovo/tb371fc/wifi/pno/TB371FCWifiPno/res/values/config.xml
+@@ -0,0 +1,3 @@
++<resources>
++    <bool name="config_wifiSwPnoEnabled">true</bool>
++</resources>
+diff --git after/device/lenovo/tb371fc/wifi/pno/device-config-defaults after/device/lenovo/tb371fc/wifi/pno/device-config-defaults
+new file mode 100644
+index 0000000..fa8f4cb
+--- /dev/null
++++ after/device/lenovo/tb371fc/wifi/pno/device-config-defaults
+@@ -0,0 +1 @@
++wifi:software_pno_enabled=enabled

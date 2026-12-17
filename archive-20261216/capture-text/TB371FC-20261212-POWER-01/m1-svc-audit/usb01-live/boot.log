@@ -1,0 +1,175 @@
+--------- beginning of main
+     7.358   967   967 W linker  : Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+     7.363   968   968 W linker  : Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+--------- beginning of crash
+     7.388   969   969 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+--------- beginning of system
+     7.402   977   977 I vold    : Vold 3.0 (the awakening) firing up
+     7.402   977   977 D vold    : Detected support for: ext4 f2fs vfat
+     7.405   977   977 I vold    : [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+     7.417   977   977 D vold    : VoldNativeService::start() completed OK
+     7.422   977   977 D vold    : VendorVoldNativeService::try_start() completed OK
+--------- beginning of kernel
+     7.380     0     0 I servicemanager: Starting sm instance on /dev/binder
+     7.425     0     0 I servicemanager: getDeviceHalManifest: Reading VINTF information.
+     7.427     0     0 I servicemanager: Loaded APEX Infos from /bootstrap-apex/apex-info-list.xml
+     7.429     0     0 I servicemanager: Loaded APEX Infos from /bootstrap-apex/apex-info-list.xml
+     7.429     0     0 I servicemanager: getDeviceHalManifest: Successfully processed VINTF information
+     7.429     0     0 I servicemanager: getFrameworkHalManifest: Reading VINTF information.
+     7.430     0     0 I servicemanager: Loaded APEX Infos from /bootstrap-apex/apex-info-list.xml
+     7.430     0     0 I servicemanager: getFrameworkHalManifest: Successfully processed VINTF information
+     7.430     0     0 I servicemanager: Caller(pid=977,uid=0,sid=u:r:vold:s0) Found android.system.vold.IVold/default in framework VINTF manifest.
+     7.430     0     0 I servicemanager: Caller(pid=977,uid=0,sid=u:r:vold:s0) Found android.system.vold.IVold/default in framework VINTF manifest.
+     7.638     0     0 I servicemanager: Caller(pid=1006,uid=1000,sid=u:r:system_suspend:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+     7.643  1010  1010 I BootControlTB371FC: registered android.hardware.boot.IBootControl/default
+     7.651     0     0 I servicemanager: Caller(pid=1010,uid=0,sid=u:r:hal_bootctl_default:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
+     7.657     0     0 I servicemanager: Caller(pid=1009,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.keymint.IKeyMintDevice/default in device VINTF manifest.
+     7.657     0     0 I servicemanager: Caller(pid=1009,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.secureclock.ISecureClock/default in device VINTF manifest.
+     7.658     0     0 I servicemanager: Caller(pid=1009,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.sharedsecret.ISharedSecret/default in device VINTF manifest.
+     7.658     0     0 I servicemanager: Caller(pid=1009,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+     7.652   977   977 D vold    : fscrypt_mount_metadata_encrypted: /data encrypt: 0 format: 0 with null block device: /dev/block/by-name/userdata with zoned 0 length: 0
+     7.652   977   977 D vold    : metadata_key_dir/key: /metadata/vold/tb371fc/metadata_encryption/key
+     7.652   977   977 D vold    : Key exists, using: /metadata/vold/tb371fc/metadata_encryption/key
+     7.661     0     0 I servicemanager: Caller(pid=977,uid=0,sid=u:r:vold:s0) Since 'android.system.keystore2.IKeystoreService/default' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+     7.716     0     0 I servicemanager: Caller(pid=1007,uid=1017,sid=u:r:keystore:s0) Found android.system.keystore2.IKeystoreService/default in framework VINTF manifest.
+     7.712   977   977 D vold    : Mounting metadata-encrypted filesystem:/data
+     7.721     0     0 I servicemanager: Caller(pid=977,uid=0,sid=u:r:vold:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
+     7.713   977   977 I vold    : Using AIDL version of IBootControl
+     7.754   977   977 I vold    : [libfs_mgr] __mount(source=/dev/block/mapper/userdata,target=/data,type=f2fs)=0: Success
+     7.755   977   977 D vold    : Mounted /data
+     7.769     0     0 I servicemanager: Caller(pid=977,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.system.keystore2.IKeystoreService/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+     7.805   977   977 I vold    : fscrypt_initialize_systemwide_keys
+     7.806   977   977 D vold    : Key exists, using: /data/unencrypted/key
+     7.810   977   977 D vold    : Installed fscrypt key with ref 99f152a9ab9257b1d1662b8eacecdc63 to /data
+     7.812   977   977 I vold    : Wrote system DE key reference to:/data/unencrypted/ref
+     7.812   977   977 D vold    : Generating raw storage key
+     7.813   977   977 D vold    : Installed fscrypt key with ref 7458e606b34e82994afc575e85e515ad to /data
+     7.813   977   977 I vold    : Wrote per boot key reference to:/data/unencrypted/per_boot_ref
+     8.072     0     0 I servicemanager: Notifying apexservice they do (previously: don't) have clients when service is guaranteed to be in use
+     8.345   977   977 D vold    : fscrypt_init_user0
+     8.345   977   977 D vold    : Preparing: /data/misc/vold/user_keys
+     8.351   977   977 D vold    : Preparing: /data/misc/vold/user_keys/ce
+     8.352   977   977 D vold    : Preparing: /data/misc/vold/user_keys/de
+     8.358   977   977 D vold    : Installed fscrypt key with ref 94a05003729a1dcf95c29ac710c21f44 to /data
+     8.358   977   977 D vold    : Installed de key for user 0
+     8.359   977   977 D vold    : Preparing: /data/data
+     8.360   977   977 D vold    : Preparing: /data/user/0
+     8.360   977   977 D vold    : Preparing: /data/media/obb
+     8.361   977   977 D vold    : fscrypt_prepare_user_storage for volume null, user 0, flags 1
+     8.361   977   977 D vold    : Preparing: /data/system/users/0
+     8.361   977   977 D vold    : Preparing: /data/misc/profiles/cur/0
+     8.362   977   977 D vold    : Preparing: /data/system_de/0
+     8.363   977   977 I vold    : Verified that /data/system_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     8.363   977   977 D vold    : Preparing: /data/vendor_de/0
+     8.363   977   977 I vold    : Verified that /data/vendor_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     8.363   977   977 D vold    : Preparing: /data/misc_de/0
+     8.364   977   977 I vold    : Verified that /data/misc_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     8.364   977   977 D vold    : Preparing: /data/user_de/0
+     8.364   977   977 I vold    : Verified that /data/user_de/0 has the encryption policy 94a05003729a1dcf95c29ac710c21f44 v2 modes 1/4 flags 0x2
+     8.364   977   977 D vold    : /system/bin/vold_prepare_subdirs
+     8.364   977   977 D vold    :     prepare
+     8.364   977   977 D vold    :     
+     8.365   977   977 D vold    :     0
+     8.365   977   977 D vold    :     1
+     9.143     0     0 I servicemanager: getDeviceHalManifest: Reloading VINTF information.
+     9.143     0     0 I servicemanager: getDeviceHalManifest: Reading VINTF information.
+     9.146     0     0 I servicemanager: Loaded APEX Infos from /apex/apex-info-list.xml
+     9.150     0     0 I servicemanager: Loaded APEX Infos from /apex/apex-info-list.xml
+     9.150     0     0 I servicemanager: getDeviceHalManifest: Successfully processed VINTF information
+     9.150     0     0 I servicemanager: getFrameworkHalManifest: Reloading VINTF information.
+     9.150     0     0 I servicemanager: getFrameworkHalManifest: Reading VINTF information.
+     9.152     0     0 I servicemanager: Loaded APEX Infos from /apex/apex-info-list.xml
+     9.154     0     0 I servicemanager: getFrameworkHalManifest: Successfully processed VINTF information
+     9.154     0     0 I servicemanager: Caller(pid=1185,uid=1002,sid=u:r:hal_bluetooth_btlinux:s0) Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+     9.653     0     0 I servicemanager: Caller(pid=1188,uid=0,sid=u:r:netd:s0) Found android.system.net.netd.INetd/default in framework VINTF manifest.
+     9.681  1224  1224 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.cas@1.2-service": library "android.hardware.cas@1.1.so" not found: needed by main executable
+     9.694  1222  1222 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+     9.698  1226  1226 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.drm@1.3-service.widevine": cannot locate symbol "CBS_init" referenced by "/vendor/lib64/libwvhidl.so"...
+     9.703  1231  1231 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti": library "android.hardware.neuralnetworks@1.0.so" not found: needed by main executable
+     9.720     0     0 I servicemanager: Caller(pid=1236,uid=1000,sid=u:r:hal_usb_default:s0) Found android.hardware.usb.IUsb/default in device VINTF manifest.
+     9.724     0     0 I servicemanager: Caller(pid=1229,uid=1000,sid=u:r:hal_light_default:s0) Found android.hardware.light.ILights/default in device VINTF manifest.
+     9.723  1238  1238 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+     9.755     0     0 I servicemanager: Caller(pid=1234,uid=1010,sid=u:r:hal_wifi_default:s0) Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+     9.748  1248  1248 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+     9.755  1251  1251 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service": library "android.hardware.thermal@2.0.so" not found: needed by main executable
+     9.765  1252  1252 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+     9.790     0     0 I servicemanager: Caller(pid=1232,uid=1000,sid=u:r:hal_power_default:s0) Found android.hardware.power.IPower/default in device VINTF manifest.
+     9.802     0     0 I servicemanager: Caller(pid=1263,uid=1000,sid=u:r:hal_vibrator_default:s0) Found android.hardware.vibrator.IVibrator/default in device VINTF manifest.
+     9.803     0     0 I servicemanager: Caller(pid=1263,uid=1000,sid=u:r:hal_vibrator_default:s0) Found android.hardware.vibrator.IVibratorManager/default in device VINTF manifest.
+     9.813     0     0 I servicemanager: Caller(pid=1233,uid=1000,sid=u:r:hal_graphics_composer_default:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+     9.815     0     0 I servicemanager: Caller(pid=1221,uid=1000,sid=u:r:hal_graphics_allocator_default:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+     9.879  1296  1296 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/vndservicemanager": cannot locate symbol "_ZNK7android8BpBinder6handleEv" referenced by "/vendor/bin/vndservicemanager"...
+     9.944     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+     9.944     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+     9.954     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Since 'android.hardware.audio.core.IConfig/default' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+     9.955     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service android.hardware.audio.core.IConfig/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+     9.959     0     0 I servicemanager: Caller(pid=1267,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IConfig/default in device VINTF manifest.
+     9.960     0     0 I servicemanager: Caller(pid=1267,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+     9.960     0     0 I servicemanager: Caller(pid=1267,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/r_submix in device VINTF manifest.
+     9.960     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+     9.961     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+     9.961     0     0 I servicemanager: Caller(pid=1267,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+     9.961     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Since 'android.hardware.audio.effect.IFactory/default' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+     9.961     0     0 I servicemanager: Caller(pid=1267,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/bluetooth in device VINTF manifest.
+     9.961     0     0 I servicemanager: Caller(pid=1267,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/usb in device VINTF manifest.
+     9.961     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service android.hardware.audio.effect.IFactory/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+     9.963     0     0 I servicemanager: Caller(pid=1270,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+     9.988     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+     9.988     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+     9.991     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+    10.047     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+    10.047     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
+    10.049     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+    10.050     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+    10.165     0     0 I servicemanager: Caller(pid=1291,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+    10.171     0     0 I servicemanager: Caller(pid=1233,uid=1000,sid=u:r:hal_graphics_composer_default:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+    10.172     0     0 I servicemanager: Caller(pid=1233,uid=1000,sid=u:r:hal_graphics_composer_default:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+    10.172     0     0 I servicemanager: Caller(pid=1233,uid=1000,sid=u:r:hal_graphics_composer_default:s0) Found mapper/minigbm in device VINTF manifest.
+    10.292  1420  1420 F linker  : CANNOT LINK EXECUTABLE "/system/vendor/bin/qcom-system-daemon": library "libandroidicu.so" not found: needed by /vendor/lib64/libxml2.so in namespace (default)
+    10.331  1445  1445 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wifidisplayhalservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+    10.400  1456  1456 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/wfdvndservice": library "libminijail.so" not found: needed by /vendor/lib/libavservices_minijail.so in namespace (default)
+    10.456     0     0 I servicemanager: Caller(pid=1491,uid=0,sid=u:r:usbd:s0) Could not find android.hardware.usb.gadget.IUsbGadget/default in the VINTF manifest. No alternative instances declared in VINTF.
+    10.469     0     0 I servicemanager: Caller(pid=1484,uid=1000,sid=u:r:gatekeeperd:s0) Could not find android.hardware.gatekeeper.IGatekeeper/default in the VINTF manifest. No alternative instances declared in VINTF.
+    10.520  1487  1487 I update_engine: [INFO:main.cc(53)] Using temp dir /data/misc/update_engine/tmp
+    10.522  1487  1487 I update_engine: [INFO:main.cc(62)] A/B Update Engine starting
+    10.526  1487  1487 I update_engine: [INFO:BootControlClient.cpp(402)] Using AIDL version of IBootControl
+    10.527  1487  1487 I update_engine: [INFO:boot_control_android.cc(64)] Loaded boot control hal.
+    10.533     0     0 I servicemanager: Caller(pid=1487,uid=0,sid=u:r:update_engine:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
+    10.529  1487  1487 I update_engine: [INFO:daemon_state_android.cc(44)] Booted in dev mode.
+    10.530  1487  1487 I update_engine: [INFO:daemon_state_android.cc(45)] Booted non-official build.
+    10.535  1487  1487 I update_engine: [INFO:update_attempter_android.cc(1141)] No previous slot info, either OTA is never installed, or data is wiped.
+    10.536  1487  1487 I update_engine: [INFO:update_attempter_android.cc(230)] OTAResult::NOT_ATTEMPTED
+    10.542  1487  1487 I update_engine: [INFO:update_attempter_android.cc(1025)] Clearing update complete marker.
+    10.544  1487  1487 I update_engine: [INFO:update_attempter_android.cc(1590)] Scheduling CleanupPreviousUpdateAction.
+    10.545  1487  1487 I update_engine: [INFO:action_processor.cc(51)] ActionProcessor: starting CleanupPreviousUpdateAction
+    10.546  1487  1487 I update_engine: [INFO:cleanup_previous_update_action.cc(150)] Starting/resuming CleanupPreviousUpdateAction
+    10.609     0     0 I servicemanager: Caller(pid=1472,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+    10.609     0     0 I servicemanager: Caller(pid=1472,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+    10.611     0     0 I servicemanager: Caller(pid=1472,uid=1046,sid=u:r:mediaswcodec:s0) Could not find android.hardware.media.c2.IComponentStore/default in the VINTF manifest. No alternative instances declared in VINTF.
+    10.660     0     0 I servicemanager: Caller(pid=1430,uid=1047,sid=u:r:cameraserver:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
+    10.660     0     0 I servicemanager: Caller(pid=1430,uid=1047,sid=u:r:cameraserver:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
+    10.667  1532  1532 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64": library "android.hardware.camera.provider@2.4.so" not found: needed by main executable
+    11.010     0     0 I servicemanager: Caller(pid=1291,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+    11.011     0     0 I servicemanager: Caller(pid=1291,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+    11.012     0     0 I servicemanager: Caller(pid=1291,uid=1000,sid=u:r:surfaceflinger:s0) Found mapper/minigbm in device VINTF manifest.
+    11.050     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+    11.051     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+    11.170     0     0 I servicemanager: Caller(pid=1566,uid=1003,sid=u:r:bootanim:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+    11.170     0     0 I servicemanager: Caller(pid=1566,uid=1003,sid=u:r:bootanim:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+    11.171     0     0 I servicemanager: Caller(pid=1566,uid=1003,sid=u:r:bootanim:s0) Found mapper/minigbm in device VINTF manifest.
+    11.217     0     0 I servicemanager: Caller(pid=1291,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.power.IPower/default in device VINTF manifest.
+    11.365     0     0 I servicemanager: Caller(pid=1578,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+    11.368     0     0 I servicemanager: Caller(pid=1578,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.stats.IStats/default in framework VINTF manifest.
+    11.368     0     0 I servicemanager: Caller(pid=1578,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.memtrack.IMemtrack/default in the VINTF manifest. No alternative instances declared in VINTF.
+    11.363  1578  1578 I ActivityManager: Memory class: 384
+    11.370  1578  1666 D ActivityManager: BinderMonitor enabled
+    11.407     0     0 I servicemanager: Caller(pid=1578,uid=1000,sid=u:r:system_server:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+    11.409     0     0 I servicemanager: Caller(pid=1578,uid=1000,sid=u:r:system_server:s0) Found android.hardware.power.IPower/default in device VINTF manifest.
+    11.413     0     0 I servicemanager: Caller(pid=1578,uid=1000,sid=u:r:system_server:s0) Found android.hardware.light.ILights/default in device VINTF manifest.
+    12.051     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+    12.052     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+    12.338     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Since 'sensor_privacy' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+    12.339     0     0 I servicemanager: Caller(pid=1284,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service sensor_privacy as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+    12.341  1578  1660 I ActivityManager: Connection with lmkd established
+    12.383     0     0 I servicemanager: Caller(pid=1578,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.sensors.ISensors/default in the VINTF manifest. No alternative instances declared in VINTF.
+    12.385     0     0 I servicemanager: Caller(pid=1578,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.

@@ -1,0 +1,13 @@
+b95c91d8490d1d06492400df631733e3de683d0c539beb3edfb824417dba3b04  /mnt/aosp17/tb371fc-native21.YAJtGibn/merged-202704
+b56cb19d773e9ce22ec94056ccc176270a5509fd7e45ca3906e0982d92e429a6  /mnt/aosp17/tb371fc-wlan24.1VsfpCnZ/merged-202704
+b56cb19d773e9ce22ec94056ccc176270a5509fd7e45ca3906e0982d92e429a6  /mnt/aosp17/tb371fc-native23.k7rzv1Ee/merged-202704
+kernel -> vendor_firmware_file:dir search allow
+kernel -> vendor_firmware_file:system firmware_load deny
+kernel -> vendor_firmware_file:dir search allow
+kernel -> vendor_firmware_file:system firmware_load deny
+kernel -> vendor_tb_ath11k_firmware:file read allow
+kernel -> vendor_tb_ath11k_firmware:file open allow
+kernel -> vendor_tb_ath11k_firmware:file getattr allow
+kernel -> vendor_tb_ath11k_firmware:system firmware_load allow
+kernel -> vendor_tb_ath11k_firmware:file write deny
+vendor_init -> vendor_tb_ath11k_firmware:system firmware_load deny

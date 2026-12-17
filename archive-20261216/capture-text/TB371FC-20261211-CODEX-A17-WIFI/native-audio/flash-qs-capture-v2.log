@@ -1,0 +1,46 @@
+**********************
+PowerShell transcript start
+Start time: 20261211215413
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1209-1414-0_26.1209.1414.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$ErrorActionPreference='Stop'
+$d='D:/capture/TB371FC-20261211-CODEX-A17-WIFI'
+$file="$d/native-audio/flash-native-qs-boot.ps1"
+$script=[IO.File]::ReadAllText("$d/charging/flash-rc12-pmic.ps1")
+$script=$script.Replace("D:/WSL/A17-RC11/boot_a_RC12.img","$d/charging/boot_a_RC12-native-pm8150b.img").Replace('f99c4cdeb5c897f30a78e9ff73f052070f91d14a7e1b17efad24babeca0a9cdc','395a632504036b33b84c51045b99ddfa75b4bd83f3b05b7777dedeafb04dc3da').Replace('head -c 66424832','head -c 66531328').Replace('boot_a_RC12-native-pm8150b.img''`r`n$baseSha','boot_a_RC12-native-qs-capture-v2.img''`r`n$baseSha').Replace("Join-Path `$PSScriptRoot 'boot_a_RC12-native-pm8150b.img'","Join-Path `$PSScriptRoot 'boot_a_RC12-native-qs-capture-v2.img'").Replace('$PSScriptRoot/SHA256SUMS','$PSScriptRoot/BOOT-V2.SHA256').Replace('flash-power-verified.log','flash-qs-capture-v2.log')
+[IO.File]::WriteAllText($file,$script,[Text.Encoding]::ASCII)
+$pre=Get-Content -LiteralPath $file -TotalCount 11
+$pre
+& $file
+Process ID: 31476
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is D:\capture\TB371FC-20261211-CODEX-A17-WIFI\native-audio/flash-qs-capture-v2.log
+2026-12-11T21:54:13.1849962+08:00
+
+2026-12-11T21:54:22.7712973+08:00
+product=spinel
+serialno=TB371FC-UNIT-A
+current-slot=a
+unlocked=yes
+battery-soc-ok=yes
+
+
+2026-12-11T21:56:16.9854552+08:00
+boot_a readback bytes=66650112 sha=3518a784260fb3532c859fb7ca943e1001343971fb49906e822141ec368afb96  -
+
+**********************
+PowerShell transcript end
+End time: 20261211215617
+**********************

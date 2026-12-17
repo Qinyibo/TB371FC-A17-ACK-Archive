@@ -1,0 +1,5 @@
+$ ls /sys/kernel/kexec 2>&1; cat /sys/kernel/kexec_crash_size 2>&1; ls /sys/fs/pstore 2>&1 | head
+
+ls: /sys/kernel/kexec: No such file or directory
+cat: /sys/kernel/kexec_crash_size: No such file or directory
+ls: /sys/fs/pstore: No such file or directory

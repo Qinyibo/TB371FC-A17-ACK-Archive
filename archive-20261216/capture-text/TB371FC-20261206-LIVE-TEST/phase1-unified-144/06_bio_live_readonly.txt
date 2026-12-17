@@ -1,0 +1,51 @@
+﻿=== BOARD & KERNEL ===
+boot_completed=1
+kernel=6.18.65-tb371fc-android16-firststage
+selinux=Permissive
+cmdline=rdinit=/init log_buf_len=4M clk_ignore_unused panic=10 console=ttyGS0 lsm=landlock,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive loglevel=8 cpuidle.off=1 cpufreq.off=1 androidboot.boot_devices=soc@0/1d84000.ufshc androidboot.verifiedbootstate=orange androidboot.tb371fc_usb_adb=1 firmware_class.path=/vendor/firmware androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=TB371FC-UNIT-A androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc androidboot.pcbaverinfo=SOVP androidboot.hwboardid=SOVP_Prc androidboot.secureboot=1
+=== REGULATORS & GPIO PINS ===
+/sys/class/regulator/regulator.7 name=vreg_bob state=enabled uV=3032000
+debugfs/gpio not readable or no match
+=== DT BIOMETRIC / CAMERA NODES ===
+/proc/device-tree/goodix_fp ABSENT
+/proc/device-tree/goodix-wiring-diag ABSENT
+/proc/device-tree/soc@0/geniqup@9c0000/spi@990000 status=disabled compat=qcom,geni-spi,
+/proc/device-tree/soc@0/pcie@1c10000 status=disabled compat=qcom,pcie-sm8250,
+/proc/device-tree/soc@0/cci@ac50000 status=disabled compat=qcom,sm8250-cci,qcom,msm8996-cci,
+=== SERVICES, NODES & FEATURES ===
+init.svc.vendor.fps_hal=running
+init.svc.fps_hal=
+init.svc.vendor.qseecomd=
+init.svc.qseecomd=
+init.svc.vendor.keymint-default=running
+init.svc.vendor.camera-provider-2-4=running
+/dev/goodix_fp missing
+/dev/qseecom missing
+/dev/tee0 missing
+/dev/teepriv0 missing
+crw-rw---- 1 root camera u:object_r:video_device:s0  81,   0 2026-01-08 20:55 /dev/video0
+crw-rw---- 1 root camera u:object_r:video_device:s0  506,   0 2026-01-08 20:55 /dev/media0
+feature:android.hardware.biometrics.face
+feature:android.hardware.camera
+feature:android.hardware.camera.any
+feature:android.hardware.camera.autofocus
+feature:android.hardware.camera.capability.manual_post_processing
+feature:android.hardware.camera.capability.manual_sensor
+feature:android.hardware.camera.capability.raw
+feature:android.hardware.camera.flash
+feature:android.hardware.camera.level.full
+DM,FM,FC Y android.hardware.biometrics.fingerprint@2.1::IBiometricsFingerprint/default                            N/A N/A  
+DM       Y vendor.qti.hardware.fingerprint@1.0::IQtiExtendedFingerprint/default                                   N/A N/A  
+X        ? android.hardware.gatekeeper@1.0::I*/* (/vendor/lib/hw/) (-qti)                                         N/A N/A  
+X        ? android.hardware.gatekeeper@1.0::I*/* (/vendor/lib64/hw/) (-qti)                                       N/A N/A  
+X        ? vendor.qti.hardware.qseecom@1.0::I*/* (/vendor/lib/hw/)                                                N/A N/A  
+X        ? vendor.qti.hardware.qseecom@1.0::I*/* (/vendor/lib64/hw/)                                              N/A N/A  
+12	android.frameworks.cameraservice.service.ICameraService/default: [android.frameworks.cameraservice.service.ICameraService]
+19	android.hardware.gatekeeper.IGatekeeper/default: [android.hardware.gatekeeper.IGatekeeper]
+25	android.hardware.security.keymint.IKeyMintDevice/default: [android.hardware.security.keymint.IKeyMintDevice]
+40	android.service.gatekeeper.IGateKeeperService: [android.service.gatekeeper.IGateKeeperService]
+103	face: [android.hardware.face.IFaceService]
+146	media.camera: [android.hardware.ICameraService]
+147	media.camera.proxy: [android.hardware.ICameraServiceProxy]
+no goodixfw in /vendor/firmware_mnt/image (or unmounted)
+

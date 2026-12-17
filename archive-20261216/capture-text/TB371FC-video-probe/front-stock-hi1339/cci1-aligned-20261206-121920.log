@@ -1,0 +1,41 @@
+**********************
+PowerShell transcript start
+Start time: 20261206121920
+Username: PC-20261110AJFF\Administrator
+RunAs User: PC-20261110AJFF\Administrator
+Configuration Name: 
+Machine: PC-20261110AJFF (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1204-861-0_26.1204.861.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.exe -Command $ErrorActionPreference='Stop'; $a='E:\android-sdk\platform-tools\adb.exe'; $s='TB371FC-LINUX618-DIAG'; $d='D:\capture\TB371FC-video-probe\front-stock-hi1339'; $m=Join-Path $d 'tb371fc-cci1-only.ko'; $h='4298e159c1263c97f702c7bdc0b8068c94fa093caaf62c93d9ed747357ac0d8d'; $bh='7c590153f7bf149bc44d4d5f05cb81c7a1a681c45f385a19f9f9e106c6bbf7c7'; $log=Join-Path $d ('cci1-aligned-'+(Get-Date -Format yyyyMMdd-HHmmss)+'.log'); Start-Transcript -LiteralPath $log | Out-Null
+try {
+function A($q){ & $a -s $s shell $q }
+if ((Get-FileHash -LiteralPath $m).Hash -ne $h) {throw 'Module hash mismatch'}
+$v=A 'getprop ro.boot.serialno; getprop sys.boot_completed; getprop ro.boot.slot_suffix; sha256sum /dev/block/by-name/boot_a'; $v; if ($v[0] -ne 'TB371FC-UNIT-A' -or $v[1] -ne '1' -or $v[2] -ne '_a' -or $v[3] -notmatch "^$bh\s"){throw 'Not v10 stable baseline'}
+$c=A 'timeout 5 dumpsys media.camera | grep -E "Number of camera devices|Client package name"'; $c; if(($c -join ' ') -notmatch 'Number of camera devices: 1' -or ($c -join ' ') -match 'Client package name'){throw 'Camera active or baseline not ready'}
+$r='/dev/tb371fc-cci1-only.ko'; & $a -s $s push $m $r; if ($LASTEXITCODE -ne 0 -or (A "sha256sum $r") -notmatch "^$h\s"){throw 'Temporary module transfer failed'}
+A "timeout 12 insmod $r armed=1"; $ins=$LASTEXITCODE
+A 'dmesg | grep -Ei "TB371FC_CCI1_ONLY|ac50000|OF: overlay|External abort" | tail -25; ls -l /sys/bus/platform/devices/ac50000.cci/driver; ls -d /sys/bus/platform/devices/ac50000.cci/i2c-*; getprop sys.boot_completed; cat /proc/uptime; rm -f /dev/tb371fc-cci1-only.ko'
+if($ins -ne 0){throw "Controller test returned $ins"}
+} finally {Stop-Transcript | Out-Null; "LOG=$log"}
+Process ID: 9820
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+TB371FC-UNIT-A
+1
+_a
+7c590153f7bf149bc44d4d5f05cb81c7a1a681c45f385a19f9f9e106c6bbf7c7  /dev/block/by-name/boot_a
+Number of camera devices: 1
+
+
+
+**********************
+PowerShell transcript end
+End time: 20261206121921
+**********************

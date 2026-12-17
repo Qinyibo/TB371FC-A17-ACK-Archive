@@ -1,0 +1,544 @@
+[    0.000000] Kernel command line: rdinit=/init log_buf_len=4M clk_ignore_unused panic=10 console=ttyGS0 lsm=landlock,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive loglevel=8 cpuidle.off=1 cpufreq.off=1 androidboot.boot_devices=soc@0/1d84000.ufshc androidboot.verifiedbootstate=orange androidboot.tb371fc_usb_adb=1 firmware_class.path=/vendor/firmware androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=TB371FC-UNIT-A androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc \
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.132264] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.132275] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.638427] qcom_wdt 17c10000.watchdog: TB371FC_WDT_PROBE irq=134 request_nmi_rc=-22 fallback=IRQ pretimeout=8
+[    0.652156] watchdog: NMI not fully supported
+[    0.652161] watchdog: Hard watchdog permanently disabled
+[    0.655035] Call trace:
+[    0.655387] Call trace:
+[    3.605079] [drm:dpu_kms_hw_init:1238] TB371FC_MK:dpu_kms_hw_init enter
+[    3.605110] [drm:dpu_kms_hw_init:1268] dpu hardware revision:0x60000000
+[    5.040127] init: init first stage started!
+[    5.040236] init: Unable to open /lib/modules, skipping module loading.
+[    5.040405] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    5.040491] init: [libfstab] ReadFstabFromDt(): failed to read fstab from dt
+[    5.080282] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/by-name/metadata
+[    5.080341] init: [libfs_mgr] Filesystem on /dev/block/by-name/metadata was not cleanly shutdown; state flags: 0x1, incompat feature flags: 0x46
+[    5.088827] init: [libfs_mgr] check_fs(): mount(/dev/block/by-name/metadata,/metadata,ext4)=0: Success
+[    5.089785] init: [libfs_mgr] umount_retry(): unmount(/metadata) succeeded
+[    5.089839] init: [libfs_mgr] Not running /system/bin/e2fsck on /dev/block/sda11 (executable not in system image)
+[    5.090894] init: [libfs_mgr] __mount(source=/dev/block/by-name/metadata,target=/metadata,type=ext4)=0: Success
+[    5.121289] printk: init: 22 output lines suppressed due to ratelimiting
+[    5.177232] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    5.178669] init: Opening SELinux policy
+[    5.184886] init: Loading SELinux policy
+[    5.277109] init: init second stage started!
+[    5.340859] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    5.341534] init: Init cannot set 'ro.boot.verifiedbootstate' to 'orange': Read-only property was already set
+[    5.341587] init: Init cannot set 'ro.boot.fstab_suffix' to 'default': Read-only property was already set
+[    5.341609] init: Init cannot set 'ro.boot.boot_devices' to 'soc/1d84000.ufshc': Read-only property was already set
+[    5.344576] audit: type=1107 audit(5.335:7): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=ro.adb.secure pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:build_prop:s0 tclass=property_service permissive=1'
+[    5.345017] audit: type=1107 audit(5.335:8): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=ro.secure pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=property_service permissive=1'
+[    5.345138] audit: type=1107 audit(5.335:9): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=service.adb.root pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:shell_prop:s0 tclass=property_service permissive=1'
+[    5.346640] audit: type=1107 audit(5.335:10): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=persist.backup.ntpServer pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:default_prop:s0 tclass=property_service permissive=1'
+[    5.348315] audit: type=1107 audit(5.339:11): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=wifi.supplicant_scan_interval pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:wifi_prop:s0 tclass=property_service permissive=1'
+[    6.674778] watchdogd: watchdogd started (interval 10, margin 20)!
+[   11.669349] init: wait for '/mnt/vendor/spunvm' timed out and took 5009ms
+[   11.669537] init: Command 'wait /mnt/vendor/spunvm' action=post-fs (/vendor/etc/init/init.spdaemon_wait_spunvm.rc:2) took 5009ms and failed: wait_for_file() failed
+[   11.670149] init: starting service 'vendor.spdaemon'...
+[   11.677574] init: ... started service 'vendor.spdaemon' has pid 494
+[   11.677949] init: processing action (late-fs) from (/system/etc/init/hw/init.rc:666)
+[   11.678359] init: starting service 'system_suspend'...
+[   11.684624] init: ... started service 'system_suspend' has pid 495
+[   11.684935] init: starting service 'keystore2'...
+[   11.693292] init: ... started service 'keystore2' has pid 496
+[   11.693984] init: starting service 'vendor.atrace-hal-1-0'...
+[   11.700338] init: ... started service 'vendor.atrace-hal-1-0' has pid 497
+[   17.240893] init: Service 'exec 25 (/system/bin/sh /vendor/bin/tb371fc-autoconfig.sh verify)' (pid 950) exited with status 1 waiting took 0.741000 seconds
+[   17.240927] init: Sending signal 9 to service 'exec 25 (/system/bin/sh /vendor/bin/tb371fc-autoconfig.sh verify)' (pid 950) process group...
+[   17.241510] init: processing action (boot) from (/vendor/etc/init/vendor.qti.hardware.charger_monitor@1.0-service.rc:21)
+[   17.242019] init: starting service 'vendor.qti-chg-policy-sh'...
+[   17.246891] init: ... started service 'vendor.qti-chg-policy-sh' has pid 1017
+[   17.247079] init: service 'vendor.qti-chg-policy-sh' requested start, but it is already running (flags: 6)
+[   17.247123] init: processing action (enable_property_trigger) from (<Builtin Action>:0)
+[   17.247668] init: processing action (bootreceiver.enable=1 && ro.product.cpu.abilist64=*) from (/system/etc/init/hw/init.rc:684)
+[   17.260052] init: processing action (net.tcp_def_init_rwnd=*) from (/system/etc/init/hw/init.rc:1298)
+[   18.796824] TB371FC_DIAG WDT up=16.34 watchdog0=active/30/? trace=on pings_ok=[watchdog0@16.674982] fail=[]
+[   22.713132] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 441 (/system/bin/servicemanager)
+[   22.769743] init: starting service 'wfdhdcphalservice'...
+[   22.800090] init: ... started service 'wfdhdcphalservice' has pid 1486
+[   22.814688] init: starting service 'vendor.ims_rtp_daemon'...
+[   22.819533] init: ... started service 'vendor.ims_rtp_daemon' has pid 1487
+[   22.845099] init: starting service 'time_daemon'...
+[   22.850002] init: ... started service 'time_daemon' has pid 1488
+[   22.883107] init: Service 'time_daemon' (pid 1488) exited with status 234
+[   22.883150] init: Sending signal 9 to service 'time_daemon' (pid 1488) process group...
+[   27.767459] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   27.776355] init: starting service 'wfdhdcphalservice'...
+[   27.786009] init: ... started service 'wfdhdcphalservice' has pid 2236
+[   27.817833] init: starting service 'vendor.ims_rtp_daemon'...
+[   27.825391] init: ... started service 'vendor.ims_rtp_daemon' has pid 2243
+[   27.848034] init: starting service 'time_daemon'...
+[   27.871909] init: ... started service 'time_daemon' has pid 2245
+[   27.906670] init: Service 'time_daemon' (pid 2245) exited with status 234
+[   27.906718] init: Sending signal 9 to service 'time_daemon' (pid 2245) process group...
+[   28.885010] TB371FC_DIAG WDT up=26.37 watchdog0=active/30/? trace=on pings_ok=[watchdog0@26.675280] fail=[]
+[   32.771303] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   32.781566] init: Service 'exec 34 (/system/bin/mtk-sms-fwk-ready slot1)' (pid 2646) exited with status 0 waiting took 0.098000 seconds
+[   32.781604] init: Sending signal 9 to service 'exec 34 (/system/bin/mtk-sms-fwk-ready slot1)' (pid 2646) process group...
+[   32.782664] init: starting service 'exec 35 (/system/bin/mtk-sms-fwk-ready slot2)'...
+[   32.793101] init: ... started service 'exec 35 (/system/bin/mtk-sms-fwk-ready slot2)' has pid 2659
+[   32.793155] init: SVC_EXEC service 'exec 35 (/system/bin/mtk-sms-fwk-ready slot2)' pid 2659 (uid 0 gid 0+0 context u:r:phhsu_daemon:s0) started; waiting...
+[   32.793715] init: starting service 'wfdhdcphalservice'...
+[   32.801302] init: ... started service 'wfdhdcphalservice' has pid 2667
+[   32.823425] init: starting service 'vendor.ims_rtp_daemon'...
+[   37.798113] init: starting service 'wfdhdcphalservice'...
+[   37.806642] init: ... started service 'wfdhdcphalservice' has pid 3691
+[   37.815539] init: Control message: Processed ctl.stop for 'vendor.camera-provider-2-4' from pid: 3690 (setprop ctl.stop vendor.camera-provider-2-4)
+[   37.827456] init: starting service 'vendor.ims_rtp_daemon'...
+[   37.836480] init: ... started service 'vendor.ims_rtp_daemon' has pid 3704
+[   37.849140] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   37.859715] init: starting service 'time_daemon'...
+[   37.892024] init: ... started service 'time_daemon' has pid 3708
+[   37.914492] init: Service 'time_daemon' (pid 3708) exited with status 234
+[   37.914554] init: Sending signal 9 to service 'time_daemon' (pid 3708) process group...
+[   38.029056] TB371FC_DIAG WDT up=35.55 watchdog0=active/30/? trace=on pings_ok=[watchdog0@36.675370] fail=[]
+[   42.803564] init: starting service 'wfdhdcphalservice'...
+[   42.828197] init: ... started service 'wfdhdcphalservice' has pid 4298
+[   42.833013] init: starting service 'vendor.ims_rtp_daemon'...
+[   42.839176] init: ... started service 'vendor.ims_rtp_daemon' has pid 4300
+[   42.854918] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   42.864586] init: starting service 'time_daemon'...
+[   42.873529] init: ... started service 'time_daemon' has pid 4304
+[   42.895869] init: Service 'time_daemon' (pid 4304) exited with status 234
+[   42.895922] init: Sending signal 9 to service 'time_daemon' (pid 4304) process group...
+[   47.040621] TB371FC_DIAG WDT up=44.46 watchdog0=active/30/? trace=on pings_ok=[watchdog0@36.675370] fail=[]
+[   47.807682] init: starting service 'wfdhdcphalservice'...
+[   47.827865] init: ... started service 'wfdhdcphalservice' has pid 4694
+[   47.837430] init: starting service 'vendor.ims_rtp_daemon'...
+[   47.843591] init: ... started service 'vendor.ims_rtp_daemon' has pid 4696
+[   47.863204] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   47.869668] init: starting service 'time_daemon'...
+[   47.876333] init: ... started service 'time_daemon' has pid 4699
+[   47.914383] init: Service 'time_daemon' (pid 4699) exited with status 234
+[   47.914418] init: Sending signal 9 to service 'time_daemon' (pid 4699) process group...
+[   52.811447] init: starting service 'wfdhdcphalservice'...
+[   52.843790] init: ... started service 'wfdhdcphalservice' has pid 5025
+[   52.844052] init: starting service 'vendor.ims_rtp_daemon'...
+[   52.850232] init: ... started service 'vendor.ims_rtp_daemon' has pid 5026
+[   52.867246] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   52.873741] init: starting service 'time_daemon'...
+[   52.881826] init: ... started service 'time_daemon' has pid 5028
+[   52.911616] init: Service 'time_daemon' (pid 5028) exited with status 234
+[   52.911673] init: Sending signal 9 to service 'time_daemon' (pid 5028) process group...
+[   52.960137] TB371FC_BOOT_MEDIA DEADLINE_RELEASED_HARDWARE_WATCHDOG_ACTIVE
+[   55.894457] TB371FC_DIAG WDT up=53.38 watchdog0=active/30/? trace=on pings_ok=[watchdog0@46.675482] fail=[]
+[   57.817478] init: starting service 'wfdhdcphalservice'...
+[   57.851861] init: ... started service 'wfdhdcphalservice' has pid 5195
+[   57.852132] init: starting service 'vendor.ims_rtp_daemon'...
+[   57.859023] init: ... started service 'vendor.ims_rtp_daemon' has pid 5196
+[   57.872171] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   57.878622] init: starting service 'time_daemon'...
+[   57.886832] init: ... started service 'time_daemon' has pid 5198
+[   57.915424] init: Service 'time_daemon' (pid 5198) exited with status 234
+[   57.915462] init: Sending signal 9 to service 'time_daemon' (pid 5198) process group...
+[   62.823616] init: starting service 'wfdhdcphalservice'...
+[   62.851999] init: ... started service 'wfdhdcphalservice' has pid 5351
+[   62.855853] init: starting service 'vendor.ims_rtp_daemon'...
+[   62.864199] init: ... started service 'vendor.ims_rtp_daemon' has pid 5352
+[   62.876813] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   62.883546] init: starting service 'time_daemon'...
+[   62.892392] init: ... started service 'time_daemon' has pid 5354
+[   62.926902] init: Service 'time_daemon' (pid 5354) exited with status 234
+[   62.926956] init: Sending signal 9 to service 'time_daemon' (pid 5354) process group...
+[   66.213953] TB371FC_DIAG WDT up=63.71 watchdog0=active/30/? trace=on pings_ok=[watchdog0@56.675572] fail=[]
+[   67.829478] init: starting service 'wfdhdcphalservice'...
+[   67.855971] init: ... started service 'wfdhdcphalservice' has pid 5505
+[   67.861771] init: starting service 'vendor.ims_rtp_daemon'...
+[   67.869686] init: ... started service 'vendor.ims_rtp_daemon' has pid 5509
+[   67.880780] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   67.888342] init: starting service 'time_daemon'...
+[   67.896979] init: ... started service 'time_daemon' has pid 5513
+[   67.926057] init: Service 'time_daemon' (pid 5513) exited with status 234
+[   67.926106] init: Sending signal 9 to service 'time_daemon' (pid 5513) process group...
+[   72.835326] init: starting service 'wfdhdcphalservice'...
+[   72.855829] init: ... started service 'wfdhdcphalservice' has pid 5647
+[   72.866438] init: starting service 'vendor.ims_rtp_daemon'...
+[   72.871578] init: ... started service 'vendor.ims_rtp_daemon' has pid 5648
+[   72.886419] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   72.893036] init: starting service 'time_daemon'...
+[   72.902447] init: ... started service 'time_daemon' has pid 5650
+[   72.922450] init: Service 'time_daemon' (pid 5650) exited with status 234
+[   72.922505] init: Sending signal 9 to service 'time_daemon' (pid 5650) process group...
+[   75.107773] TB371FC_DIAG WDT up=72.63 watchdog0=active/30/? trace=on pings_ok=[watchdog0@66.675669] fail=[]
+[   77.890370] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   77.945349] init: Untracked pid 5801 received signal 9
+[   77.945386] init: Untracked pid 5801 did not have an associated service entry and will not be reaped
+[   77.957363] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   78.891245] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   78.958378] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   79.338189] init: Untracked pid 5849 received signal 9
+[   79.338226] init: Untracked pid 5849 did not have an associated service entry and will not be reaped
+[   79.892119] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   79.959349] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   82.893720] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   82.961061] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   83.894476] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   83.918838] init: Untracked pid 5905 received signal 9
+[   83.918880] init: Untracked pid 5905 did not have an associated service entry and will not be reaped
+[   83.943776] TB371FC_DIAG WDT up=81.49 watchdog0=active/30/? trace=on pings_ok=[watchdog0@76.675770] fail=[]
+[   83.962092] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   84.895839] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   84.962820] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   85.365664] init: Untracked pid 5936 received signal 9
+[   85.365692] init: Untracked pid 5936 did not have an associated service entry and will not be reaped
+[   87.898330] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   87.966310] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   88.258652] init: Untracked pid 6140 received signal 9
+[   88.258751] init: Untracked pid 6140 did not have an associated service entry and will not be reaped
+[   88.899422] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   88.967315] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   89.901191] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   89.968155] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   90.901957] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   90.970078] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   92.884136] TB371FC_DIAG WDT up=90.43 watchdog0=active/30/? trace=on pings_ok=[watchdog0@86.675866] fail=[]
+[   92.903769] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   92.971247] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   93.904591] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   93.971769] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   94.261839] init: Untracked pid 6264 received signal 9
+[   94.261866] init: Untracked pid 6264 did not have an associated service entry and will not be reaped
+[   94.905348] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   94.972566] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   95.643385] init: Untracked pid 6291 received signal 9
+[   95.643419] init: Untracked pid 6291 did not have an associated service entry and will not be reaped
+[   97.907560] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   97.974238] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   98.908629] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   98.975607] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   99.909032] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[   99.975661] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  100.225895] init: Untracked pid 6345 received signal 9
+[  100.225932] init: Untracked pid 6345 did not have an associated service entry and will not be reaped
+[  100.909849] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  100.976552] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  101.585789] TB371FC_DIAG WDT up=99.14 watchdog0=active/30/? trace=on pings_ok=[watchdog0@96.675960] fail=[]
+[  102.911276] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  102.977798] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  103.012594] init: Untracked pid 6410 received signal 9
+[  103.012624] init: Untracked pid 6410 did not have an associated service entry and will not be reaped
+[  103.911886] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  103.978517] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  104.350153] init: Untracked pid 6437 received signal 9
+[  104.350190] init: Untracked pid 6437 did not have an associated service entry and will not be reaped
+[  104.912523] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  104.979202] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  107.982900] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  108.915402] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  108.981872] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  109.916211] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  109.982944] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  110.451778] init: Untracked pid 6528 received signal 9
+[  110.451806] init: Untracked pid 6528 did not have an associated service entry and will not be reaped
+[  110.916913] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  110.983931] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  111.769726] init: Untracked pid 6555 received signal 9
+[  111.794531] TB371FC_DIAG WDT up=109.36 watchdog0=active/30/? trace=on pings_ok=[watchdog0@106.676051] fail=[]
+[  112.984947] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  113.212078] init: Untracked pid 6587 received signal 9
+[  113.212103] init: Untracked pid 6587 did not have an associated service entry and will not be reaped
+[  113.919232] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  113.986052] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  114.656672] init: Untracked pid 6619 received signal 9
+[  114.656713] init: Untracked pid 6619 did not have an associated service entry and will not be reaped
+[  114.920140] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  114.986701] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  115.920641] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  117.988710] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  118.120485] init: Service 'fps_hal.oplus.compat' (pid 1206) exited with status 0 oneshot service took 100.070000 seconds in background
+[  118.120521] init: Sending signal 9 to service 'fps_hal.oplus.compat' (pid 1206) process group...
+[  118.138211] init: Service 'fps_hal.oppo.compat' (pid 1207) exited with status 0 oneshot service took 100.080002 seconds in background
+[  118.138239] init: Sending signal 9 to service 'fps_hal.oppo.compat' (pid 1207) process group...
+[  118.922862] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  118.989201] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  119.301687] init: Untracked pid 6742 received signal 9
+[  120.623659] TB371FC_DIAG WDT up=118.21 watchdog0=active/30/? trace=on pings_ok=[watchdog0@116.676145] fail=[]
+[  122.992784] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  123.434497] init: Untracked pid 6830 received signal 9
+[  123.434524] init: Untracked pid 6830 did not have an associated service entry and will not be reaped
+[  123.927393] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  123.993761] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  124.838985] init: Untracked pid 6861 received signal 9
+[  124.839013] init: Untracked pid 6861 did not have an associated service entry and will not be reaped
+[  124.928016] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  124.994258] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  125.929700] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  127.999355] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  128.111524] init: Untracked pid 6901 received signal 9
+[  128.111561] init: Untracked pid 6901 did not have an associated service entry and will not be reaped
+[  128.932908] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  129.000281] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  129.517011] init: Untracked pid 6928 received signal 9
+[  129.517047] init: Untracked pid 6928 did not have an associated service entry and will not be reaped
+[  129.537938] TB371FC_DIAG WDT up=127.01 watchdog0=active/30/? trace=on pings_ok=[watchdog0@126.676243] fail=[]
+[  129.933827] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  130.000896] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  130.934886] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  133.002874] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  133.915853] init: Untracked pid 7014 received signal 9
+[  133.915905] init: Untracked pid 7014 did not have an associated service entry and will not be reaped
+[  133.936834] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  134.003768] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  134.937597] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  135.004635] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  135.938196] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  136.005350] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  136.938879] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  138.586170] init: Untracked pid 7077 received signal 9
+[  138.586204] init: Untracked pid 7077 did not have an associated service entry and will not be reaped
+[  138.602589] TB371FC_DIAG WDT up=136.10 watchdog0=active/30/? trace=on pings_ok=[watchdog0@136.676369] fail=[]
+[  138.940170] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  139.007293] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  139.941285] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  139.987344] init: Untracked pid 7108 received signal 9
+[  139.987380] init: Untracked pid 7108 did not have an associated service entry and will not be reaped
+[  140.007952] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  140.941900] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  141.008562] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  143.944221] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  144.011116] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  144.944996] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  145.011866] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  145.945983] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  146.009178] init: Untracked pid 7186 received signal 9
+[  146.009214] init: Untracked pid 7186 did not have an associated service entry and will not be reaped
+[  146.012454] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  146.946697] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  147.013278] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  147.431138] TB371FC_DIAG WDT up=144.90 watchdog0=active/30/? trace=on pings_ok=[watchdog0@136.676369] fail=[]
+[  148.948282] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  149.014992] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  149.949279] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  150.015744] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  150.309879] init: Untracked pid 7273 received signal 9
+[  150.309914] init: Untracked pid 7273 did not have an associated service entry and will not be reaped
+[  150.950222] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  151.016612] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  151.693744] init: Untracked pid 7300 received signal 9
+[  151.693772] init: Untracked pid 7300 did not have an associated service entry and will not be reaped
+[  153.952935] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  154.018380] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  154.953632] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  155.018913] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  155.954309] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  156.019451] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  156.450175] init: Untracked pid 7362 received signal 9
+[  156.450200] init: Untracked pid 7362 did not have an associated service entry and will not be reaped
+[  156.829508] TB371FC_DIAG WDT up=155.36 watchdog0=active/30/? trace=on pings_ok=[watchdog0@156.676534] fail=[]
+[  156.954904] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  157.020262] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  158.956064] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  159.021454] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  159.956700] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  160.021980] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  160.592750] TB371FC_DIAG WDT up=160.13 watchdog0=active/30/? trace=on pings_ok=[watchdog0@156.676534] fail=[]
+[  160.957257] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  161.022809] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  161.957830] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  162.023379] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  162.958405] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  163.023862] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  163.724145] Call trace:
+[  163.899051] Call trace:
+[  163.965410] init: Command 'write /config/usb_gadget/tb371fc-diag/UDC a600000.usb' action=ro.boot.tb371fc_usb_adb=1 && sys.usb.ffs.ready=1 (/system/etc/init/init.tb371fc-test-adb.rc:19) took 58ms and succeeded
+[  163.965668] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  163.966169] init: processing action (sys.usb.ffs.ready=1) from (/vendor/etc/init/tb371fc-diag-beacon.rc:36)
+[  163.966337] init: service 'tb371fc-diag-beacon' requested start, but it is already running (flags: 132)
+[  164.024710] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  164.176375] init: Service 'dmesgd' (pid 7607) exited with status 0 oneshot service took 0.447000 seconds in background
+[  164.176406] init: Sending signal 9 to service 'dmesgd' (pid 7607) process group...
+[  164.555502] TB371FC_DIAG WDT up=164.00 watchdog0=active/30/? trace=on pings_ok=[watchdog0@156.676534] fail=[]
+[  164.959809] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  165.025374] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  168.497519] TB371FC_DIAG WDT up=167.88 watchdog0=active/30/? trace=on pings_ok=[watchdog0@166.676639] fail=[]
+[  169.028424] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  169.963684] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  170.029109] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  170.964525] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  171.029606] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  171.965261] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  172.030430] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  172.403333] TB371FC_DIAG WDT up=171.89 watchdog0=active/30/? trace=on pings_ok=[watchdog0@166.676639] fail=[]
+[  172.965910] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  173.030964] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  173.966545] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  174.031592] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  174.967249] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  175.032058] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  175.967869] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  176.032644] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  176.699078] TB371FC_DIAG WDT up=176.22 watchdog0=active/30/? trace=on pings_ok=[watchdog0@166.676639] fail=[]
+[  176.968453] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  177.033227] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  177.969194] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  178.033786] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  178.969968] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  179.970602] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  180.035195] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  180.381980] TB371FC_DIAG WDT up=179.94 watchdog0=active/30/? trace=on pings_ok=[watchdog0@176.676738] fail=[]
+[  180.971462] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  181.036118] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  181.972308] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  182.036667] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  182.973153] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  183.037175] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  183.973929] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  184.038063] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  184.059637] TB371FC_DIAG WDT up=183.57 watchdog0=active/30/? trace=on pings_ok=[watchdog0@176.676738] fail=[]
+[  184.974701] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  185.038719] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  185.975324] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  186.039181] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  186.975987] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  187.039744] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  187.849306] TB371FC_DIAG WDT up=187.37 watchdog0=active/30/? trace=on pings_ok=[watchdog0@186.676843] fail=[]
+[  187.976745] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  188.040637] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  188.977540] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  189.041274] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  189.978266] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  190.041766] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  190.979080] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  191.042380] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  191.667981] TB371FC_DIAG WDT up=191.17 watchdog0=active/30/? trace=on pings_ok=[watchdog0@186.676843] fail=[]
+[  191.979732] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  192.043220] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  192.980256] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  193.043832] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  193.981005] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  194.044335] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  194.981516] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  195.044816] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  195.982117] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  196.045660] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  196.148919] TB371FC_DIAG WDT up=195.61 watchdog0=active/30/? trace=on pings_ok=[watchdog0@186.676843] fail=[]
+[  196.982921] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  197.046245] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  197.983474] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  198.046652] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  198.984154] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  199.047282] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  199.979318] TB371FC_DIAG WDT up=199.49 watchdog0=active/30/? trace=on pings_ok=[watchdog0@196.676948] fail=[]
+[  199.984725] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  200.048087] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  200.985370] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  201.048752] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  201.986058] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  202.049160] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  202.986727] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  203.049789] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  203.825267] TB371FC_DIAG WDT up=203.30 watchdog0=active/30/? trace=on pings_ok=[watchdog0@196.676948] fail=[]
+[  203.987293] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  204.050372] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  204.987918] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  205.050979] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  205.988539] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  206.051557] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  206.989176] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  207.052244] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  207.477357] TB371FC_DIAG WDT up=207.06 watchdog0=active/30/? trace=on pings_ok=[watchdog0@206.677051] fail=[]
+[  207.989948] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  208.052865] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  208.990564] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  209.053355] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  209.991269] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  210.053946] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  210.991771] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  211.054562] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  211.162929] TB371FC_DIAG WDT up=210.66 watchdog0=active/30/? trace=on pings_ok=[watchdog0@206.677051] fail=[]
+[  211.992379] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  212.055270] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  212.993030] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  213.055696] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  213.993659] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  214.056094] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  215.056667] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  215.677794] TB371FC_DIAG WDT up=215.18 watchdog0=active/30/? trace=on pings_ok=[watchdog0@206.677051] fail=[]
+[  215.994953] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  216.057409] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  216.995474] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  217.057873] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  217.996161] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  218.058472] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  218.996713] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  219.059083] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  219.501324] TB371FC_DIAG WDT up=219.01 watchdog0=active/30/? trace=on pings_ok=[watchdog0@216.677151] fail=[]
+[  219.997310] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  220.059726] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  220.997880] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  221.060149] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  221.998439] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  222.060695] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  222.998965] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  223.061484] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  223.341015] TB371FC_DIAG WDT up=222.86 watchdog0=active/30/? trace=on pings_ok=[watchdog0@216.677151] fail=[]
+[  223.999537] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  224.062038] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  225.000135] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  226.000678] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  226.063102] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  227.001332] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  227.063726] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  227.230485] TB371FC_DIAG WDT up=226.74 watchdog0=active/30/? trace=on pings_ok=[watchdog0@226.677253] fail=[]
+[  228.001990] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  228.064324] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  229.002561] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  229.064715] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  230.003164] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  230.065277] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  231.003844] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  231.066183] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  231.092617] TB371FC_DIAG WDT up=230.59 watchdog0=active/30/? trace=on pings_ok=[watchdog0@226.677253] fail=[]
+[  232.004608] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  232.066746] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  233.005268] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  233.067175] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  234.005999] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  234.067846] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  235.006389] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  235.068557] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  235.428457] TB371FC_DIAG WDT up=234.93 watchdog0=active/30/? trace=on pings_ok=[watchdog0@226.677253] fail=[]
+[  236.007076] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  236.069148] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  237.007711] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  237.069591] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  238.008266] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  238.070122] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  239.008953] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  239.071003] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  239.183578] TB371FC_DIAG WDT up=238.75 watchdog0=active/30/? trace=on pings_ok=[watchdog0@236.677357] fail=[]
+[  240.009477] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  240.071634] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  241.071905] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  242.010773] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  242.072483] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  242.789786] TB371FC_DIAG WDT up=242.37 watchdog0=active/30/? trace=on pings_ok=[watchdog0@236.677357] fail=[]
+[  243.011338] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  243.073308] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  244.011972] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  244.073670] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  245.012595] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  245.074244] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  246.013096] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  246.075057] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  246.404072] TB371FC_DIAG WDT up=245.96 watchdog0=active/30/? trace=on pings_ok=[watchdog0@236.677357] fail=[]
+[  247.013747] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  247.075624] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  248.014342] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  248.075984] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  249.014924] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  249.076493] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  250.011432] TB371FC_DIAG WDT up=249.56 watchdog0=active/30/? trace=on pings_ok=[watchdog0@246.677456] fail=[]
+[  250.015481] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  250.077259] init: Control message: Could not find 'android.hardware.drm@1.0::IDrmFactory/wfdhdcp' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  250.991113] tb371fc_rear_vaf: Setting 2856000-2856000uV
+[  250.991575] tb371fc-rear-gt9772 20-000c: GT9772 probing original rear bus
+[  250.991752] tb371fc-rear-gt9772 20-000c: GT9772 STAGE0 topology only; no power enable or transfer
+[  251.016420] init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 442 (/system/system_ext/bin/hwservicemanager)
+[  251.794010] tb371fc_rear_vaf: Setting 2856000-2856000uV
+[  251.794433] tb371fc-rear-gt9772 20-000c: GT9772 probing original rear bus
+[  251.794593] tb371fc-rear-gt9772 20-000c: GT9772 VAF load call entering stage=1
+[  251.814862] tb371fc-rear-gt9772 20-000c: GT9772 VAF enable entering

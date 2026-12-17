@@ -1,0 +1,73 @@
+drm_atomic_helper_swap_state+0x78/0x3bc:
+drm_atomic_helper_swap_state at drivers/gpu/drm/drm_atomic_helper.c:?
+
+drm_atomic_helper_shutdown+0xa4/0x144:
+drm_atomic_helper_shutdown at drivers/gpu/drm/drm_atomic_helper.c:3683
+
+msm_kms_shutdown+0x34/0x40:
+msm_kms_shutdown at drivers/gpu/drm/msm/msm_kms.c:?
+2399-		}
+2400-
+2401-		i++;
+2402-	}
+2403-	spin_unlock(&crtc->commit_lock);
+2404-
+2405-	if (!stall_commit)
+2406-		return 0;
+2407-
+2408-	/* We don't want to let commits get ahead of cleanup work too much,
+2409-	 * stalling on 2nd previous commit means triple-buffer won't ever stall.
+2410-	 */
+2411:	ret = wait_for_completion_interruptible_timeout(&stall_commit->cleanup_done,
+2412-							10*HZ);
+2413-	if (ret == 0)
+2414-		drm_err(crtc->dev, "[CRTC:%d:%s] cleanup_done timed out\n",
+2415-			crtc->base.id, crtc->name);
+2416-
+2417-	drm_crtc_commit_put(stall_commit);
+2418-
+2419-	return ret < 0 ? ret : 0;
+2420-}
+2421-
+2422-static void release_crtc_commit(struct completion *completion)
+2423-{
+2424-	struct drm_crtc_commit *commit = container_of(completion,
+2425-						      typeof(*commit),
+2426-						      flip_done);
+2427-
+--
+3271-		 * depth > 1 is not yet supported by all drivers. As long as
+3272-		 * obj->state is directly dereferenced anywhere in the drivers
+3273-		 * atomic_commit_tail function, then it's unsafe to swap state
+3274-		 * before drm_atomic_helper_commit_hw_done() is called.
+3275-		 */
+3276-
+3277-		for_each_old_crtc_in_state(state, crtc, old_crtc_state, i) {
+3278-			commit = old_crtc_state->commit;
+3279-
+3280-			if (!commit)
+3281-				continue;
+3282-
+3283:			ret = wait_for_completion_interruptible(&commit->hw_done);
+3284-			if (ret)
+3285-				return ret;
+3286-		}
+3287-
+3288-		for_each_old_connector_in_state(state, connector, old_conn_state, i) {
+3289-			commit = old_conn_state->commit;
+3290-
+3291-			if (!commit)
+3292-				continue;
+3293-
+3294:			ret = wait_for_completion_interruptible(&commit->hw_done);
+3295-			if (ret)
+3296-				return ret;
+3297-		}
+3298-
+3299-		for_each_old_plane_in_state(state, plane, old_plane_state, i) {
+3300-			commit = old_plane_state->commit;
+3301-
+3302-			if (!commit)
+3303-				continue;
+3304-
+3305:			ret = wait_for_completion_interruptible(&commit->hw_done);

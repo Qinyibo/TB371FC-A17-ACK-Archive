@@ -1,0 +1,44 @@
+﻿===BOOT
+1
+49.65 354.66
+_a
+===MOD
+phy_qcom_qmp_combo 114688 4 - Live 0x0000000000000000
+aux_bridge 16384 2 ps5169,phy_qcom_qmp_combo, Live 0x0000000000000000
+typec 102400 5 tcpm,typec_displayport,fsa4480,ps5169,phy_qcom_qmp_combo, Live 0x0000000000000000
+[    3.310282] init: Loading module /lib/modules/phy-qcom-qmp-combo.ko with args ''
+[    3.315621] init: Loaded kernel module /lib/modules/phy-qcom-qmp-combo.ko
+[   31.998426] type=1400 audit(1797396908.681:281): avc:  denied  { open } for  comm="cat" path="/sys/module/phy_qcom_qmp_combo/notes/.note.Linux" dev="sysfs" ino=49058 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+===UDC
+configured
+      connected=true
+      host_connected=false
+      audio_accessory_connected=false
+        connected=true
+        current_mode=ufp
+        power_role=sink
+        data_role=device
+          power_role=sink
+===INPUTS
+add device 1: /dev/input/event9
+  name:     "uinput_nav"
+add device 2: /dev/input/event7
+  name:     "hid-over-i2c 17EF:6175 Consumer Control"
+add device 3: /dev/input/event0
+  name:     "pm8941_pwrkey"
+add device 4: /dev/input/event6
+  name:     "hid-over-i2c 17EF:6175 Keyboard"
+add device 5: /dev/input/event5
+  name:     "hid-over-i2c 17EF:6175 Touchpad"
+add device 6: /dev/input/event1
+  name:     "pm8941_resin"
+add device 7: /dev/input/event2
+  name:     "gpio-keys"
+add device 8: /dev/input/event3
+  name:     "NVTCapacitiveTouchScreen"
+add device 9: /dev/input/event4
+  name:     "NVTCapacitivePen"
+add device 10: /dev/input/event8
+  name:     "qwerty"
+===READBACK
+3a376b41672bd28a7bafb423257abe2fcdf22b0468c5a18b66cac09297e388e6  -

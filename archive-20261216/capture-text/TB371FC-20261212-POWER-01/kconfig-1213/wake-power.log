@@ -1,0 +1,22 @@
+make: Entering directory '/var/tmp/tb371fc-sync-1207-build/src'
+make[1]: Entering directory '/var/tmp/tb371fc-power-1212a/kconfig-1213/wake'
+  GEN     Makefile
+  DESCEND bpf/resolve_btfids
+  CALL    /var/tmp/tb371fc-sync-1207-build/src/scripts/checksyscalls.sh
+  INSTALL libsubcmd_headers
+  CC      kernel/power/qos.o
+  CC      kernel/power/main.o
+  CC      kernel/power/console.o
+  CC      kernel/power/process.o
+  CC      kernel/power/suspend.o
+  CC      kernel/power/hibernate.o
+  CC      kernel/power/snapshot.o
+  CC      kernel/power/swap.o
+  CC      kernel/power/user.o
+  CC      kernel/power/wakelock.o
+  CC      kernel/power/poweroff.o
+  CC      kernel/power/wakeup_reason.o
+  CC      kernel/power/energy_model.o
+  AR      kernel/power/built-in.a
+make[1]: Leaving directory '/var/tmp/tb371fc-power-1212a/kconfig-1213/wake'
+make: Leaving directory '/var/tmp/tb371fc-sync-1207-build/src'

@@ -1,0 +1,32 @@
+uptime 2007.21 15216.70 uid 10211
+{
+    "key": 10211,
+    "value": {
+        "rxPackets": 22437,
+        "rxBytes": 36628119,
+        "txPackets": 3533,
+        "txBytes": 7656426
+    }
+}
+      package=com.luna.music
+      state=PlaybackState {state=PLAYING(3), position=16834, buffered position=0, speed=1.0, updated=2007136, actions=822, custom ac
+ 23041  10211  com.luna.music
+      761    1   23041  10211  com.luna.music
+      777    1   23041  10211  com.luna.music
+Output thread 0xb400e3103baea790, name AudioOut_D, tid 1335, type 0 (MIXER):
+  Standby: no
+  Sample rate: 44100 Hz
+  Frames written: 0
+             57     no   23041/  10211     777      10 A  0x008 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      false 00000000   8196       0 f         0        0   
+             55    yes   23041/  10211     761       8 r  0x000 00000001 00000003  44100 1  3   1  2   -33     0     0     0          -33      false 000C0040   8196    8196 A      4096        0   
+   12-11 18:03:12.072 AT::add       (0xb400e30f0280f4d0)          55     no   23041/  10211     761       8 A  0x000 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -37      
+   12-11 18:03:12.594 AT::add       (0xb400e30f0280b870)          56     no   23041/  10211     769       9 A  0x000 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      
+   12-11 18:03:13.185 AT::remove    (0xb400e30f0280b870)          56     no   23041/  10211     769       9 A  0x009 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      
+   12-11 18:03:18.813 removeTrack_l (0xb400e30f0280b870)          56     no   23041/  10211     769       9 T  0x209 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      
+   12-11 18:03:19.029 AT::add       (0xb400e30f0280b870)          57     no   23041/  10211     777      10 A  0x000 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      
+   12-11 18:03:19.619 AT::remove    (0xb400e30f0280b870)          57     no   23041/  10211     777      10 A  0x008 00000001 00000003  44100 1  3   1  2  -inf     0     0     0          -33      
+  Track-0:  start: 18:03:12.072 (active) uid: 10211 com.luna.music  sessions: 1  actual_seconds: 141.031778 { 23041 }
+  (active) uid: 10211 com.luna.music  sessions: 1  actual_seconds: 141.031805 { 23041 }{ { 18:03:12.072, ~} }
+closed
+closed
+PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1: Off
